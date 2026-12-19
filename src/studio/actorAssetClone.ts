@@ -1,3 +1,4 @@
+import { releaseCollectionHairGeometry, restoreAuthoredHairOnClone } from './collectionHairGeometry';
 import * as THREE from 'three';
 import type { LoadedExternalHairAsset } from './gltfHairLoader';
 import type { LoadedExternalAccessoryAsset } from './gltfAccessoryLoader';
@@ -90,6 +91,7 @@ export function cloneExternalHairAssetForInstance(
     source.modelNode,
     source.materials
   );
+  restoreAuthoredHairOnClone(source.modelNode,clonedRoot);
   rootGroup.add(clonedRoot);
 
   return {
@@ -105,6 +107,7 @@ export function cloneExternalHairAssetForInstance(
       if (rootGroup.parent) {
         rootGroup.parent.remove(rootGroup);
       }
+      releaseCollectionHairGeometry(clonedRoot);
       disposeMaterials();
     },
   };

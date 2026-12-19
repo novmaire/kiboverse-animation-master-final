@@ -1,0 +1,122 @@
+[
+  {
+    "id": "hm01",
+    "bodyTypes": 9,
+    "framesPerBody": 4,
+    "pose": "yaw .42, pitch -.19, roll .12"
+  },
+  {
+    "id": "hm02",
+    "bodyTypes": 9,
+    "framesPerBody": 4,
+    "pose": "yaw .42, pitch -.19, roll .12"
+  },
+  {
+    "id": "hm03",
+    "bodyTypes": 9,
+    "framesPerBody": 4,
+    "pose": "yaw .42, pitch -.19, roll .12"
+  },
+  {
+    "id": "hm04",
+    "bodyTypes": 9,
+    "framesPerBody": 4,
+    "pose": "yaw .42, pitch -.19, roll .12"
+  },
+  {
+    "id": "hm05",
+    "bodyTypes": 9,
+    "framesPerBody": 4,
+    "pose": "yaw .42, pitch -.19, roll .12"
+  },
+  {
+    "id": "hm06",
+    "bodyTypes": 9,
+    "framesPerBody": 4,
+    "pose": "yaw .42, pitch -.19, roll .12"
+  },
+  {
+    "id": "hf01",
+    "bodyTypes": 9,
+    "framesPerBody": 4,
+    "pose": "yaw .42, pitch -.19, roll .12"
+  },
+  {
+    "id": "hf02",
+    "bodyTypes": 9,
+    "framesPerBody": 4,
+    "pose": "yaw .42, pitch -.19, roll .12"
+  },
+  {
+    "id": "hf03",
+    "bodyTypes": 9,
+    "framesPerBody": 4,
+    "pose": "yaw .42, pitch -.19, roll .12"
+  },
+  {
+    "id": "hf04",
+    "bodyTypes": 9,
+    "framesPerBody": 4,
+    "pose": "yaw .42, pitch -.19, roll .12"
+  },
+  {
+    "id": "hf05",
+    "bodyTypes": 9,
+    "framesPerBody": 4,
+    "pose": "yaw .42, pitch -.19, roll .12"
+  },
+  {
+    "id": "hf06",
+    "bodyTypes": 9,
+    "framesPerBody": 4,
+    "pose": "yaw .42, pitch -.19, roll .12"
+  },
+  {
+    "id": "hc01",
+    "bodyTypes": 9,
+    "framesPerBody": 4,
+    "pose": "yaw .42, pitch -.19, roll .12"
+  },
+  {
+    "id": "hc02",
+    "bodyTypes": 9,
+    "framesPerBody": 4,
+    "pose": "yaw .42, pitch -.19, roll .12"
+  },
+  {
+    "id": "hc03",
+    "bodyTypes": 9,
+    "framesPerBody": 4,
+    "pose": "yaw .42, pitch -.19, roll .12"
+  },
+  {
+    "id": "hc04",
+    "bodyTypes": 9,
+    "framesPerBody": 4,
+    "pose": "yaw .42, pitch -.19, roll .12"
+  },
+  {
+    "id": "he01",
+    "bodyTypes": 9,
+    "framesPerBody": 4,
+    "pose": "yaw .42, pitch -.19, roll .12"
+  },
+  {
+    "id": "he02",
+    "bodyTypes": 9,
+    "framesPerBody": 4,
+    "pose": "yaw .42, pitch -.19, roll .12"
+  },
+  {
+    "id": "he03",
+    "bodyTypes": 9,
+    "framesPerBody": 4,
+    "pose": "yaw .42, pitch -.19, roll .12"
+  },
+  {
+    "id": "he04",
+    "bodyTypes": 9,
+    "framesPerBody": 4,
+    "pose": "yaw .42, pitch -.19, roll .12"
+  }
+]

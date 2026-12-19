@@ -1,0 +1,23 @@
+// front, sides, nape, crown volume, side sweep, jaw/back length and flow are authored per style.
+export const designs = [
+  ['HM01','Messy Layered','adult','male','#493B36', .70,-.06,-.49,.094,-.64,0,'messy'],
+  ['HM02','Middle Part','adult','male','#252329', .76,-.11,-.50,.069,0,0,'curtain'],
+  ['HM03','Side Swept','adult','male','#303849', .65,.09,-.45,.080,.95,0,'sweep'],
+  ['HM04','Textured Crop','adult','male','#654638', .66,.21,-.24,.031,-.16,0,'crop'],
+  ['HM05','Soft Wavy','adult','male','#80553E', .78,-.26,-.53,.090,.55,.12,'wave'],
+  ['HM06','Short Classic','adult','male','#17171B', .84,.12,-.35,.032,-.43,0,'classic'],
+  ['HF01','Long Layered','adult','female','#654638', .76,-.28,-.58,.064,0,.57,'curtain'],
+  ['HF02','Soft Wavy','adult','female','#80553E', .76,-.28,-.56,.071,.64,.66,'wave'],
+  ['HF03','Short Bob','adult','female','#303849', .76,-.24,-.53,.064,.45,.22,'bob'],
+  ['HF04','High Ponytail','adult','female','#252329', .67,.10,-.53,.058,-.14,0,'pony'],
+  ['HF05','Messy Bun','adult','female','#874B39', .75,.04,-.41,.058,-.34,0,'messy-bun'],
+  ['HF06','Side Braid','adult','female','#AA805B', .70,-.02,-.49,.056,.50,0,'braid'],
+  ['HC01','Short Fluffy','child','male','#654638', .60,-.16,-.45,.073,-.38,0,'fluffy'],
+  ['HC02','Soft Bowl Cut','child','male','#493B36', .50,-.28,-.54,.044,.07,0,'bowl'],
+  ['HC03','Twin Pigtails','child','female','#80553E', .55,-.18,-.49,.061,0,0,'twins'],
+  ['HC04','Cute Bob','child','female','#AA805B', .56,-.22,-.51,.065,-.18,.19,'bob'],
+  ['HE01','Classic Swept Back','senior','male','#B8B9C3', 1.03,.18,-.36,.041,-.30,0,'back'],
+  ['HE02','Receding Hair','senior','male','#82766D', 1.49,.26,-.36,.023,0,0,'receding'],
+  ['HE03','Short Curly','senior','female','#DEDEE3', .64,-.15,-.52,.073,.38,.055,'curl'],
+  ['HE04','Low Bun','senior','female','#B8B9C3', .79,.05,-.48,.046,0,0,'low-bun'],
+];

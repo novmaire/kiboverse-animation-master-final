@@ -1,3 +1,4 @@
+import { fitCollectionHair, getCollectionHair, HAIR_COLLECTION_URL, pickCollectionHair } from './hairCollection';
 import { inferSmartBody, selectSmartWardrobe, smartFaceAndHair, isSmartHairId, SMART_NPC_ASSETS } from './smartNpc';
 import type { CharacterPreset } from '../components/HairCustomizerPanel';
 import {
@@ -621,10 +622,17 @@ export function buildDeterministicNpcConfig(
   let resolvedHairRecord: StoredGlbHairRecord | null = null;
   let missingHairId: string | null = null;
   let missingHairFileName: string | null = null;
-  const nativeHair = smart && !input.hairFileName
-    ? (isSmartHairId(input.hairId) ? input.hairId : input.hairId === undefined ? selection.face.hair : null)
-    : null;
-  if (nativeHair && head.shape === 'classic_rounded') {
+  const collectionHair = getCollectionHair(input.hairId ?? input.hairFileName?.replace(/\.glb$/i,'')) ??
+    (smart && input.hairId === undefined && !input.hairFileName
+      ? pickCollectionHair(requestedType,hash,[input.profession,input.role,input.environment,input.style])
+      : undefined);
+  const nativeHair = smart && !input.hairFileName && isSmartHairId(input.hairId) ? input.hairId : null;
+  if (collectionHair) {
+    externalConfig = fitCollectionHair(collectionHair,head);
+    if (typeof input.hairColor==='string' && /^#[\da-f]{6}$/i.test(input.hairColor)) {
+      externalConfig = sanitizeExternalHairConfig({...externalConfig,materialMode:'override',color:input.hairColor});
+    }
+  } else if (nativeHair && head.shape === 'classic_rounded') {
     externalConfig = sanitizeExternalHairConfig({...externalConfig,enabled:true,fitVersion:3,
       activeId:nativeHair,fileName:nativeHair+'.glb'});
   } else if (input.hairId || input.hairFileName) {
@@ -700,6 +708,12 @@ export function buildDeterministicNpcConfig(
   };
 
   const assetRefs = buildAssetRefsFromSnapshot(snapshotConfig, resolvedHairRecord, null);
+  if (collectionHair) {
+    assetRefs.hairAssetId=collectionHair.id;
+    assetRefs.hairName=collectionHair.name;
+    assetRefs.hairFileName=collectionHair.file;
+    assetRefs.hairAssetUrl=HAIR_COLLECTION_URL+collectionHair.file;
+  }
   if(nativeHair && externalConfig.fitVersion===3) {
     assetRefs.hairAssetId=nativeHair;
     assetRefs.hairName=nativeHair;

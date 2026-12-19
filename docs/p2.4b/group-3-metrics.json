@@ -1,0 +1,22 @@
+[
+  {
+    "id": "hc01",
+    "milliseconds": 13981.69999999972,
+    "drawCalls": 117
+  },
+  {
+    "id": "hc02",
+    "milliseconds": 12725.200000000186,
+    "drawCalls": 117
+  },
+  {
+    "id": "hc03",
+    "milliseconds": 27575.600000000093,
+    "drawCalls": 129
+  },
+  {
+    "id": "hc04",
+    "milliseconds": 14435.600000000093,
+    "drawCalls": 127
+  }
+]

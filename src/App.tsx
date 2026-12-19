@@ -1,3 +1,4 @@
+import { fitCollectionHair, getCollectionHair, loadCollectionHair } from './studio/hairCollection';
 import { isSmartHairId, SMART_NPC_ASSETS } from './studio/smartNpc';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -1378,6 +1379,8 @@ function loadInitialMainTab(): MainStudioTab {
 
   const [presets, setPresets] = useState<CharacterPreset[]>(loadSavedPresets);
   const [activePresetId, setActivePresetId] = useState<string | null>(STANDARD_MAIN_PRESET_ID);
+  const currentHairCharacter = useRef(activePresetId);
+  currentHairCharacter.current = activePresetId;
   const [mainTab, setMainTab] = useState<MainStudioTab>(loadInitialMainTab);
   const [episodes, setEpisodes] = useState<KiboverseEpisodeRecord[]>([]);
   const episodesRef = useRef<KiboverseEpisodeRecord[]>([]);
@@ -1587,7 +1590,7 @@ function loadInitialMainTab(): MainStudioTab {
 
   const flushActiveGlbRecordNow = useCallback(
     (cfg: ExternalHairConfig, syncImmediately = false) => {
-      if (!cfg.enabled || !cfg.activeId) return;
+      if (!cfg.enabled || !cfg.activeId || getCollectionHair(cfg.activeId)) return;
       window.clearTimeout(glbConfigSyncTimerRef.current);
       pendingGlbDebounceRef.current = false;
       const rec = storedHairsRef.current.find((r) => r.id === cfg.activeId);
@@ -1684,12 +1687,25 @@ function loadInitialMainTab(): MainStudioTab {
     []
   );
 
+  const pendingCollectionDecodes = useRef(new Map<string, Promise<LoadedExternalHairAsset>>());
   const getOrLoadCachedAsset = useCallback(
     async (record: StoredGlbHairRecord): Promise<LoadedExternalHairAsset> => {
       const existing = assetCacheRef.current.get(record.id);
       if (existing) return existing;
       if (!isValidGltfOrGlbBuffer(record.buffer, record.fileName)) {
         throw new Error(`File GLB rambut "${record.fileName}" tidak valid atau corrupt.`);
+      }
+      if (getCollectionHair(record.id)) {
+        const shared = pendingCollectionDecodes.current.get(record.id);
+        if (shared) return shared;
+        const request = loadExternalHairFromBuffer(record.buffer.slice(0), record.fileName)
+          .then(asset => {
+            assetCacheRef.current.set(record.id,asset);
+            return asset;
+          })
+          .finally(()=>pendingCollectionDecodes.current.delete(record.id));
+        pendingCollectionDecodes.current.set(record.id,request);
+        return request;
       }
       const loaded = await loadExternalHairFromBuffer(record.buffer.slice(0), record.fileName);
       assetCacheRef.current.set(record.id, loaded);
@@ -2050,6 +2066,12 @@ function loadInitialMainTab(): MainStudioTab {
         baseSnapshot.externalConfig.activeId !== LEGACY_BUNDLED_HAIR_ID
       ) {
         let target = records.find((r) => r.id === baseSnapshot.externalConfig.activeId);
+        const collectionItem = getCollectionHair(baseSnapshot.externalConfig.activeId);
+        if (collectionItem && !target) {
+          target = await loadCollectionHair(collectionItem).catch(() => undefined);
+          if (cancelled) return;
+          if (target) records = [...records, target];
+        }
         if (
           !target &&
           validStoredStandard?.glbRecord &&
@@ -3876,6 +3898,15 @@ function loadInitialMainTab(): MainStudioTab {
       error?: string;
     }> => {
       if (!hairId) return { asset: null, record: null };
+      const collectionItem = getCollectionHair(hairId);
+      if (collectionItem) {
+        try {
+          const record = storedHairsRef.current.find(item=>item.id===hairId) ?? await loadCollectionHair(collectionItem);
+          return {asset:await getOrLoadCachedAsset(record),record};
+        } catch (error) {
+          return {asset:null,record:null,error:String(error)};
+        }
+      }
       if (isSmartHairId(hairId) && member.assetRefs.hairAssetUrl === SMART_NPC_ASSETS + hairId + '.glb') {
         let request=smartHairRequestsRef.current.get(hairId);
         if(!request) {
@@ -4453,7 +4484,7 @@ function loadInitialMainTab(): MainStudioTab {
       glbConfigSyncTimerRef.current = window.setTimeout(() => {
         pendingGlbDebounceRef.current = false;
         const rec = storedHairsRef.current.find((r) => r.id === activeId);
-        if (!rec || rec.id === BUNDLED_PERMANENT_CHARACTER.externalConfig.activeId) {
+        if (!rec || getCollectionHair(activeId) || rec.id === BUNDLED_PERMANENT_CHARACTER.externalConfig.activeId) {
           refreshSaveStatus();
           return;
         }
@@ -4872,6 +4903,7 @@ function loadInitialMainTab(): MainStudioTab {
     detachIfLockedPreset();
     if (
       sanitized.activeId &&
+      !getCollectionHair(sanitized.activeId) &&
       sanitized.activeId !== BUNDLED_PERMANENT_CHARACTER.externalConfig.activeId
     ) {
       const updatedList = storedHairsRef.current.map((item) =>
@@ -5011,18 +5043,31 @@ function loadInitialMainTab(): MainStudioTab {
   };
 
   const handleSelectImportedHair = async (id: string) => {
+    if (getCollectionHair(id) &&
+      (activePresetId === STANDARD_MAIN_PRESET_ID || activePresetId === KIBO_PERMANENT_CHARACTER_ID)) {
+      setExternalError('Pilih NPC atau duplikat karakter sebelum memasang rambut koleksi. Profil utama tetap terkunci.');
+      return;
+    }
     if (externalConfig.enabled && externalConfig.activeId && externalConfig.activeId !== id) {
       flushActiveGlbRecordNow(externalConfig, false);
     }
-    const record = storedHairsRef.current.find((item) => item.id === id);
-    if (!record) return;
+    const collectionItem = getCollectionHair(id);
+    const stored = storedHairsRef.current.find((item) => item.id === id);
+    if (!stored && !collectionItem) return;
     setExternalLoading(true);
     setExternalError(null);
     try {
+      const record = stored ?? await loadCollectionHair(collectionItem!);
       const loaded = await getOrLoadCachedAsset(record);
+      if (collectionItem && currentHairCharacter.current !== activePresetId) return;
+      if (!stored) {
+        const records = [...storedHairsRef.current.filter(item=>item.id!==id), record];
+        storedHairsRef.current = records;
+        setStoredHairs(records);
+      }
       const clearedAcc: AccessoryConfig = { ...EMPTY_ACCESSORY_CONFIG };
       const nextCfg = sanitizeExternalHairConfig({
-        ...record.config,
+        ...(collectionItem ? fitCollectionHair(collectionItem,head) : record.config),
         enabled: true,
         activeId: record.id,
         fileName: record.fileName,
@@ -5048,6 +5093,11 @@ function loadInitialMainTab(): MainStudioTab {
 
   const handleStartEditImportedHair = async (id: string) => {
     if (!externalConfig.enabled || externalConfig.activeId !== id) {
+      if (getCollectionHair(id) &&
+        (activePresetId === STANDARD_MAIN_PRESET_ID || activePresetId === KIBO_PERMANENT_CHARACTER_ID)) {
+        await handleSelectImportedHair(id);
+        return;
+      }
       await handleSelectImportedHair(id);
     }
     setEditingImportedId(id);
@@ -5055,6 +5105,12 @@ function loadInitialMainTab(): MainStudioTab {
 
   const handleAutoFitExternalHair = () => {
     if (!externalAsset || !externalConfig.activeId) return;
+    const collectionItem = getCollectionHair(externalConfig.activeId);
+    if (collectionItem) {
+      setExternalError(null);
+      handleExternalConfigChange(fitCollectionHair(collectionItem,head,externalConfig));
+      return;
+    }
     const fitted = createAutoFittedExternalConfig(
       {
         enabled: true,
@@ -5080,6 +5136,11 @@ function loadInitialMainTab(): MainStudioTab {
 
   const handleResetExternalTransform = () => {
     if (!externalConfig.activeId) return;
+    const collectionItem = getCollectionHair(externalConfig.activeId);
+    if (collectionItem) {
+      handleExternalConfigChange(fitCollectionHair(collectionItem,head,externalConfig));
+      return;
+    }
     const resetCfg = createAutoFittedExternalConfig(
       {
         enabled: true,
@@ -5099,6 +5160,11 @@ function loadInitialMainTab(): MainStudioTab {
   const handleSaveExternalSettings = async () => {
     const targetId = editingImportedId ?? externalConfig.activeId;
     if (!targetId) return;
+    if (getCollectionHair(targetId)) {
+      commitSessionSnapshotNow({externalConfig});
+      setImportedSavedNotice(true);
+      return;
+    }
     const existing = storedHairsRef.current.find((r) => r.id === targetId);
     if (!existing) return;
 
@@ -7372,6 +7438,8 @@ function loadInitialMainTab(): MainStudioTab {
           storedHairsRef.current.find((r) => r.id === snapHairId) ??
           bundledRecordsRef.current.find((r) => r.id === snapHairId) ??
           null;
+        const collectionItem = getCollectionHair(snapHairId);
+        if (!resolvedGlb && collectionItem) resolvedGlb = await loadCollectionHair(collectionItem).catch(()=>null);
         if (!resolvedGlb && snapHairId === LUMI_DEFAULT_HAIR_ASSET.id) {
           resolvedGlb = await ensureLumiGlbRecord(storedHairsRef.current);
         } else if (

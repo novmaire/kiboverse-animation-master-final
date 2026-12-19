@@ -1,0 +1,22 @@
+{
+  "enabled": true,
+  "activeId": "hf04",
+  "fileName": "hf04.glb",
+  "combineWithHairCap": false,
+  "fitVersion": 4,
+  "posX": 0,
+  "posY": -0.011011330698287247,
+  "posZ": 0.028,
+  "rotXDeg": 0,
+  "rotYDeg": -7,
+  "rotZDeg": 0,
+  "scale": 1,
+  "scaleX": 1.1414634146341465,
+  "scaleY": 0.9780764163372859,
+  "scaleZ": 1.0526315789473684,
+  "lockAspectRatio": false,
+  "materialMode": "override",
+  "color": "#C5A36B",
+  "roughness": 0.58,
+  "metalness": 0
+}

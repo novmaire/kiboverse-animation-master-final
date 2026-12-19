@@ -1,0 +1,32 @@
+[
+  {
+    "id": "hf01",
+    "milliseconds": 31114.30000000028,
+    "drawCalls": 126
+  },
+  {
+    "id": "hf02",
+    "milliseconds": 16508.899999999907,
+    "drawCalls": 126
+  },
+  {
+    "id": "hf03",
+    "milliseconds": 9633.399999999907,
+    "drawCalls": 126
+  },
+  {
+    "id": "hf04",
+    "milliseconds": 61657.200000000186,
+    "drawCalls": 128
+  },
+  {
+    "id": "hf05",
+    "milliseconds": 9000.299999999814,
+    "drawCalls": 126
+  },
+  {
+    "id": "hf06",
+    "milliseconds": 7830,
+    "drawCalls": 128
+  }
+]

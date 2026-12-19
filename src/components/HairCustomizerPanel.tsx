@@ -1,3 +1,4 @@
+import { getCollectionHair, HAIR_COLLECTION, HAIR_COLLECTION_URL, HAIR_COLOR_PRESETS } from '../studio/hairCollection';
 import { NPC_FACES, isNpcFace } from '../studio/npcFace';
 import React, { useEffect, useState } from 'react';
 import {
@@ -512,6 +513,8 @@ export function HairCustomizerPanel({
   onClose,
 }: HairCustomizerPanelProps) {
   const [presetName, setPresetName] = useState('');
+  const [hairCollectionGroup,setHairCollectionGroup]=useState('adult');
+
   const [quickEyePresetName, setQuickEyePresetName] = useState('');
   const [quickSavedNotice, setQuickSavedNotice] = useState(false);
   const [renamingId, setRenamingId] = useState<string | null>(null);
@@ -2186,11 +2189,36 @@ export function HairCustomizerPanel({
         {/* ==================== TAB 2: GLB HAIR GALLERY & IMPORTER ==================== */}
         {activeTab === 'hair' && (
           <>
-            {/* Female GLB Collection Only */}
+            <section className="space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-xs font-semibold text-[#F8F7F4]">Koleksi Rambut 3D Permanen</h3>
+                <select aria-label="Kelompok rambut" value={hairCollectionGroup}
+                  onChange={event=>setHairCollectionGroup(event.target.value)}
+                  className="rounded-md border border-[#26262E] bg-[#131318] p-1.5 text-xs text-[#F8F7F4]">
+                  <option value="adult">Dewasa</option>
+                  <option value="child">Anak</option>
+                  <option value="senior">Lansia</option>
+                </select>
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                {HAIR_COLLECTION.filter(item=>item.age===hairCollectionGroup).map(item=>(
+                  <button key={item.id} type="button" disabled={externalLoading}
+                    aria-pressed={externalConfig.activeId===item.id}
+                    onClick={()=>onStartEditImportedHair(item.id)}
+                    className="min-w-0 rounded-lg border border-[#26262E] bg-[#131318] p-2 text-left text-xs text-[#F8F7F4] aria-pressed:border-[#E5B454]">
+                    <img src={HAIR_COLLECTION_URL+item.thumbnail} alt="" loading="lazy" width="192" height="192"
+                      className="mb-1 aspect-square w-full rounded-md object-cover" />
+                    {item.code} · {item.name}
+                  </button>
+                ))}
+              </div>
+            </section>
+
+            {/* Existing GLB collection */}
             <section className="space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <div>
-                  <h3 className="text-xs font-semibold text-[#F8F7F4]">Rambut Perempuan</h3>
+                  <h3 className="text-xs font-semibold text-[#F8F7F4]">Rambut Tersimpan</h3>
                   <p className="text-[11px] text-[#8C8B86] tabular-nums">
                     {importedHairs.length} gaya · Khusus koleksi GLB
                   </p>
@@ -2242,7 +2270,7 @@ export function HairCustomizerPanel({
 
               {importedHairs.length > 0 && (
                 <div className="grid grid-cols-2 gap-2.5">
-                  {importedHairs.map((item) => {
+                  {importedHairs.filter(item=>!getCollectionHair(item.id)).map((item) => {
                     const isActive = externalConfig.enabled && externalConfig.activeId === item.id;
                     const isEditing = editingImportedId === item.id;
                     const isRenaming = renamingId === item.id;
@@ -2403,6 +2431,25 @@ export function HairCustomizerPanel({
               )}
 
               {/* Live GLB Edit Panel (keeps 3D preview visible side-by-side) */}
+              {editingItem && getCollectionHair(editingItem.id) && (
+                <fieldset className="space-y-2">
+                  <legend className="text-xs font-semibold text-[#F8F7F4]">Preset warna rambut</legend>
+                  <div className="grid grid-cols-6 gap-2">
+                    {HAIR_COLOR_PRESETS.map(([name,color])=>(
+                      <button key={color} type="button" title={name} aria-label={name}
+                        aria-pressed={externalConfig.materialMode==='override' && externalConfig.color.toUpperCase()===color}
+                        onClick={()=>onChangeExternalConfig({...externalConfig,materialMode:'override',color})}
+                        className="h-7 rounded-md border border-white/20 aria-pressed:ring-2 aria-pressed:ring-[#E5B454]"
+                        style={{backgroundColor:color}} />
+                    ))}
+                  </div>
+                  <label className="flex items-center gap-2 text-xs text-[#F8F7F4]">
+                    Warna kustom
+                    <input type="color" value={externalConfig.color.startsWith('#') ? externalConfig.color : '#252329'}
+                      onChange={event=>onChangeExternalConfig({...externalConfig,materialMode:'override',color:event.target.value})} />
+                  </label>
+                </fieldset>
+              )}
               {editingItem && (
                 <div className="p-3.5 rounded-xl border border-[#26262E] bg-[#0E0E13] space-y-3.5">
                   <div className="flex items-center justify-between gap-2">

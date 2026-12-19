@@ -1,0 +1,627 @@
+{
+  "schema": 1,
+  "canonicalHead": {
+    "shape": "classic_rounded",
+    "width": 0.82,
+    "height": 0.74,
+    "depth": 0.76,
+    "topCurve": 0.76,
+    "cornerRadius": 0.165
+  },
+  "headShapes": [
+    "rounded_top_boxy",
+    "classic_boxy",
+    "soft_boxy",
+    "slim_boxy",
+    "wide_boxy",
+    "cute_chibi_box",
+    "classic_rounded",
+    "soft_round",
+    "soft_oval"
+  ],
+  "assets": [
+    {
+      "id": "hm01",
+      "code": "HM01",
+      "name": "Messy Layered",
+      "age": "adult",
+      "gender": "male",
+      "color": "#493B36",
+      "flow": "messy",
+      "roles": [
+        "citizen",
+        "casual"
+      ],
+      "file": "hm01.glb",
+      "thumbnail": "hm01.webp",
+      "triangles": 39168,
+      "bytes": 1019756,
+      "sha256": "aa7b386ed2f8bbc9906dfb19c8aecc2108c9312c6f7648b1c4025983acb4877c",
+      "intentionalScalp": false,
+      "fitting": {
+        "centerY": 0.41,
+        "width": 0.82,
+        "height": 0.74,
+        "depth": 0.76,
+        "clearance": [
+          0.006,
+          0.007,
+          0.006
+        ]
+      }
+    },
+    {
+      "id": "hm02",
+      "code": "HM02",
+      "name": "Middle Part",
+      "age": "adult",
+      "gender": "male",
+      "color": "#252329",
+      "flow": "curtain",
+      "roles": [
+        "citizen",
+        "casual"
+      ],
+      "file": "hm02.glb",
+      "thumbnail": "hm02.webp",
+      "triangles": 39168,
+      "bytes": 1019752,
+      "sha256": "a0fd2042bfe2685b1e63d74e9bf5a805f87332642707e4a244b6ddc7c62bc458",
+      "intentionalScalp": false,
+      "fitting": {
+        "centerY": 0.41,
+        "width": 0.82,
+        "height": 0.74,
+        "depth": 0.76,
+        "clearance": [
+          0.008,
+          0.01,
+          0.007
+        ]
+      }
+    },
+    {
+      "id": "hm03",
+      "code": "HM03",
+      "name": "Side Swept",
+      "age": "adult",
+      "gender": "male",
+      "color": "#303849",
+      "flow": "sweep",
+      "roles": [
+        "citizen",
+        "casual"
+      ],
+      "file": "hm03.glb",
+      "thumbnail": "hm03.webp",
+      "triangles": 39168,
+      "bytes": 1019752,
+      "sha256": "77692cf4b41a5c181d3d2c1a19cd0757e87bca415be131bfba75e4c4c66199dc",
+      "intentionalScalp": false,
+      "fitting": {
+        "centerY": 0.41,
+        "width": 0.82,
+        "height": 0.74,
+        "depth": 0.76,
+        "clearance": [
+          0.01,
+          0.013000000000000001,
+          0.008
+        ]
+      }
+    },
+    {
+      "id": "hm04",
+      "code": "HM04",
+      "name": "Textured Crop",
+      "age": "adult",
+      "gender": "male",
+      "color": "#654638",
+      "flow": "crop",
+      "roles": [
+        "citizen",
+        "casual"
+      ],
+      "file": "hm04.glb",
+      "thumbnail": "hm04.webp",
+      "triangles": 31104,
+      "bytes": 807568,
+      "sha256": "e4cb378b77c317b44a8cab401f3bfe11fbe42021c5e8c0a4843971354b28acc5",
+      "intentionalScalp": false,
+      "fitting": {
+        "centerY": 0.41,
+        "width": 0.82,
+        "height": 0.74,
+        "depth": 0.76,
+        "clearance": [
+          0.012,
+          0.007,
+          0.009000000000000001
+        ]
+      }
+    },
+    {
+      "id": "hm05",
+      "code": "HM05",
+      "name": "Soft Wavy",
+      "age": "adult",
+      "gender": "male",
+      "color": "#80553E",
+      "flow": "wave",
+      "roles": [
+        "citizen",
+        "casual"
+      ],
+      "file": "hm05.glb",
+      "thumbnail": "hm05.webp",
+      "triangles": 56448,
+      "bytes": 1471624,
+      "sha256": "922f0d683e4605d3faf8ad318f6b1d207de0cd0f87984fd6e70343c647b83223",
+      "intentionalScalp": false,
+      "fitting": {
+        "centerY": 0.41,
+        "width": 0.82,
+        "height": 0.74,
+        "depth": 0.76,
+        "clearance": [
+          0.006,
+          0.01,
+          0.01
+        ]
+      }
+    },
+    {
+      "id": "hm06",
+      "code": "HM06",
+      "name": "Short Classic",
+      "age": "adult",
+      "gender": "male",
+      "color": "#17171B",
+      "flow": "classic",
+      "roles": [
+        "office_worker",
+        "teacher",
+        "formal"
+      ],
+      "file": "hm06.glb",
+      "thumbnail": "hm06.webp",
+      "triangles": 31104,
+      "bytes": 807568,
+      "sha256": "9653b9aa7a3ccad0523979bb86fb684fd4edeb8b91a27af0c7d0b3e2158734b7",
+      "intentionalScalp": false,
+      "fitting": {
+        "centerY": 0.41,
+        "width": 0.82,
+        "height": 0.74,
+        "depth": 0.76,
+        "clearance": [
+          0.008,
+          0.013000000000000001,
+          0.006
+        ]
+      }
+    },
+    {
+      "id": "hf01",
+      "code": "HF01",
+      "name": "Long Layered",
+      "age": "adult",
+      "gender": "female",
+      "color": "#654638",
+      "flow": "curtain",
+      "roles": [
+        "citizen",
+        "casual"
+      ],
+      "file": "hf01.glb",
+      "thumbnail": "hf01.webp",
+      "triangles": 59328,
+      "bytes": 1546940,
+      "sha256": "9d9595e1a4a07b6510dee6f232f8ed2d4bf04408f5ea44fb0d0f2f6392912a51",
+      "intentionalScalp": false,
+      "fitting": {
+        "centerY": 0.41,
+        "width": 0.82,
+        "height": 0.74,
+        "depth": 0.76,
+        "clearance": [
+          0.01,
+          0.007,
+          0.007
+        ]
+      }
+    },
+    {
+      "id": "hf02",
+      "code": "HF02",
+      "name": "Soft Wavy",
+      "age": "adult",
+      "gender": "female",
+      "color": "#80553E",
+      "flow": "wave",
+      "roles": [
+        "citizen",
+        "casual"
+      ],
+      "file": "hf02.glb",
+      "thumbnail": "hf02.webp",
+      "triangles": 59328,
+      "bytes": 1546936,
+      "sha256": "f0a88f705a9cf832a40a4a8e7d29fc7df375a3ffbe31caeb8d005be485f9077a",
+      "intentionalScalp": false,
+      "fitting": {
+        "centerY": 0.41,
+        "width": 0.82,
+        "height": 0.74,
+        "depth": 0.76,
+        "clearance": [
+          0.012,
+          0.01,
+          0.008
+        ]
+      }
+    },
+    {
+      "id": "hf03",
+      "code": "HF03",
+      "name": "Short Bob",
+      "age": "adult",
+      "gender": "female",
+      "color": "#303849",
+      "flow": "bob",
+      "roles": [
+        "citizen",
+        "casual"
+      ],
+      "file": "hf03.glb",
+      "thumbnail": "hf03.webp",
+      "triangles": 54720,
+      "bytes": 1426160,
+      "sha256": "6f3c648fcf9c86f1ffa213abce4ce94d7cc4adfc81c709ef7cd3e7a826eab97f",
+      "intentionalScalp": false,
+      "fitting": {
+        "centerY": 0.41,
+        "width": 0.82,
+        "height": 0.74,
+        "depth": 0.76,
+        "clearance": [
+          0.006,
+          0.013000000000000001,
+          0.009000000000000001
+        ]
+      }
+    },
+    {
+      "id": "hf04",
+      "code": "HF04",
+      "name": "High Ponytail",
+      "age": "adult",
+      "gender": "female",
+      "color": "#252329",
+      "flow": "pony",
+      "roles": [
+        "citizen",
+        "casual"
+      ],
+      "file": "hf04.glb",
+      "thumbnail": "hf04.webp",
+      "triangles": 53168,
+      "bytes": 1386516,
+      "sha256": "f7d2712648cec1f37b1250295a5aabd25f6ca1427d0c7b4169c977da0735e308",
+      "intentionalScalp": false,
+      "fitting": {
+        "centerY": 0.41,
+        "width": 0.82,
+        "height": 0.74,
+        "depth": 0.76,
+        "clearance": [
+          0.008,
+          0.007,
+          0.01
+        ]
+      }
+    },
+    {
+      "id": "hf05",
+      "code": "HF05",
+      "name": "Messy Bun",
+      "age": "adult",
+      "gender": "female",
+      "color": "#874B39",
+      "flow": "messy-bun",
+      "roles": [
+        "citizen",
+        "casual"
+      ],
+      "file": "hf05.glb",
+      "thumbnail": "hf05.webp",
+      "triangles": 53312,
+      "bytes": 1387308,
+      "sha256": "b83256538605d097fa923631acc94ef54d61e0af55f644c9b95d0e7c58c69c2f",
+      "intentionalScalp": false,
+      "fitting": {
+        "centerY": 0.41,
+        "width": 0.82,
+        "height": 0.74,
+        "depth": 0.76,
+        "clearance": [
+          0.01,
+          0.01,
+          0.006
+        ]
+      }
+    },
+    {
+      "id": "hf06",
+      "code": "HF06",
+      "name": "Side Braid",
+      "age": "adult",
+      "gender": "female",
+      "color": "#AA805B",
+      "flow": "braid",
+      "roles": [
+        "citizen",
+        "casual"
+      ],
+      "file": "hf06.glb",
+      "thumbnail": "hf06.webp",
+      "triangles": 49328,
+      "bytes": 1283904,
+      "sha256": "79cee39c86da27b7fd0836daff3a88a8c68fbe4eda9c7ab2c71996c0a9a9195d",
+      "intentionalScalp": false,
+      "fitting": {
+        "centerY": 0.41,
+        "width": 0.82,
+        "height": 0.74,
+        "depth": 0.76,
+        "clearance": [
+          0.012,
+          0.013000000000000001,
+          0.007
+        ]
+      }
+    },
+    {
+      "id": "hc01",
+      "code": "HC01",
+      "name": "Short Fluffy",
+      "age": "child",
+      "gender": "male",
+      "color": "#654638",
+      "flow": "fluffy",
+      "roles": [
+        "student",
+        "school"
+      ],
+      "file": "hc01.glb",
+      "thumbnail": "hc01.webp",
+      "triangles": 39168,
+      "bytes": 1019756,
+      "sha256": "482148f2e4bcb72714a2cacd19f037e8fc05337dcb78d95ee0544678deefa7af",
+      "intentionalScalp": false,
+      "fitting": {
+        "centerY": 0.41,
+        "width": 0.82,
+        "height": 0.74,
+        "depth": 0.76,
+        "clearance": [
+          0.006,
+          0.007,
+          0.008
+        ]
+      }
+    },
+    {
+      "id": "hc02",
+      "code": "HC02",
+      "name": "Soft Bowl Cut",
+      "age": "child",
+      "gender": "male",
+      "color": "#493B36",
+      "flow": "bowl",
+      "roles": [
+        "student",
+        "school"
+      ],
+      "file": "hc02.glb",
+      "thumbnail": "hc02.webp",
+      "triangles": 33408,
+      "bytes": 868196,
+      "sha256": "552f52907318613c9919827cc7271e01a311e0c97339636d826f78623bf10161",
+      "intentionalScalp": false,
+      "fitting": {
+        "centerY": 0.41,
+        "width": 0.82,
+        "height": 0.74,
+        "depth": 0.76,
+        "clearance": [
+          0.008,
+          0.01,
+          0.009000000000000001
+        ]
+      }
+    },
+    {
+      "id": "hc03",
+      "code": "HC03",
+      "name": "Twin Pigtails",
+      "age": "child",
+      "gender": "female",
+      "color": "#80553E",
+      "flow": "twins",
+      "roles": [
+        "student",
+        "school"
+      ],
+      "file": "hc03.glb",
+      "thumbnail": "hc03.webp",
+      "triangles": 55072,
+      "bytes": 1435288,
+      "sha256": "ffbcf4ff7e4f706db137a185a3dc881c903f4df9b93e31e577b824c7e379cd79",
+      "intentionalScalp": false,
+      "fitting": {
+        "centerY": 0.41,
+        "width": 0.82,
+        "height": 0.74,
+        "depth": 0.76,
+        "clearance": [
+          0.01,
+          0.013000000000000001,
+          0.01
+        ]
+      }
+    },
+    {
+      "id": "hc04",
+      "code": "HC04",
+      "name": "Cute Bob",
+      "age": "child",
+      "gender": "female",
+      "color": "#AA805B",
+      "flow": "bob",
+      "roles": [
+        "student",
+        "school"
+      ],
+      "file": "hc04.glb",
+      "thumbnail": "hc04.webp",
+      "triangles": 54720,
+      "bytes": 1426156,
+      "sha256": "3a1bd0ab8b791cb385fa1fa6681ebf80eab07fde6bd3512bacdcc54f264c7b26",
+      "intentionalScalp": false,
+      "fitting": {
+        "centerY": 0.41,
+        "width": 0.82,
+        "height": 0.74,
+        "depth": 0.76,
+        "clearance": [
+          0.012,
+          0.007,
+          0.006
+        ]
+      }
+    },
+    {
+      "id": "he01",
+      "code": "HE01",
+      "name": "Classic Swept Back",
+      "age": "senior",
+      "gender": "male",
+      "color": "#B8B9C3",
+      "flow": "back",
+      "roles": [
+        "office_worker",
+        "teacher",
+        "formal"
+      ],
+      "file": "he01.glb",
+      "thumbnail": "he01.webp",
+      "triangles": 31104,
+      "bytes": 807564,
+      "sha256": "5bfea67c7bbbc56f077e794b0d75b496c9c0dea272389753c53a24aed992c528",
+      "intentionalScalp": false,
+      "fitting": {
+        "centerY": 0.41,
+        "width": 0.82,
+        "height": 0.74,
+        "depth": 0.76,
+        "clearance": [
+          0.006,
+          0.01,
+          0.007
+        ]
+      }
+    },
+    {
+      "id": "he02",
+      "code": "HE02",
+      "name": "Receding Hair",
+      "age": "senior",
+      "gender": "male",
+      "color": "#82766D",
+      "flow": "receding",
+      "roles": [
+        "citizen",
+        "casual"
+      ],
+      "file": "he02.glb",
+      "thumbnail": "he02.webp",
+      "triangles": 25920,
+      "bytes": 671164,
+      "sha256": "91f2f35e5b9ce0e0016f2e51ab76c962e74dc7b0b90d29bf351ae6027be0005b",
+      "intentionalScalp": true,
+      "fitting": {
+        "centerY": 0.41,
+        "width": 0.82,
+        "height": 0.74,
+        "depth": 0.76,
+        "clearance": [
+          0.008,
+          0.013000000000000001,
+          0.008
+        ]
+      }
+    },
+    {
+      "id": "he03",
+      "code": "HE03",
+      "name": "Short Curly",
+      "age": "senior",
+      "gender": "female",
+      "color": "#DEDEE3",
+      "flow": "curl",
+      "roles": [
+        "citizen",
+        "casual"
+      ],
+      "file": "he03.glb",
+      "thumbnail": "he03.webp",
+      "triangles": 56448,
+      "bytes": 1471624,
+      "sha256": "2894db0f33e57204612f7e49ac6167f3e52664d440d419a9065683c6751ea31b",
+      "intentionalScalp": false,
+      "fitting": {
+        "centerY": 0.41,
+        "width": 0.82,
+        "height": 0.74,
+        "depth": 0.76,
+        "clearance": [
+          0.01,
+          0.007,
+          0.009000000000000001
+        ]
+      }
+    },
+    {
+      "id": "he04",
+      "code": "HE04",
+      "name": "Low Bun",
+      "age": "senior",
+      "gender": "female",
+      "color": "#B8B9C3",
+      "flow": "low-bun",
+      "roles": [
+        "office_worker",
+        "teacher",
+        "formal"
+      ],
+      "file": "he04.glb",
+      "thumbnail": "he04.webp",
+      "triangles": 53872,
+      "bytes": 1401984,
+      "sha256": "4479744937eb30cfa956f4d89d52d0cf19cfe393e7296671962df140d111cf80",
+      "intentionalScalp": false,
+      "fitting": {
+        "centerY": 0.41,
+        "width": 0.82,
+        "height": 0.74,
+        "depth": 0.76,
+        "clearance": [
+          0.012,
+          0.01,
+          0.01
+        ]
+      }
+    }
+  ]
+}

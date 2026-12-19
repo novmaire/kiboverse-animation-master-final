@@ -1,3 +1,4 @@
+import { conformCollectionHairGeometry, releaseCollectionHairGeometry } from './collectionHairGeometry';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import {
@@ -63,7 +64,7 @@ export function sanitizeExternalHairConfig(
   const c = raw ?? {};
   const mode: ExternalMaterialMode =
     c.materialMode === 'tint' || c.materialMode === 'override' ? c.materialMode : 'original';
-  const fitVersion = c.fitVersion === 3 ? 3 : c.fitVersion === 2 ? 2 : 1;
+  const fitVersion = c.fitVersion === 4 ? 4 : c.fitVersion === 3 ? 3 : c.fitVersion === 2 ? 2 : 1;
   return {
     enabled: Boolean(c.enabled),
     activeId: typeof c.activeId === 'string' && c.activeId.length > 0 ? c.activeId : null,
@@ -684,6 +685,7 @@ export async function loadExternalHairFromBuffer(
     meshEntries,
     materials,
     dispose: () => {
+      releaseCollectionHairGeometry(modelNode);
       modelNode.traverse((obj) => {
         if ((obj as THREE.Mesh).isMesh) {
           const mesh = obj as THREE.Mesh;
@@ -837,6 +839,19 @@ export function computeHeadAdaptiveExternalFit(
   };
 }
 
+function resolveHairFit(asset: LoadedExternalHairAsset, cfg: ExternalHairConfig, head: HeadConfig) {
+  const nativePrototype = cfg.fitVersion === 3 &&
+    ['npc-swept.glb', 'npc-layered.glb'].includes(asset.fileName.split('/').pop() ?? '') &&
+    head.shape === 'classic_rounded' && head.width === .82 && head.height === .74 &&
+    head.depth === .76 && head.topCurve === .76 && head.cornerRadius === .165;
+  if (cfg.fitVersion === 4 || nativePrototype) {
+    return {fitScaleX:1,fitScaleY:1,fitScaleZ:1,pivotLocal:new THREE.Vector3(),anchorWorldY:0,anchorWorldZ:0};
+  }
+  return cfg.fitVersion === 2
+    ? computeHeadAdaptiveExternalFit(asset,head)
+    : computeHeadAdaptiveExternalFitV1(asset,head);
+}
+
 /**
  * Validates the transformed hair in head-local space (including user rotation)
  * before applying auto-fit, preserving better working configurations.
@@ -849,10 +864,7 @@ export function validateExternalHairFit(
   const cfg = sanitizeExternalHairConfig(rawCfg);
   const headConfig = sanitizeHeadConfig(rawHeadConfig);
   const metrics = getHeadMetrics(headConfig);
-  const fit =
-    cfg.fitVersion === 2
-      ? computeHeadAdaptiveExternalFit(asset, headConfig)
-      : computeHeadAdaptiveExternalFitV1(asset, headConfig);
+  const fit = resolveHairFit(asset,cfg,headConfig);
 
   const sx = fit.fitScaleX * cfg.scale * cfg.scaleX;
   const sy = fit.fitScaleY * cfg.scale * cfg.scaleY;
@@ -957,15 +969,10 @@ export function applyExternalHairTransform(
 ): void {
   const cfg = sanitizeExternalHairConfig(rawCfg);
   const headConfig = sanitizeHeadConfig(rawHeadConfig);
-  const native = cfg.fitVersion === 3 && ['npc-swept.glb','npc-layered.glb'].includes(asset.fileName.split('/').pop() ?? '') &&
-    headConfig.shape === 'classic_rounded' && headConfig.width === .82 && headConfig.height === .74 &&
-    headConfig.depth === .76 && headConfig.topCurve === .76 && headConfig.cornerRadius === .165;
-  const fit = native
-    ? {fitScaleX:1,fitScaleY:1,fitScaleZ:1,pivotLocal:new THREE.Vector3(),anchorWorldY:0,anchorWorldZ:0}
-    :
-    cfg.fitVersion === 2
-      ? computeHeadAdaptiveExternalFit(asset, headConfig)
-      : computeHeadAdaptiveExternalFitV1(asset, headConfig);
+  const fit = resolveHairFit(asset,cfg,headConfig);
+
+  if(cfg.fitVersion===4) conformCollectionHairGeometry(asset.modelNode,headConfig);
+  else releaseCollectionHairGeometry(asset.modelNode);
 
   const totalSx = fit.fitScaleX * cfg.scale * cfg.scaleX;
   const totalSy = fit.fitScaleY * cfg.scale * cfg.scaleY;
@@ -992,7 +999,7 @@ export function applyExternalHairTransform(
   const targetCol = new THREE.Color(cfg.color);
   for (const snap of asset.materials) {
     const std = snap.material as THREE.MeshStandardMaterial;
-    if (!std) continue;
+    if (!std || (cfg.fitVersion === 4 && std.name === 'Hair tie')) continue;
     if (cfg.materialMode === 'original') {
       if (std.color && snap.originalColor) std.color.copy(snap.originalColor);
       if (typeof std.roughness === 'number' && snap.originalRoughness !== null) {

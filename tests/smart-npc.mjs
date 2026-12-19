@@ -10,7 +10,7 @@ import {applyShotPlacementAppearanceOverride} from '../src/studio/productionStag
 const ctx={modularItems:[],storedHairs:[],bundledHairs:[],presets:[]};
 
 for(const {id} of CHARACTER_TYPE_OPTIONS){
-  const input={castId:'test_'+id,name:id,smartNpc:true,characterType:id};
+  const input={castId:'test_'+id,name:id,smartNpc:true,characterType:id,hairId:'npc-swept'};
   const member=resolveNpcCastInput(input,'episode','draft',ctx);
   assert.equal(member.snapshotConfig.characterType,id);
   assert.equal(member.snapshotConfig.head.shape,'classic_rounded');
@@ -27,7 +27,7 @@ assert.equal(inferSmartBody('8','perempuan',0),'girl_child');
 assert.equal(inferSmartBody('68','laki-laki',0),'elder_male');
 assert.equal(inferSmartBody('16','female',0),'female_standard');
 assert.equal(inferSmartBody('32','netral',0),'neutral_adult');
-for(const missing of [{profession:'pilot interplanet'}, {faceStyle:'abc_xyz'}, {hairId:'absent'}, {accessoryId:'absent'}, {outfitStyle:'absent'}, {headShape:'soft_round'}]){
+for(const missing of [{profession:'pilot interplanet'}, {faceStyle:'abc_xyz'}, {hairId:'absent'}, {accessoryId:'absent'}, {outfitStyle:'absent'}, {headShape:'soft_round',hairId:'npc-swept'}]){
   const member=resolveNpcCastInput({name:'uji',smartNpc:true,...missing},'episode','draft',ctx);
   assert.equal(member.validationStatus,'missing_asset',JSON.stringify(missing));
 }

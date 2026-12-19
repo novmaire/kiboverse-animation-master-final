@@ -1,0 +1,13 @@
+{
+  "runtime": "Chromium Linux / SwiftShader, software rendering",
+  "capture": "Five 224\u00d7224 frames per asset, with WebP serialization",
+  "models": 20,
+  "medianCaptureMilliseconds": 13144.8,
+  "minimumCaptureMilliseconds": 4660.6,
+  "maximumCaptureMilliseconds": 61657.2,
+  "drawCallsIncludingRigAndWorld": [
+    115,
+    129
+  ],
+  "thumbnailBytes": 87236
+}
