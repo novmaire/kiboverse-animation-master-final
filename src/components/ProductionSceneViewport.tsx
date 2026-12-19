@@ -161,7 +161,7 @@ export function ProductionSceneViewport({
     const gpuInfo = queryGpuCapabilityInfo(renderer, isSoftwareGl);
     renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(gpuInfo.devicePixelRatio, 1.75));
     renderer.shadowMap.enabled = !isSoftwareGl;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
     setWorldTextureAnisotropy(Math.min(8, gpuInfo.maxAnisotropy));
 
     const initW = Math.max(1, container.clientWidth);

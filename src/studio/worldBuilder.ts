@@ -65,12 +65,15 @@ function getProceduralTexture(kind: WorldTextureKind | 'hazard' | 'alarm_dial_of
   if (!baseCanvas) {
     const isHiRes =
       kind === 'wood' || kind === 'plaster' || kind === 'alarm_dial' || kind === 'alarm_dial_off';
-    const szBase = isHiRes ? 512 : 256;
+    const detail = ['fabric', 'asphalt', 'concrete', 'grass', 'brick', 'tile'].includes(kind);
+    const szBase = isHiRes || detail ? 512 : 256;
     baseCanvas = makeCanvas(szBase, szBase);
     if (!baseCanvas) return null;
     const ctx = baseCanvas.getContext('2d');
     if (!ctx) return null;
 
+    // Retain the original tile period and UV scale at twice the sampling density.
+    if (detail) ctx.scale(2, 2);
     if (kind === 'wood') {
       const S = 512;
       ctx.fillStyle = '#EAE6E0';
@@ -326,6 +329,18 @@ function getProceduralTexture(kind: WorldTextureKind | 'hazard' | 'alarm_dial_of
       ctx.fillText('ASET HILANG', 128, 128);
     }
 
+    if (detail) {
+      // Deterministic fine grain, shared by all repeats, preview and export.
+      let seed = 1729;
+      const pixels = ctx.getImageData(0, 0, szBase, szBase);
+      const amplitude = kind === 'asphalt' ? 14 : kind === 'grass' ? 11 : 6;
+      for (let i = 0; i < pixels.data.length; i += 4) {
+        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+        const grain = ((seed >>> 24) / 255 - 0.5) * amplitude;
+        for (let channel = 0; channel < 3; channel++) pixels.data[i + channel] += grain;
+      }
+      ctx.putImageData(pixels, 0, 0);
+    }
     const baseTex = new THREE.CanvasTexture(baseCanvas);
     baseTex.colorSpace = THREE.SRGBColorSpace;
     baseTex.needsUpdate = true;
@@ -676,9 +691,11 @@ function makeOpaqueMat(
   const roughnessMap = getProceduralRoughnessTexture(textureKind, repeatX, repeatY);
   return new THREE.MeshStandardMaterial({
     color: new THREE.Color(colorHex),
-    roughness: roughnessMap ? 1.0 : Math.max(0.22, Math.min(1, roughness)),
+    roughness: roughnessMap ? (textureKind === 'wood' ? 0.88 : 0.98)
+      : THREE.MathUtils.clamp(roughness, 0.22, 1),
     metalness: Math.max(0, Math.min(1, metalness)),
-    envMapIntensity: 0.48,
+    envMapIntensity: metalness >= 0.3 ? 0.75 : textureKind === 'none' ? 0.58 : 0.48,
+    ...(roughnessMap ? { bumpMap: roughnessMap, bumpScale: textureKind === 'wood' ? -0.009 : 0.005 } : {}),
     transparent: false,
     depthWrite: true,
     toneMapped: true,
@@ -691,8 +708,9 @@ function makeOpaqueMat(
 function makeGlassMat(colorHex = '#C6E2F5', opacity = 0.3): THREE.MeshStandardMaterial {
   return new THREE.MeshStandardMaterial({
     color: new THREE.Color(colorHex),
-    roughness: 0.14,
-    metalness: 0.08,
+    roughness: 0.11,
+    metalness: 0,
+    envMapIntensity: 0.85,
     transparent: true,
     opacity: Math.max(0.1, Math.min(0.65, opacity)),
     depthWrite: false,

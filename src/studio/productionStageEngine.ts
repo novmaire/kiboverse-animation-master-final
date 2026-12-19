@@ -314,8 +314,10 @@ export function createProductionVisualRig(
   scene.fog = sharedFog;
 
   const pmrem = new THREE.PMREMGenerator(renderer);
-  const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environment = envTex;
+  const room = new RoomEnvironment();
+  const environment = pmrem.fromScene(room, 0.04);
+  room.dispose();
+  scene.environment = environment.texture;
   scene.environmentIntensity = 0.28;
   pmrem.dispose();
 
@@ -494,9 +496,11 @@ export function createProductionVisualRig(
       });
       keyLight.shadow.camera.updateProjectionMatrix();
       const isExt = loc && loc.kind !== 'interior';
-      keyLight.shadow.bias = isExt ? -0.00045 : -0.0003;
-      keyLight.shadow.normalBias = isExt ? 0.032 : 0.02;
-      keyLight.shadow.radius = visual.shadowRadius;
+      keyLight.shadow.bias = isExt ? -0.00018 : -0.00014;
+      keyLight.shadow.normalBias = isExt ? 0.018 : 0.012;
+      // Keep the penumbra width comparable across shadow-map quality tiers.
+      keyLight.shadow.radius = visual.shadowRadius * (currentShadowSize / 2048);
+      keyLight.shadow.intensity = isExt ? 0.86 : 0.78;
     }
 
     fillLight.color.set(visual.fillColorHex);
@@ -540,7 +544,7 @@ export function createProductionVisualRig(
         keyLight.shadow.map.dispose();
         keyLight.shadow.map = null;
       }
-      envTex.dispose();
+      environment.dispose();
       floorGeo.dispose();
       floorMat.dispose();
       grid.geometry.dispose();
@@ -564,7 +568,7 @@ export function createSharedContactShadowResources(): {
   if (ctx) {
     const gr = ctx.createRadialGradient(64, 64, 6, 64, 64, 60);
     gr.addColorStop(0, 'rgba(16, 20, 30, 0.92)');
-    gr.addColorStop(0.38, 'rgba(16, 20, 30, 0.52)');
+    gr.addColorStop(0.42, 'rgba(16, 20, 30, 0.68)');
     gr.addColorStop(0.72, 'rgba(16, 20, 30, 0.14)');
     gr.addColorStop(1, 'rgba(16, 20, 30, 0)');
     ctx.fillStyle = gr;
@@ -572,7 +576,7 @@ export function createSharedContactShadowResources(): {
   }
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
-  const geometry = new THREE.PlaneGeometry(1.78, 1.38);
+  const geometry = new THREE.PlaneGeometry(1.96, 1.28);
   const material = new THREE.MeshBasicMaterial({
     map: tex,
     transparent: true,
@@ -665,7 +669,7 @@ export function applyActorFrameToInstance(
     return;
   }
   inst.rig.root.visible = af.visible;
-  inst.contactDisc.visible = af.visible && contactOpacity > 0.005;
+  inst.contactDisc.visible = af.visible && af.groundingMode !== 'airborne' && contactOpacity > 0.005;
   if (!af.visible) return;
 
   inst.rig.root.position.set(af.rigPosition[0], af.rigPosition[1], af.rigPosition[2]);
@@ -674,6 +678,7 @@ export function applyActorFrameToInstance(
 
   inst.contactDisc.position.set(af.rigPosition[0], af.rigPosition[1] + 0.005, af.rigPosition[2]);
   const heightRatio = Math.max(0.55, Math.min(1.4, inst.calibratedHeightUnits / 2.9));
+  inst.contactDisc.rotation.set(-Math.PI / 2, 0, af.yawRad);
   inst.contactDisc.scale.set(heightRatio, heightRatio, 1);
 
   const qIntensity = Math.round(af.expressionIntensity * 20) / 20;
@@ -812,12 +817,12 @@ export function computeDiagnosticCameraPose(
     return {
       position: [
         cmToRig(spec.positionCm.x || 0),
-        cmToRig(spec.positionCm.y || 140),
-        cmToRig(spec.positionCm.z || 380),
+        cmToRig(spec.positionCm.y ?? 140),
+        cmToRig(spec.positionCm.z ?? 380),
       ],
       target: [
         cmToRig(spec.targetCm.x || 0),
-        cmToRig(spec.targetCm.y || 130),
+        cmToRig(spec.targetCm.y ?? 130),
         cmToRig(spec.targetCm.z || 0),
       ],
       fov,
@@ -878,12 +883,15 @@ export function computeDiagnosticCameraPose(
   let maxX = -Infinity;
   let minZ = Infinity;
   let maxZ = -Infinity;
-  let maxH = 0;
+  let minY = Infinity;
+  let maxH = -Infinity;
 
   for (const a of visibleActors) {
     const inst = actorMap.get(a.actorId);
     const h = inst ? inst.calibratedHeightUnits : computeCalibratedBodyScale(a.member).heightUnits;
-    const padX = 0.68;
+    // Reserve shoulder, hair and gesture room even in narrow portrait previews.
+    const padX = Math.max(0.76, h * 0.35);
+    minY = Math.min(minY, a.rigPosition[1]);
     minX = Math.min(minX, a.rigPosition[0] - padX);
     maxX = Math.max(maxX, a.rigPosition[0] + padX);
     minZ = Math.min(minZ, a.rigPosition[2] - 0.5);
@@ -893,14 +901,15 @@ export function computeDiagnosticCameraPose(
 
   const cx = (minX + maxX) * 0.5;
   const cz = (minZ + maxZ) * 0.5;
-  const cy = Math.max(1.1, maxH * 0.49);
+  const height = maxH - minY;
+  const cy = minY + height * 0.53;
   const spanX = Math.max(1.4, maxX - minX);
   const spanZ = Math.max(1.0, maxZ - minZ);
   const vFovRad = THREE.MathUtils.degToRad(fov);
   const hFovRad = 2 * Math.atan(Math.tan(vFovRad * 0.5) * safeAspect);
-  const distV = (maxH * 0.58) / Math.tan(vFovRad * 0.5);
-  const distH = (spanX * 0.56) / Math.tan(hFovRad * 0.5);
-  const autoDist = Math.max(4.9, Math.min(18, Math.max(distV, distH) * 1.24 + spanZ * 0.35));
+  const distV = (height * 0.6) / Math.tan(vFovRad * 0.5);
+  const distH = ((mode === 'side' ? spanZ : spanX) * 0.6) / Math.tan(hFovRad * 0.5);
+  const autoDist = Math.max(4.9, Math.max(distV, distH) * 1.12 + (mode === 'side' ? spanX : spanZ) * 0.5);
 
   const loc = frame.world.location;
   let pos: [number, number, number];
@@ -933,7 +942,7 @@ export function computeDiagnosticCameraPose(
         clamp(cz + 0.25, minRz, maxRz),
       ];
     } else {
-      const d = mode === 'front' ? autoDist * 0.85 : autoDist * 0.95;
+      const d = autoDist;
       pos = [
         clamp(cx, minRx, maxRx),
         clamp(cy + 0.18, minRy, maxRy),
@@ -951,6 +960,13 @@ export function computeDiagnosticCameraPose(
     pos = [cx, cy + 0.12, cz + d];
   }
 
+  // When walls limit dolly distance, widen only enough to fit the group.
+  if (loc?.kind === 'interior' && mode !== 'wide') {
+    const distance = Math.max(0.1, Math.hypot(pos[0] - cx, pos[2] - cz));
+    const width = mode === 'side' ? spanZ : spanX;
+    const halfFrame = Math.max(height * 0.61, width * 0.58 / safeAspect);
+    fov = Math.min(68, Math.max(fov, THREE.MathUtils.radToDeg(2 * Math.atan(halfFrame / distance))));
+  }
   return {
     position: pos,
     target: [cx, cy, cz],
@@ -1211,7 +1227,7 @@ export function createMp4ExportStageSession(
   try {
     renderer = new THREE.WebGLRenderer({
       canvas,
-      antialias: !isSoftwareGl,
+      antialias: true,
       preserveDrawingBuffer: true,
       alpha: false,
       powerPreference: 'high-performance',
@@ -1238,7 +1254,7 @@ export function createMp4ExportStageSession(
   renderer.setPixelRatio(1);
   renderer.setSize(MASTER_EXPORT_WIDTH, MASTER_EXPORT_HEIGHT, false);
   renderer.shadowMap.enabled = !isSoftwareGl || Boolean(options?.allowSoftwareFallback);
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
   setWorldTextureAnisotropy(Math.min(8, exportGpuInfo.maxAnisotropy));
 
   const scene = new THREE.Scene();
@@ -1265,12 +1281,8 @@ export function createMp4ExportStageSession(
 
   const exportQuality: PreviewQualitySpec = {
     ...MASTER_EXPORT_QUALITY_PRESET,
-    shadowQuality: isSoftwareGl
-      ? options?.allowSoftwareFallback
-        ? '1024'
-        : '1024'
-      : '2048',
-    antialias: !isSoftwareGl,
+    shadowQuality: isSoftwareGl ? '1024' : '2048',
+    antialias: exportGpuInfo.contextAntialias,
   };
 
   const baseVisual = resolveEffectiveVisualState({

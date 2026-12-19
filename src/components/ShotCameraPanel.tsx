@@ -164,6 +164,11 @@ export function ShotCameraPanel({
           z: Math.round(activeLocation.originCm.z + activeLocation.sizeCm.z * 0.62),
         }
       : { x: 0, y: 95, z: 0 };
+    // Fit a standing subject plus headroom within a 9:16 gate. Use a longer
+    // lens for distant locations and limit distortion in confined spaces.
+    const distance = Math.hypot(pos.x - tgt.x, pos.z - tgt.z);
+    const fov = Math.min(64, Math.max(40, 360 / Math.PI * Math.atan(151 / Math.max(distance, 1))));
+    const lens = Number(verticalFovDegToLensMm(fov, spec?.sensorGateHeightMm).toFixed(1));
     patchSpec({
       cameraId: spec?.cameraId || `cam_${shot.id}`,
       shotType: spec?.shotType ?? 'wide',
@@ -171,9 +176,9 @@ export function ShotCameraPanel({
       cutMode: 'hard',
       positionCm: pos,
       targetCm: tgt,
-      verticalFovDeg: 52,
-      focalLengthMm: Number(verticalFovDegToLensMm(52).toFixed(1)),
-      lensMm: Number(verticalFovDegToLensMm(52).toFixed(1)),
+      verticalFovDeg: fov,
+      focalLengthMm: lens,
+      lensMm: lens,
     });
   };
 
