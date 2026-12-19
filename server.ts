@@ -14,7 +14,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const PORT = Number(process.env.PORT) || 3000;
-const IS_PRODUCTION = process.env.NODE_ENV === 'production';
+const IS_PRODUCTION = process.env.NODE_ENV === 'production' || process.argv.includes('--production');
 
 const PUBLIC_ASSETS_DIR_PATH = path.resolve(__dirname, 'public/assets');
 const PERMANENT_CHARACTERS_JSON_PATH = path.resolve(__dirname, 'src/studio/permanentCharacters.json');
@@ -1121,6 +1121,71 @@ async function writeExtractedTexturesToDir(
     });
   }
   return written;
+}
+
+// Master Final stores the locked character data in the registries and shares
+// the silver hair binary. Resolve its package URLs without writing duplicate
+// assets. Physical files always take precedence over these read-only views.
+async function mountBundledCharacterViews(app: express.Express) {
+  const library = await readPermanentLibraryRegistry();
+  const characters = await readPermanentCharactersRegistry();
+  const hair = library.find(item => item.id === KIBO_HAIR_ASSET_ID && item.category === 'hair');
+  const character = characters.find(item => item.locked &&
+    (item.hairAssetMeta as { id?: string } | null)?.id === KIBO_HAIR_ASSET_ID);
+  const preset = library.find(item => item.category === 'character' && item.id === character?.id);
+  if (!hair || !character || !preset) return;
+
+  const bytes = await readValidGlbFromDiskUrl('/assets/hair/Rambut_Perak.glb');
+  if (!bytes) return;
+  const { valid, sha256, byteLength, materials, textures, format, meshNames, hasSkins } =
+    inspectGlbAndExtractTextures(bytes, 'Rambut_Perak.glb');
+  if (!valid) return;
+
+  const views = new Map<string, { type: string; body: Buffer }>();
+  function add(url: unknown, body: unknown, type = 'application/json') {
+    if (typeof url !== 'string' || !url.startsWith('/assets/')) return;
+    views.set(url, { type, body: Buffer.isBuffer(body) ? body : Buffer.from(JSON.stringify(body)) });
+  }
+  for (const item of [hair, preset]) {
+    const entries = Object.entries((item.assetUrlMap ?? {}) as Record<string, { url: string; sha256: string }>);
+    if (entries.length !== 1 || entries[0][1].sha256 !== sha256) return;
+    const [[assetId, binary]] = entries;
+    add(binary.url, bytes, 'model/gltf-binary');
+    const { id, category, name, assetRefs, assetUrlMap, updatedAt, thumbnail } = item;
+    if (typeof thumbnail === 'string' && thumbnail.startsWith('data:image/png;base64,')) {
+      const png = Buffer.from(thumbnail.split(',')[1], 'base64');
+      add(item.thumbnailUrl, png, 'image/png');
+      if (item === preset) add(character.thumbnailUrl, png, 'image/png');
+    }
+    const fitting = (item.payload as { externalConfig?: unknown })?.externalConfig ?? null;
+    const info = { id, category, updatedAt, fitting };
+    add(item.manifestUrl, { ...info, schemaVersion: STORAGE_SCHEMA_VERSION, name, assetRefs, assetUrlMap,
+      binaries: [{ ...binary, assetId, byteLength, format, meshNames, hasSkins, materials, textures }] });
+    add(item.materialConfigUrl, { ...info, extractedMaterials: materials, extractedTextures: textures });
+  }
+
+  const { id: characterId, updatedAt, characterType, bodyProfile, bodyScale, head, motionMode,
+    outfitStyle, outfitFitting, outfitFittingMap, customOutfitFitMap, clothingAssetMeta,
+    accessories, externalAccessoryConfig, accessoryAssetMeta, skinColor, eyeConfig } = character;
+  const base = { characterId, updatedAt };
+  const fitting = character.externalConfig as Record<string, unknown>;
+  const hairAsset = { ...character.hairAssetMeta as object, sha256, byteLength, fitting, materials, textures };
+  add(character.glbAssetUrl, bytes, 'model/gltf-binary');
+  add(character.characterJsonPath, character);
+  add(character.manifestJsonPath, { ...base, schemaVersion: STORAGE_SCHEMA_VERSION, characterName: character.name,
+    independentAssetScope: `/assets/characters/${characterId}/`, hairAsset, clothingAsset: clothingAssetMeta,
+    accessoryAsset: accessoryAssetMeta, extractedTextureFiles: [] });
+  add(character.r15RigSpecPath, { ...base, characterType, bodyProfile, bodyScale, head, motionMode });
+  add(character.clothingSpecPath, { ...base, outfitStyle, outfitFitting, outfitFittingMap, customOutfitFitMap, clothingAssetMeta });
+  add(character.accessorySpecPath, { ...base, proceduralAccessories: accessories, externalAccessoryConfig, accessoryAssetMeta });
+  add(character.materialConfigPath, { ...base, skinColor, eyeConfig,
+    hairMaterial: { ...fitting, extractedMaterials: materials, extractedTextures: textures } });
+
+  app.use((req, res, next) => {
+    const view = views.get(req.path);
+    if (!view || (req.method !== 'GET' && req.method !== 'HEAD')) return next();
+    res.set('Cache-Control', 'no-cache').type(view.type).send(view.body);
+  });
 }
 
 async function startServer() {
@@ -3958,6 +4023,11 @@ async function startServer() {
   app.delete('/api/export-mp4/jobs/:jobId', (req, res) => {
     void handleCancelOrDeleteMp4Job(req, res);
   });
+
+  // Vite emits the entry scripts, styles and fonts under /assets as well.
+  const assetRoot = IS_PRODUCTION ? path.join(DIST_DIR_PATH, 'assets') : PUBLIC_ASSETS_DIR_PATH;
+  app.use('/assets', express.static(assetRoot, { index: false, redirect: false }));
+  if (IS_PRODUCTION) await mountBundledCharacterViews(app);
 
   // CRITICAL: Never let missing /assets/* or /api/* fall through into Vite SPA index.html (200 OK).
   app.use('/assets', (_req, res) => {
