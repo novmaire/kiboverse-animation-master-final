@@ -1,0 +1,120 @@
+
+> react-example@0.0.0 build
+> vite build
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:22:40). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+vite v8.4.4 building client environment for production...
+transforming...
+✓ 1932 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                         0.99 kB │ gzip:     0.48 kB
+dist/assets/plus-jakarta-sans-vietnamese-400-normal-Cg2kxhWu.woff2      4.09 kB
+dist/assets/plus-jakarta-sans-vietnamese-600-normal-Y4VTTRme.woff2      4.19 kB
+dist/assets/jetbrains-mono-greek-400-normal-C190GLew.woff2              4.22 kB
+dist/assets/plus-jakarta-sans-vietnamese-700-normal-CV6qDkkj.woff2      4.26 kB
+dist/assets/jetbrains-mono-greek-500-normal-JpySY46c.woff2              4.28 kB
+dist/assets/plus-jakarta-sans-vietnamese-500-normal-DiU8zqi-.woff2      4.28 kB
+dist/assets/jetbrains-mono-greek-600-normal-H7WoG9Et.woff2              4.30 kB
+dist/assets/jetbrains-mono-cyrillic-400-normal-BEIGL1Tu.woff2           5.32 kB
+dist/assets/jetbrains-mono-cyrillic-500-normal-DmUKJPL_.woff2           5.35 kB
+dist/assets/jetbrains-mono-vietnamese-400-normal-CqNFfHCs.woff          5.37 kB
+dist/assets/jetbrains-mono-cyrillic-600-normal-EVf6-Yzo.woff2           5.38 kB
+dist/assets/poppins-latin-ext-700-normal-cby-RkWa.woff2                 5.43 kB
+dist/assets/jetbrains-mono-vietnamese-500-normal-DNRqzVM1.woff          5.47 kB
+dist/assets/jetbrains-mono-vietnamese-600-normal-OWROknRo.woff          5.47 kB
+dist/assets/poppins-latin-ext-800-normal-CDgOlX-1.woff2                 5.49 kB
+dist/assets/poppins-latin-ext-600-normal-CAhIAdZj.woff2                 5.52 kB
+dist/assets/plus-jakarta-sans-vietnamese-400-normal-B8TCSmUq.woff       5.59 kB
+dist/assets/jetbrains-mono-greek-400-normal-B9oWc5Lo.woff               5.66 kB
+dist/assets/jetbrains-mono-greek-600-normal-mc2nkWzM.woff               5.70 kB
+dist/assets/jetbrains-mono-greek-500-normal-D7SFKleX.woff               5.72 kB
+dist/assets/plus-jakarta-sans-vietnamese-600-normal-5YsyKbU1.woff       5.74 kB
+dist/assets/plus-jakarta-sans-vietnamese-700-normal-BCh_uG_5.woff       5.77 kB
+dist/assets/plus-jakarta-sans-vietnamese-500-normal-CvE5C8T-.woff       5.78 kB
+dist/assets/poppins-latin-ext-800-italic-CC1kBym6.woff2                 5.93 kB
+dist/assets/fraunces-vietnamese-600-normal-BjlAJixd.woff2               6.28 kB
+dist/assets/jetbrains-mono-cyrillic-400-normal-ugxPyKxw.woff            6.97 kB
+dist/assets/jetbrains-mono-cyrillic-600-normal-8K4wrrwR.woff            7.02 kB
+dist/assets/jetbrains-mono-cyrillic-500-normal-DJqRU3vO.woff            7.02 kB
+dist/assets/poppins-latin-ext-700-normal-DctTR6Tg.woff                  7.32 kB
+dist/assets/jetbrains-mono-latin-ext-400-normal-Bc8Ftmh3.woff2          7.33 kB
+dist/assets/poppins-latin-ext-800-normal-CIZaRbSk.woff                  7.36 kB
+dist/assets/poppins-latin-ext-600-normal-Df5ffKXP.woff                  7.43 kB
+dist/assets/jetbrains-mono-latin-ext-600-normal-BfB_LPfz.woff2          7.51 kB
+dist/assets/jetbrains-mono-latin-ext-500-normal-Cut-4mMH.woff2          7.52 kB
+dist/assets/poppins-latin-700-normal-Qrb0O0WB.woff2                     7.81 kB
+dist/assets/poppins-latin-800-normal-Bd8-pIP1.woff2                     7.82 kB
+dist/assets/poppins-latin-ext-800-italic-DG0JWF0m.woff                  7.87 kB
+dist/assets/fraunces-vietnamese-600-normal-DlAl5EAR.woff                7.93 kB
+dist/assets/poppins-latin-600-normal-zEkxB9Mr.woff2                     8.00 kB
+dist/assets/poppins-latin-800-italic-B-yag6pl.woff2                     8.68 kB
+dist/assets/jetbrains-mono-latin-ext-400-normal-fXTG6kC5.woff          10.12 kB
+dist/assets/jetbrains-mono-latin-ext-600-normal-DObL3zCW.woff          10.31 kB
+dist/assets/jetbrains-mono-latin-ext-500-normal-ckzbgY84.woff          10.33 kB
+dist/assets/poppins-latin-700-normal-BVuQR_eA.woff                     10.43 kB
+dist/assets/poppins-latin-800-normal-YoItoZZV.woff                     10.43 kB
+dist/assets/plus-jakarta-sans-latin-ext-400-normal-D127hM_v.woff2      10.59 kB
+dist/assets/poppins-latin-600-normal-BJdTmd5m.woff                     10.60 kB
+dist/assets/plus-jakarta-sans-latin-ext-500-normal-9VZagAe1.woff2      10.86 kB
+dist/assets/plus-jakarta-sans-latin-ext-600-normal-DQgPU_Cg.woff2      10.89 kB
+dist/assets/plus-jakarta-sans-latin-ext-700-normal-BajbvANd.woff2      11.00 kB
+dist/assets/poppins-latin-800-italic-C1L4USJS.woff                     11.44 kB
+dist/assets/plus-jakarta-sans-latin-400-normal-Dhut76fR.woff2          11.81 kB
+dist/assets/plus-jakarta-sans-latin-600-normal-DLTa1BUW.woff2          12.18 kB
+dist/assets/plus-jakarta-sans-latin-700-normal-CfpNZvy6.woff2          12.24 kB
+dist/assets/plus-jakarta-sans-latin-500-normal-Bf-nb4oT.woff2          12.31 kB
+dist/assets/plus-jakarta-sans-latin-ext-400-normal-2ppkqaOR.woff       15.31 kB
+dist/assets/plus-jakarta-sans-latin-ext-600-normal-B0WRRYJ1.woff       15.60 kB
+dist/assets/plus-jakarta-sans-latin-ext-700-normal-8-d-IyIQ.woff       15.61 kB
+dist/assets/plus-jakarta-sans-latin-ext-500-normal-CqEEAICU.woff       15.62 kB
+dist/assets/plus-jakarta-sans-latin-400-normal-BDKaGhyp.woff           15.72 kB
+dist/assets/plus-jakarta-sans-latin-600-normal-BR_Ojra4.woff           16.08 kB
+dist/assets/plus-jakarta-sans-latin-500-normal-DYtqi0QS.woff           16.12 kB
+dist/assets/plus-jakarta-sans-latin-700-normal-DqEcQeE5.woff           16.13 kB
+dist/assets/fraunces-latin-ext-600-normal-BtzmzP0X.woff2               17.33 kB
+dist/assets/fraunces-latin-600-normal-BAyo8ngR.woff2                   18.09 kB
+dist/assets/jetbrains-mono-latin-400-normal-V6pRDFza.woff2             21.16 kB
+dist/assets/jetbrains-mono-latin-500-normal-BWZEU5yA.woff2             21.83 kB
+dist/assets/jetbrains-mono-latin-600-normal-C8RAYTDA.woff2             21.86 kB
+dist/assets/fraunces-latin-ext-600-normal-B0Dy4lqi.woff                22.36 kB
+dist/assets/fraunces-latin-600-normal-3aH1UR1I.woff                    22.50 kB
+dist/assets/jetbrains-mono-latin-400-normal-6-qcROiO.woff              27.49 kB
+dist/assets/jetbrains-mono-latin-600-normal-BfsvjouI.woff              28.18 kB
+dist/assets/jetbrains-mono-latin-500-normal-CJOVTJB7.woff              28.20 kB
+dist/assets/poppins-devanagari-800-normal-ACzlZF75.woff2               38.94 kB
+dist/assets/poppins-devanagari-700-normal-O-jipLrW.woff2               39.25 kB
+dist/assets/poppins-devanagari-600-normal-STEjXBNN.woff2               39.29 kB
+dist/assets/poppins-devanagari-800-italic-NwAbN4Js.woff2               44.69 kB
+dist/assets/poppins-devanagari-800-normal-BLmXVokE.woff                51.85 kB
+dist/assets/poppins-devanagari-700-normal-fHs-vx92.woff                52.24 kB
+dist/assets/poppins-devanagari-600-normal-ClASKHrr.woff                52.56 kB
+dist/assets/poppins-devanagari-800-italic-CnU0c-C3.woff                60.17 kB
+dist/assets/index-8CutGwcF.css                                        107.21 kB │ gzip:    39.82 kB
+dist/assets/index-lqjY4RQG.js                                       3,525.34 kB │ gzip: 1,155.97 kB
+
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[INEFFECTIVE_DYNAMIC_IMPORT] src/studio/gltfClothingLoader.ts is dynamically imported by src/studio/LumiViewport.tsx, src/studio/lumi.ts but also statically imported by src/App.tsx, src/components/EpisodeCastModal.tsx, src/studio/characterPackageExporter.ts, src/studio/characterProfileBundle.ts, src/studio/episodeCastIntegration.ts, ..., dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/studio/thumbnailRenderer.ts is dynamically imported by src/App.tsx but also statically imported by src/App.tsx, src/components/ClothingLibraryV2Panel.tsx, src/components/HairCustomizerPanel.tsx, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/studio/clothingCatalog.ts is dynamically imported by src/studio/lumi.ts but also statically imported by src/App.tsx, src/components/ClothingLibraryV2Panel.tsx, dynamic import will not move module into another chunk.
+
+✓ built in 11.60s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 10.7s of the 11.6s build (92%).
+
+  total  %build  calls    avg   max  callback
+   9.3s     80%     13  715ms  9.1s  plugin @tailwindcss/vite:generate:build · transform
+   1.3s     11%      1   1.3s  1.3s  plugin vite:prepare-out-dir · renderStart
+      -       -     13      -     -  plugin vite:css · transform
+
+A "-" means calls of that hook overlapped, so their times include other work.
+To see how much CPU time that hook uses, run the build with `node --cpu-prof`.
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings

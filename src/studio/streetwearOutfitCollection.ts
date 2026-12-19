@@ -172,6 +172,16 @@ export interface FlushFittingDims {
   shirtBevel: number;
 }
 
+export interface ClothingPartMask {
+  inner_top?: boolean;
+  top?: boolean;
+  outerwear?: boolean;
+  bottom?: boolean;
+  footwear?: boolean;
+  neck_accessory?: boolean;
+  head_accessory?: boolean;
+}
+
 export interface MountStreetwearOptions {
   fitting: OutfitFittingConfig;
   dims: FlushFittingDims;
@@ -189,6 +199,8 @@ export interface MountStreetwearOptions {
   bodyProfile?: BodyProfileId;
   r15Skeleton?: R15SkeletonRig;
   skinRoot?: THREE.Group;
+  partMask?: ClothingPartMask;
+  clearanceBump?: number;
 }
 
 function clamp(v: number, lo: number, hi: number): number {
@@ -2741,6 +2753,27 @@ export function mountStreetwearOutfitOnBones(
   const outfitId = tex.outfitId;
   const safeProfile = sanitizeBodyProfile(opts.bodyProfile ?? DEFAULT_BODY_PROFILE);
   const bodySpec: BodyDimensionsSpec = BODY_PROFILE_SPECS[safeProfile];
+  const mask = opts.partMask;
+  const mountTop = mask ? Boolean(mask.top || mask.outerwear) : true;
+  const mountBottom = mask ? Boolean(mask.bottom) : true;
+  const mountFootwear = mask ? Boolean(mask.footwear) : true;
+  const extraClear = Math.max(0, opts.clearanceBump ?? (mask?.outerwear && !mask?.top ? 0.022 : 0));
+  const dimsEff: FlushFittingDims =
+    extraClear > 0
+      ? {
+          ...dims,
+          shirtW: dims.shirtW + extraClear * 2,
+          shirtD: dims.shirtD + extraClear * 2,
+          innerSleeveW: dims.innerSleeveW + extraClear * 1.4,
+          innerSleeveD: dims.innerSleeveD + extraClear * 1.4,
+          outerSleeveW: dims.outerSleeveW + extraClear * 1.6,
+          outerSleeveD: dims.outerSleeveD + extraClear * 1.6,
+          shirtTopLy: dims.shirtTopLy + extraClear * 0.35,
+          armTopLy: dims.armTopLy + extraClear * 0.25,
+          outerSleevePad: dims.outerSleevePad + extraClear * 0.5,
+          innerSleevePad: dims.innerSleevePad + extraClear * 0.5,
+        }
+      : dims;
 
   const mountedNodes: Array<{ parent: THREE.Group; node: THREE.Object3D }> = [];
   const geometries: THREE.BufferGeometry[] = [];
@@ -2781,6 +2814,7 @@ export function mountStreetwearOutfitOnBones(
   // ---------------------------------------------------------------------------
   // 1. FLUSH TORSO SHELL + NECKLINE / COLLAR / HOOD
   // ---------------------------------------------------------------------------
+  if (mountTop) {
   const torsoGroup = new THREE.Group();
   torsoGroup.name = `OutfitTorso_${outfitId}`;
 
@@ -2817,15 +2851,15 @@ export function mountStreetwearOutfitOnBones(
     ].filter((ly, i, arr) => i === 0 || ly > arr[i - 1] + 0.005);
 
     const torsoRings: LoftRingSpec[] = torsoLocalYs.map((ly) => {
-      const wt = smoothstep(dims.shirtBotLy + 0.01, 0.14, ly);
+      const wt = smoothstep(dimsEff.shirtBotLy + 0.01, 0.14, ly);
       return {
         y: bodySpec.hipsY + ly,
         cx: 0,
         cz: 0,
-        w: dims.shirtW,
-        d: dims.shirtD,
-        r: dims.shirtBevel,
-        v: clamp((ly - dims.shirtBotLy) / dims.shirtH, 0, 1),
+        w: dimsEff.shirtW,
+        d: dimsEff.shirtD,
+        r: dimsEff.shirtBevel,
+        v: clamp((ly - dimsEff.shirtBotLy) / dimsEff.shirtH, 0, 1),
         weights: [
           { bone: bTorso, weight: wt },
           { bone: bHips, weight: 1 - wt },
@@ -2836,7 +2870,7 @@ export function mountStreetwearOutfitOnBones(
     const torsoSkinnedGeo = trackGeo(
       buildContinuousLimbGeometry(torsoRings, {
         cornerHalfSegs: 2,
-        topCapBevel: Math.min(dims.shirtBevel * 0.55, 0.014),
+        topCapBevel: Math.min(dimsEff.shirtBevel * 0.55, 0.014),
         bottomCapBevel: 0.003,
       })
     );
@@ -2845,6 +2879,7 @@ export function mountStreetwearOutfitOnBones(
     torsoSkinned.castShadow = true;
     torsoSkinned.receiveShadow = true;
     torsoSkinned.frustumCulled = false;
+    torsoSkinned.userData.kiboZone = 'primary';
     torsoSkinned.bind(r15Skeleton.skeleton, new THREE.Matrix4());
     if (outlineArg > 0) {
       attachSkinnedOutline(torsoSkinned, kit.olMat(outlineArg));
@@ -2855,12 +2890,13 @@ export function mountStreetwearOutfitOnBones(
     attach(skinRoot, torsoSkinned);
   } else {
     const torsoShell = new THREE.Mesh(
-      trackGeo(kit.RB(dims.shirtW, dims.shirtH, dims.shirtD, dims.shirtBevel, 3)),
+      trackGeo(kit.RB(dimsEff.shirtW, dimsEff.shirtH, dimsEff.shirtD, dimsEff.shirtBevel, 3)),
       shirtMats
     );
-    torsoShell.position.y = dims.shirtCenterY;
+    torsoShell.position.y = dimsEff.shirtCenterY;
     torsoShell.castShadow = true;
     torsoShell.receiveShadow = true;
+    torsoShell.userData.kiboZone = 'primary';
     torsoGroup.add(torsoShell);
   }
 
@@ -2938,6 +2974,7 @@ export function mountStreetwearOutfitOnBones(
     }
   }
 
+  torsoGroup.userData.kiboZone = 'accent';
   attach(bones.torso, torsoGroup);
 
   // ---------------------------------------------------------------------------
@@ -3010,11 +3047,11 @@ export function mountStreetwearOutfitOnBones(
       };
 
       if (isLayered && mInnerSleeve) {
-        const outerTopLy = dims.armTopLy + dims.outerSleevePad * 0.5;
-        const outerBotLy = dims.sleeveMidLy;
+        const outerTopLy = dimsEff.armTopLy + dimsEff.outerSleevePad * 0.5;
+        const outerBotLy = dimsEff.sleeveMidLy;
         const outerSpan = Math.max(0.05, outerTopLy - outerBotLy);
-        const innerTopLy = dims.sleeveMidLy + 0.035;
-        const innerBotLy = dims.wristLy + 0.002;
+        const innerTopLy = dimsEff.sleeveMidLy + 0.035;
+        const innerBotLy = dimsEff.wristLy + 0.002;
         const innerSpan = Math.max(0.05, innerTopLy - innerBotLy);
 
         const outerYs = [
@@ -3031,9 +3068,9 @@ export function mountStreetwearOutfitOnBones(
         const outerGeo = trackGeo(
           buildContinuousLimbGeometry(
             outerYs.map((ly) =>
-              buildArmRing(ly, dims.outerSleeveW, dims.outerSleeveD, dims.outerSleeveR, (ly - outerBotLy) / outerSpan)
+              buildArmRing(ly, dimsEff.outerSleeveW, dimsEff.outerSleeveD, dimsEff.outerSleeveR, (ly - outerBotLy) / outerSpan)
             ),
-            { cornerHalfSegs: 2, topCapBevel: Math.min(dims.outerSleeveR * 0.55, 0.01), bottomCapBevel: 0 }
+            { cornerHalfSegs: 2, topCapBevel: Math.min(dimsEff.outerSleeveR * 0.55, 0.01), bottomCapBevel: 0 }
           )
         );
         const outerMesh = new THREE.SkinnedMesh(outerGeo, sleeveMats);
@@ -3041,18 +3078,19 @@ export function mountStreetwearOutfitOnBones(
         outerMesh.castShadow = true;
         outerMesh.receiveShadow = true;
         outerMesh.frustumCulled = false;
+        outerMesh.userData.kiboZone = 'primary';
         outerMesh.bind(r15Skeleton.skeleton, new THREE.Matrix4());
         if (outlineArg > 0) attachSkinnedOutline(outerMesh, kit.olMat(outlineArg));
         outerMesh.onBeforeRender = () => r15Skeleton.syncFromGroups(syncSkeletonGroups);
         attach(skinRoot, outerMesh);
 
-        const innerYs = [innerTopLy, dims.sleeveMidLy, -0.51, -0.55, -0.59, -0.63, -0.78, -0.88, -0.915, innerBotLy]
+        const innerYs = [innerTopLy, dimsEff.sleeveMidLy, -0.51, -0.55, -0.59, -0.63, -0.78, -0.88, -0.915, innerBotLy]
           .sort((a, b) => b - a)
           .filter((ly, i, arr) => i === 0 || arr[i - 1] - ly > 0.004);
         const innerGeo = trackGeo(
           buildContinuousLimbGeometry(
             innerYs.map((ly) =>
-              buildArmRing(ly, dims.innerSleeveW, dims.innerSleeveD, dims.innerSleeveR, (ly - innerBotLy) / innerSpan)
+              buildArmRing(ly, dimsEff.innerSleeveW, dimsEff.innerSleeveD, dimsEff.innerSleeveR, (ly - innerBotLy) / innerSpan)
             ),
             { cornerHalfSegs: 2, topCapBevel: 0, bottomCapBevel: 0.003 }
           )
@@ -3062,14 +3100,15 @@ export function mountStreetwearOutfitOnBones(
         innerMesh.castShadow = true;
         innerMesh.receiveShadow = true;
         innerMesh.frustumCulled = false;
+        innerMesh.userData.kiboZone = 'accent';
         innerMesh.bind(r15Skeleton.skeleton, new THREE.Matrix4());
         if (outlineArg > 0) attachSkinnedOutline(innerMesh, kit.olMat(outlineArg));
         innerMesh.onBeforeRender = () => r15Skeleton.syncFromGroups(syncSkeletonGroups);
         attach(skinRoot, innerMesh);
       } else {
         // Single unbroken straight flush long sleeve from shoulder to wrist
-        const slTopLy = dims.armTopLy + dims.innerSleevePad * 0.5;
-        const slBotLy = dims.wristLy + 0.002;
+        const slTopLy = dimsEff.armTopLy + dimsEff.innerSleevePad * 0.5;
+        const slBotLy = dimsEff.wristLy + 0.002;
         const slSpan = Math.max(0.05, slTopLy - slBotLy);
         const slYs = [
           slTopLy,
@@ -3092,11 +3131,11 @@ export function mountStreetwearOutfitOnBones(
         const slGeo = trackGeo(
           buildContinuousLimbGeometry(
             slYs.map((ly) =>
-              buildArmRing(ly, dims.innerSleeveW, dims.innerSleeveD, dims.innerSleeveR, (ly - slBotLy) / slSpan)
+              buildArmRing(ly, dimsEff.innerSleeveW, dimsEff.innerSleeveD, dimsEff.innerSleeveR, (ly - slBotLy) / slSpan)
             ),
             {
               cornerHalfSegs: 2,
-              topCapBevel: Math.min(dims.innerSleeveR * 0.55, 0.01),
+              topCapBevel: Math.min(dimsEff.innerSleeveR * 0.55, 0.01),
               bottomCapBevel: 0.003,
             }
           )
@@ -3106,6 +3145,7 @@ export function mountStreetwearOutfitOnBones(
         slMesh.castShadow = true;
         slMesh.receiveShadow = true;
         slMesh.frustumCulled = false;
+        slMesh.userData.kiboZone = 'primary';
         slMesh.bind(r15Skeleton.skeleton, new THREE.Matrix4());
         if (outlineArg > 0) attachSkinnedOutline(slMesh, kit.olMat(outlineArg));
         slMesh.onBeforeRender = () => r15Skeleton.syncFromGroups(syncSkeletonGroups);
@@ -3115,27 +3155,31 @@ export function mountStreetwearOutfitOnBones(
       // Non-skinned fallback
       const armGrp = new THREE.Group();
       const upperMesh = new THREE.Mesh(
-        trackGeo(kit.RB(dims.innerSleeveW, 0.52, dims.innerSleeveD, dims.innerSleeveR, 2)),
+        trackGeo(kit.RB(dimsEff.innerSleeveW, 0.52, dimsEff.innerSleeveD, dimsEff.innerSleeveR, 2)),
         sleeveMats
       );
       upperMesh.position.y = -0.25;
+      armGrp.userData.kiboZone = 'primary';
       armGrp.add(upperMesh);
       attach(bones.arms[idx], armGrp);
 
       const foreGrp = new THREE.Group();
       const foreMesh = new THREE.Mesh(
-        trackGeo(kit.RB(dims.innerSleeveW, 0.44, dims.innerSleeveD, dims.innerSleeveR, 2)),
+        trackGeo(kit.RB(dimsEff.innerSleeveW, 0.44, dimsEff.innerSleeveD, dimsEff.innerSleeveR, 2)),
         isLayered && mInnerSleeve ? mInnerSleeve : sleeveMats
       );
       foreMesh.position.y = -0.2;
+      foreGrp.userData.kiboZone = isLayered ? 'accent' : 'primary';
       foreGrp.add(foreMesh);
       attach(bones.elbows[idx], foreGrp);
     }
   }
+  } // end if (mountTop)
 
   // ---------------------------------------------------------------------------
   // 3. FLUSH STRAIGHT PANTS / JEANS (PELVIS + CONTINUOUS SKINNED LEGS)
   // ---------------------------------------------------------------------------
+  if (mountBottom) {
   const makePantMat = (map: THREE.CanvasTexture) =>
     trackMat(
       new THREE.MeshStandardMaterial({
@@ -3165,6 +3209,7 @@ export function mountStreetwearOutfitOnBones(
   pelvisMesh.position.set(0, 0.02, 0);
   pelvisMesh.castShadow = true;
   pelvisMesh.receiveShadow = true;
+  pelvisMesh.userData.kiboZone = 'secondary';
   attach(bones.hips, pelvisMesh);
 
   const mLegFrontL = makePantMat(tex.legFrontLeft);
@@ -3227,6 +3272,7 @@ export function mountStreetwearOutfitOnBones(
       legMesh.castShadow = true;
       legMesh.receiveShadow = true;
       legMesh.frustumCulled = false;
+      legMesh.userData.kiboZone = 'secondary';
       legMesh.bind(r15Skeleton.skeleton, new THREE.Matrix4());
       if (outlineArg > 0) attachSkinnedOutline(legMesh, kit.olMat(outlineArg));
       legMesh.onBeforeRender = () => r15Skeleton.syncFromGroups(syncSkeletonGroups);
@@ -3237,6 +3283,7 @@ export function mountStreetwearOutfitOnBones(
         legMats
       );
       thighMesh.position.y = -0.285;
+      thighMesh.userData.kiboZone = 'secondary';
       attach(bones.legs[idx], thighMesh);
 
       const shinH = 0.46 + fitting.hemStack;
@@ -3245,22 +3292,30 @@ export function mountStreetwearOutfitOnBones(
         legMats
       );
       shinMesh.position.y = -0.215 - fitting.hemStack * 0.5;
+      shinMesh.userData.kiboZone = 'secondary';
       attach(bones.knees[idx], shinMesh);
     }
+  }
+  } // end if (mountBottom)
 
-    // -------------------------------------------------------------------------
-    // 4. FOOTWEAR (GROUNDED FLUSH AT bodySpec.footSoleBottomY)
-    // -------------------------------------------------------------------------
+  // ---------------------------------------------------------------------------
+  // 4. FOOTWEAR (GROUNDED FLUSH AT bodySpec.footSoleBottomY)
+  // ---------------------------------------------------------------------------
+  if (mountFootwear) {
+  for (const idx of [0, 1] as const) {
     const shoeSpec = SHOE_SPECS[outfitId];
     const shoeGroup = new THREE.Group();
     shoeGroup.name = `OutfitShoe_${outfitId}_${idx}`;
+    shoeGroup.userData.kiboSlot = 'footwear';
 
     const ds = bodySpec.defaultShoe;
-    const sc = fitting.shoeScale;
+    const sc = Math.max(0.96, fitting.shoeScale);
     const soleH = ds.soleH * sc * (shoeSpec.soleHeightMult ?? 1);
-    const upperH = ds.upperH * sc;
+    const upperH = ds.upperH * sc * 1.06;
     const soleCenterY = bodySpec.footSoleBottomY + soleH * 0.5;
     const upperCenterY = soleCenterY + soleH * 0.5 + upperH * 0.44;
+    // Slight forward toe offset so baggy jeans hems never completely hide the shoes from front view
+    shoeGroup.position.set(0, 0, 0.032 * sc);
 
     const sole = kit.M(
       trackGeo(kit.RB(ds.soleW * sc, soleH, ds.soleD * sc, ds.soleR * sc, 2)),
@@ -3343,10 +3398,13 @@ export function mountStreetwearOutfitOnBones(
       shoeGroup.add(lace);
     }
 
+    shoeGroup.userData.kiboZone = 'accent';
     attach(bones.feet[idx], shoeGroup);
   }
+  } // end if (mountFootwear)
 
   return {
+    nodes: mountedNodes.map((m) => m.node),
     dispose: () => {
       for (const { parent, node } of mountedNodes) {
         parent.remove(node);

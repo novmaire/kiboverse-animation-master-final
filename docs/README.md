@@ -192,3 +192,8 @@ Gambar berasal dari pengujian P0 sampai P2.1. Tidak ada render ulang. Dua layar 
 - [tests/permanent-assets.mjs](https://github.com/novmaire/kiboverse-animation-master-final/blob/main/tests/permanent-assets.mjs) · [Unduh](https://github.com/novmaire/kiboverse-animation-master-final/raw/refs/heads/main/tests/permanent-assets.mjs)
 - [tests/permanent-sha256.json](https://github.com/novmaire/kiboverse-animation-master-final/blob/main/tests/permanent-sha256.json) · [Unduh](https://github.com/novmaire/kiboverse-animation-master-final/raw/refs/heads/main/tests/permanent-sha256.json)
 - [tests/production-assets.mjs](https://github.com/novmaire/kiboverse-animation-master-final/blob/main/tests/production-assets.mjs) · [Unduh](https://github.com/novmaire/kiboverse-animation-master-final/raw/refs/heads/main/tests/production-assets.mjs)
+
+## Integrasi Master Final dan stabilitas
+
+- [Laporan audit, pengukuran, dan tautan bukti visual](master-integration/README.md)
+- [Contact sheet M01–M13](../public/assets/catalog/clothing/adult_male/contact-sheet.png)

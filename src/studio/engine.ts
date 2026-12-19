@@ -135,6 +135,16 @@ export interface CharacterRig {
       fit?: Partial<CustomClothingFitConfig> | null;
     } | null
   ) => void;
+  setOutfitComposition?: (opts: {
+    composition: import('./clothingCatalog').ActiveOutfitComposition;
+    catalogById: Map<string, import('./clothingCatalog').ClothingAssetMetadata>;
+    bodyType: import('./bodyProfile').CharacterTypeId;
+    bodyProfile?: BodyProfileId;
+    fitV2Map?: Record<string, import('./clothingCatalog').SmartFitV2Config>;
+    externalAssetsById?: Map<string, LoadedExternalClothingAsset>;
+    materialOverride?: import('./clothingCatalog').ClothingMaterialOverride | null;
+  }) => Promise<void> | void;
+  getActiveOutfitNodes?: () => THREE.Object3D[];
   updateMotion?: (dt: number, mode: MotionTestMode, elapsedSec: number) => void;
   setOutline: (visible: boolean) => void;
   dispose: () => void;

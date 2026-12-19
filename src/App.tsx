@@ -154,7 +154,33 @@ import {
   getExternalAccessoryThumbnail,
   getExternalClothingThumbnail,
   getExternalHairThumbnail,
+  getMixMatchOutfitThumbnail,
 } from './studio/thumbnailRenderer';
+import {
+  type ActiveOutfitComposition,
+  type ClothingAssetMetadata,
+  type ClothingMaterialOverride,
+  type ClothingSlot,
+  type FormalityTag,
+  type NpcRoleTag,
+  type OutfitContextTag,
+  type SmartColorHarmony,
+  type SmartFitV2Config,
+  type SmartMixMatchStyle,
+  DEFAULT_SMART_FIT_V2,
+  applyAssetToComposition,
+  buildUnifiedClothingCatalog,
+  createEmptyComposition,
+  generateSmartMixMatchOutfit,
+  makeSmartFitV2Key,
+  removeSlotFromComposition,
+  sanitizeComposition,
+  sanitizeMaterialOverride,
+  sanitizeSmartFitV2,
+  sanitizeSmartFitV2Map,
+  setBarefootInComposition,
+  toggleSlotLockInComposition,
+} from './studio/clothingCatalog';
 import {
   BUNDLED_PERMANENT_CHARACTER,
   KIBO_DEFAULT_HAIR_ASSET,
@@ -190,6 +216,7 @@ import {
   flushStudioSessionToIdbSync,
   loadCustomPresetsFromIdb,
   loadLastStudioSession,
+  readLocalPreviewSnapshot,
   loadStandardMainPresetFromStorage,
   saveCustomPresetsToIdb,
   saveMigrationBackupIfNeeded,
@@ -251,9 +278,11 @@ import {
   toggleModularItemLockUnified,
 } from './studio/modularLibraryStorage';
 import {
+  exportClothingPackageV2Zip,
   exportFullLibraryBackupZip,
   exportModularCategoryCollectionZip,
   exportModularItemZip,
+  importClothingPackageV2Zip,
   importFullLibraryRestoreZip,
   importModularCategoryZip,
 } from './studio/modularZipBundle';
@@ -1207,6 +1236,8 @@ type SaveStatus = 'idle' | 'saving' | 'saved' | 'error';
 export default function App() {
   const viewportRef = useRef<LumiViewportHandle | null>(null);
   const [sessionRestored, setSessionRestored] = useState(false);
+  const [provisionalPreview, setProvisionalPreview] = useState<StudioSessionSnapshot | null>(null);
+  const [restoreIssue, setRestoreIssue] = useState(false);
   const [saveStatus, setSaveStatus] = useState<SaveStatus>('idle');
   const [saveError, setSaveError] = useState<string | null>(null);
 
@@ -1245,6 +1276,48 @@ export default function App() {
   const [clothingError, setClothingError] = useState<string | null>(null);
   const [clothingNotice, setClothingNotice] = useState<string | null>(null);
   const clothingAssetCacheRef = useRef<Map<string, LoadedExternalClothingAsset>>(new Map());
+  // P2.2.0 Advanced Clothing & Accessories Library V2 State (persisted draft + permanent library sync)
+  const [outfitComposition, setOutfitComposition] = useState<ActiveOutfitComposition>(() => {
+    try {
+      const raw = window.localStorage.getItem('kiboverse_p220_composition_v1');
+      if (raw) return sanitizeComposition(JSON.parse(raw), sanitizeOutfitId(BUNDLED_PERMANENT_CHARACTER.outfitStyle));
+    } catch {
+      // ignore
+    }
+    return createEmptyComposition(sanitizeOutfitId(BUNDLED_PERMANENT_CHARACTER.outfitStyle));
+  });
+  const outfitCompositionRef = useRef(outfitComposition);
+  outfitCompositionRef.current = outfitComposition;
+  const compositionHistoryRef = useRef<ActiveOutfitComposition[]>([]);
+  const compositionRenderSequence = useRef(0);
+  const [canUndoComposition, setCanUndoComposition] = useState(false);
+  const smartMixSeedRef = useRef(1);
+  const [smartFitV2Map, setSmartFitV2Map] = useState<Record<string, SmartFitV2Config>>(() => {
+    try {
+      const raw = window.localStorage.getItem('kiboverse_p220_smartfit_v2');
+      if (raw) return sanitizeSmartFitV2Map(JSON.parse(raw));
+    } catch {
+      // ignore
+    }
+    return {};
+  });
+  const smartFitV2MapRef = useRef(smartFitV2Map);
+  smartFitV2MapRef.current = smartFitV2Map;
+  const [favoriteClothingIds, setFavoriteClothingIds] = useState<Set<string>>(() => {
+    try {
+      const raw = window.localStorage.getItem('kiboverse_p220_favorites_v1');
+      if (raw) {
+        const arr = JSON.parse(raw);
+        if (Array.isArray(arr)) return new Set(arr.filter((v): v is string => typeof v === 'string'));
+      }
+    } catch {
+      // ignore
+    }
+    return new Set();
+  });
+  const [clothingV2Busy, setClothingV2Busy] = useState(false);
+  const [clothingV2Notice, setClothingV2Notice] = useState<string | null>(null);
+  const [clothingV2Error, setClothingV2Error] = useState<string | null>(null);
   const [bodyProfile, setBodyProfile] = useState<BodyProfileId>(DEFAULT_BODY_PROFILE);
   const [characterType, setCharacterType] = useState<CharacterTypeId>(DEFAULT_CHARACTER_TYPE);
   const [bodyScale, setBodyScale] = useState<BodyScaleVec>(() => ({
@@ -1406,6 +1479,8 @@ function loadInitialMainTab(): MainStudioTab {
   const lastTxFailedRef = useRef(false);
   const lastSaveErrorRef = useRef<string | null>(null);
   const lastSavedSessionFingerprintRef = useRef<string>('');
+  const lastSavedHairGlbFpRef = useRef<string>('');
+  const lastSavedAccGlbFpRef = useRef<string>('');
   const lastSavedPresetFingerprintRef = useRef<Map<string, string>>(new Map());
   const autoSaveChainByCharRef = useRef<Map<string, Promise<void>>>(new Map());
   const latestSnapshotRef = useRef<StudioSessionSnapshot>(createDefaultStudioSession());
@@ -1734,6 +1809,7 @@ function loadInitialMainTab(): MainStudioTab {
       clothCache.clear();
       accCache.forEach((asset) => asset.dispose());
       accCache.clear();
+      void import('./studio/thumbnailRenderer').then((m) => m.disposeThumbnailRenderer());
     };
   }, []);
 
@@ -1741,6 +1817,11 @@ function loadInitialMainTab(): MainStudioTab {
   useEffect(() => {
     let cancelled = false;
     isMountedRef.current = true;
+
+    const previewTimer = window.setTimeout(() => {
+      setProvisionalPreview(readLocalPreviewSnapshot());
+    }, 1800);
+    const restoreTimer = window.setTimeout(() => setRestoreIssue(true), 12000);
 
     (async () => {
       const [
@@ -3028,11 +3109,24 @@ function loadInitialMainTab(): MainStudioTab {
 
       skipFirstEffectSaveRef.current = true;
       canAutoSaveRef.current = true;
+      setRestoreIssue(false);
+      setProvisionalPreview(null);
+      setReady(false);
       setSessionRestored(true);
-    })();
+    })().catch((error: unknown) => {
+      if (cancelled) return;
+      console.error('Studio session restore failed', error);
+      setProvisionalPreview(readLocalPreviewSnapshot());
+      setRestoreIssue(true);
+    }).finally(() => {
+      window.clearTimeout(previewTimer);
+      window.clearTimeout(restoreTimer);
+    });
 
     return () => {
       cancelled = true;
+      window.clearTimeout(previewTimer);
+      window.clearTimeout(restoreTimer);
     };
   }, [getOrLoadCachedAccessoryAsset, getOrLoadCachedAsset, resolveOrLoadClothingAsset]);
 
@@ -4264,6 +4358,8 @@ function loadInitialMainTab(): MainStudioTab {
     if (skipFirstEffectSaveRef.current) {
       skipFirstEffectSaveRef.current = false;
       lastSavedSessionFingerprintRef.current = computeSessionContentFingerprint(snapshot);
+      lastSavedHairGlbFpRef.current = JSON.stringify(externalConfig);
+      lastSavedAccGlbFpRef.current = JSON.stringify(externalAccessoryConfig);
       return;
     }
 
@@ -4288,17 +4384,21 @@ function loadInitialMainTab(): MainStudioTab {
     );
     const sessionNeedsSave = sessionFp !== lastSavedSessionFingerprintRef.current;
 
+    const hairGlbFp = JSON.stringify(externalConfig);
+    const accGlbFp = JSON.stringify(externalAccessoryConfig);
     const canSyncHairGlb = Boolean(
       externalConfig.enabled &&
         externalConfig.activeId &&
         externalConfig.activeId !== BUNDLED_PERMANENT_CHARACTER.externalConfig.activeId &&
         !activePresetLocked &&
+        hairGlbFp !== lastSavedHairGlbFpRef.current &&
         storedHairsRef.current.some((r) => r.id === externalConfig.activeId)
     );
     const canSyncAccGlb = Boolean(
       externalAccessoryConfig.enabled &&
         externalAccessoryConfig.activeId &&
         !activePresetLocked &&
+        accGlbFp !== lastSavedAccGlbFpRef.current &&
         storedAccessoriesRef.current.some((r) => r.id === externalAccessoryConfig.activeId)
     );
 
@@ -4309,18 +4409,19 @@ function loadInitialMainTab(): MainStudioTab {
     if (sessionNeedsSave) {
       lastSavedSessionFingerprintRef.current = sessionFp;
       pendingSessionDebounceRef.current = true;
-      saveStudioSessionToLocalSync(snapshot);
       window.clearTimeout(idbSaveTimerRef.current);
       idbSaveTimerRef.current = window.setTimeout(() => {
         pendingSessionDebounceRef.current = false;
+        saveStudioSessionToLocalSync(snapshot);
         void trackIdbWrite(() => saveStudioSessionToIdb(snapshot)).catch(() => {});
-      }, 70);
+      }, 260);
     }
 
-    // Keep per-GLB record config synced automatically for custom GLB hairs when unlocked
+    // Keep per-GLB record config synced automatically ONLY when config genuinely changed
     window.clearTimeout(glbConfigSyncTimerRef.current);
     if (canSyncHairGlb && externalConfig.activeId) {
       const activeId = externalConfig.activeId;
+      lastSavedHairGlbFpRef.current = hairGlbFp;
       pendingGlbDebounceRef.current = true;
       glbConfigSyncTimerRef.current = window.setTimeout(() => {
         pendingGlbDebounceRef.current = false;
@@ -4343,15 +4444,16 @@ function loadInitialMainTab(): MainStudioTab {
           r.id === rec.id ? updatedRec : r
         );
         void trackIdbWrite(() => saveStoredGlbHair(updatedRec)).catch(() => {});
-      }, 180);
+      }, 260);
     } else {
       pendingGlbDebounceRef.current = false;
     }
 
-    // Keep per-GLB accessory config synced automatically when unlocked
+    // Keep per-GLB accessory config synced automatically ONLY when config genuinely changed
     window.clearTimeout(accConfigSyncTimerRef.current);
     if (canSyncAccGlb && externalAccessoryConfig.activeId) {
       const activeAccId = externalAccessoryConfig.activeId;
+      lastSavedAccGlbFpRef.current = accGlbFp;
       pendingAccGlbDebounceRef.current = true;
       accConfigSyncTimerRef.current = window.setTimeout(() => {
         pendingAccGlbDebounceRef.current = false;
@@ -4374,7 +4476,7 @@ function loadInitialMainTab(): MainStudioTab {
           r.id === rec.id ? updatedRec : r
         );
         void trackIdbWrite(() => saveStoredGlbAccessory(updatedRec)).catch(() => {});
-      }, 180);
+      }, 260);
     } else {
       pendingAccGlbDebounceRef.current = false;
     }
@@ -5799,6 +5901,12 @@ function loadInitialMainTab(): MainStudioTab {
       setOutfitStyle(safeId);
       setOutfitFitting(nextFit);
       setExternalClothingAsset(null);
+      setOutfitComposition((prev) => ({
+        ...prev,
+        mode: 'full_outfit',
+        baseOutfitId: safeId,
+        slots: {},
+      }));
       viewportRef.current?.setOutfit(safeId, nextFit, bodyProfile, null);
       return;
     }
@@ -5907,6 +6015,597 @@ function loadInitialMainTab(): MainStudioTab {
     handleCustomClothingFitChange(fitted);
     setClothingNotice('Smart Auto-Fit dijalankan ulang sesuai proporsi tubuh aktif.');
     window.setTimeout(() => setClothingNotice(null), 2600);
+  };
+
+  // ---------------- P2.2.0 Advanced Permanent Clothing Library V2 Handlers ----------------
+  const unifiedClothingCatalog = useMemo(
+    () => buildUnifiedClothingCatalog(allModularItems),
+    [allModularItems]
+  );
+  const unifiedCatalogById = useMemo(() => {
+    const m = new Map<string, ClothingAssetMetadata>();
+    for (const item of unifiedClothingCatalog) m.set(item.id, item);
+    return m;
+  }, [unifiedClothingCatalog]);
+
+  const p220CompJsonRef = useRef<string>('');
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      try {
+        const serialized = JSON.stringify(outfitComposition);
+        if (serialized === p220CompJsonRef.current) return;
+        p220CompJsonRef.current = serialized;
+        window.localStorage.setItem('kiboverse_p220_composition_v1', serialized);
+      } catch {
+        // ignore storage quota errors
+      }
+    }, 250);
+    return () => window.clearTimeout(timer);
+  }, [outfitComposition]);
+
+  const p220SmartFitJsonRef = useRef<string>('');
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      try {
+        const serialized = JSON.stringify(smartFitV2Map);
+        if (serialized === p220SmartFitJsonRef.current) return;
+        p220SmartFitJsonRef.current = serialized;
+        window.localStorage.setItem('kiboverse_p220_smartfit_v2', serialized);
+      } catch {
+        // ignore storage quota errors
+      }
+    }, 250);
+    return () => window.clearTimeout(timer);
+  }, [smartFitV2Map]);
+
+  const p220FavJsonRef = useRef<string>('');
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      try {
+        const serialized = JSON.stringify(Array.from(favoriteClothingIds));
+        if (serialized === p220FavJsonRef.current) return;
+        p220FavJsonRef.current = serialized;
+        window.localStorage.setItem('kiboverse_p220_favorites_v1', serialized);
+      } catch {
+        // ignore storage quota errors
+      }
+    }, 250);
+    return () => window.clearTimeout(timer);
+  }, [favoriteClothingIds]);
+
+  const flashV2Notice = (msg: string, ms = 3600) => {
+    setClothingV2Notice(msg);
+    setClothingV2Error(null);
+    window.setTimeout(() => setClothingV2Notice(null), ms);
+  };
+
+  const applyCompositionToViewport = async (
+    nextComp: ActiveOutfitComposition,
+    nextFitMap: Record<string, SmartFitV2Config> = smartFitV2MapRef.current
+  ) => {
+    const request = ++compositionRenderSequence.current;
+    const viewport = viewportRef.current;
+    // Sync head accessory toggles with existing accessoriesEngine
+    if (Object.keys(nextComp.headAccessories).length > 0) {
+      const nextHeadAcc = { ...accessories, ...nextComp.headAccessories };
+      setAccessories(nextHeadAcc);
+      viewportRef.current?.setAppearance(
+        head,
+        nextHeadAcc,
+        { asset: externalAsset, config: externalConfig },
+        { asset: externalAccessoryAsset, config: externalAccessoryConfig }
+      );
+    }
+    // Load any custom GLB/glTF clothing assets referenced in active composition
+    const extAssets = new Map<string, LoadedExternalClothingAsset>();
+    const idsToLoad = new Set<string>([
+      ...(nextComp.mode === 'full_outfit' ? [nextComp.baseOutfitId] : []),
+      ...Object.values(nextComp.slots).filter((v): v is string => Boolean(v)),
+    ]);
+    for (const id of idsToLoad) {
+      if (!isCustomClothingId(id)) continue;
+      const loaded = await resolveOrLoadClothingAsset(id);
+      if (loaded) extAssets.set(id, loaded);
+    }
+    if (request !== compositionRenderSequence.current ||
+        viewport !== viewportRef.current ||
+        outfitCompositionRef.current !== nextComp) return;
+    viewport?.setOutfitComposition({
+      composition: nextComp,
+      catalogById: unifiedCatalogById,
+      bodyType: characterType,
+      bodyProfile,
+      fitV2Map: nextFitMap,
+      externalAssetsById: extAssets,
+    });
+  };
+
+  const pushCompositionHistory = (snapshot: ActiveOutfitComposition) => {
+    const hist = compositionHistoryRef.current;
+    hist.push(snapshot);
+    if (hist.length > 20) hist.shift();
+    setCanUndoComposition(hist.length > 0);
+  };
+
+  const handleApplyClothingV2Asset = async (asset: ClothingAssetMetadata) => {
+    setClothingV2Error(null);
+    detachIfLockedPreset();
+    const prev = outfitCompositionRef.current;
+    const res = applyAssetToComposition(prev, asset, characterType);
+    if (!res.ok) {
+      setClothingV2Error(res.error ?? 'Aset tidak kompatibel dengan tipe tubuh aktif.');
+      return;
+    }
+    pushCompositionHistory(prev);
+    outfitCompositionRef.current = res.composition;
+    setOutfitComposition(res.composition);
+    if (res.composition.mode === 'full_outfit') {
+      const safeId = sanitizeOutfitId(res.composition.baseOutfitId);
+      setOutfitStyle(safeId);
+    }
+    try {
+      await applyCompositionToViewport(res.composition);
+      if (res.clearedConflicts.length > 0) {
+        flashV2Notice(`"${asset.name}" dipasang (konflik dibersihkan: ${res.clearedConflicts.join(', ')}).`);
+      } else {
+        flashV2Notice(`"${asset.name}" diterapkan ke karakter aktif.`);
+      }
+    } catch (err) {
+      setClothingV2Error(err instanceof Error ? err.message : 'Gagal menerapkan aset pakaian.');
+    }
+  };
+
+  const handleRemoveClothingV2Slot = async (slot: Exclude<ClothingSlot, 'full_outfit'>) => {
+    detachIfLockedPreset();
+    const prev = outfitCompositionRef.current;
+    pushCompositionHistory(prev);
+    const nextComp = removeSlotFromComposition(prev, slot);
+    outfitCompositionRef.current = nextComp;
+    setOutfitComposition(nextComp);
+    await applyCompositionToViewport(nextComp);
+    flashV2Notice(`Slot ${slot} dilepas tanpa menghapus komponen lain.`);
+  };
+
+  const handleToggleClothingSlotLock = (slot: ClothingSlot) => {
+    const nextComp = toggleSlotLockInComposition(outfitCompositionRef.current, slot);
+    outfitCompositionRef.current = nextComp;
+    setOutfitComposition(nextComp);
+    const lockedNow = Boolean(nextComp.lockedSlots?.[slot]);
+    flashV2Notice(lockedNow ? `Slot ${slot} dikunci.` : `Kunci slot ${slot} dibuka.`);
+  };
+
+  const handleSetBarefootClothing = async () => {
+    detachIfLockedPreset();
+    const prev = outfitCompositionRef.current;
+    pushCompositionHistory(prev);
+    const nextComp = setBarefootInComposition(prev);
+    outfitCompositionRef.current = nextComp;
+    setOutfitComposition(nextComp);
+    await applyCompositionToViewport(nextComp);
+    flashV2Notice('Sepatu dilepas (Tanpa Sepatu).');
+  };
+
+  const handleSmartMixMatch = (opts: {
+    style: SmartMixMatchStyle;
+    colorHarmony: SmartColorHarmony;
+    role: NpcRoleTag | 'any';
+    context: OutfitContextTag | 'any';
+    reshuffle?: boolean;
+  }) => {
+    setClothingV2Error(null);
+    const prev = outfitCompositionRef.current;
+    smartMixSeedRef.current += opts.reshuffle ? 17 : 5;
+    const res = generateSmartMixMatchOutfit(
+      {
+        bodyType: characterType,
+        style: opts.style,
+        colorHarmony: opts.colorHarmony,
+        role: opts.role,
+        context: opts.context,
+        lockedSlots: prev.lockedSlots,
+        currentComposition: prev,
+        seed: smartMixSeedRef.current,
+      },
+      unifiedClothingCatalog
+    );
+    if (!res.ok || res.status === 'missing_asset') {
+      setClothingV2Error(res.reason ?? 'missing_asset: Tidak ada aset sesuai.');
+      return { ok: false, status: res.status, reason: res.reason };
+    }
+    detachIfLockedPreset();
+    pushCompositionHistory(prev);
+    outfitCompositionRef.current = res.composition;
+    setOutfitComposition(res.composition);
+    void applyCompositionToViewport(res.composition);
+    flashV2Notice(
+      res.reason ?? `Smart Mix & Match diterapkan (${res.chosenSlots.join(', ')}).`
+    );
+    return { ok: true, status: res.status, reason: res.reason };
+  };
+
+  const handleUndoClothingComposition = async () => {
+    const prev = compositionHistoryRef.current.pop();
+    setCanUndoComposition(compositionHistoryRef.current.length > 0);
+    if (!prev) return;
+    outfitCompositionRef.current = prev;
+    setOutfitComposition(prev);
+    if (prev.mode === 'full_outfit') {
+      setOutfitStyle(sanitizeOutfitId(prev.baseOutfitId));
+    }
+    await applyCompositionToViewport(prev);
+    flashV2Notice('Perubahan pakaian terakhir dibatalkan.');
+  };
+
+  const handleSwitchClothingV2Mode = async (mode: 'full_outfit' | 'mix_match') => {
+    detachIfLockedPreset();
+    const prev = outfitCompositionRef.current;
+    if (prev.mode === mode) return;
+    pushCompositionHistory(prev);
+    const nextComp: ActiveOutfitComposition =
+      mode === 'full_outfit'
+        ? { ...prev, mode: 'full_outfit', slots: {}, keepBaseOutfit: false, barefoot: false }
+        : { ...prev, mode: 'mix_match' };
+    outfitCompositionRef.current = nextComp;
+    setOutfitComposition(nextComp);
+    await applyCompositionToViewport(nextComp);
+  };
+
+  const handleSaveClothingV2Preset = async (
+    name: string,
+    extraMeta?: { roles?: NpcRoleTag[]; contexts?: OutfitContextTag[]; formality?: FormalityTag }
+  ) => {
+    setClothingV2Busy(true);
+    setClothingV2Error(null);
+    try {
+      const comp = outfitCompositionRef.current;
+      const now = Date.now();
+      const id = makeSafeModularId('clothing', `saved_outfit_${now}_${name}`);
+      const thumb = getMixMatchOutfitThumbnail(
+        comp,
+        unifiedCatalogById,
+        bodyProfile,
+        clothingAssetCacheRef.current
+      );
+      const metadata: ClothingAssetMetadata = {
+        id,
+        name,
+        subtitle: 'Kombinasi Mix & Match Tersimpan',
+        description: `Preset pakaian permanen dari ${Object.keys(comp.slots).length || 1} komponen.`,
+        category: 'saved_outfits',
+        subcategory: 'Preset Kombinasi',
+        componentType: 'full_outfit',
+        compatibleGenders: ['male', 'female', 'neutral'],
+        compatibleAgeGroups: ['child', 'teen', 'adult', 'elder'],
+        compatibleBodyTypes: [characterType],
+        roles: extraMeta?.roles ?? ['citizen'],
+        positionLevel: 'citizen',
+        formality: extraMeta?.formality ?? 'casual',
+        contexts: extraMeta?.contexts ?? ['casual'],
+        primaryColor: '#e5b454',
+        secondaryColor: '#26262e',
+        accentColor: '#f8f7f4',
+        material: 'mixed',
+        motif: 'combo',
+        cut: 'custom',
+        clothingSlot: 'full_outfit',
+        layeringPriority: 30,
+        fitMode: 'regular',
+        defaultFitting: sanitizeSmartFitV2(DEFAULT_SMART_FIT_V2),
+        geometryPath: null,
+        texturePaths: [],
+        thumbnailPath: null,
+        version: '1.0.0',
+        source: 'saved_preset',
+        locked: false,
+        isPermanentSource: false,
+        tags: ['Saved Preset', 'Mix & Match'],
+        savedComposition: comp,
+      };
+
+      const modItem: ModularLibraryItem = {
+        id,
+        category: 'clothing',
+        name,
+        subtitle: 'Saved Outfit Preset',
+        source: 'user',
+        locked: false,
+        schemaVersion: 1,
+        createdAt: now,
+        updatedAt: now,
+        thumbnail: thumb || undefined,
+        assetRefs: [],
+        payload: {
+          isSavedOutfitPreset: true,
+          savedComposition: comp,
+          metadata,
+          materialOverrides: comp.materialOverrides,
+        },
+      };
+
+      const saved = await saveModularLibraryItemUnified(modItem, [], { persistToSource: true });
+      const nextList = [
+        ...modularUserItemsRef.current.filter((i) => !(i.category === 'clothing' && i.id === saved.item.id)),
+        saved.item,
+      ];
+      modularUserItemsRef.current = nextList;
+      setModularUserItems(nextList);
+      flashV2Notice(`Preset "${name}" disimpan permanen dengan thumbnail 3D aktual.`);
+    } catch (err) {
+      setClothingV2Error(err instanceof Error ? err.message : 'Gagal menyimpan preset outfit.');
+    } finally {
+      setClothingV2Busy(false);
+    }
+  };
+
+  const handleChangeSmartFitV2 = (
+    assetId: string,
+    targetBodyType: CharacterTypeId,
+    next: SmartFitV2Config
+  ) => {
+    detachIfLockedPreset();
+    const safe = sanitizeSmartFitV2(next);
+    const key = makeSmartFitV2Key(assetId, targetBodyType);
+    const nextMap = { ...smartFitV2MapRef.current, [key]: safe };
+    smartFitV2MapRef.current = nextMap;
+    setSmartFitV2Map(nextMap);
+    void applyCompositionToViewport(outfitCompositionRef.current, nextMap);
+  };
+
+  const handleResetSmartFitV2 = (assetId: string, targetBodyType: CharacterTypeId) => {
+    const key = makeSmartFitV2Key(assetId, targetBodyType);
+    const nextMap = { ...smartFitV2MapRef.current };
+    delete nextMap[key];
+    smartFitV2MapRef.current = nextMap;
+    setSmartFitV2Map(nextMap);
+    void applyCompositionToViewport(outfitCompositionRef.current, nextMap);
+    flashV2Notice('Fitting direset ke nilai default.');
+  };
+
+  const handleChangeClothingMaterialOverride = (
+    assetId: string,
+    next: ClothingMaterialOverride
+  ) => {
+    detachIfLockedPreset();
+    const safe = sanitizeMaterialOverride(next);
+    const nextComp: ActiveOutfitComposition = {
+      ...outfitCompositionRef.current,
+      materialOverrides: {
+        ...outfitCompositionRef.current.materialOverrides,
+        [assetId]: safe,
+      },
+    };
+    outfitCompositionRef.current = nextComp;
+    setOutfitComposition(nextComp);
+    void applyCompositionToViewport(nextComp);
+  };
+
+  const handleResetClothingMaterialOverride = (assetId: string) => {
+    const nextOverrides = { ...outfitCompositionRef.current.materialOverrides };
+    delete nextOverrides[assetId];
+    const nextComp: ActiveOutfitComposition = {
+      ...outfitCompositionRef.current,
+      materialOverrides: nextOverrides,
+    };
+    outfitCompositionRef.current = nextComp;
+    setOutfitComposition(nextComp);
+    void applyCompositionToViewport(nextComp);
+    flashV2Notice('Warna & material asli dipulihkan.');
+  };
+
+  const handleToggleClothingFavorite = (assetId: string) => {
+    setFavoriteClothingIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(assetId)) next.delete(assetId);
+      else next.add(assetId);
+      return next;
+    });
+  };
+
+  const handleRenameClothingV2Asset = async (asset: ClothingAssetMetadata, nextName: string) => {
+    if (asset.source === 'builtin' || asset.locked) {
+      setClothingV2Error('Aset bawaan permanen tidak dapat diubah namanya.');
+      return;
+    }
+    const target = modularUserItemsRef.current.find((i) => i.id === asset.id);
+    if (!target) return;
+    await handleRenameModularItem(target, nextName);
+    flashV2Notice(`Nama aset diubah menjadi "${nextName}" (ID stabil tetap terjaga).`);
+  };
+
+  const handleDuplicateClothingV2Asset = async (asset: ClothingAssetMetadata) => {
+    const existing = modularUserItemsRef.current.find((i) => i.id === asset.id);
+    if (existing) {
+      await handleDuplicateModularItem(existing);
+      flashV2Notice(`Salinan "${asset.name}" dibuat.`);
+      return;
+    }
+    // Duplicate builtin into editable user saved_preset copy without modifying original
+    await handleSaveClothingV2Preset(`${asset.name} Salinan`);
+  };
+
+  const handleDeleteClothingV2Asset = async (asset: ClothingAssetMetadata) => {
+    if (asset.source === 'builtin' || asset.locked) {
+      setClothingV2Error('Aset bawaan permanen dilindungi dari penghapusan.');
+      return;
+    }
+    const target = modularUserItemsRef.current.find((i) => i.id === asset.id);
+    if (!target) return;
+    await handleDeleteModularItem(target);
+    flashV2Notice(`"${asset.name}" dihapus dari library.`);
+  };
+
+  const handleImportClothingV2Files = async (files: File[]) => {
+    setClothingV2Busy(true);
+    setClothingV2Error(null);
+    try {
+      const geomFile = files.find((f) => /\.(glb|gltf)$/i.test(f.name));
+      if (!geomFile) {
+        throw new Error('Pilih minimal satu file model .glb atau .gltf (beserta tekstur/.bin bila ada).');
+      }
+      const buffer = await geomFile.arrayBuffer();
+      if (!isValidGltfOrGlbBuffer(buffer, geomFile.name)) {
+        throw new Error('File pakaian GLB/glTF tidak valid atau rusak.');
+      }
+      const companions = new Map<string, ArrayBuffer>();
+      const extraBins: ModularBinaryAsset[] = [];
+      for (const f of files) {
+        if (f === geomFile) continue;
+        const ab = await f.arrayBuffer();
+        companions.set(f.name, ab);
+        extraBins.push({
+          assetId: makeSafeModularId('tex', f.name),
+          fileName: f.name,
+          mimeType: f.type || 'application/octet-stream',
+          buffer: ab.slice(0),
+        });
+      }
+      const loaded = await loadExternalClothingFromBuffer(buffer.slice(0), geomFile.name, companions);
+      const now = Date.now();
+      const displayName = cleanGlbDisplayName(geomFile.name);
+      const finalId = makeSafeModularId('custom_clothing', `custom_clothing_${now}_${displayName}`);
+      const clothAssetId = makeSafeModularId('cloth_glb', finalId);
+      const previewFit = computeSmartAutoClothingFit(loaded, bodyProfile);
+      const thumbnail = getExternalClothingThumbnail(loaded, bodyProfile, previewFit);
+
+      clothingAssetCacheRef.current.set(finalId, loaded);
+      const primaryBin: ModularBinaryAsset = {
+        assetId: clothAssetId,
+        fileName: geomFile.name,
+        mimeType: geomFile.type || (geomFile.name.toLowerCase().endsWith('.gltf') ? 'model/gltf+json' : 'model/gltf-binary'),
+        buffer: buffer.slice(0),
+      };
+      modularBinariesRef.current.set(clothAssetId, primaryBin);
+      for (const eb of extraBins) modularBinariesRef.current.set(eb.assetId, eb);
+
+      const modItem: ModularLibraryItem = {
+        id: finalId,
+        category: 'clothing',
+        name: displayName,
+        subtitle: geomFile.name,
+        source: 'imported',
+        locked: false,
+        schemaVersion: 1,
+        createdAt: now,
+        updatedAt: now,
+        thumbnail: thumbnail || undefined,
+        assetRefs: [clothAssetId, ...extraBins.map((b) => b.assetId)],
+        payload: {
+          outfitStyle: finalId,
+          fileName: geomFile.name,
+          mimeType: primaryBin.mimeType,
+          clothingAssetId: clothAssetId,
+          garmentScope: loaded.analysis.detectedScope as ClothingGarmentScope,
+          metadata: {
+            id: finalId,
+            name: displayName,
+            category:
+              loaded.analysis.detectedScope === 'top'
+                ? 'tops'
+                : loaded.analysis.detectedScope === 'bottom'
+                ? 'bottoms'
+                : loaded.analysis.detectedScope === 'shoe'
+                ? 'footwear'
+                : 'full_outfit',
+            compatibleBodyTypes: [characterType],
+            texturePaths: extraBins.map((b) => b.fileName),
+          },
+        },
+      };
+
+      const saved = await saveModularLibraryItemUnified(modItem, [primaryBin, ...extraBins], {
+        persistToSource: true,
+      });
+      const nextList = [
+        ...modularUserItemsRef.current.filter((i) => !(i.category === 'clothing' && i.id === saved.item.id)),
+        saved.item,
+      ];
+      modularUserItemsRef.current = nextList;
+      setModularUserItems(nextList);
+      flashV2Notice(
+        `Impor "${displayName}" berhasil (${extraBins.length} dependensi). Siap digunakan di library.`
+      );
+    } catch (err) {
+      setClothingV2Error(err instanceof Error ? err.message : 'Gagal mengimpor file GLB/GLTF.');
+    } finally {
+      setClothingV2Busy(false);
+    }
+  };
+
+  const handleImportClothingV2Zip = async (file: File) => {
+    setClothingV2Busy(true);
+    setClothingV2Error(null);
+    try {
+      const { importedItems, binaries } = await importClothingPackageV2Zip(
+        file,
+        modularUserItemsRef.current
+      );
+      for (const b of binaries) modularBinariesRef.current.set(b.assetId, b);
+      let nextList = [...modularUserItemsRef.current];
+      for (const item of importedItems) {
+        const saved = await saveModularLibraryItemUnified(item, binaries, { persistToSource: true });
+        nextList = [...nextList.filter((i) => !(i.category === item.category && i.id === saved.item.id)), saved.item];
+      }
+      modularUserItemsRef.current = nextList;
+      setModularUserItems(nextList);
+      flashV2Notice(`Paket ZIP "${file.name}" diimpor (${importedItems.length} item).`);
+    } catch (err) {
+      setClothingV2Error(err instanceof Error ? err.message : 'Gagal mengimpor paket ZIP pakaian.');
+    } finally {
+      setClothingV2Busy(false);
+    }
+  };
+
+  const handleExportClothingV2Zip = async (asset: ClothingAssetMetadata) => {
+    setClothingV2Busy(true);
+    setClothingV2Error(null);
+    try {
+      const existingMod = modularUserItemsRef.current.find((i) => i.id === asset.id);
+      const exportItem: ModularLibraryItem = existingMod ?? {
+        id: asset.id,
+        category: asset.category === 'accessories' ? 'accessory' : 'clothing',
+        name: asset.name,
+        subtitle: asset.subtitle,
+        source: asset.source === 'saved_preset' ? 'user' : 'builtin',
+        locked: asset.locked,
+        schemaVersion: 1,
+        createdAt: asset.createdAt ?? Date.now(),
+        updatedAt: asset.updatedAt ?? Date.now(),
+        thumbnail: asset.thumbnailDataUrl,
+        assetRefs: [],
+        payload: {
+          metadata: asset,
+          savedComposition: asset.savedComposition,
+        },
+      };
+      const { blob, fileName } = await exportClothingPackageV2Zip(exportItem, modularBinariesRef.current, {
+        metadata: asset as unknown as Record<string, unknown>,
+        smartFitV2: smartFitV2MapRef.current[makeSmartFitV2Key(asset.id, characterType)] as unknown as Record<string, unknown>,
+        materialOverrides: outfitCompositionRef.current.materialOverrides as unknown as Record<string, unknown>,
+      });
+      triggerBlobDownload(blob, fileName);
+      flashV2Notice(`Paket ZIP V2 "${fileName}" berhasil diekspor.`);
+    } catch (err) {
+      setClothingV2Error(err instanceof Error ? err.message : 'Gagal mengekspor paket ZIP.');
+    } finally {
+      setClothingV2Busy(false);
+    }
+  };
+
+  const handleExportActiveClothingGlb = async () => {
+    setClothingV2Busy(true);
+    setClothingV2Error(null);
+    try {
+      const res = await viewportRef.current?.exportActiveClothingGlb(`kiboverse-${outfitStyle}.glb`);
+      if (!res) {
+        throw new Error('Tidak ada geometri pakaian aktif yang kompatibel untuk diekspor.');
+      }
+      triggerBlobDownload(res.blob, res.fileName);
+      flashV2Notice(`GLB pakaian aktif diekspor (${Math.round(res.byteLength / 1024)} KB).`);
+    } catch (err) {
+      setClothingV2Error(err instanceof Error ? err.message : 'Gagal mengekspor GLB pakaian.');
+    } finally {
+      setClothingV2Busy(false);
+    }
   };
 
   const handleResetCustomClothingFit = () => {
@@ -9342,7 +10041,7 @@ function loadInitialMainTab(): MainStudioTab {
   };
 
   return (
-    <div className="min-h-dvh w-full max-w-full flex flex-col bg-[#0B0B0D] text-[#F4F3EF] md:h-dvh md:overflow-hidden overflow-x-hidden">
+    <div className="min-h-svh w-full max-w-full flex flex-col bg-[#0B0B0D] text-[#F4F3EF] md:h-svh md:overflow-hidden overflow-x-hidden">
       {/* Sticky 56px Header + Safe Area Top */}
       <header className="sticky top-0 z-30 bg-[#0B0B0D] border-b border-[#26262E] pt-[env(safe-area-inset-top)] shrink-0">
         <div className="h-14 px-3 sm:px-6 flex items-center justify-between gap-2">
@@ -9492,24 +10191,25 @@ function loadInitialMainTab(): MainStudioTab {
             : 'hidden'
         }
       >
-        <div className="relative w-full h-[56dvh] min-h-[340px] max-h-[560px] md:h-full md:max-h-none md:flex-1 md:min-w-0 overflow-hidden bg-[#0E0E13]">
-          {sessionRestored ? (
+        <div className="relative w-full h-[56svh] min-h-[340px] max-h-[560px] md:h-full md:max-h-none md:flex-1 md:min-w-0 overflow-hidden bg-[#0E0E13]">
+          {sessionRestored || provisionalPreview ? (
             <LumiViewport
+              key={sessionRestored ? "restored" : "provisional"}
               ref={viewportRef}
               active={mainTab === 'karakter'}
-              initialHead={head}
-              initialAccessories={accessories}
-              initialFaceStyle={faceStyle}
-              initialFaceConfig={eyeConfig}
-              initialExpression={expression}
-              initialExpressionIntensity={expressionIntensity}
-              initialGaze={gaze}
-              initialAutoBlink={autoBlink}
-              initialBodyProfile={bodyProfile}
-              initialBodyScale={bodyScale}
-              initialSkinColor={skinColor}
-              initialOutfitStyle={outfitStyle}
-              initialOutfitFitting={outfitFitting}
+              initialHead={provisionalPreview?.head ?? head}
+              initialAccessories={provisionalPreview?.accessories ?? accessories}
+              initialFaceStyle={provisionalPreview?.faceStyle ?? faceStyle}
+              initialFaceConfig={provisionalPreview?.eyeConfig ?? eyeConfig}
+              initialExpression={provisionalPreview?.expression ?? expression}
+              initialExpressionIntensity={provisionalPreview?.expressionIntensity ?? expressionIntensity}
+              initialGaze={provisionalPreview?.gaze ?? gaze}
+              initialAutoBlink={provisionalPreview?.autoBlink ?? autoBlink}
+              initialBodyProfile={provisionalPreview?.bodyProfile ?? bodyProfile}
+              initialBodyScale={provisionalPreview?.bodyScale ?? bodyScale}
+              initialSkinColor={provisionalPreview?.skinColor ?? skinColor}
+              initialOutfitStyle={provisionalPreview?.outfitStyle ?? outfitStyle}
+              initialOutfitFitting={provisionalPreview?.outfitFitting ?? outfitFitting}
               initialExternalClothing={
                 isCustomClothingId(outfitStyle)
                   ? {
@@ -9518,23 +10218,42 @@ function loadInitialMainTab(): MainStudioTab {
                     }
                   : null
               }
-              initialMotionMode={motionMode}
+              initialMotionMode={provisionalPreview?.motionMode ?? motionMode}
               initialOutline={false}
               initialExternal={{ asset: externalAsset, config: externalConfig }}
               initialExternalAccessory={{
                 asset: externalAccessoryAsset,
                 config: externalAccessoryConfig,
               }}
-              initialCamera={cameraPose}
+              initialCamera={provisionalPreview?.camera ?? cameraPose}
               onReady={() => {
                 setReady(true);
+                const composition = outfitCompositionRef.current;
+                const hasDraftEdits = composition.mode === 'mix_match' ||
+                  composition.barefoot || Object.keys(composition.materialOverrides ?? {}).length > 0 ||
+                  Boolean(smartFitV2MapRef.current[makeSmartFitV2Key(composition.baseOutfitId, characterType)]);
+                if (sessionRestored && !activePresetId && hasDraftEdits &&
+                    composition.baseOutfitId === outfitStyle) {
+                  void applyCompositionToViewport(composition).catch((error: unknown) => {
+                    setClothingV2Error(error instanceof Error ? error.message : 'Tidak dapat memulihkan susunan pakaian.');
+                  });
+                }
               }}
-              onCameraChange={handleCameraChange}
-              onCameraPoseChange={handleCameraPoseChange}
+              onCameraChange={sessionRestored ? handleCameraChange : undefined}
+              onCameraPoseChange={sessionRestored ? handleCameraPoseChange : undefined}
             />
           ) : (
             <div className="w-full h-full flex items-center justify-center bg-[#0E0E13]">
               <p className="text-sm font-medium text-[#8C8B86]">Memulihkan sesi terakhir...</p>
+            </div>
+          )}
+
+          {!sessionRestored && provisionalPreview && (
+            <div className="absolute inset-0 z-50 flex items-start justify-center pt-12">
+              <div role="status" className="rounded bg-[#131318]/95 px-3 py-2 text-xs text-[#F8F7F4]">
+                {restoreIssue ? 'Sesi belum dapat dipulihkan. Data tersimpan tetap tersedia.' : 'Pratinjau sementara · memuat aset sesi'}
+                {restoreIssue && <button type="button" className="ml-2 text-[#E5B454]" onClick={() => window.location.reload()}>Coba lagi</button>}
+              </div>
             </div>
           )}
 
@@ -9965,6 +10684,43 @@ function loadInitialMainTab(): MainStudioTab {
             onCommitModularSource={(item) => void handleCommitModularSource(item)}
             onExportFullBackupZip={() => void handleExportFullBackupZip()}
             onImportFullRestoreZip={(file) => void handleImportFullRestoreZip(file)}
+            clothingV2Props={{
+              catalog: unifiedClothingCatalog,
+              composition: outfitComposition,
+              bodyType: characterType,
+              bodyProfile,
+              smartFitV2Map,
+              favoriteIds: favoriteClothingIds,
+              activeCharacterLocked: Boolean(
+                activePresetId && presets.find((p) => p.id === activePresetId)?.locked
+              ),
+              activeCharacterName:
+                (activePresetId && presets.find((p) => p.id === activePresetId)?.name) || 'Karakter Aktif',
+              canUndo: canUndoComposition,
+              busy: clothingV2Busy,
+              notice: clothingV2Notice,
+              error: clothingV2Error,
+              onApplyAsset: (a) => void handleApplyClothingV2Asset(a),
+              onRemoveSlot: (s) => void handleRemoveClothingV2Slot(s),
+              onToggleSlotLock: handleToggleClothingSlotLock,
+              onSetBarefoot: () => void handleSetBarefootClothing(),
+              onSmartMixMatch: handleSmartMixMatch,
+              onUndoComposition: () => void handleUndoClothingComposition(),
+              onSwitchMode: (m) => void handleSwitchClothingV2Mode(m),
+              onSavePreset: (n, meta) => void handleSaveClothingV2Preset(n, meta),
+              onChangeSmartFitV2: handleChangeSmartFitV2,
+              onResetSmartFitV2: handleResetSmartFitV2,
+              onChangeMaterialOverride: handleChangeClothingMaterialOverride,
+              onResetMaterialOverride: handleResetClothingMaterialOverride,
+              onToggleFavorite: handleToggleClothingFavorite,
+              onRenameAsset: (a, n) => void handleRenameClothingV2Asset(a, n),
+              onDuplicateAsset: (a) => void handleDuplicateClothingV2Asset(a),
+              onDeleteAsset: (a) => void handleDeleteClothingV2Asset(a),
+              onImportFiles: (fs) => void handleImportClothingV2Files(fs),
+              onImportZip: (f) => void handleImportClothingV2Zip(f),
+              onExportAssetZip: (a) => void handleExportClothingV2Zip(a),
+              onExportActiveGlb: () => void handleExportActiveClothingGlb(),
+            }}
             onClose={() => setHairPanelOpen(false)}
           />
         )}

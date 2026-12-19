@@ -1,0 +1,11 @@
+Running KIBOVERSE P2.2.1 Adult Male Clothing Collection tests...
+
+  PASS  All 13 presets (male_m01..male_m13) registered in engine and catalog
+  PASS  All 45 reusable M01–M13 components have unique IDs and valid slots/metadata
+  PASS  Physical disk manifests, material JSON, static PNG thumbnails, and contact sheet exist
+  PASS  Full Outfit decomposition preserves layered components (M02, M06, M08, M09, M10)
+  PASS  Smart Auto Outfit Fit V2 runs cleanly across all 9 body types independently
+  PASS  Smart Mix & Match styles, lock slots, homewear filter, and missing_asset guards
+  PASS  Non-destructive override and ZIP V2 export/import round-trip for M02/M08
+
+ALL 7 P2.2.1 ADULT MALE TESTS PASSED!

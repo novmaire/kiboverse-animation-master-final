@@ -1,0 +1,7 @@
+/assets/index-lqjY4RQG.js OK
+/assets/index-8CutGwcF.css OK
+388 static files identical
+27 registry URLs OK
+404 handling and production mode OK
+builtin-lumi-standar-utama locked, physical character and library records verified
+char-1797480322252-b4imh locked, physical character and library records verified

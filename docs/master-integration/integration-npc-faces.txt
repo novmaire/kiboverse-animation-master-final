@@ -1,0 +1,1 @@
+270 NPC cast combinations, library and blink curve OK

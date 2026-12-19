@@ -1,5 +1,5 @@
 import { NPC_FACES, isNpcFace } from '../studio/npcFace';
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   BookmarkCheck,
   Check,
@@ -19,6 +19,7 @@ import {
   Users,
   X,
 } from 'lucide-react';
+import { ClothingLibraryV2Panel } from './ClothingLibraryV2Panel';
 import {
   type HeadConfig,
   type HeadShapeId,
@@ -346,6 +347,7 @@ interface HairCustomizerPanelProps {
   onExportFullBackupZip: () => void;
   onImportFullRestoreZip: (file: File) => void;
   filePersistenceSupported?: boolean | null;
+  clothingV2Props?: React.ComponentProps<typeof ClothingLibraryV2Panel>;
   onClose: () => void;
 }
 
@@ -506,6 +508,7 @@ export function HairCustomizerPanel({
   onExportFullBackupZip,
   onImportFullRestoreZip,
   filePersistenceSupported = null,
+  clothingV2Props,
   onClose,
 }: HairCustomizerPanelProps) {
   const [presetName, setPresetName] = useState('');
@@ -757,7 +760,7 @@ export function HairCustomizerPanel({
       </div>
 
       {/* Scrollable Body */}
-      <div className="flex-1 min-w-0 overflow-y-auto overflow-x-hidden px-3 sm:px-4 py-4 space-y-5">
+      <div className="flex-1 min-w-0 overflow-y-auto overflow-x-hidden overscroll-contain px-3 sm:px-4 py-4 space-y-5">
         {/* ==================== TAB 0: WAJAH -> KATEGORI MATA ==================== */}
         {activeTab === 'face' && (
           <>
@@ -1449,6 +1452,8 @@ export function HairCustomizerPanel({
         {/* ==================== TAB: CLOTHING LIBRARY & PROPORSI TUBUH R15 ==================== */}
         {activeTab === 'clothing' && (
           <>
+            {clothingV2Props && <ClothingLibraryV2Panel {...clothingV2Props} />}
+
             {/* 9 Character Types + R15 Rig & Manual Proportions */}
             <section className="p-3 rounded-xl border border-[#26262E] bg-[#0E0E13] space-y-3">
               <div className="flex items-center justify-between gap-2">

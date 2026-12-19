@@ -1,0 +1,86 @@
+[
+  {
+    "attempt": 1,
+    "port": 3104,
+    "stage": "cold",
+    "canvas": 11.18,
+    "restored": 11.37
+  },
+  {
+    "attempt": 1,
+    "port": 3104,
+    "stage": "warm",
+    "canvas": 17.26,
+    "restored": 17.32
+  },
+  {
+    "attempt": 1,
+    "port": 3102,
+    "stage": "cold",
+    "canvas": 4.09,
+    "restored": 4.17
+  },
+  {
+    "attempt": 1,
+    "port": 3102,
+    "stage": "warm",
+    "canvas": 10.12,
+    "restored": 10.31
+  },
+  {
+    "attempt": 2,
+    "port": 3104,
+    "stage": "cold",
+    "canvas": 4.82,
+    "restored": 4.94
+  },
+  {
+    "attempt": 2,
+    "port": 3104,
+    "stage": "warm",
+    "canvas": 10.81,
+    "restored": 10.91
+  },
+  {
+    "attempt": 2,
+    "port": 3102,
+    "stage": "cold",
+    "canvas": 4.11,
+    "restored": 4.28
+  },
+  {
+    "attempt": 2,
+    "port": 3102,
+    "stage": "warm",
+    "canvas": 9.84,
+    "restored": 9.95
+  },
+  {
+    "attempt": 3,
+    "port": 3104,
+    "stage": "cold",
+    "canvas": 3.91,
+    "restored": 3.99
+  },
+  {
+    "attempt": 3,
+    "port": 3104,
+    "stage": "warm",
+    "canvas": 10.21,
+    "restored": 10.32
+  },
+  {
+    "attempt": 3,
+    "port": 3102,
+    "stage": "cold",
+    "canvas": 4.57,
+    "restored": 4.67
+  },
+  {
+    "attempt": 3,
+    "port": 3102,
+    "stage": "warm",
+    "canvas": 9.29,
+    "restored": 9.39
+  }
+]

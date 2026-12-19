@@ -1,0 +1,8 @@
+PASS [1] shouldResizeViewport skips 0px/1px jitter and invalid dims (iOS URL-bar protection)
+PASS [2] LRU cache bounds GPU texture sets across 20 outfits and disposes evicted textures
+PASS [3] LRU cache refreshes recency on read and protects active/mounted outfits from eviction
+PASS [4] drainCancelledJobs skips scrolled-out thumbnail jobs with zero listeners
+PASS [5] Simulated 20-minute browsing loop keeps LRU memory bounded with zero leak growth
+PASS [6] Static audit: App.tsx, LumiViewport, ProductionSceneViewport, thumbnailRenderer, ClothingLibraryV2Panel
+
+ALL 6 STABILITY & PERFORMANCE CHECKS PASSED

@@ -1,5 +1,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js';
+import type { SmartFitV2Config } from './clothingCatalog';
 import {
   type BodyProfileId,
   BODY_PROFILE_SPECS,
@@ -868,10 +870,54 @@ export function analyzeClothingEntries(
 
 export async function loadExternalClothingFromBuffer(
   buffer: ArrayBuffer,
-  fileName: string
+  fileName: string,
+  companionFiles?: Map<string, ArrayBuffer>
 ): Promise<LoadedExternalClothingAsset> {
-  const loader = new GLTFLoader();
-  const gltf = await loader.parseAsync(buffer.slice(0), '');
+  const blobUrls: string[] = [];
+  const manager = new THREE.LoadingManager();
+  if (companionFiles && companionFiles.size > 0) {
+    const lookup = new Map<string, string>();
+    for (const [k, ab] of companionFiles.entries()) {
+      const ext = k.toLowerCase().split('.').pop() || '';
+      const mime =
+        ext === 'png'
+          ? 'image/png'
+          : ext === 'jpg' || ext === 'jpeg'
+          ? 'image/jpeg'
+          : ext === 'webp'
+          ? 'image/webp'
+          : 'application/octet-stream';
+      const url = URL.createObjectURL(new Blob([ab.slice(0)], { type: mime }));
+      blobUrls.push(url);
+      const base = k.replace(/\\/g, '/').split('/').pop()?.toLowerCase() ?? k.toLowerCase();
+      lookup.set(base, url);
+      lookup.set(k.replace(/\\/g, '/').toLowerCase(), url);
+    }
+    manager.setURLModifier((url) => {
+      if (url.startsWith('data:') || url.startsWith('blob:')) return url;
+      const clean = decodeURIComponent(url.split('?')[0].replace(/\\/g, '/')).toLowerCase();
+      const base = clean.split('/').pop() ?? clean;
+      return lookup.get(clean) ?? lookup.get(base) ?? url;
+    });
+  }
+  const loader = new GLTFLoader(manager);
+  let gltf;
+  try {
+    gltf = await loader.parseAsync(buffer.slice(0), '');
+  } finally {
+    // Allow Three.js image loaders one tick to decode blob URLs, then revoke safely
+    if (blobUrls.length > 0) {
+      window.setTimeout(() => {
+        for (const u of blobUrls) {
+          try {
+            URL.revokeObjectURL(u);
+          } catch {
+            // ignore
+          }
+        }
+      }, 2500);
+    }
+  }
   const rootGroup = new THREE.Group();
   rootGroup.name = `CustomClothingRoot_${fileName}`;
 
@@ -1518,5 +1564,111 @@ export function mountAutoFittedClothingOnRig(
       clonedGeos.forEach((g) => g.dispose());
       clonedMats.forEach((m) => m.dispose());
     },
+  };
+}
+
+/**
+ * Exports a clothing group or asset root to a binary GLB Blob using GLTFExporter.
+ */
+export async function exportClothingAssetToGlb(
+  object: THREE.Object3D,
+  fileName = 'kiboverse-clothing-asset.glb'
+): Promise<{ blob: Blob; fileName: string; byteLength: number }> {
+  const exporter = new GLTFExporter();
+  const result = await new Promise<ArrayBuffer>((resolve, reject) => {
+    exporter.parse(
+      object,
+      (res) => {
+        if (res instanceof ArrayBuffer) {
+          resolve(res);
+        } else {
+          const enc = new TextEncoder().encode(JSON.stringify(res));
+          resolve(enc.buffer);
+        }
+      },
+      (err) => reject(err instanceof Error ? err : new Error('Gagal mengekspor GLB pakaian.')),
+      { binary: true, onlyVisible: true }
+    );
+  });
+  const safeName = fileName.toLowerCase().endsWith('.glb') ? fileName : `${fileName}.glb`;
+  return {
+    blob: new Blob([result], { type: 'model/gltf-binary' }),
+    fileName: safeName,
+    byteLength: result.byteLength,
+  };
+}
+
+/**
+ * Converts a SmartFitV2Config into the legacy CustomClothingFitConfig used by GLB auto-fit.
+ */
+export function smartFitV2ToCustomClothingFit(
+  fit: SmartFitV2Config,
+  base: Partial<CustomClothingFitConfig> = {}
+): CustomClothingFitConfig {
+  return sanitizeCustomClothingFit({
+    ...base,
+    autoFitted: fit.autoFitted,
+    scaleX: fit.scaleX,
+    scaleY: fit.scaleY * fit.torsoLength,
+    scaleZ: fit.scaleZ,
+    offsetX: fit.positionX,
+    offsetY: fit.positionY,
+    offsetZ: fit.positionZ,
+    clearance: fit.clearance,
+    preserveSilhouette: fit.preserveSilhouette,
+  });
+}
+
+export interface ClippingCheckReport {
+  ok: boolean;
+  checkedMeshes: number;
+  maxPenetration: number;
+  issues: string[];
+}
+
+/**
+ * Analytical clipping check verifying mounted garment bounding boxes & minimum clearance
+ * relative to the active R15 torso rounded-box envelope.
+ */
+export function checkClothingRigClipping(
+  garmentNodes: THREE.Object3D[],
+  bodyProfile: BodyProfileId
+): ClippingCheckReport {
+  const spec = BODY_PROFILE_SPECS[sanitizeBodyProfile(bodyProfile)];
+  const torsoHalfW = spec.torso.w * 0.5;
+  const torsoHalfD = spec.torso.d * 0.5;
+  let checkedMeshes = 0;
+  let maxPenetration = 0;
+  const issues: string[] = [];
+
+  for (const root of garmentNodes) {
+    root.updateMatrixWorld(true);
+    root.traverse((obj) => {
+      if (!(obj instanceof THREE.Mesh) || obj.userData?.isOutlineMesh) return;
+      const geo = obj.geometry;
+      if (!geo.boundingBox) geo.computeBoundingBox();
+      if (!geo.boundingBox) return;
+      checkedMeshes += 1;
+      const box = geo.boundingBox.clone().applyMatrix4(obj.matrixWorld);
+      const size = new THREE.Vector3();
+      box.getSize(size);
+      // Only check torso-level shell meshes for envelope width/depth collapse
+      if (obj.name.toLowerCase().includes('torso') && obj.name.toLowerCase().includes('shell')) {
+        const penW = torsoHalfW - size.x * 0.5;
+        const penD = torsoHalfD - size.z * 0.5;
+        const worst = Math.max(penW, penD);
+        if (worst > maxPenetration) maxPenetration = worst;
+        if (worst > 0.002) {
+          issues.push(`${obj.name} menembus torso sebesar ${worst.toFixed(4)}m.`);
+        }
+      }
+    });
+  }
+
+  return {
+    ok: issues.length === 0,
+    checkedMeshes,
+    maxPenetration,
+    issues,
   };
 }

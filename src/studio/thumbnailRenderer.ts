@@ -30,10 +30,12 @@ import {
   type ProceduralOutfitId,
   type ProceduralOutfitTextureSet,
   DEFAULT_OUTFIT_FITTING,
+  applyClothingMaterialOverride,
   createClothingMannequinForThumbnail,
   createProceduralOutfitTextureSet,
   createVintagePlaidTextureSet,
   isProceduralOutfitId,
+  mountProceduralOutfitOnBones,
   sanitizeOutfitFitting,
 } from './clothingEngine';
 import {
@@ -55,8 +57,59 @@ import {
   createSeamlessTorsoGeometry,
 } from './seamlessR15Body';
 
+import {
+  drainCancelledJobs,
+  getLruMap,
+  setLruMap,
+} from './stabilityHelpers';
+
 const THUMB_SIZE = 152;
+const MAX_THUMB_URL_CACHE = 160;
+const MAX_THUMB_TEX_CACHE = 2;
 const cache = new Map<string, string>();
+let contextLost = false;
+let queuePaused = false;
+let visibilityHooked = false;
+
+function setCachedUrl(key: string, url: string): void {
+  if (!url) return;
+  setLruMap(cache, key, url, MAX_THUMB_URL_CACHE);
+}
+
+function getOrCreateClothingTex(
+  ctx: NonNullable<typeof sharedCtx>,
+  outfitId: ProceduralOutfitId
+): ProceduralOutfitTextureSet {
+  const existing = getLruMap(ctx.clothingTexMap, outfitId);
+  if (existing) return existing;
+  if (outfitId === 'vintage_plaid_streetwear') {
+    setLruMap(ctx.clothingTexMap, outfitId, ctx.clothingTex, MAX_THUMB_TEX_CACHE, {
+      isProtected: (k) => k === 'vintage_plaid_streetwear',
+      onEvict: (_k, tex) => {
+        if (tex !== ctx.clothingTex) tex.dispose();
+      },
+    });
+    return ctx.clothingTex;
+  }
+  const created = createProceduralOutfitTextureSet(ctx.kit, outfitId);
+  setLruMap(ctx.clothingTexMap, outfitId, created, MAX_THUMB_TEX_CACHE, {
+    isProtected: (k) => k === 'vintage_plaid_streetwear',
+    onEvict: (_k, tex) => {
+      if (tex !== ctx.clothingTex) tex.dispose();
+    },
+  });
+  return created;
+}
+
+function hookVisibilityPause(): void {
+  if (visibilityHooked || typeof document === 'undefined') return;
+  visibilityHooked = true;
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && !queuePaused && !contextLost && pendingThumbQueue.length > 0) {
+      scheduleThumbDrain();
+    }
+  });
+}
 
 let sharedCtx: {
   renderer: THREE.WebGLRenderer;
@@ -70,17 +123,31 @@ let sharedCtx: {
   skinMat: THREE.Material;
   faceMat: THREE.Material;
   envTex: THREE.Texture;
+  onContextLost: (e: Event) => void;
+  onContextRestored: () => void;
 } | null = null;
 
 function ensureRenderer() {
-  if (sharedCtx) return sharedCtx;
+  if (sharedCtx) {
+    const gl = sharedCtx.renderer.getContext?.();
+    if (gl && typeof gl.isContextLost === 'function' && gl.isContextLost()) {
+      contextLost = true;
+      throw new Error('Thumbnail WebGL context is currently lost');
+    }
+    return sharedCtx;
+  }
+  if (contextLost) {
+    throw new Error('Thumbnail WebGL context is currently lost');
+  }
+
+  hookVisibilityPause();
 
   const isSw = detectSoftwareGl();
   const renderer = new THREE.WebGLRenderer({
     antialias: !isSw,
     alpha: false,
-    preserveDrawingBuffer: true,
-    powerPreference: 'high-performance',
+    preserveDrawingBuffer: false,
+    powerPreference: 'default',
   });
   renderer.setSize(THUMB_SIZE, THUMB_SIZE, false);
   renderer.setPixelRatio(1);
@@ -170,6 +237,19 @@ function ensureRenderer() {
     ['vintage_plaid_streetwear', clothingTex],
   ]);
 
+  const onContextLost = (e: Event) => {
+    e.preventDefault();
+    contextLost = true;
+  };
+  const onContextRestored = () => {
+    contextLost = false;
+    if (!queuePaused && pendingThumbQueue.length > 0) {
+      scheduleThumbDrain();
+    }
+  };
+  renderer.domElement.addEventListener('webglcontextlost', onContextLost);
+  renderer.domElement.addEventListener('webglcontextrestored', onContextRestored);
+
   const created = {
     renderer,
     scene,
@@ -182,6 +262,8 @@ function ensureRenderer() {
     skinMat,
     faceMat,
     envTex,
+    onContextLost,
+    onContextRestored,
   };
   sharedCtx = created;
   return created;
@@ -249,7 +331,7 @@ export function getHeadThumbnail(headCfg: HeadConfig): string {
     dist: 1.95,
     targetY: metrics.centerY + 0.02,
   });
-  cache.set(key, url);
+  setCachedUrl(key, url);
   return url;
 }
 
@@ -271,7 +353,7 @@ export function getAccessoryThumbnail(
     dist: 2.25,
     targetY: metrics.centerY + 0.08,
   });
-  cache.set(key, url);
+  setCachedUrl(key, url);
   return url;
 }
 
@@ -358,7 +440,7 @@ export function getFaceThumbnail(
   customSideMat?.dispose();
   tex.dispose();
 
-  cache.set(key, url);
+  setCachedUrl(key, url);
   return url;
 }
 
@@ -523,13 +605,7 @@ export function getOutfitThumbnail(
   const ctx = ensureRenderer();
   let tex: ProceduralOutfitTextureSet = ctx.clothingTex;
   if (isProceduralOutfitId(outfitId)) {
-    const cached = ctx.clothingTexMap.get(outfitId);
-    if (cached) {
-      tex = cached;
-    } else {
-      tex = createProceduralOutfitTextureSet(ctx.kit, outfitId);
-      ctx.clothingTexMap.set(outfitId, tex);
-    }
+    tex = getOrCreateClothingTex(ctx, outfitId);
   }
   const mannequin = createClothingMannequinForThumbnail(
     ctx.kit,
@@ -558,7 +634,7 @@ export function getOutfitThumbnail(
   ctx.scene.remove(mannequin.root);
   mannequin.dispose();
 
-  cache.set(key, url);
+  setCachedUrl(key, url);
   return url;
 }
 
@@ -673,3 +749,490 @@ export function getExternalClothingThumbnail(
   return url;
 }
 
+/**
+ * Renders a real 3D thumbnail for a Mix & Match / Saved Outfit composition on a neutral
+ * studio background with consistent framing and lighting.
+ */
+export function getMixMatchOutfitThumbnail(
+  comp: import('./clothingCatalog').ActiveOutfitComposition,
+  catalogById: Map<string, import('./clothingCatalog').ClothingAssetMetadata>,
+  bodyProfile: BodyProfileId = DEFAULT_BODY_PROFILE,
+  externalAssetsById?: Map<string, LoadedExternalClothingAsset>
+): string {
+  const safeBody = sanitizeBodyProfile(bodyProfile);
+  const spec = BODY_PROFILE_SPECS[safeBody];
+  const ctx = ensureRenderer();
+
+  // If pure full_outfit, delegate to existing getOutfitThumbnail for identical parity
+  if (comp.mode === 'full_outfit') {
+    const baseId = comp.baseOutfitId as OutfitId;
+    const ext = externalAssetsById?.get(comp.baseOutfitId);
+    if (ext) return getExternalClothingThumbnail(ext, safeBody);
+    return getOutfitThumbnail(baseId, DEFAULT_OUTFIT_FITTING, safeBody);
+  }
+
+  const root = new THREE.Group();
+  const skel = createR15SkeletonRig(root, spec);
+  const hips = new THREE.Group();
+  hips.position.y = spec.hipsY;
+  root.add(hips);
+  const torso = new THREE.Group();
+  hips.add(torso);
+
+  const arms: [THREE.Group, THREE.Group] = [new THREE.Group(), new THREE.Group()];
+  const elbows: [THREE.Group, THREE.Group] = [new THREE.Group(), new THREE.Group()];
+  const hands: [THREE.Group, THREE.Group] = [new THREE.Group(), new THREE.Group()];
+  const legs: [THREE.Group, THREE.Group] = [new THREE.Group(), new THREE.Group()];
+  const knees: [THREE.Group, THREE.Group] = [new THREE.Group(), new THREE.Group()];
+  const feet: [THREE.Group, THREE.Group] = [new THREE.Group(), new THREE.Group()];
+
+  for (const idx of [0, 1] as const) {
+    const s = idx === 0 ? 1 : -1;
+    arms[idx].position.set(spec.armPivotX * s, 1.03, 0);
+    arms[idx].rotation.z = spec.restArmZ * s;
+    torso.add(arms[idx]);
+    elbows[idx].position.set(0, -0.51, 0);
+    arms[idx].add(elbows[idx]);
+    hands[idx].position.set(0, -0.435, 0);
+    elbows[idx].add(hands[idx]);
+    legs[idx].position.set(spec.legPivotX * s, 0, 0);
+    hips.add(legs[idx]);
+    knees[idx].position.set(0, -0.57, 0);
+    legs[idx].add(knees[idx]);
+    feet[idx].position.set(0, -0.43, 0);
+    knees[idx].add(feet[idx]);
+  }
+
+  const geos: THREE.BufferGeometry[] = [];
+  const trackGeo = <T extends THREE.BufferGeometry>(g: T): T => {
+    geos.push(g);
+    return g;
+  };
+  const head = new THREE.Group();
+  head.position.y = 1.005;
+  torso.add(head);
+  const syncGroups = { hips, torso, head, arms, elbows, hands, legs, knees, feet };
+  skel.syncFromGroups(syncGroups);
+
+  const skinTorso = new THREE.SkinnedMesh(trackGeo(createSeamlessTorsoGeometry(spec, skel)), ctx.skinMat);
+  skinTorso.frustumCulled = false;
+  skinTorso.bind(skel.skeleton, new THREE.Matrix4());
+  root.add(skinTorso);
+
+  for (const idx of [0, 1] as const) {
+    const armM = new THREE.SkinnedMesh(trackGeo(createSeamlessArmGeometry(spec, idx, skel)), ctx.skinMat);
+    armM.frustumCulled = false;
+    armM.bind(skel.skeleton, new THREE.Matrix4());
+    root.add(armM);
+    const legM = new THREE.SkinnedMesh(trackGeo(createSeamlessDefaultLegGeometry(spec, idx, skel)), ctx.skinMat);
+    legM.frustumCulled = false;
+    legM.bind(skel.skeleton, new THREE.Matrix4());
+    root.add(legM);
+  }
+
+  const disposers: Array<() => void> = [];
+  // Mount each assigned slot ordered by priority
+  const slotEntries = Object.entries(comp.slots)
+    .map(([slot, id]) => {
+      const asset = id ? catalogById.get(id) : undefined;
+      return asset ? { slot, asset } : null;
+    })
+    .filter((v): v is NonNullable<typeof v> => v !== null)
+    .sort((a, b) => a.asset.layeringPriority - b.asset.layeringPriority);
+
+  const hasInnerTop = slotEntries.some((e) => e.slot === 'top' || e.slot === 'inner_top');
+
+  // Synchronous import helper via cached module already loaded at top
+  void Promise.resolve().then(() => {});
+  for (const { asset } of slotEntries) {
+    if (asset.originOutfitId && isProceduralOutfitId(asset.originOutfitId)) {
+      const tex = getOrCreateClothingTex(ctx, asset.originOutfitId);
+      const partMask =
+        asset.proceduralPart === 'inner_top'
+          ? { inner_top: true }
+          : asset.proceduralPart === 'outerwear'
+          ? { outerwear: true }
+          : asset.proceduralPart === 'top'
+          ? { top: true }
+          : asset.proceduralPart === 'bottom'
+          ? { bottom: true }
+          : asset.proceduralPart === 'footwear'
+          ? { footwear: true }
+          : asset.proceduralPart === 'neck_accessory'
+          ? { neck_accessory: true }
+          : asset.proceduralPart === 'head_accessory'
+          ? { head_accessory: true }
+          : undefined;
+      const mounted = mountProceduralOutfitOnBones(
+        ctx.kit,
+        tex,
+        asset.originOutfitId,
+        syncGroups,
+        DEFAULT_OUTFIT_FITTING,
+        false,
+        safeBody,
+        skel,
+        root,
+        partMask,
+        asset.proceduralPart === 'outerwear' && hasInnerTop ? 0.022 : 0
+      );
+      if (mounted.nodes && comp.materialOverrides?.[asset.id]) {
+        applyClothingMaterialOverride(mounted.nodes, comp.materialOverrides[asset.id]);
+      }
+      disposers.push(() => mounted.dispose());
+    } else if (externalAssetsById?.has(asset.id)) {
+      const extAsset = externalAssetsById.get(asset.id)!;
+      const mounted = mountAutoFittedClothingOnRig(
+        extAsset,
+        DEFAULT_CUSTOM_CLOTHING_FIT,
+        safeBody,
+        skel,
+        root,
+        syncGroups,
+        false
+      );
+      if (comp.materialOverrides?.[asset.id]) {
+        applyClothingMaterialOverride([mounted.group], comp.materialOverrides[asset.id]);
+      }
+      disposers.push(() => mounted.dispose());
+    }
+  }
+
+  ctx.scene.add(root);
+  root.updateMatrixWorld(true);
+  skel.syncFromGroups(syncGroups);
+
+  const az = THREE.MathUtils.degToRad(16);
+  const el = THREE.MathUtils.degToRad(10);
+  const dist = 4.25;
+  const targetY = 1.12;
+  ctx.camera.position.set(
+    Math.sin(az) * Math.cos(el) * dist,
+    targetY + Math.sin(el) * dist,
+    Math.cos(az) * Math.cos(el) * dist
+  );
+  ctx.camera.lookAt(0, targetY, 0);
+
+  ctx.renderer.render(ctx.scene, ctx.camera);
+  const url = ctx.renderer.domElement.toDataURL('image/png');
+
+  ctx.scene.remove(root);
+  for (const d of disposers) d();
+  geos.forEach((g) => g.dispose());
+
+  return url;
+}
+
+// =============================================================================
+// Finalisasi P2.2.0 — Per-Slot Close-Up Thumbnail Renderer & Async Idle Queue
+// Prevents blocking mobile main thread when opening Clothing Library or Slot Picker!
+// =============================================================================
+
+const pendingThumbQueue: Array<{ key: string; fn: () => string; listeners: Array<(url: string) => void> }> = [];
+const queuedKeys = new Map<string, { key: string; fn: () => string; listeners: Array<(url: string) => void> }>();
+let queueScheduled = false;
+let drainTimerId = 0;
+
+function isPageHidden(): boolean {
+  return typeof document !== 'undefined' && document.visibilityState === 'hidden';
+}
+
+function drainThumbnailQueue(): void {
+  queueScheduled = false;
+  drainTimerId = 0;
+  if (queuePaused || contextLost || isPageHidden()) return;
+
+  // Skip jobs that were scrolled out / unmounted before doing any WebGL work
+  const job = drainCancelledJobs(pendingThumbQueue, (dropped) => {
+    queuedKeys.delete(dropped.key);
+  });
+  if (!job) return;
+  queuedKeys.delete(job.key);
+
+  let url = getLruMap(cache, job.key) ?? '';
+  if (!url) {
+    try {
+      url = job.fn();
+      if (url) setCachedUrl(job.key, url);
+    } catch {
+      url = '';
+    }
+  }
+  for (const cb of job.listeners) {
+    try {
+      cb(url);
+    } catch {
+      // ignore listener errors
+    }
+  }
+  if (pendingThumbQueue.length > 0 && !queuePaused && !contextLost && !isPageHidden()) {
+    scheduleThumbDrain();
+  }
+}
+
+function scheduleThumbDrain(): void {
+  if (queueScheduled || queuePaused || contextLost || isPageHidden()) return;
+  queueScheduled = true;
+  if (typeof window !== 'undefined') {
+    const winWithIdle = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+    };
+    drainTimerId = window.setTimeout(() => {
+      if (!queueScheduled) return;
+      if (typeof winWithIdle.requestIdleCallback === 'function') {
+        winWithIdle.requestIdleCallback(drainThumbnailQueue, { timeout: 220 });
+      } else {
+        window.requestAnimationFrame(drainThumbnailQueue);
+      }
+    }, 48);
+  } else {
+    drainTimerId = setTimeout(drainThumbnailQueue, 32) as unknown as number;
+  }
+}
+
+export function setThumbnailQueuePaused(paused: boolean): void {
+  queuePaused = paused;
+  if (paused) {
+    if (drainTimerId) {
+      if (typeof window !== 'undefined') window.clearTimeout(drainTimerId);
+      else clearTimeout(drainTimerId);
+      drainTimerId = 0;
+    }
+    queueScheduled = false;
+  } else if (!contextLost && !isPageHidden() && pendingThumbQueue.length > 0) {
+    scheduleThumbDrain();
+  }
+}
+
+export function disposeThumbnailRenderer(): void {
+  setThumbnailQueuePaused(true);
+  pendingThumbQueue.length = 0;
+  queuedKeys.clear();
+  if (!sharedCtx) return;
+  const ctx = sharedCtx;
+  sharedCtx = null;
+  try {
+    ctx.renderer.domElement.removeEventListener('webglcontextlost', ctx.onContextLost);
+    ctx.renderer.domElement.removeEventListener('webglcontextrestored', ctx.onContextRestored);
+    for (const tex of ctx.clothingTexMap.values()) {
+      if (tex !== ctx.clothingTex) tex.dispose();
+    }
+    ctx.clothingTexMap.clear();
+    ctx.clothingTex.dispose();
+    ctx.fabricBump.dispose();
+    ctx.faceTex.dispose();
+    ctx.skinMat.dispose();
+    ctx.faceMat.dispose();
+    ctx.envTex.dispose();
+    ctx.kit.dispose();
+    ctx.renderer.dispose();
+  } catch {
+    // ignore teardown errors
+  }
+}
+
+export function getThumbnailCacheStats(): {
+  urlCacheSize: number;
+  texCacheSize: number;
+  queueLength: number;
+  paused: boolean;
+  contextLost: boolean;
+} {
+  return {
+    urlCacheSize: cache.size,
+    texCacheSize: sharedCtx?.clothingTexMap.size ?? 0,
+    queueLength: pendingThumbQueue.length,
+    paused: queuePaused,
+    contextLost,
+  };
+}
+
+export function getCachedThumbnail(key: string): string | null {
+  return getLruMap(cache, key) ?? null;
+}
+
+export function enqueueThumbnailRender(
+  key: string,
+  fn: () => string,
+  onReady: (url: string) => void
+): () => void {
+  const hit = getLruMap(cache, key);
+  if (hit) {
+    onReady(hit);
+    return () => {};
+  }
+  const existing = queuedKeys.get(key);
+  if (existing) {
+    existing.listeners.push(onReady);
+    return () => {
+      existing.listeners = existing.listeners.filter((l) => l !== onReady);
+    };
+  }
+  const job = { key, fn, listeners: [onReady] };
+  queuedKeys.set(key, job);
+  pendingThumbQueue.push(job);
+  scheduleThumbDrain();
+  return () => {
+    job.listeners = job.listeners.filter((l) => l !== onReady);
+  };
+}
+
+export function getClothingSlotPartThumbnailKey(
+  assetId: string,
+  part: string,
+  bodyProfile: BodyProfileId = DEFAULT_BODY_PROFILE
+): string {
+  return `slotpart:${assetId}:${part}:${sanitizeBodyProfile(bodyProfile)}`;
+}
+
+/**
+ * Renders a real close-up 3D thumbnail of a SINGLE clothing component
+ * (footwear frames BOTH shoes flush on the floor; top/outerwear frames torso+sleeves;
+ * bottom frames waist+legs) without eagerly rendering full outfits on mount.
+ */
+export function getClothingSlotPartThumbnail(
+  asset: import('./clothingCatalog').ClothingAssetMetadata,
+  bodyProfile: BodyProfileId = DEFAULT_BODY_PROFILE
+): string {
+  const safeBody = sanitizeBodyProfile(bodyProfile);
+  const part =
+    asset.proceduralPart ??
+    (asset.clothingSlot === 'footwear'
+      ? 'footwear'
+      : asset.clothingSlot === 'bottom'
+      ? 'bottom'
+      : asset.clothingSlot === 'outerwear'
+      ? 'outerwear'
+      : asset.clothingSlot === 'inner_top'
+      ? 'inner_top'
+      : asset.clothingSlot === 'neck_accessory'
+      ? 'neck_accessory'
+      : asset.clothingSlot === 'head_accessory'
+      ? 'head_accessory'
+      : asset.clothingSlot === 'top'
+      ? 'top'
+      : 'full');
+  const key = getClothingSlotPartThumbnailKey(asset.id, part, safeBody);
+  const hit = cache.get(key);
+  if (hit) return hit;
+
+  if (!asset.originOutfitId || !isProceduralOutfitId(asset.originOutfitId) || part === 'full') {
+    if (asset.originOutfitId && (isProceduralOutfitId(asset.originOutfitId) || asset.originOutfitId === 'lumi_pastel_default')) {
+      const url = getOutfitThumbnail(asset.originOutfitId as OutfitId, DEFAULT_OUTFIT_FITTING, safeBody);
+      cache.set(key, url);
+      return url;
+    }
+    return '';
+  }
+
+  const ctx = ensureRenderer();
+  const spec = BODY_PROFILE_SPECS[safeBody];
+  const root = new THREE.Group();
+  const skel = createR15SkeletonRig(root, spec);
+  const hips = new THREE.Group();
+  hips.position.y = spec.hipsY;
+  root.add(hips);
+  const torso = new THREE.Group();
+  hips.add(torso);
+
+  const arms: [THREE.Group, THREE.Group] = [new THREE.Group(), new THREE.Group()];
+  const elbows: [THREE.Group, THREE.Group] = [new THREE.Group(), new THREE.Group()];
+  const hands: [THREE.Group, THREE.Group] = [new THREE.Group(), new THREE.Group()];
+  const legs: [THREE.Group, THREE.Group] = [new THREE.Group(), new THREE.Group()];
+  const knees: [THREE.Group, THREE.Group] = [new THREE.Group(), new THREE.Group()];
+  const feet: [THREE.Group, THREE.Group] = [new THREE.Group(), new THREE.Group()];
+
+  for (const idx of [0, 1] as const) {
+    const s = idx === 0 ? 1 : -1;
+    arms[idx].position.set(spec.armPivotX * s, 1.03, 0);
+    arms[idx].rotation.z = spec.restArmZ * s;
+    torso.add(arms[idx]);
+    elbows[idx].position.set(0, -0.51, 0);
+    arms[idx].add(elbows[idx]);
+    hands[idx].position.set(0, -0.435, 0);
+    elbows[idx].add(hands[idx]);
+    legs[idx].position.set(spec.legPivotX * s, 0, 0);
+    hips.add(legs[idx]);
+    knees[idx].position.set(0, -0.57, 0);
+    legs[idx].add(knees[idx]);
+    feet[idx].position.set(0, -0.43, 0);
+    knees[idx].add(feet[idx]);
+  }
+  const head = new THREE.Group();
+  head.position.y = 1.005;
+  torso.add(head);
+  const syncGroups = { hips, torso, head, arms, elbows, hands, legs, knees, feet };
+  skel.syncFromGroups(syncGroups);
+
+  const originId = asset.originOutfitId;
+  const tex = getOrCreateClothingTex(ctx, originId);
+  const partMask =
+    part === 'inner_top'
+      ? { inner_top: true }
+      : part === 'outerwear'
+      ? { outerwear: true }
+      : part === 'top'
+      ? { top: true }
+      : part === 'bottom'
+      ? { bottom: true }
+      : part === 'neck_accessory'
+      ? { neck_accessory: true }
+      : part === 'head_accessory'
+      ? { head_accessory: true }
+      : { footwear: true };
+
+  const handle = mountProceduralOutfitOnBones(
+    ctx.kit,
+    tex,
+    originId,
+    syncGroups,
+    DEFAULT_OUTFIT_FITTING,
+    true,
+    safeBody,
+    skel,
+    root,
+    partMask,
+    0
+  );
+
+  ctx.scene.add(root);
+  root.updateMatrixWorld(true);
+
+  const az = THREE.MathUtils.degToRad(part === 'footwear' ? 28 : part === 'head_accessory' ? 145 : 16);
+  const el = THREE.MathUtils.degToRad(part === 'footwear' ? 20 : part === 'head_accessory' ? 16 : 10);
+  const dist =
+    part === 'footwear'
+      ? 1.85
+      : part === 'head_accessory'
+      ? 1.95
+      : part === 'neck_accessory'
+      ? 2.15
+      : part === 'bottom'
+      ? 2.85
+      : 3.05;
+  const targetY =
+    part === 'footwear'
+      ? 0.14
+      : part === 'head_accessory'
+      ? spec.hipsY + 1.32
+      : part === 'neck_accessory'
+      ? spec.hipsY + 0.78
+      : part === 'bottom'
+      ? 0.68
+      : 1.62;
+
+  ctx.camera.position.set(
+    Math.sin(az) * Math.cos(el) * dist,
+    targetY + Math.sin(el) * dist,
+    Math.cos(az) * Math.cos(el) * dist
+  );
+  ctx.camera.lookAt(0, targetY, 0);
+
+  ctx.renderer.render(ctx.scene, ctx.camera);
+  const url = ctx.renderer.domElement.toDataURL('image/png');
+
+  ctx.scene.remove(root);
+  handle.dispose();
+  setCachedUrl(key, url);
+  return url;
+}

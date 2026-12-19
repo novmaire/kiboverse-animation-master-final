@@ -16,6 +16,7 @@ import {
   smoothstep,
 } from './seamlessR15Body';
 import {
+  type ClothingPartMask,
   type FlushFittingDims,
   type StreetwearOutfitId,
   type StreetwearOutfitTextureSet,
@@ -25,11 +26,25 @@ import {
   isStreetwearOutfitId,
   mountStreetwearOutfitOnBones,
 } from './streetwearOutfitCollection';
+import {
+  type AdultMaleOutfitId,
+  type AdultMaleTextureSet,
+  ADULT_MALE_CLOTHING_ITEMS,
+  ADULT_MALE_OUTFIT_IDS,
+  createAdultMaleTextureSet,
+  isAdultMaleOutfitId,
+  mountAdultMaleOutfitOnBones,
+} from './adultMaleOutfitCollection';
+import type {
+  ClothingMaterialOverride,
+  SmartFitV2Config,
+} from './clothingCatalog';
+export type { ClothingPartMask };
 
-export { STREETWEAR_OUTFIT_IDS, isStreetwearOutfitId };
-export type { StreetwearOutfitId };
+export { STREETWEAR_OUTFIT_IDS, isStreetwearOutfitId, ADULT_MALE_OUTFIT_IDS, isAdultMaleOutfitId };
+export type { StreetwearOutfitId, AdultMaleOutfitId };
 
-export type ProceduralOutfitId = 'vintage_plaid_streetwear' | StreetwearOutfitId;
+export type ProceduralOutfitId = 'vintage_plaid_streetwear' | StreetwearOutfitId | AdultMaleOutfitId;
 export type BuiltinOutfitId = 'lumi_pastel_default' | ProceduralOutfitId;
 export type OutfitId = BuiltinOutfitId | (string & {});
 
@@ -92,10 +107,11 @@ export const CLOTHING_LIBRARY: ClothingCollectionItem[] = [
     defaultFitting: { ...DEFAULT_OUTFIT_FITTING },
   },
   ...STREETWEAR_CLOTHING_ITEMS,
+  ...ADULT_MALE_CLOTHING_ITEMS,
 ];
 
 export function isProceduralOutfitId(raw: unknown): raw is ProceduralOutfitId {
-  return raw === 'vintage_plaid_streetwear' || isStreetwearOutfitId(raw);
+  return raw === 'vintage_plaid_streetwear' || isStreetwearOutfitId(raw) || isAdultMaleOutfitId(raw);
 }
 
 export function getDefaultOutfitFitting(outfitId: OutfitId): OutfitFittingConfig {
@@ -1108,7 +1124,131 @@ export function createVintagePlaidTextureSet(kit: ReturnType<typeof createStudio
 }
 
 export interface MountedClothingHandle {
+  nodes?: THREE.Object3D[];
   dispose: () => void;
+}
+
+interface StoredOrigMatProps {
+  color: THREE.Color;
+  roughness: number;
+  metalness: number;
+  map: THREE.Texture | null;
+}
+
+/**
+ * Applies a non-destructive color & material override to mounted garment nodes.
+ * Preserves textures, motifs, buttons, stitching, and original asset materials.
+ * Setting `override` to null or `enabled: false` restores the exact original appearance.
+ */
+export function applyClothingMaterialOverride(
+  nodes: THREE.Object3D[],
+  override?: ClothingMaterialOverride | null
+): void {
+  const active = Boolean(override && override.enabled);
+  const vis = override ? Math.max(0, Math.min(1, override.textureVisibility)) : 1;
+
+  const applyToMesh = (obj: THREE.Object3D) => {
+    const zoneHint =
+      (obj.userData?.kiboZone as 'primary' | 'secondary' | 'accent' | undefined) ?? 'primary';
+    obj.traverse((child) => {
+      if (!(child instanceof THREE.Mesh)) return;
+      if (child.userData?.isOutlineMesh) return;
+      const mats = Array.isArray(child.material) ? child.material : [child.material];
+      const childZone =
+        (child.userData?.kiboZone as 'primary' | 'secondary' | 'accent' | undefined) ?? zoneHint;
+      for (const m of mats) {
+        if (!(m instanceof THREE.MeshStandardMaterial)) continue;
+        if (!m.userData.__kiboOrigMat) {
+          m.userData.__kiboOrigMat = {
+            color: m.color.clone(),
+            roughness: m.roughness,
+            metalness: m.metalness,
+            map: m.map ?? null,
+          } as StoredOrigMatProps;
+        }
+        const orig = m.userData.__kiboOrigMat as StoredOrigMatProps;
+        if (!active || !override) {
+          m.color.copy(orig.color);
+          m.roughness = orig.roughness;
+          m.metalness = orig.metalness;
+          if (m.map !== orig.map) {
+            m.map = orig.map;
+            m.needsUpdate = true;
+          }
+          continue;
+        }
+        const targetHex =
+          childZone === 'secondary'
+            ? override.secondaryColor ?? override.primaryColor
+            : childZone === 'accent'
+            ? override.accentColor
+            : override.primaryColor;
+
+        if (targetHex) {
+          const tint = new THREE.Color(targetHex);
+          // Blend tint while preserving texture luminance & motif detail via multiply
+          const mixAmt = orig.map ? Math.max(0.28, 1 - vis * 0.55) : 1;
+          m.color.copy(orig.color).lerp(tint, mixAmt);
+        } else {
+          m.color.copy(orig.color);
+        }
+
+        if (override.roughness !== null) m.roughness = override.roughness;
+        else m.roughness = orig.roughness;
+
+        if (override.metalness !== null) m.metalness = override.metalness;
+        else m.metalness = orig.metalness;
+
+        // Toggle map visibility cleanly only when user drops textureVisibility near 0
+        const wantMap = vis > 0.04 ? orig.map : null;
+        if (m.map !== wantMap) {
+          m.map = wantMap;
+          m.needsUpdate = true;
+        }
+      }
+    });
+  };
+
+  for (const node of nodes) applyToMesh(node);
+}
+
+/**
+ * Applies Smart Fit V2 Position/Rotation/Scale manual offsets to mounted nodes
+ * without touching underlying R15 rig proportions.
+ */
+export function applySmartFitV2ToNodes(
+  nodes: THREE.Object3D[],
+  fit?: SmartFitV2Config | null
+): void {
+  if (!fit) return;
+  const rx = THREE.MathUtils.degToRad(fit.rotationX);
+  const ry = THREE.MathUtils.degToRad(fit.rotationY);
+  const rz = THREE.MathUtils.degToRad(fit.rotationZ);
+  for (const node of nodes) {
+    if (!node.userData.__kiboBaseTransform) {
+      node.userData.__kiboBaseTransform = {
+        pos: node.position.clone(),
+        rot: node.rotation.clone(),
+        scale: node.scale.clone(),
+      };
+    }
+    const base = node.userData.__kiboBaseTransform as {
+      pos: THREE.Vector3;
+      rot: THREE.Euler;
+      scale: THREE.Vector3;
+    };
+    node.position.set(
+      base.pos.x + fit.positionX,
+      base.pos.y + fit.positionY,
+      base.pos.z + fit.positionZ
+    );
+    node.rotation.set(base.rot.x + rx, base.rot.y + ry, base.rot.z + rz);
+    node.scale.set(
+      base.scale.x * fit.scaleX,
+      base.scale.y * fit.scaleY,
+      base.scale.z * fit.scaleZ
+    );
+  }
 }
 
 /**
@@ -1132,11 +1272,17 @@ export function mountVintagePlaidStreetwearOnBones(
   enableOutline = true,
   bodyProfile: BodyProfileId = DEFAULT_BODY_PROFILE,
   r15Skeleton?: R15SkeletonRig,
-  skinRoot?: THREE.Group
+  skinRoot?: THREE.Group,
+  partMask?: ClothingPartMask,
+  clearanceBump?: number
 ): MountedClothingHandle {
   const fitting = sanitizeOutfitFitting(fittingInput);
   const safeProfile = sanitizeBodyProfile(bodyProfile);
   const bodySpec = BODY_PROFILE_SPECS[safeProfile];
+  const mountTop = partMask ? Boolean(partMask.top || partMask.outerwear) : true;
+  const mountBottom = partMask ? Boolean(partMask.bottom) : true;
+  const mountFootwear = partMask ? Boolean(partMask.footwear) : true;
+  const extraClear = Math.max(0, clearanceBump ?? (partMask?.outerwear && !partMask?.top ? 0.022 : 0));
   const mountedNodes: Array<{ parent: THREE.Group; node: THREE.Object3D }> = [];
   const geometries: THREE.BufferGeometry[] = [];
   const localMaterials: THREE.Material[] = [];
@@ -1205,10 +1351,10 @@ export function mountVintagePlaidStreetwearOnBones(
     bodySpec.torso.w + 0.012,
     (bodySpec.armPivotX - outerSleeveW * 0.5) * 2 - 0.006
   );
-  const shirtW = clamp(bodySpec.torso.w + shirtPad, bodySpec.torso.w + 0.012, maxShirtW);
-  const shirtD = Math.max(bodySpec.torso.d + shirtPad, legD + 0.012);
+  const shirtW = clamp(bodySpec.torso.w + shirtPad + extraClear * 2, bodySpec.torso.w + 0.012, maxShirtW + extraClear * 2);
+  const shirtD = Math.max(bodySpec.torso.d + shirtPad + extraClear * 2, legD + 0.012 + extraClear * 2);
   const shirtLenExtra = dampedEase(fitting.shirtLength, 0.22, -0.012, 0.045);
-  const shirtTopLy = 1.05 + shirtPad * 0.45;
+  const shirtTopLy = 1.05 + shirtPad * 0.45 + extraClear * 0.35;
   const shirtBotLy = -0.035 - shirtLenExtra;
   const shirtH = shirtTopLy - shirtBotLy;
   const shirtCenterY = (shirtTopLy + shirtBotLy) * 0.5;
@@ -1217,6 +1363,7 @@ export function mountVintagePlaidStreetwearOnBones(
   // ---------------------------------------------------------------------------
   // 1. FLUSH PLAID SHORT-SLEEVE SHIRT + COLLAR + BUTTONS (torso / skinned waist)
   // ---------------------------------------------------------------------------
+  if (mountTop) {
   const shirtGroup = new THREE.Group();
   shirtGroup.name = 'VintagePlaidShirtTorso';
 
@@ -1628,10 +1775,12 @@ export function mountVintagePlaidStreetwearOnBones(
       attach(bones.elbows[idx], elbowCloth);
     }
   }
+  } // end if (mountTop)
 
   // ---------------------------------------------------------------------------
   // 3. FLUSH STRAIGHT WASHED DARK-BLUE DENIM JEANS (hips + legs + knees)
   // ---------------------------------------------------------------------------
+  if (mountBottom) {
   const jeansPelvis = new THREE.Group();
   jeansPelvis.name = 'VintageDenimPelvis';
 
@@ -1839,22 +1988,29 @@ export function mountVintagePlaidStreetwearOnBones(
       shinMesh.castShadow = true;
       shinMesh.receiveShadow = true;
       shinCloth.add(shinMesh);
+      shinCloth.userData.kiboZone = 'secondary';
       attach(bones.knees[idx], shinCloth);
     }
+  }
+  } // end if (mountBottom)
 
-    // -------------------------------------------------------------------------
-    // 4. BLACK SHOES WITH DARK BROWN SOLES (fitted dynamically to active bodySpec)
-    // -------------------------------------------------------------------------
+  // ---------------------------------------------------------------------------
+  // 4. BLACK SHOES WITH DARK BROWN SOLES (fitted dynamically to active bodySpec)
+  // ---------------------------------------------------------------------------
+  if (mountFootwear) {
+  for (const idx of [0, 1] as const) {
     const shoeGroup = new THREE.Group();
     shoeGroup.name = `VintageBlackShoe_${idx}`;
+    shoeGroup.userData.kiboSlot = 'footwear';
 
     const ds = bodySpec.defaultShoe;
-    const sc = fitting.shoeScale;
+    const sc = Math.max(0.96, fitting.shoeScale);
     const soleH = ds.soleH * sc;
-    const upperH = ds.upperH * sc;
+    const upperH = ds.upperH * sc * 1.06;
     const shoeX = 0;
     const soleCenterY = bodySpec.footSoleBottomY + soleH * 0.5;
     const upperCenterY = soleCenterY + soleH * 0.5 + upperH * 0.44;
+    shoeGroup.position.set(0, 0, 0.032 * sc);
 
     // Dark brown rubber sole
     const darkBrownSole = kit.M(
@@ -1915,10 +2071,13 @@ export function mountVintagePlaidStreetwearOnBones(
       shoeGroup.add(lace);
     }
 
+    shoeGroup.userData.kiboZone = 'accent';
     attach(bones.feet[idx], shoeGroup);
   }
+  } // end if (mountFootwear)
 
   return {
+    nodes: mountedNodes.map((m) => m.node),
     dispose: () => {
       for (const { parent, node } of mountedNodes) {
         parent.remove(node);
@@ -1929,7 +2088,10 @@ export function mountVintagePlaidStreetwearOnBones(
   };
 }
 
-export type ProceduralOutfitTextureSet = ClothingTextureSet | StreetwearOutfitTextureSet;
+export type ProceduralOutfitTextureSet =
+  | ClothingTextureSet
+  | StreetwearOutfitTextureSet
+  | AdultMaleTextureSet;
 
 export function computeFlushFittingDims(
   bodySpec: BodyDimensionsSpec,
@@ -2009,6 +2171,9 @@ export function createProceduralOutfitTextureSet(
   if (outfitId === 'vintage_plaid_streetwear') {
     return createVintagePlaidTextureSet(kit);
   }
+  if (isAdultMaleOutfitId(outfitId)) {
+    return createAdultMaleTextureSet(kit, outfitId);
+  }
   return createStreetwearOutfitTextureSet(kit, outfitId);
 }
 
@@ -2019,6 +2184,7 @@ export function mountProceduralOutfitOnBones(
   bones: {
     hips: THREE.Group;
     torso: THREE.Group;
+    head?: THREE.Group;
     arms: [THREE.Group, THREE.Group];
     elbows: [THREE.Group, THREE.Group];
     hands?: [THREE.Group, THREE.Group];
@@ -2030,7 +2196,9 @@ export function mountProceduralOutfitOnBones(
   enableOutline = true,
   bodyProfile: BodyProfileId = DEFAULT_BODY_PROFILE,
   r15Skeleton?: R15SkeletonRig,
-  skinRoot?: THREE.Group
+  skinRoot?: THREE.Group,
+  partMask?: ClothingPartMask,
+  clearanceBump?: number
 ): MountedClothingHandle {
   if (outfitId === 'vintage_plaid_streetwear') {
     return mountVintagePlaidStreetwearOnBones(
@@ -2041,13 +2209,28 @@ export function mountProceduralOutfitOnBones(
       enableOutline,
       bodyProfile,
       r15Skeleton,
-      skinRoot
+      skinRoot,
+      partMask,
+      clearanceBump
     );
   }
   const safeProfile = sanitizeBodyProfile(bodyProfile);
   const bodySpec = BODY_PROFILE_SPECS[safeProfile];
   const fitting = sanitizeOutfitFitting(fittingInput);
   const dims = computeFlushFittingDims(bodySpec, fitting);
+  if (isAdultMaleOutfitId(outfitId)) {
+    return mountAdultMaleOutfitOnBones(kit, tex as AdultMaleTextureSet, {
+      fitting,
+      dims,
+      bones,
+      enableOutline,
+      bodyProfile: safeProfile,
+      r15Skeleton,
+      skinRoot,
+      partMask,
+      clearanceBump,
+    });
+  }
   return mountStreetwearOutfitOnBones(kit, tex as StreetwearOutfitTextureSet, {
     fitting,
     dims,
@@ -2056,6 +2239,8 @@ export function mountProceduralOutfitOnBones(
     bodyProfile: safeProfile,
     r15Skeleton,
     skinRoot,
+    partMask,
+    clearanceBump,
   });
 }
 
@@ -2126,13 +2311,16 @@ export function createClothingMannequinForThumbnail(
 
   let customHandle: MountedClothingHandle | null = null;
   if (isProceduralOutfitId(outfitId)) {
+    const head = new THREE.Group();
+    head.position.y = 1.005;
+    torso.add(head);
     const thumbSkel = createR15SkeletonRig(root, spec);
     thumbSkel.syncFromGroups({ hips, torso, arms, elbows, hands, legs, knees, feet });
     customHandle = mountProceduralOutfitOnBones(
       kit,
       tex,
       outfitId,
-      { hips, torso, arms, elbows, hands, legs, knees, feet },
+      { hips, torso, head, arms, elbows, hands, legs, knees, feet },
       fitting,
       false,
       safeProfile,

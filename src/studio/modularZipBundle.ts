@@ -1000,3 +1000,225 @@ export async function importFullLibraryRestoreZip(
     skippedLockedCount,
   };
 }
+
+// -----------------------------------------------------------------------------
+// 5. P2.2.0 Clothing Asset Package V2 ZIP (geometry + textures + metadata + fitting + thumbnail)
+// -----------------------------------------------------------------------------
+const FORMAT_CLOTHING_PACKAGE_V2 = 'kiboverse-clothing-package-v2';
+
+export async function exportClothingPackageV2Zip(
+  item: ModularLibraryItem,
+  binaries: Map<string, ModularBinaryAsset>,
+  opts: {
+    metadata?: Record<string, unknown> | null;
+    smartFitV2?: Record<string, unknown> | null;
+    materialOverrides?: Record<string, unknown> | null;
+    overrideThumbnail?: string;
+  } = {}
+): Promise<{ blob: Blob; fileName: string }> {
+  const itemBinaries = collectItemBinaries(item, binaries);
+  const thumbDataUrl = opts.overrideThumbnail || item.thumbnail || '';
+  const thumbBytes = thumbDataUrl ? dataUrlToUint8(thumbDataUrl) : null;
+
+  const entries: ZipArchiveEntry[] = [];
+  const assetEntriesMeta: Array<{
+    assetId: string;
+    fileName: string;
+    mimeType: string;
+    zipPath: string;
+    byteLength: number;
+    kind: 'geometry' | 'texture' | 'buffer';
+  }> = [];
+
+  for (const bin of itemBinaries) {
+    const safeFile = bin.fileName.replace(/[^a-zA-Z0-9._\-]/g, '_') || `${bin.assetId}.glb`;
+    const lower = safeFile.toLowerCase();
+    const isTex = /\.(png|jpg|jpeg|webp)$/.test(lower);
+    const isGeom = /\.(glb|gltf)$/.test(lower);
+    const zipPath = isTex
+      ? `textures/${bin.assetId}_${safeFile}`
+      : `assets/${bin.assetId}_${safeFile}`;
+    entries.push({ path: zipPath, data: new Uint8Array(bin.buffer) });
+    assetEntriesMeta.push({
+      assetId: bin.assetId,
+      fileName: bin.fileName,
+      mimeType: bin.mimeType || 'application/octet-stream',
+      zipPath,
+      byteLength: bin.buffer.byteLength,
+      kind: isTex ? 'texture' : isGeom ? 'geometry' : 'buffer',
+    });
+  }
+
+  if (thumbBytes) {
+    entries.push({ path: 'thumbnail.png', data: thumbBytes });
+  }
+
+  const { thumbnail: _omitThumb, ...cleanItem } = item;
+  const manifest = {
+    format: FORMAT_CLOTHING_PACKAGE_V2,
+    version: 2,
+    exportedAt: Date.now(),
+    category: item.category,
+    itemId: item.id,
+    itemName: item.name,
+    locked: Boolean(item.locked),
+    assets: assetEntriesMeta,
+    thumbnailPath: thumbBytes ? 'thumbnail.png' : null,
+  };
+
+  entries.unshift(
+    { path: 'manifest.json', data: encoder.encode(JSON.stringify(manifest, null, 2) + '\n') },
+    { path: 'item.json', data: encoder.encode(JSON.stringify(cleanItem, null, 2) + '\n') },
+    {
+      path: 'metadata.json',
+      data: encoder.encode(
+        JSON.stringify(opts.metadata ?? item.payload?.metadata ?? null, null, 2) + '\n'
+      ),
+    },
+    {
+      path: 'fitting.json',
+      data: encoder.encode(
+        JSON.stringify(opts.smartFitV2 ?? item.payload?.smartFitV2 ?? item.payload?.customFit ?? null, null, 2) + '\n'
+      ),
+    },
+    {
+      path: 'material-config.json',
+      data: encoder.encode(
+        JSON.stringify(
+          {
+            category: item.category,
+            id: item.id,
+            name: item.name,
+            materialOverrides: opts.materialOverrides ?? item.payload?.materialOverrides ?? null,
+            payload: item.payload,
+            assets: assetEntriesMeta,
+          },
+          null,
+          2
+        ) + '\n'
+      ),
+    }
+  );
+
+  const zipBytes = createZipBytes(entries);
+  const copy = new Uint8Array(zipBytes.byteLength);
+  copy.set(zipBytes);
+  return {
+    blob: new Blob([copy.buffer], { type: 'application/zip' }),
+    fileName: `kiboverse-clothing-${slugifyFileName(item.name, item.id)}.zip`,
+  };
+}
+
+export async function importClothingPackageV2Zip(
+  file: File,
+  existingItems: ModularLibraryItem[]
+): Promise<{
+  importedItems: ModularLibraryItem[];
+  binaries: ModularBinaryAsset[];
+}> {
+  const ab = await file.arrayBuffer();
+  const entries = await parseZipArchive(ab);
+  const manifestBytes = entries.get('manifest.json');
+  const manifest = manifestBytes
+    ? (JSON.parse(decoder.decode(manifestBytes)) as Record<string, unknown>)
+    : null;
+
+  if (manifest?.format !== FORMAT_CLOTHING_PACKAGE_V2) {
+    // Delegate seamlessly to existing v1/collection importer for full backward compatibility
+    return importModularCategoryZip(file, 'clothing', existingItems);
+  }
+
+  const itemBytes = entries.get('item.json');
+  if (!itemBytes) {
+    throw new Error('Paket Clothing V2 ZIP tidak memiliki item.json.');
+  }
+  const sanitized = sanitizeModularItem(JSON.parse(decoder.decode(itemBytes)));
+  if (!sanitized || (sanitized.category !== 'clothing' && sanitized.category !== 'accessory')) {
+    throw new Error('Kategori item di dalam paket Clothing V2 tidak valid.');
+  }
+
+  const existingIds = new Set(
+    existingItems.filter((i) => i.category === sanitized.category).map((i) => i.id)
+  );
+  const assignedId = buildUniqueImportedId(sanitized.category, sanitized.id, existingIds);
+
+  const thumbPath =
+    typeof manifest.thumbnailPath === 'string' && entries.has(manifest.thumbnailPath)
+      ? manifest.thumbnailPath
+      : entries.has('thumbnail.png')
+      ? 'thumbnail.png'
+      : null;
+  const thumbnail = thumbPath ? uint8ToPngDataUrl(entries.get(thumbPath)!) : sanitized.thumbnail;
+
+  const metadataBytes = entries.get('metadata.json');
+  const fittingBytes = entries.get('fitting.json');
+  const matBytes = entries.get('material-config.json');
+  const parsedMeta = metadataBytes ? JSON.parse(decoder.decode(metadataBytes)) : null;
+  const parsedFit = fittingBytes ? JSON.parse(decoder.decode(fittingBytes)) : null;
+  const parsedMat = matBytes ? (JSON.parse(decoder.decode(matBytes)) as Record<string, unknown>) : null;
+
+  const importedBins: ModularBinaryAsset[] = [];
+  const nextAssetRefs: string[] = [];
+  const manifestAssets = Array.isArray(manifest.assets)
+    ? (manifest.assets as Array<{
+        assetId?: string;
+        fileName?: string;
+        mimeType?: string;
+        zipPath?: string;
+        kind?: string;
+      }>)
+    : [];
+
+  for (let i = 0; i < manifestAssets.length; i++) {
+    const a = manifestAssets[i];
+    if (!a?.zipPath || !entries.has(a.zipPath)) continue;
+    const bytes = entries.get(a.zipPath)!;
+    if (bytes.byteLength === 0) continue;
+    const fileName = a.fileName || a.zipPath.split('/').pop() || `${assignedId}_a${i}.bin`;
+    const newAssetId = makeSafeModularId('asset', `${assignedId}_a${i}`);
+    nextAssetRefs.push(newAssetId);
+    importedBins.push({
+      assetId: newAssetId,
+      fileName,
+      mimeType: a.mimeType || 'application/octet-stream',
+      buffer: bytes.slice().buffer,
+    });
+  }
+
+  const now = Date.now();
+  const nextPayload: Record<string, unknown> = {
+    ...sanitized.payload,
+    ...(parsedMeta ? { metadata: parsedMeta } : {}),
+    ...(parsedFit ? { smartFitV2: parsedFit } : {}),
+    ...(parsedMat?.materialOverrides ? { materialOverrides: parsedMat.materialOverrides } : {}),
+  };
+  if (importedBins.length > 0 && sanitized.category === 'clothing') {
+    const primaryGeomIdx = importedBins.findIndex((b) => /\.(glb|gltf)$/i.test(b.fileName));
+    if (primaryGeomIdx >= 0) {
+      nextPayload.clothingAssetId = importedBins[primaryGeomIdx].assetId;
+      nextPayload.fileName = importedBins[primaryGeomIdx].fileName;
+      nextPayload.mimeType = importedBins[primaryGeomIdx].mimeType;
+    }
+  }
+  if (sanitized.category === 'clothing' && isCustomClothingId(assignedId)) {
+    nextPayload.outfitStyle = assignedId;
+  }
+
+  return {
+    importedItems: [
+      {
+        ...sanitized,
+        id: assignedId,
+        source: 'imported',
+        isPermanentSource: false,
+        locked: false,
+        createdAt: now,
+        updatedAt: now,
+        thumbnail,
+        assetRefs: nextAssetRefs,
+        payload: nextPayload,
+      },
+    ],
+    binaries: importedBins,
+  };
+}

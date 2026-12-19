@@ -1,5 +1,6 @@
 import { animateNpcFace, isNpcFace } from './npcFace';
 import * as THREE from 'three';
+import { getLruMap, setLruMap } from './stabilityHelpers';
 import {
   type FaceParams,
   type LipSyncState,
@@ -53,6 +54,8 @@ import {
   type OutfitId,
   type ProceduralOutfitId,
   type ProceduralOutfitTextureSet,
+  applyClothingMaterialOverride,
+  applySmartFitV2ToNodes,
   DEFAULT_OUTFIT_FITTING,
   DEFAULT_OUTFIT_ID,
   createProceduralOutfitTextureSet,
@@ -364,6 +367,8 @@ export function createLumiRig(kit: StudioKit): CharacterRig {
   const root = new THREE.Group();
   root.name = 'Lumi';
   const defaultOutfitObjects: THREE.Object3D[] = [];
+  const defaultShoeObjects: THREE.Object3D[] = [];
+  const defaultSockObjects: THREE.Object3D[] = [];
   const defaultSpec = BODY_PROFILE_SPECS[DEFAULT_BODY_PROFILE];
   const r15Skeleton: R15SkeletonRig = createR15SkeletonRig(root, defaultSpec);
 
@@ -517,6 +522,8 @@ export function createLumiRig(kit: StudioKit): CharacterRig {
     shoeStrap.userData.exportRole = 'clothing';
     foot.add(shoeStrap);
     defaultOutfitObjects.push(shoeStrap);
+    defaultShoeObjects.push(shoeUpper, sole, whiteToe, shoeStrap);
+    defaultSockObjects.push(legDaisy);
 
     legBodyMeshes.push({
       legMesh,
@@ -1075,11 +1082,47 @@ export function createLumiRig(kit: StudioKit): CharacterRig {
   let currentOutfitFitting: OutfitFittingConfig = { ...DEFAULT_OUTFIT_FITTING };
   let mountedOutfitHandle: MountedClothingHandle | null = null;
   let mountedCustomClothingHandle: MountedExternalClothingHandle | null = null;
+  interface CachedSlotMount {
+    sig: string;
+    handles: MountedClothingHandle[];
+    customHandles: MountedExternalClothingHandle[];
+    nodes: THREE.Object3D[];
+  }
+  const mountedSlotCache = new Map<string, CachedSlotMount>();
+  let mountedMixMatchHandles: MountedClothingHandle[] = [];
+  let mountedMixMatchCustomHandles: MountedExternalClothingHandle[] = [];
+  let activeOutfitNodes: THREE.Object3D[] = [];
   let lastExternalClothing: {
     asset: LoadedExternalClothingAsset | null;
     fit?: Partial<CustomClothingFitConfig> | null;
   } | null = null;
   const proceduralTexCache = new Map<ProceduralOutfitId, ProceduralOutfitTextureSet>();
+  const MAX_PROCEDURAL_TEX_CACHE = 4;
+  let mountedSlotOriginIds = new Set<ProceduralOutfitId>();
+
+  const getOrCreateProceduralTex = (id: ProceduralOutfitId): ProceduralOutfitTextureSet => {
+    const cached = getLruMap(proceduralTexCache, id);
+    if (cached) return cached;
+    const created = createProceduralOutfitTextureSet(kit, id);
+    setLruMap(proceduralTexCache, id, created, MAX_PROCEDURAL_TEX_CACHE, {
+      isProtected: (k) => k === currentOutfitId || mountedSlotOriginIds.has(k),
+      onEvict: (_k, tex) => tex.dispose(),
+    });
+    return created;
+  };
+
+  const clearMixMatchHandles = () => {
+    mountedSlotOriginIds = new Set<ProceduralOutfitId>();
+    for (const entry of mountedSlotCache.values()) {
+      for (const h of entry.handles) h.dispose();
+      for (const h of entry.customHandles) h.dispose();
+    }
+    mountedSlotCache.clear();
+    for (const h of mountedMixMatchHandles) h.dispose();
+    mountedMixMatchHandles = [];
+    for (const h of mountedMixMatchCustomHandles) h.dispose();
+    mountedMixMatchCustomHandles = [];
+  };
 
   const swapMeshGeometry = (mesh: THREE.Mesh, nextGeo: THREE.BufferGeometry) => {
     const prevGeo = mesh.geometry;
@@ -1242,6 +1285,8 @@ export function createLumiRig(kit: StudioKit): CharacterRig {
       lastExternalClothing = externalClothing;
     }
 
+    clearMixMatchHandles();
+    activeOutfitNodes = [];
     if (mountedOutfitHandle) {
       mountedOutfitHandle.dispose();
       mountedOutfitHandle = null;
@@ -1263,23 +1308,20 @@ export function createLumiRig(kit: StudioKit): CharacterRig {
     }
 
     if (isProcedural) {
-      let texSet = proceduralTexCache.get(safeId);
-      if (!texSet) {
-        texSet = createProceduralOutfitTextureSet(kit, safeId);
-        proceduralTexCache.set(safeId, texSet);
-      }
+      const texSet = getOrCreateProceduralTex(safeId);
       texSet.setSkinColor(currentSkinColor);
       mountedOutfitHandle = mountProceduralOutfitOnBones(
         kit,
         texSet,
         safeId,
-        { hips, torso, arms, elbows, hands, legs, knees, feet },
+        { hips, torso, head, arms, elbows, hands, legs, knees, feet },
         safeFit,
         true,
         currentBodyProfile,
         r15Skeleton,
         root
       );
+      activeOutfitNodes = mountedOutfitHandle.nodes ? [...mountedOutfitHandle.nodes] : [];
     } else if (isCustomClothingId(safeId)) {
       const extSource = externalClothing !== undefined ? externalClothing : lastExternalClothing;
       if (extSource?.asset) {
@@ -1293,9 +1335,284 @@ export function createLumiRig(kit: StudioKit): CharacterRig {
           true,
           kit.olMat(0.004)
         );
+        activeOutfitNodes = [mountedCustomClothingHandle.group];
+      }
+    } else {
+      activeOutfitNodes = defaultOutfitObjects.filter((o) => o.visible);
+    }
+
+    applyOutlineState();
+    pose(lastPose);
+  };
+
+  let compositionSeq = 0;
+
+  const setOutfitComposition: NonNullable<CharacterRig['setOutfitComposition']> = async (opts) => {
+    const mySeq = ++compositionSeq;
+    const {
+      composition,
+      catalogById,
+      bodyType,
+      bodyProfile: bodyProfileOverride,
+      fitV2Map = {},
+      externalAssetsById,
+      materialOverride,
+    } = opts;
+    const {
+      resolveLayeredSlots,
+      resolveSmartFitV2ForBodyType,
+      smartFitV2ToLegacyOutfitFitting,
+    } = await import('./clothingCatalog');
+    const { smartFitV2ToCustomClothingFit } = await import('./gltfClothingLoader');
+    if (mySeq !== compositionSeq) return;
+
+    if (bodyProfileOverride) {
+      const nextBody = sanitizeBodyProfile(bodyProfileOverride);
+      if (nextBody !== currentBodyProfile) applyBodyGeometrySpec(nextBody);
+    }
+
+    if (composition.mode === 'full_outfit') {
+      const baseId = sanitizeOutfitId(composition.baseOutfitId);
+      const fitV2 = resolveSmartFitV2ForBodyType(baseId, bodyType, fitV2Map);
+      const extAsset = externalAssetsById?.get(baseId) ?? lastExternalClothing?.asset ?? null;
+      setOutfit(
+        baseId,
+        fitV2.autoFitted || fitV2.approved ? smartFitV2ToLegacyOutfitFitting(fitV2) : currentOutfitFitting,
+        currentBodyProfile,
+        extAsset
+          ? {
+              asset: extAsset,
+              fit: smartFitV2ToCustomClothingFit(fitV2, lastExternalClothing?.fit ?? {}),
+            }
+          : undefined
+      );
+      if (activeOutfitNodes.length > 0) {
+        const effOverride = materialOverride ?? composition.materialOverrides?.[baseId] ?? null;
+        applyClothingMaterialOverride(activeOutfitNodes, effOverride);
+        if (
+          fitV2.positionX !== 0 ||
+          fitV2.positionY !== 0 ||
+          fitV2.positionZ !== 0 ||
+          fitV2.rotationX !== 0 ||
+          fitV2.rotationY !== 0 ||
+          fitV2.rotationZ !== 0
+        ) {
+          applySmartFitV2ToNodes(activeOutfitNodes, fitV2);
+        }
+      }
+      return;
+    }
+
+    // Mix & Match layered mounting with SLOT-LEVEL DIFF CACHE (zero rebuild for unchanged slots!)
+    if (mountedOutfitHandle) {
+      mountedOutfitHandle.dispose();
+      mountedOutfitHandle = null;
+    }
+    if (mountedCustomClothingHandle) {
+      mountedCustomClothingHandle.dispose();
+      mountedCustomClothingHandle = null;
+    }
+
+    const layers = resolveLayeredSlots(composition, catalogById);
+    const hasInnerOrTop = layers.some((l) => l.slot === 'top' || l.slot === 'inner_top');
+    const keepLumiBase = Boolean(
+      composition.keepBaseOutfit && composition.baseOutfitId === 'lumi_pastel_default'
+    );
+    const hasCustomShoeLayer = layers.some((l) => l.slot === 'footwear');
+    const hasSockLayer = layers.some((l) => l.slot === 'socks');
+
+    if (keepLumiBase) {
+      for (const obj of defaultOutfitObjects) obj.visible = true;
+      if (composition.barefoot || hasCustomShoeLayer) {
+        for (const s of defaultShoeObjects) s.visible = false;
+      }
+      if (!hasSockLayer && composition.slots.socks === undefined && defaultSockObjects.length > 0) {
+        // Keep Lumi's original socks visible unless user explicitly removed socks
+        for (const sk of defaultSockObjects) sk.visible = true;
+      }
+      skinTorsoMesh.visible = false;
+      for (const sl of skinLegMeshes) sl.visible = false;
+    } else {
+      for (const obj of defaultOutfitObjects) obj.visible = false;
+      skinTorsoMesh.visible = true;
+      for (const sl of skinLegMeshes) sl.visible = true;
+      // Show Lumi daisy socks only if user explicitly selected the socks slot
+      if (hasSockLayer) {
+        const sockAsset = layers.find((l) => l.slot === 'socks')?.asset;
+        if (sockAsset?.id === 'builtin_sock_lumi_daisy') {
+          for (const sk of defaultSockObjects) sk.visible = true;
+        }
       }
     }
 
+    mountedSlotOriginIds = new Set<ProceduralOutfitId>();
+    for (const layer of layers) {
+      if (layer.asset.originOutfitId && isProceduralOutfitId(layer.asset.originOutfitId)) {
+        mountedSlotOriginIds.add(layer.asset.originOutfitId);
+      }
+    }
+    const desiredSlots = new Set<string>();
+    const nextActiveNodes: THREE.Object3D[] = keepLumiBase
+      ? defaultOutfitObjects.filter((o) => o.visible)
+      : [];
+
+    for (const layer of layers) {
+      const { slot, asset } = layer;
+      if (asset.builtinAccessoryKey) continue;
+      if (slot === 'socks' && asset.id === 'builtin_sock_lumi_daisy') continue;
+      if (slot === 'footwear' && composition.barefoot) continue;
+
+      desiredSlots.add(slot);
+      const fitV2 = resolveSmartFitV2ForBodyType(asset.id, bodyType, fitV2Map, asset.defaultFitting);
+      const legacyFit = smartFitV2ToLegacyOutfitFitting(fitV2);
+      if (asset.originOutfitId && isProceduralOutfitId(asset.originOutfitId)) {
+        mountedSlotOriginIds.add(asset.originOutfitId);
+      }
+      const partOverride =
+        composition.materialOverrides?.[asset.id] ?? materialOverride ?? null;
+      const clearanceBump =
+        asset.proceduralPart === 'outerwear' && hasInnerOrTop
+          ? Math.max(0.022, fitV2.clearance)
+          : 0;
+      const extAsset = externalAssetsById?.get(asset.id);
+
+      const sig = JSON.stringify({
+        id: asset.id,
+        origin: asset.originOutfitId ?? '',
+        part: asset.proceduralPart ?? '',
+        body: currentBodyProfile,
+        ext: extAsset ? extAsset.fileName : '',
+        skin: currentSkinColor,
+        fit: [
+          legacyFit.shirtOversize,
+          legacyFit.shirtLength,
+          legacyFit.sleeveSpread,
+          legacyFit.jeansBaggy,
+          legacyFit.hemStack,
+          legacyFit.shoeScale,
+        ],
+        clear: clearanceBump,
+      });
+
+      const cached = mountedSlotCache.get(slot);
+      if (cached && cached.sig === sig) {
+        // Reuse mounted slot directly — just update non-destructive material/manual transforms!
+        if (cached.nodes.length > 0) {
+          applyClothingMaterialOverride(cached.nodes, partOverride);
+          applySmartFitV2ToNodes(cached.nodes, fitV2);
+          nextActiveNodes.push(...cached.nodes);
+        }
+        continue;
+      }
+
+      // Dispose ONLY the changed slot before remounting it
+      if (cached) {
+        for (const h of cached.handles) h.dispose();
+        for (const h of cached.customHandles) h.dispose();
+        mountedSlotCache.delete(slot);
+      }
+
+      if (extAsset) {
+        const handle = mountAutoFittedClothingOnRig(
+          extAsset,
+          smartFitV2ToCustomClothingFit(fitV2, {
+            garmentScope:
+              slot === 'bottom'
+                ? 'bottom'
+                : slot === 'footwear'
+                ? 'shoe'
+                : slot === 'top' || slot === 'outerwear'
+                ? 'top'
+                : 'full_outfit',
+          }),
+          currentBodyProfile,
+          r15Skeleton,
+          root,
+          { hips, torso, arms, elbows, hands, legs, knees, feet },
+          true,
+          kit.olMat(0.004)
+        );
+        if (partOverride) applyClothingMaterialOverride([handle.group], partOverride);
+        applySmartFitV2ToNodes([handle.group], fitV2);
+        mountedSlotCache.set(slot, {
+          sig,
+          handles: [],
+          customHandles: [handle],
+          nodes: [handle.group],
+        });
+        nextActiveNodes.push(handle.group);
+        continue;
+      }
+
+      const originId = asset.originOutfitId;
+      if (originId && isProceduralOutfitId(originId)) {
+        mountedSlotOriginIds.add(originId);
+        const texSet = getOrCreateProceduralTex(originId);
+        texSet.setSkinColor(currentSkinColor);
+        const partMask =
+          asset.proceduralPart === 'inner_top'
+            ? { inner_top: true }
+            : asset.proceduralPart === 'outerwear'
+            ? { outerwear: true }
+            : asset.proceduralPart === 'top'
+            ? { top: true }
+            : asset.proceduralPart === 'bottom'
+            ? { bottom: true }
+            : asset.proceduralPart === 'footwear'
+            ? { footwear: true }
+            : asset.proceduralPart === 'neck_accessory'
+            ? { neck_accessory: true }
+            : asset.proceduralPart === 'head_accessory'
+            ? { head_accessory: true }
+            : undefined;
+        const handle = mountProceduralOutfitOnBones(
+          kit,
+          texSet,
+          originId,
+          { hips, torso, head, arms, elbows, hands, legs, knees, feet },
+          legacyFit,
+          true,
+          currentBodyProfile,
+          r15Skeleton,
+          root,
+          partMask,
+          clearanceBump
+        );
+        const nodes = handle.nodes ?? [];
+        if (partOverride && nodes.length > 0) {
+          applyClothingMaterialOverride(nodes, partOverride);
+        }
+        if (
+          nodes.length > 0 &&
+          (fitV2.positionX !== 0 ||
+            fitV2.positionY !== 0 ||
+            fitV2.positionZ !== 0 ||
+            fitV2.rotationX !== 0 ||
+            fitV2.rotationY !== 0 ||
+            fitV2.rotationZ !== 0)
+        ) {
+          applySmartFitV2ToNodes(nodes, fitV2);
+        }
+        mountedSlotCache.set(slot, {
+          sig,
+          handles: [handle],
+          customHandles: [],
+          nodes,
+        });
+        nextActiveNodes.push(...nodes);
+      }
+    }
+
+    // Dispose removed slots cleanly
+    for (const [slotKey, entry] of Array.from(mountedSlotCache.entries())) {
+      if (!desiredSlots.has(slotKey)) {
+        for (const h of entry.handles) h.dispose();
+        for (const h of entry.customHandles) h.dispose();
+        mountedSlotCache.delete(slotKey);
+      }
+    }
+
+    activeOutfitNodes = nextActiveNodes;
     applyOutlineState();
     pose(lastPose);
   };
@@ -1517,6 +1834,8 @@ export function createLumiRig(kit: StudioKit): CharacterRig {
     setBodyScale,
     setSkinColor,
     setOutfit,
+    setOutfitComposition: (opts) => setOutfitComposition(opts),
+    getActiveOutfitNodes: () => [...activeOutfitNodes],
     updateMotion,
     setOutline: (visible: boolean) => {
       outlineVisible = visible;
@@ -1525,6 +1844,7 @@ export function createLumiRig(kit: StudioKit): CharacterRig {
     },
     dispose: () => {
       detachExternalAccessory();
+      clearMixMatchHandles();
       if (mountedOutfitHandle) {
         mountedOutfitHandle.dispose();
         mountedOutfitHandle = null;

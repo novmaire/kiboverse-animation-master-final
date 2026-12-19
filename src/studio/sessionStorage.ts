@@ -365,6 +365,11 @@ function readLocalSessionCandidate(): SessionCandidateResult | null {
   }
 }
 
+// The provisional viewport reads this snapshot without writing or migrating it.
+export function readLocalPreviewSnapshot(): StudioSessionSnapshot {
+  return readLocalSessionCandidate()?.snapshot ?? createDefaultStudioSession();
+}
+
 function getSessionOnDb(db: IDBDatabase): Promise<SessionCandidateResult | null> {
   return new Promise<SessionCandidateResult | null>((resolve, reject) => {
     const tx = db.transaction(SESSION_STORE_NAME, 'readonly');

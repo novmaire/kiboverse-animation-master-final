@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { shouldResizeViewport } from '../studio/stabilityHelpers';
 import type {
   EpisodeCastMember,
   KiboverseEpisodeRecord,
@@ -694,10 +695,19 @@ export function ProductionSceneViewport({
     controls.addEventListener('start', handleControlStart);
     controls.addEventListener('change', handleControlChange);
 
-    const handleResize = () => {
-      if (!container || disposed) return;
-      const w = Math.max(1, container.clientWidth);
-      const h = Math.max(1, container.clientHeight);
+    let lastResizeW = container.clientWidth;
+    let lastResizeH = container.clientHeight;
+    let resizeRafId = 0;
+    let contextLost = false;
+
+    const applyResizeNow = () => {
+      resizeRafId = 0;
+      if (!container || disposed || contextLost) return;
+      const w = Math.round(container.clientWidth);
+      const h = Math.round(container.clientHeight);
+      if (!shouldResizeViewport(lastResizeW, lastResizeH, w, h, 2)) return;
+      lastResizeW = w;
+      lastResizeH = h;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
@@ -707,14 +717,22 @@ export function ProductionSceneViewport({
         requestRender();
       }
     };
+    const handleResize = () => {
+      if (!container || disposed || resizeRafId) return;
+      resizeRafId = window.requestAnimationFrame(applyResizeNow);
+    };
     const resizeObserver = new ResizeObserver(handleResize);
     resizeObserver.observe(container);
 
     const handleContextLost = (e: Event) => {
       e.preventDefault();
-      setWebglError('Konteks WebGL terputus. Muat ulang untuk memulihkan pratinjau 3D.');
+      contextLost = true;
+      window.cancelAnimationFrame(frameId);
+      window.clearTimeout(frameId);
+      setWebglError('Konteks WebGL terputus sementara. Memulihkan pratinjau 3D…');
     };
     const handleContextRestored = () => {
+      contextLost = false;
       setWebglError(null);
       syncScene(false);
     };
@@ -727,6 +745,7 @@ export function ProductionSceneViewport({
       disposed = true;
       syncFnRef.current = null;
       window.cancelAnimationFrame(frameId);
+      window.cancelAnimationFrame(resizeRafId);
       window.clearTimeout(frameId);
       resizeObserver.disconnect();
       controls.removeEventListener('start', handleControlStart);

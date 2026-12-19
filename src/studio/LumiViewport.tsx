@@ -1,6 +1,7 @@
-import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
+import { forwardRef, memo, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { shouldResizeViewport } from './stabilityHelpers';
 import {
   type CharacterRig,
   type FaceParams,
@@ -79,6 +80,16 @@ export interface LumiViewportHandle {
       fit?: Partial<CustomClothingFitConfig> | null;
     } | null
   ) => void;
+  setOutfitComposition: (opts: {
+    composition: import('./clothingCatalog').ActiveOutfitComposition;
+    catalogById: Map<string, import('./clothingCatalog').ClothingAssetMetadata>;
+    bodyType: import('./bodyProfile').CharacterTypeId;
+    bodyProfile?: BodyProfileId;
+    fitV2Map?: Record<string, import('./clothingCatalog').SmartFitV2Config>;
+    externalAssetsById?: Map<string, LoadedExternalClothingAsset>;
+    materialOverride?: import('./clothingCatalog').ClothingMaterialOverride | null;
+  }) => void;
+  exportActiveClothingGlb: (fileName?: string) => Promise<{ blob: Blob; fileName: string; byteLength: number } | null>;
   setBodyProfile: (profile: BodyProfileId) => void;
   setBodyScale: (scale: { x: number; y: number; z: number }) => void;
   setSkinColor: (hex: string) => void;
@@ -124,7 +135,7 @@ interface LumiViewportProps {
   ) => void;
 }
 
-export const LumiViewport = forwardRef<LumiViewportHandle, LumiViewportProps>(function LumiViewport(
+export const LumiViewport = memo(forwardRef<LumiViewportHandle, LumiViewportProps>(function LumiViewport(
   {
     active = true,
     initialHead,
@@ -227,6 +238,16 @@ export const LumiViewport = forwardRef<LumiViewportHandle, LumiViewportProps>(fu
         fit?: Partial<CustomClothingFitConfig> | null;
       } | null
     ) => void;
+    setOutfitComposition: (opts: {
+      composition: import('./clothingCatalog').ActiveOutfitComposition;
+      catalogById: Map<string, import('./clothingCatalog').ClothingAssetMetadata>;
+      bodyType: import('./bodyProfile').CharacterTypeId;
+      bodyProfile?: BodyProfileId;
+      fitV2Map?: Record<string, import('./clothingCatalog').SmartFitV2Config>;
+      externalAssetsById?: Map<string, LoadedExternalClothingAsset>;
+      materialOverride?: import('./clothingCatalog').ClothingMaterialOverride | null;
+    }) => void;
+    exportActiveClothingGlb: (fileName?: string) => Promise<{ blob: Blob; fileName: string; byteLength: number } | null>;
     setBodyProfile: (profile: BodyProfileId) => void;
     setBodyScale: (scale: { x: number; y: number; z: number }) => void;
     setSkinColor: (hex: string) => void;
@@ -255,6 +276,9 @@ export const LumiViewport = forwardRef<LumiViewportHandle, LumiViewportProps>(fu
     setAppearance: (head, acc, ext, extAcc) => actionsRef.current?.setAppearance(head, acc, ext, extAcc),
     setExternalAccessory: (extAcc) => actionsRef.current?.setExternalAccessory(extAcc),
     setOutfit: (id, fit, body, extCloth) => actionsRef.current?.setOutfit(id, fit, body, extCloth),
+    setOutfitComposition: (opts) => actionsRef.current?.setOutfitComposition(opts),
+    exportActiveClothingGlb: (fileName) =>
+      actionsRef.current?.exportActiveClothingGlb(fileName) ?? Promise.resolve(null),
     setBodyProfile: (profile) => actionsRef.current?.setBodyProfile(profile),
     setBodyScale: (scale) => actionsRef.current?.setBodyScale(scale),
     setSkinColor: (hex) => actionsRef.current?.setSkinColor(hex),
@@ -287,9 +311,11 @@ export const LumiViewport = forwardRef<LumiViewportHandle, LumiViewportProps>(fu
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 0.96;
-    renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
+    const isTouchPhone = window.matchMedia('(pointer: coarse) and (max-width: 767px)').matches;
+    const previewDprLimit = isTouchPhone ? 1.25 : 2;
+    renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, previewDprLimit));
     renderer.shadowMap.enabled = !isSoftwareGl;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
 
     const width = Math.max(1, container.clientWidth);
     const height = Math.max(1, container.clientHeight);
@@ -370,6 +396,11 @@ export const LumiViewport = forwardRef<LumiViewportHandle, LumiViewportProps>(fu
     let renderBusy = false;
     let renderDirty = false;
     let disposed = false;
+    let contextLost = false;
+    let pageHidden = typeof document !== 'undefined' && document.visibilityState === 'hidden';
+    let lastResizeW = width;
+    let lastResizeH = height;
+    let resizeRafId = 0;
 
     // Smooth scripted camera transition state (cancelled immediately if user drags)
     let transition: {
@@ -451,7 +482,7 @@ export const LumiViewport = forwardRef<LumiViewportHandle, LumiViewportProps>(fu
     let camEmitTimer = 0;
 
     const requestRender = () => {
-      if (disposed || !activeRef.current) return;
+      if (disposed || contextLost || pageHidden || !activeRef.current) return;
       if (renderBusy) {
         renderDirty = true;
         return;
@@ -459,7 +490,7 @@ export const LumiViewport = forwardRef<LumiViewportHandle, LumiViewportProps>(fu
       renderBusy = true;
       frameId = window.requestAnimationFrame((now) => {
         if (disposed) return;
-        if (!activeRef.current) {
+        if (contextLost || pageHidden || !activeRef.current) {
           renderBusy = false;
           return;
         }
@@ -523,12 +554,16 @@ export const LumiViewport = forwardRef<LumiViewportHandle, LumiViewportProps>(fu
           renderDirty = true;
         }
 
+        if (contextLost) {
+          renderBusy = false;
+          return;
+        }
         renderer.render(scene, camera);
         emitCameraStats();
 
         const done = () => {
           renderBusy = false;
-          if (renderDirty && !disposed) {
+          if (renderDirty && !disposed && !contextLost && !pageHidden) {
             requestRender();
           }
         };
@@ -562,24 +597,49 @@ export const LumiViewport = forwardRef<LumiViewportHandle, LumiViewportProps>(fu
     controls.addEventListener('change', handleControlChange);
     controls.addEventListener('end', handleControlEnd);
 
-    const handleResize = () => {
-      if (!container || disposed) return;
-      const w = Math.max(1, container.clientWidth);
-      const h = Math.max(1, container.clientHeight);
+    const applyResizeNow = () => {
+      resizeRafId = 0;
+      if (!container || disposed || contextLost) return;
+      const w = Math.round(container.clientWidth);
+      const h = Math.round(container.clientHeight);
+      if (!shouldResizeViewport(lastResizeW, lastResizeH, w, h, 2)) return;
+      lastResizeW = w;
+      lastResizeH = h;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
       requestRender();
     };
 
+    const handleResize = () => {
+      if (!container || disposed || resizeRafId) return;
+      resizeRafId = window.requestAnimationFrame(applyResizeNow);
+    };
+
     const resizeObserver = new ResizeObserver(handleResize);
     resizeObserver.observe(container);
 
+    const handleVisibilityChange = () => {
+      pageHidden = document.visibilityState === 'hidden';
+      if (!pageHidden && !disposed && !contextLost && activeRef.current) {
+        lastClock = performance.now();
+        requestRender();
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
     const handleContextLost = (e: Event) => {
       e.preventDefault();
-      setWebglError('WebGL context lost. Reload or reset to restore the 3D studio.');
+      contextLost = true;
+      renderBusy = false;
+      renderDirty = false;
+      window.cancelAnimationFrame(frameId);
+      window.clearTimeout(frameId);
+      setWebglError('Konteks WebGL terputus sementara. Memulihkan pratinjau 3D…');
     };
     const handleContextRestored = () => {
+      contextLost = false;
+      lastClock = performance.now();
       setWebglError(null);
       requestRender();
     };
@@ -695,6 +755,29 @@ export const LumiViewport = forwardRef<LumiViewportHandle, LumiViewportProps>(fu
         lumi.setOutfit?.(outfitId, fitting, bodyProfile, externalClothing);
         requestRender();
       },
+      setOutfitComposition: (opts) => {
+        if (opts.bodyProfile) currentBodyProfile = opts.bodyProfile;
+        const maybePromise = lumi.setOutfitComposition?.(opts);
+        requestRender();
+        if (maybePromise && typeof (maybePromise as Promise<void>).finally === 'function') {
+          void (maybePromise as Promise<void>).finally(() => {
+            requestRender();
+          });
+        } else {
+          window.setTimeout(() => requestRender(), 30);
+        }
+      },
+      exportActiveClothingGlb: async (fileName) => {
+        const nodes = lumi.getActiveOutfitNodes?.() ?? [];
+        if (nodes.length === 0) return null;
+        const { exportClothingAssetToGlb } = await import('./gltfClothingLoader');
+        const exportGroup = new THREE.Group();
+        exportGroup.name = 'KiboverseExportedClothing';
+        for (const n of nodes) {
+          exportGroup.add(n.clone(true));
+        }
+        return exportClothingAssetToGlb(exportGroup, fileName);
+      },
       setBodyProfile: (profile) => {
         currentBodyProfile = profile;
         lumi.setBodyProfile?.(profile);
@@ -754,6 +837,7 @@ export const LumiViewport = forwardRef<LumiViewportHandle, LumiViewportProps>(fu
         requestRender();
       },
       captureSnapshot: () => {
+        if (contextLost) return '';
         renderer.render(scene, camera);
         return renderer.domElement.toDataURL('image/png');
       },
@@ -796,7 +880,7 @@ export const LumiViewport = forwardRef<LumiViewportHandle, LumiViewportProps>(fu
     let autoBlinkInterval = 0;
     if (!isSoftwareGl) {
       autoBlinkInterval = window.setInterval(() => {
-        if (!disposed && activeRef.current) {
+        if (!disposed && !contextLost && !pageHidden && activeRef.current) {
           lumi.triggerBlink?.();
           requestRender();
         }
@@ -813,9 +897,11 @@ export const LumiViewport = forwardRef<LumiViewportHandle, LumiViewportProps>(fu
       resumeRenderRef.current = null;
       window.clearInterval(autoBlinkInterval);
       window.cancelAnimationFrame(frameId);
+      window.cancelAnimationFrame(resizeRafId);
       window.clearTimeout(frameId);
       window.clearTimeout(camEmitTimer);
       resizeObserver.disconnect();
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
       controls.removeEventListener('start', handleControlStart);
       controls.removeEventListener('change', handleControlChange);
       controls.removeEventListener('end', handleControlEnd);
@@ -843,4 +929,4 @@ export const LumiViewport = forwardRef<LumiViewportHandle, LumiViewportProps>(fu
   }
 
   return <div ref={mountRef} className="w-full h-full select-none cursor-grab active:cursor-grabbing" />;
-});
+}));

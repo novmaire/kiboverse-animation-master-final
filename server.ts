@@ -25,8 +25,29 @@ const DELETED_EPISODES_JSON_PATH = path.resolve(__dirname, 'src/studio/deletedEp
 const HAIR_DIR_PATH = path.resolve(__dirname, 'public/assets/hair');
 const CHARACTERS_DIR_PATH = path.resolve(__dirname, 'public/assets/characters');
 const LIBRARY_DIR_PATH = path.resolve(__dirname, 'public/assets/library');
+const CLOTHING_CATALOG_JSON_PATH = path.resolve(__dirname, 'public/assets/catalog/clothing/catalog.json');
 const EPISODES_DIR_PATH = path.resolve(__dirname, 'public/assets/episodes');
 const DIST_DIR_PATH = path.resolve(__dirname, 'dist');
+
+const PROTECTED_BUILTIN_CLOTHING_IDS = new Set([
+  'lumi_pastel_default',
+  'vintage_plaid_streetwear',
+  'black_ny_layered_streetwear',
+  'pink_sweater_baggy_denim',
+  'navy_hoodie_soft_wide_pants',
+  'yellow_blue_raglan_88',
+  'peanuts_varsity_casual',
+  'black_flame_hoodie',
+  'builtin_acc_clips',
+  'builtin_acc_bows',
+  'builtin_acc_flowers',
+  'builtin_acc_headband',
+  'builtin_acc_bonnet',
+  'builtin_acc_hat',
+  'builtin_acc_headphones',
+]);
+
+const ALLOWED_SIDECAR_EXTS = new Set(['.bin', '.png', '.jpg', '.jpeg', '.webp']);
 
 const STANDARD_LUMI_ID = 'builtin-lumi-standar-utama';
 const LUMI_HAIR_ASSET_ID = 'glb-1797205760610-y9qq4';
@@ -581,7 +602,7 @@ async function verifyLibraryItemDiskAssets(
     : [];
   const assetUrlMap =
     item.assetUrlMap && typeof item.assetUrlMap === 'object'
-      ? (item.assetUrlMap as Record<string, { url?: string; fileName?: string }>)
+      ? (item.assetUrlMap as Record<string, { url?: string; fileName?: string; sha256?: string; byteLength?: number }>)
       : {};
 
   if (assetRefs.length > 0) {
@@ -592,9 +613,19 @@ async function verifyLibraryItemDiskAssets(
     for (const refId of assetRefs) {
       const entry = assetUrlMap[refId];
       const url = entry?.url;
-      const valid = await verifyAssetUrlOnDisk(url, 'glb');
+      const diskPath = resolvePublicAssetDiskPath(url);
+      const ext = path.extname(entry?.fileName ?? diskPath ?? '').toLowerCase();
+      const sidecar = (category === 'clothing' || category === 'accessory') &&
+        ALLOWED_SIDECAR_EXTS.has(ext);
+      const bytes = diskPath
+        ? await fs.readFile(diskPath).catch(() => null)
+        : null;
+      const valid = bytes && bytes.length > 0 &&
+        (sidecar || isValidGltfOrGlbBuffer(bytes, diskPath ?? undefined)) &&
+        (entry?.byteLength == null || bytes.length === entry.byteLength) &&
+        (!entry?.sha256 || computeBufferSha256(bytes) === entry.sha256);
       if (!valid) {
-        missingFiles.push(`library/${category}/${safeId}/${refId}.glb`);
+        missingFiles.push(`library/${category}/${safeId}/${refId}${ext || '.glb'}`);
       }
     }
   } else if (category === 'hair' || category === 'clothing' || category === 'accessory') {
@@ -2303,6 +2334,41 @@ async function startServer() {
   // ---------------------------------------------------------------------------
   // Modular 7-Category Permanent Source Library API
   // ---------------------------------------------------------------------------
+  // ---------------------------------------------------------------------------
+  // P2.2.0 Permanent Clothing & Accessories Catalog Endpoint
+  // ---------------------------------------------------------------------------
+  app.get('/api/clothing-catalog', async (_req, res) => {
+    try {
+      const catalogPath = IS_PRODUCTION
+        ? path.resolve(DIST_DIR_PATH, 'assets/catalog/clothing/catalog.json')
+        : CLOTHING_CATALOG_JSON_PATH;
+      const baseCatalog = (await readJsonSafe(catalogPath)) ?? {
+        schemaVersion: 1,
+        version: '2.2.0',
+        builtinFullOutfits: [],
+        builtinMixMatchComponents: [],
+        builtinAccessories: [],
+      };
+      const allLibrary = await readPermanentLibraryRegistry();
+      const clothingItems = allLibrary.filter(
+        (entry) => entry && (entry.category === 'clothing' || entry.category === 'accessory')
+      );
+      res.json({
+        ok: true,
+        filePersistenceSupported: isFilePersistenceSupported(),
+        catalog: baseCatalog,
+        libraryItems: clothingItems,
+      });
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Gagal memuat katalog pakaian permanen.';
+      res.status(500).json({
+        ok: false,
+        filePersistenceSupported: isFilePersistenceSupported(),
+        error: message,
+      });
+    }
+  });
+
   app.get('/api/permanent-library/list', async (_req, res) => {
     try {
       const [items, deletedIds] = await Promise.all([
@@ -2438,16 +2504,30 @@ async function startServer() {
               const binId = sanitizeSafeSlug(bin.assetId);
               if (!binId) continue;
               const cleanName = sanitizeSafeFileName(bin.fileName, `${binId}.glb`);
+              const lowerCleanExt = path.extname(cleanName).toLowerCase();
+              const isSidecarAsset =
+                (category === 'clothing' || category === 'accessory') &&
+                ALLOWED_SIDECAR_EXTS.has(lowerCleanExt);
+              const isTextureSidecar =
+                isSidecarAsset && lowerCleanExt !== '.bin';
               const storedFile = `${binId}_${cleanName}`;
-              const storedPath = path.join(itemAssetDir, storedFile);
-              const url = `/assets/library/${category}/${safeId}/${storedFile}`;
+              const storedPath = isTextureSidecar
+                ? path.join(itemAssetDir, 'textures', storedFile)
+                : path.join(itemAssetDir, storedFile);
+              const url = isTextureSidecar
+                ? `/assets/library/${category}/${safeId}/textures/${storedFile}`
+                : `/assets/library/${category}/${safeId}/${storedFile}`;
 
               let bytes: Buffer | null = null;
               if (typeof bin.dataBase64 === 'string' && bin.dataBase64.length > 0) {
                 const rawB64 = bin.dataBase64.replace(/^data:[^;]+;base64,/, '');
                 bytes = Buffer.from(rawB64, 'base64');
               } else {
-                const diskExisting = await readValidGlbFromPathIfExists(storedPath);
+                const diskExisting = isSidecarAsset
+                  ? existsSync(storedPath)
+                    ? await fs.readFile(storedPath).catch(() => null)
+                    : null
+                  : await readValidGlbFromPathIfExists(storedPath);
                 if (diskExisting) {
                   bytes = diskExisting;
                 } else if (bin.sourceAssetUrl) {
@@ -2463,10 +2543,65 @@ async function startServer() {
                       persistedToSource: false,
                       needsBinaryReupload: true,
                       isPermanentSource: false,
-                      error: `Binary GLB library untuk ${cleanName} belum ada di disk dan perlu diunggah ulang.`,
+                      error: `Binary aset library untuk ${cleanName} belum ada di disk dan perlu diunggah ulang.`,
                     },
                   };
                 }
+              }
+
+              if (isSidecarAsset) {
+                if (!bytes || bytes.byteLength === 0) {
+                  return {
+                    status: 400,
+                    payload: {
+                      ok: false,
+                      persistedToSource: false,
+                      isPermanentSource: false,
+                      error: `File dependensi ${cleanName} kosong atau tidak valid.`,
+                    },
+                  };
+                }
+                const incomingSidecarSha = computeBufferSha256(bytes);
+                await atomicWriteFile(storedPath, bytes);
+                assetUrlMap[binId] = {
+                  url,
+                  fileName: cleanName,
+                  mimeType:
+                    typeof bin.mimeType === 'string' && bin.mimeType
+                      ? bin.mimeType
+                      : lowerCleanExt === '.png'
+                      ? 'image/png'
+                      : lowerCleanExt === '.jpg' || lowerCleanExt === '.jpeg'
+                      ? 'image/jpeg'
+                      : lowerCleanExt === '.webp'
+                      ? 'image/webp'
+                      : 'application/octet-stream',
+                  sha256: incomingSidecarSha,
+                  byteLength: bytes.byteLength,
+                };
+                binaryMetadataList.push({
+                  assetId: binId,
+                  fileName: cleanName,
+                  url,
+                  mimeType: assetUrlMap[binId].mimeType,
+                  sha256: incomingSidecarSha,
+                  byteLength: bytes.byteLength,
+                  format: lowerCleanExt.replace('.', ''),
+                  isSidecar: true,
+                });
+                if (isTextureSidecar) {
+                  extractedTextureSummaries.push({
+                    index: extractedTextureSummaries.length,
+                    name: cleanName,
+                    sourceImageIndex: null,
+                    mimeType: assetUrlMap[binId].mimeType,
+                    uri: url,
+                    embeddedInBinary: false,
+                    byteLength: bytes.byteLength,
+                    extractedFile: storedFile,
+                  });
+                }
+                continue;
               }
 
               if (!bytes || !isValidGltfOrGlbBuffer(bytes, cleanName)) {
@@ -2605,21 +2740,28 @@ async function startServer() {
               assetRefs: Array.isArray(item.assetRefs) ? item.assetRefs : [],
               assetUrlMap,
               binaries: binaryMetadataList,
+              metadata: payloadObj.metadata ?? null,
               fitting:
+                payloadObj.smartFitV2 ??
                 payloadObj.externalConfig ??
                 payloadObj.customFit ??
                 payloadObj.externalAccessoryConfig ??
                 null,
+              isSavedOutfitPreset: Boolean(payloadObj.isSavedOutfitPreset),
+              savedComposition: payloadObj.savedComposition ?? null,
               updatedAt: now,
             }),
             atomicWriteJson(path.join(itemAssetDir, 'material-config.json'), {
               id: safeId,
               category,
+              metadata: payloadObj.metadata ?? null,
               fitting:
+                payloadObj.smartFitV2 ??
                 payloadObj.externalConfig ??
                 payloadObj.customFit ??
                 payloadObj.externalAccessoryConfig ??
                 null,
+              materialOverrides: payloadObj.materialOverrides ?? null,
               extractedMaterials: extractedMaterialSummaries,
               extractedTextures: extractedTextureSummaries,
               updatedAt: now,
@@ -2745,6 +2887,21 @@ async function startServer() {
         }
         if (category === 'hair' && safeId === LUMI_HAIR_ASSET_ID) {
           return { status: 403, payload: { ok: false, error: 'Aset rambut standar utama tidak dapat dihapus.' } };
+        }
+        if (
+          (category === 'clothing' || category === 'accessory') &&
+          (PROTECTED_BUILTIN_CLOTHING_IDS.has(safeId) ||
+            safeId.startsWith('builtin_clothing_') ||
+            safeId.startsWith('builtin_acc_') ||
+            safeId.startsWith('part_top_') ||
+            safeId.startsWith('part_outer_') ||
+            safeId.startsWith('part_bottom_') ||
+            safeId.startsWith('part_shoe_'))
+        ) {
+          return {
+            status: 403,
+            payload: { ok: false, error: 'Aset pakaian/aksesori bawaan permanen dilindungi dan tidak dapat dihapus.' },
+          };
         }
         const usingChar = isAssetReferencedByCharacters(category, safeId, characters);
         if (usingChar) {

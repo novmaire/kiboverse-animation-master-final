@@ -1,0 +1,1 @@
+{'wasLost': True, 'restored': True, 'sameCanvas': True}

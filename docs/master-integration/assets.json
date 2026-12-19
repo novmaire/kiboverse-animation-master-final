@@ -1,0 +1,24 @@
+{
+  "url_count": 68,
+  "missing": [],
+  "glb_count": 18,
+  "invalid_glb": [],
+  "duplicate_glb_groups": [
+    [
+      "public/assets/hair/Rambut_Perak.glb",
+      "public/assets/characters/char-1797480322252-b4imh/hair.glb",
+      "public/assets/library/character/char-1797480322252-b4imh/char-1797480322252-b4imh_glb-zip-1797480322061-qhja_Rambut_Perak.glb",
+      "public/assets/library/hair/glb-1797412896135-izpaf/glb-1797412896135-izpaf_Rambut_Perak.glb",
+      "public/assets/library/hair/glb-zip-1797480322061-qhja/glb-zip-1797480322061-qhja_Rambut_Perak.glb",
+      "public/assets/catalog/character/char-1797480322252-b4imh/assets/hair/Rambut_Perak.glb"
+    ],
+    [
+      "public/assets/hair/permanent-hair.glb",
+      "public/assets/characters/builtin-lumi-standar-utama/hair.glb",
+      "public/assets/characters/builtin-lumi-standar-utama/hair/glb-1797205760610-y9qq4_ponytail_pink.glb",
+      "public/assets/library/character/builtin-lumi-standar-utama/builtin-lumi-standar-utama_glb-1797205760610-y9qq4_ponytail_pink.glb",
+      "public/assets/library/hair/glb-1797205760610-y9qq4/glb-1797205760610-y9qq4_ponytail_pink.glb",
+      "public/assets/catalog/character/builtin-lumi-standar-utama/assets/hair/ponytail_pink.glb"
+    ]
+  ]
+}

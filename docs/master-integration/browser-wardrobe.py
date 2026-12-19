@@ -1,0 +1,26 @@
+import re
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+out=Path('docs/master-integration')
+with sync_playwright() as w:
+ b=w.chromium.launch(executable_path='/usr/bin/chromium',args=['--use-angle=swiftshader','--enable-unsafe-swiftshader'])
+ p=b.new_page(viewport={'width':1366,'height':840})
+ p.goto('http://127.0.0.1:3000');p.locator('canvas').first.wait_for(timeout=60000)
+ p.get_by_text('Pratinjau sementara',exact=False).wait_for(state='hidden',timeout=60000)
+ p.get_by_role('button',name='Karakter',exact=True).last.click(timeout=60000)
+ p.get_by_role('button',name='Pilih',exact=True).last.click(timeout=60000)
+ p.get_by_text('Kibo',exact=True).first.wait_for()
+ p.get_by_role('button',name='Pakaian',exact=True).first.click(timeout=60000)
+ p.get_by_text('Katalog Utama & Manajemen',exact=False).first.click(timeout=60000)
+ card=p.get_by_text(re.compile(r'M01.*Black Tee')).first.locator('xpath=ancestor::div[.//button[normalize-space()="Pasang"]][1]')
+ card.get_by_role('button',name='Pasang',exact=True).click(timeout=60000)
+ p.get_by_role('button',name='Terpasang',exact=True).first.wait_for(timeout=60000)
+ p.screenshot(path=str(out/'outfit-m01.png'),timeout=90000)
+ p.evaluate('window.previewBefore=document.querySelector("canvas")')
+ p.get_by_role('button',name='Storyboard',exact=True).first.click(timeout=60000)
+ p.get_by_role('button',name='Karakter',exact=True).first.click(timeout=60000)
+ assert p.evaluate('window.previewBefore===document.querySelector("canvas")')
+ p.reload(); p.locator('canvas').first.wait_for(timeout=60000)
+ p.get_by_text('Pratinjau sementara',exact=False).wait_for(state='hidden',timeout=60000)
+ print('RESTORE',p.locator('body').inner_text()[:220])
+ b.close()
