@@ -49,3 +49,17 @@ for (const path of ['/assets/missing.js', '/assets/hair/missing.glb', '/api/miss
 }
 assert.equal((await (await get('/api/storage-capabilities')).json()).filePersistenceSupported, false);
 console.log('404 handling and production mode OK');
+
+const { characters } = await (await get('/api/permanent-characters/list')).json();
+const { items } = await (await get('/api/permanent-library/list')).json();
+for (const id of ['builtin-lumi-standar-utama', 'char-1797480322252-b4imh']) {
+  const character = characters.find(entry => entry.id === id);
+  assert.ok(character?.locked, id);
+  const records = [character, items.find(entry => entry.id === id && entry.category === 'character'),
+    items.find(entry => entry.id === character.hairAssetMeta.id && entry.category === 'hair')];
+  for (const entry of records) {
+    assert.equal(entry?.assetIntegrity?.verified, true, JSON.stringify(entry?.assetIntegrity));
+    assert.equal(entry.isPermanentSource, true);
+  }
+  console.log(id, 'locked, physical character and library records verified');
+}
