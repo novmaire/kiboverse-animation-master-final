@@ -1,0 +1,98 @@
+{
+  "stage": "P2.3A",
+  "status": "prototype-review-only",
+  "head": {
+    "shape": "classic_rounded",
+    "width": 0.82,
+    "height": 0.74,
+    "depth": 0.76,
+    "topCurve": 0.76,
+    "cornerRadius": 0.165
+  },
+  "skinPalette": {
+    "Ivory": "#F5DFC8",
+    "Light Peach": "#EBC8AC",
+    "Natural Beige": "#DDB99A",
+    "Warm Beige": "#C99C76",
+    "Golden Tan": "#B58259",
+    "Warm Brown": "#996746",
+    "Deep Brown": "#754B35",
+    "Dark Brown": "#54372B"
+  },
+  "faces": [
+    {
+      "id": "adult-male",
+      "texture": "adult-male.png",
+      "bodyType": "male_adult",
+      "resolution": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "id": "adult-female",
+      "texture": "adult-female.png",
+      "bodyType": "female_adult",
+      "resolution": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "id": "boy",
+      "texture": "boy.png",
+      "bodyType": "boy_child",
+      "resolution": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "id": "girl",
+      "texture": "girl.png",
+      "bodyType": "girl_child",
+      "resolution": [
+        1024,
+        1024
+      ]
+    }
+  ],
+  "hair": [
+    {
+      "id": "npc-swept",
+      "model": "npc-swept.glb",
+      "source": "original prototype",
+      "mount": "HairAnchor, native rig units",
+      "triangles": 53440
+    },
+    {
+      "id": "npc-layered",
+      "model": "npc-layered.glb",
+      "source": "original prototype",
+      "mount": "HairAnchor, native rig units",
+      "triangles": 82320
+    },
+    {
+      "id": "kibo-strand",
+      "model": "kibo-strand.glb",
+      "source": "char-1797480322252-b4imh",
+      "mount": "externalConfig from the original Kibo profile"
+    },
+    {
+      "id": "lumi-strand",
+      "model": "lumi-strand.glb",
+      "source": "builtin-lumi-standar-utama",
+      "mount": "externalConfig from the original Lumi profile"
+    }
+  ],
+  "sha256": {
+    "adult-male.png": "0b5347a41c35998461ba0072668f3e79e0ca953aaa48f5904aceb694edd72068",
+    "adult-female.png": "3e754b7e289baf56dd99764abca7082e4f57b40c3eadf79c5c11ba4f39a2e22e",
+    "boy.png": "6066b239ac867fbceb769a0eda3c45081062bd8d872f32e559a219a18dd5f60b",
+    "girl.png": "4164a859d99e7dc006879d95923aedeae929889975c2d1329651186d333749fb",
+    "npc-swept.glb": "26f1e0a7d6b1790c6c552e9348417ef35a7e76403223b32cba7e1f7e1ccefe44",
+    "npc-layered.glb": "a5c8a4ecb1b31b36e1a534fcd96b6fde63cd8d41d1b755e27cb3471f06c737e2",
+    "kibo-strand.glb": "7421ce8c8e16bda6fef65c7732376c38591ff68d9987e8f7fed146cac8317eb9",
+    "lumi-strand.glb": "fc0e344e3e325b29e4c7be84d12577fd5f65943190dd98a90d47285a5eefefe5"
+  }
+}

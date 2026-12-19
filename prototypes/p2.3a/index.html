@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KIBOVERSE · P2.3A</title>
+<style>
+body{margin:0;background:#101014;color:#f6efe4;font:15px system-ui,sans-serif}
+main{width:min(100% - 28px,900px);margin:24px auto}
+h1{color:#e5b454;font-size:24px} form{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+label{display:grid;gap:4px}select{background:#221f24;color:inherit;padding:7px;border:1px solid #6d5a37;border-radius:4px}
+canvas{display:block;max-width:100%;height:auto!important;margin:auto;border-radius:8px}
+</style>
+<main>
+<h1>KIBOVERSE · Head, Face &amp; Hair Prototype</h1>
+<form id="controls">
+<label>Karakter<select name="character"></select></label>
+<label>Warna kulit<select name="skin"></select></label>
+<label>Rambut<select name="hair"><option value="prototype">Prototipe</option><option value="original">Asli / tanpa rambut NPC</option></select></label>
+<label>Sudut<select name="angle"></select></label>
+<label>Ekspresi<select name="expression"></select></label>
+<label>Bidikan<select name="framing"><option value="head">Kepala</option><option value="body">Tubuh penuh</option></select></label>
+<label>Cahaya<select name="light"><option value="interior">Interior</option><option value="exterior">Eksterior</option></select></label>
+</form>
+<p id="status" role="status">Memuat…</p>
+<div id="viewport"></div>
+</main>
+<script type="module" src="./preview.ts"></script>
+</html>

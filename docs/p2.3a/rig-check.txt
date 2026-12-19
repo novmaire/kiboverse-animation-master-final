@@ -1,0 +1,1 @@
+{'skins': 32, 'bodyTypes': 36, 'lips': 4, 'blink': 4}

@@ -220,7 +220,10 @@ export function evaluateP0MotionPose(mode: MotionTestMode, elapsedSec: number): 
   };
 }
 
-export function createLumiRig(kit: StudioKit): CharacterRig {
+export function createLumiRig(
+  kit: StudioKit,
+  facePainter?: (ctx: CanvasRenderingContext2D, state: FaceAnimState, skin: string) => void,
+): CharacterRig {
   const disposables: Array<{ dispose: () => void }> = [];
   const track = <T extends { dispose: () => void }>(item: T): T => {
     disposables.push(item);
@@ -860,7 +863,8 @@ export function createLumiRig(kit: StudioKit): CharacterRig {
 
   const renderFaceNow = (state: FaceAnimState) => {
     const ctx = faceCanvas.getContext('2d');
-    if (ctx) drawLumiFaceFromState(ctx, currentFaceStyle, state, currentEyeConfig, currentSkinColor, currentHeadConfig.width / currentHeadConfig.height);
+    if (ctx && facePainter) facePainter(ctx, state, currentSkinColor);
+    else if (ctx) drawLumiFaceFromState(ctx, currentFaceStyle, state, currentEyeConfig, currentSkinColor, currentHeadConfig.width / currentHeadConfig.height);
     faceTex.needsUpdate = true;
   };
 

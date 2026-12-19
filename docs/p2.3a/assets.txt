@@ -1,0 +1,7 @@
+kibo geometri, warna sumber dan transform asli cocok
+lumi geometri, warna sumber dan transform asli cocok
+npc-swept 33 bagian geometri 53440 segitiga
+npc-layered 52 bagian geometri 82320 segitiga
+npc-swept 48 ray crown clearance 0.027 0.149 rig units
+npc-layered 48 ray crown clearance 0.027 0.149 rig units
+4 wajah RGBA dan checksum prototipe cocok

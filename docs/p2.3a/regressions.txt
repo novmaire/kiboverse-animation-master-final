@@ -1,0 +1,42 @@
+6 lighting profiles, portrait camera and DPR OK
+270 NPC cast combinations, library and blink curve OK
+Running KIBOVERSE P2.2.1 Adult Male Clothing Collection tests...
+
+  PASS  All 13 presets (male_m01..male_m13) registered in engine and catalog
+  PASS  All 45 reusable M01–M13 components have unique IDs and valid slots/metadata
+  PASS  Physical disk manifests, material JSON, static PNG thumbnails, and contact sheet exist
+  PASS  Full Outfit decomposition preserves layered components (M02, M06, M08, M09, M10)
+  PASS  Smart Auto Outfit Fit V2 runs cleanly across all 9 body types independently
+  PASS  Smart Mix & Match styles, lock slots, homewear filter, and missing_asset guards
+  PASS  Non-destructive override and ZIP V2 export/import round-trip for M02/M08
+
+ALL 7 P2.2.1 ADULT MALE TESTS PASSED!
+Running KIBOVERSE P2.2.0 Clothing & Accessories Library tests...
+
+  PASS  All 10 required categories defined
+  PASS  Physical catalog.json exists and matches builtin counts
+  PASS  buildUnifiedClothingCatalog deduplicates builtin wrappers and keeps unique IDs
+  PASS  All 9 body types supported and incompatible outfits rejected
+  PASS  Mix & Match swaps top independently, layers outerwear, removes slot cleanly, prevents dress conflict
+  PASS  Smart Fit V2 stores independently per (assetId, bodyType) and blocks re-autofit when approved
+  PASS  ClothingMaterialOverride sanitizes cleanly and detects modifications
+  PASS  Role & Context resolver matches known tags and returns missing_asset instead of random outfit
+  PASS  sanitizeComposition handles malformed input safely
+  PASS  Clothing Package V2 ZIP round-trips manifest, metadata, fitting, material config, and geometry/texture
+  PASS  Finalisasi P2.2.0: 12 permanent slots, builtin sock, shoe decomposition, barefoot, and empty slots
+  PASS  Finalisasi P2.2.0: Smart Mix & Match respects locked slots, style, color harmony, and returns missing_asset
+
+ALL 12 P2.2.0 clothing library tests PASSED!
+PASS [1] shouldResizeViewport skips 0px/1px jitter and invalid dims (iOS URL-bar protection)
+PASS [2] LRU cache bounds GPU texture sets across 20 outfits and disposes evicted textures
+PASS [3] LRU cache refreshes recency on read and protects active/mounted outfits from eviction
+PASS [4] drainCancelledJobs skips scrolled-out thumbnail jobs with zero listeners
+PASS [5] Simulated 20-minute browsing loop keeps LRU memory bounded with zero leak growth
+PASS [6] Static audit: App.tsx, LumiViewport, ProductionSceneViewport, thumbnailRenderer, ClothingLibraryV2Panel
+
+ALL 6 STABILITY & PERFORMANCE CHECKS PASSED
+27 physical registry URLs; 191 verified hashes
+builtin-lumi-standar-utama profile, R15, shoes, bounds and 5 textures OK
+char-1797480322252-b4imh profile, R15, shoes, bounds and 17 textures OK
+npc_female 15 RGBA expression textures OK
+npc_male 15 RGBA expression textures OK

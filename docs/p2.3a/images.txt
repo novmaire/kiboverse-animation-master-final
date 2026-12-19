@@ -1,0 +1,3 @@
+kibo pixels changed per camera [19654, 25876, 22742, 21862, 20675]
+lumi pixels changed per camera [2772, 11566, 2972, 3070, 2651]
+8 PNG bukti dan 4 PNG transparan dapat dibaca
