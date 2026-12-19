@@ -1,0 +1,1 @@
+node_modules/.bin/esbuild --bundle --platform=browser --loader=js --outfile=/tmp/scene.js </tmp/fixture.js && python -u /tmp/cine.py "$@"

@@ -1,0 +1,15 @@
+156.0.8078.79
+api/storage-capabilities 200 69 {"ok":true,"filePersistenceSupported":false,"storageSchemaVersion":8}
+api/export-mp4/capabilities 200 262 {"ok":true,"ffmpegAvailable":true,"ffprobeAvailable":true,"hasLibx264":true,"hasAac":true,"ffmpegVersion":"ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers","error":null,"freeDiskBytes":7129628672,"activeJobs":0,"maxConcurrentJobs":2}
+api/permanent-characters/list 200 103065 
+api/permanent-library/list 200 301060 
+assets/characters/char-1797480322252-b4imh/hair.glb 404 52 
+assets/hair/Rambut_Perak.glb 200 3018832 
+404 http://127.0.0.1:3131/assets/index-DUPpa6OM.js
+404 http://127.0.0.1:3131/assets/index-C4akZ6VF.css
+desktop 200
+ []
+404 http://127.0.0.1:3131/assets/index-C4akZ6VF.css
+404 http://127.0.0.1:3131/assets/index-DUPpa6OM.js
+mobile 200
+ []

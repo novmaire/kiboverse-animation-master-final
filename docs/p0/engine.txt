@@ -1,0 +1,56 @@
+40 10 32 9
+24 73.73979529168804 24
+35 54.43222311461495 35
+50 39.59775270904986 50.00000000000001
+85 23.913168486298265 85
+0.5 19
+Kasur Single {"x":100,"y":55,"z":200}
+Nakas Kayu {"x":45,"y":50,"z":45}
+Jam Alarm Bulat {"x":14,"y":14,"z":7}
+Meja Kayu {"x":110,"y":75,"z":55}
+Kursi Kayu {"x":45,"y":90,"z":45}
+Pintu Interior {"x":90,"y":210,"z":4}
+Jendela Kusen {"x":110,"y":100,"z":6}
+Jalan Aspal {"x":2400,"y":4,"z":600}
+Trotoar Beton {"x":2400,"y":12,"z":220}
+Bangunan Stylized {"x":520,"y":680,"z":420}
+Pohon Stylized {"x":190,"y":380,"z":190}
+Lampu Jalan {"x":60,"y":360,"z":60}
+Pagar Kayu/Besi {"x":200,"y":110,"z":12}
+Mobil Kompak Stylized {"x":180,"y":145,"z":380}
+Tirai Jendela {"x":128,"y":145,"z":8}
+Cangkir Keramik {"x":10,"y":11,"z":10}
+Buku Hardcover {"x":18,"y":4,"z":24}
+Kotak Penyimpanan {"x":32,"y":24,"z":28}
+Properti Blok Generik {"x":50,"y":50,"z":50}
+21 [
+  'netral',   'senyum',  'senang',
+  'tertawa',  'sedih',   'menangis',
+  'marah',    'kesal',   'terkejut',
+  'takut',    'bingung', 'malu',
+  'khawatir', 'kecewa',  'wink',
+  'berpikir', 'panik',   'curiga',
+  'bosan',    'jutek',   'berbicara'
+]
+[
+  [ 'bed', 'parametric', undefined, 'bottom_center' ],
+  [ 'nightstand', 'parametric', undefined, 'bottom_center' ],
+  [ 'alarm_clock', 'parametric', undefined, 'bottom_center' ],
+  [ 'desk', 'parametric', undefined, 'bottom_center' ],
+  [ 'chair', 'parametric', undefined, 'bottom_center' ],
+  [ 'door', 'parametric', undefined, 'hinge' ],
+  [ 'window', 'parametric', undefined, 'bottom_center' ],
+  [ 'road', 'parametric', undefined, 'bottom_center' ],
+  [ 'sidewalk', 'parametric', undefined, 'bottom_center' ],
+  [ 'building', 'parametric', undefined, 'bottom_center' ],
+  [ 'tree', 'parametric', undefined, 'bottom_center' ],
+  [ 'lamp', 'parametric', undefined, 'bottom_center' ],
+  [ 'fence', 'parametric', undefined, 'bottom_center' ],
+  [ 'vehicle', 'parametric', undefined, 'bottom_center' ],
+  [ 'curtain', 'parametric', undefined, 'bottom_center' ],
+  [ 'cup', 'parametric', undefined, 'bottom_center' ],
+  [ 'book', 'parametric', undefined, 'bottom_center' ],
+  [ 'box', 'parametric', undefined, 'bottom_center' ],
+  [ 'generic', 'primitive', undefined, 'bottom_center' ]
+]
+2.9640000000000004 168

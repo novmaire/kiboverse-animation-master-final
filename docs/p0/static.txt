@@ -1,0 +1,92 @@
+156.0.8078.79
+desktop 200
+404 http://127.0.0.1:3132/api/permanent-characters/list
+404 http://127.0.0.1:3132/api/permanent-library/list
+404 http://127.0.0.1:3132/assets/characters/char-1797480322252-b4imh/hair.glb
+404 http://127.0.0.1:3132/assets/characters/char-1797480322252-b4imh/thumbnail.png
+404 http://127.0.0.1:3132/assets/library/character/char-1797480322252-b4imh/char-1797480322252-b4imh_glb-zip-1797480322061-q
+404 http://127.0.0.1:3132/assets/library/hair/glb-zip-1797480322061-qhja/glb-zip-1797480322061-qhja_Rambut_Perak.glb
+404 http://127.0.0.1:3132/api/episodes/list
+Kiboverse
+Export MP4
+Pemutar
+Storyboard
+Karakter
+Sampul
+Lumi - Standar Utama
+·
+Perempuan Standar
+·
+17°
+·
+6.6m
+Sembunyikan Kontrol
+Wajah
+Kepala
+Rambut
+Pakaian
+Karakter
+Diam
+Menoleh
+Jalan
+Lari
+Lompat
+Motion (40)
+Reset Camera
+Netral
+Senyum
+Senang
+Tertawa
+Sedih
+Menangis
+Marah
+Kesal
+Terkejut
+Takut
+Bingun [[1366, 738]]
+mobile 200
+404 http://127.0.0.1:3132/api/permanent-characters/list
+404 http://127.0.0.1:3132/api/permanent-library/list
+404 http://127.0.0.1:3132/assets/characters/char-1797480322252-b4imh/hair.glb
+404 http://127.0.0.1:3132/assets/characters/char-1797480322252-b4imh/thumbnail.png
+404 http://127.0.0.1:3132/assets/library/character/char-1797480322252-b4imh/char-1797480322252-b4imh_glb-zip-1797480322061-q
+404 http://127.0.0.1:3132/assets/library/hair/glb-zip-1797480322061-qhja/glb-zip-1797480322061-qhja_Rambut_Perak.glb
+404 http://127.0.0.1:3132/api/episodes/list
+Kiboverse
+Export MP4
+Pemutar
+Storyboard
+Karakter
+Sampul
+Lumi - Standar Utama
+·
+17°
+·
+6.6m
+Sembunyikan Kontrol
+Wajah
+Kepala
+Rambut
+Pakaian
+Karakter
+Diam
+Menoleh
+Jalan
+Lari
+Lompat
+Motion (40)
+Reset Camera
+Netral
+Senyum
+Senang
+Tertawa
+Sedih
+Menangis
+Marah
+Kesal
+Terkejut
+Takut
+Bingung
+Malu
+Khawatir
+Kece [[390, 473]]

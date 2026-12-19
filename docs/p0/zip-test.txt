@@ -1,0 +1,14 @@
+[
+  'bed obb',          'nightstand obb',
+  'alarm_clock aabb', 'desk obb',
+  'chair obb',        'door obb',
+  'window none',      'road none',
+  'sidewalk none',    'building obb',
+  'tree obb',         'lamp aabb',
+  'fence obb',        'vehicle obb',
+  'curtain none',     'cup aabb',
+  'book aabb',        'box obb',
+  'generic obb'
+]
+episode-baru-episode-backup.zip 8790 0
+true undefined [ 'episode', 'manifest', 'mediaBinaries', 'warnings', 'preview' ]

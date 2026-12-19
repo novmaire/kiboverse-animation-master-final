@@ -1,0 +1,92 @@
+embedded public/assets/hair/lumi-character-profile.json 5a621496dbc7ab7d24035b16c4ddb3e27f574ae39e9490a4ecd7254e8cb10a70
+5a621496dbc7ab7d24035b16c4ddb3e27f574ae39e9490a4ecd7254e8cb10a70 public/assets/characters/builtin-lumi-standar-utama/hair.glb 7405480 {'meshes': 1, 'images': 0, 'materials': 1, 'animations': 0, 'skins': 0} [(122984, 207073)]
+5a621496dbc7ab7d24035b16c4ddb3e27f574ae39e9490a4ecd7254e8cb10a70 public/assets/characters/builtin-lumi-standar-utama/hair/glb-1797205760610-y9qq4_ponytail_pink.glb 7405480 {'meshes': 1, 'images': 0, 'materials': 1, 'animations': 0, 'skins': 0} [(122984, 207073)]
+3f454d23a19dba2a8b86c2efa02d034f2d52018c5a8fb2008f29373a369e9f07 public/assets/hair/Rambut_Perak.glb 3018832 {'meshes': 1, 'images': 1, 'materials': 1, 'animations': 0, 'skins': 0} [(46272, 88688)]
+5a621496dbc7ab7d24035b16c4ddb3e27f574ae39e9490a4ecd7254e8cb10a70 public/assets/hair/permanent-hair.glb 7405480 {'meshes': 1, 'images': 0, 'materials': 1, 'animations': 0, 'skins': 0} [(122984, 207073)]
+5a621496dbc7ab7d24035b16c4ddb3e27f574ae39e9490a4ecd7254e8cb10a70 public/assets/library/character/builtin-lumi-standar-utama/builtin-lumi-standar-utama_glb-1797205760610-y9qq4_ponytail_pink.glb 7405480 {'meshes': 1, 'images': 0, 'materials': 1, 'animations': 0, 'skins': 0} [(122984, 207073)]
+5a621496dbc7ab7d24035b16c4ddb3e27f574ae39e9490a4ecd7254e8cb10a70 public/assets/library/hair/glb-1797205760610-y9qq4/glb-1797205760610-y9qq4_ponytail_pink.glb 7405480 {'meshes': 1, 'images': 0, 'materials': 1, 'animations': 0, 'skins': 0} [(122984, 207073)]
+3f454d23a19dba2a8b86c2efa02d034f2d52018c5a8fb2008f29373a369e9f07 public/assets/library/hair/glb-1797412896135-izpaf/glb-1797412896135-izpaf_Rambut_Perak.glb 3018832 {'meshes': 1, 'images': 1, 'materials': 1, 'animations': 0, 'skins': 0} [(46272, 88688)]
+27 URL 16 hilang
+OK /assets/characters/builtin-lumi-standar-utama/accessories/accessory-spec.json
+OK /assets/characters/builtin-lumi-standar-utama/character.json
+OK /assets/characters/builtin-lumi-standar-utama/clothing/clothing-spec.json
+OK /assets/characters/builtin-lumi-standar-utama/hair.glb
+OK /assets/characters/builtin-lumi-standar-utama/manifest.json
+OK /assets/characters/builtin-lumi-standar-utama/materials/material-config.json
+OK /assets/characters/builtin-lumi-standar-utama/r15/r15-rig-spec.json
+OK /assets/characters/builtin-lumi-standar-utama/thumbnail.png
+HILANG /assets/characters/char-1797480322252-b4imh/accessories/accessory-spec.json
+HILANG /assets/characters/char-1797480322252-b4imh/character.json
+HILANG /assets/characters/char-1797480322252-b4imh/clothing/clothing-spec.json
+HILANG /assets/characters/char-1797480322252-b4imh/hair.glb
+HILANG /assets/characters/char-1797480322252-b4imh/manifest.json
+HILANG /assets/characters/char-1797480322252-b4imh/materials/material-config.json
+HILANG /assets/characters/char-1797480322252-b4imh/r15/r15-rig-spec.json
+HILANG /assets/characters/char-1797480322252-b4imh/thumbnail.png
+OK /assets/library/character/builtin-lumi-standar-utama/builtin-lumi-standar-utama_glb-1797205760610-y9qq4_ponytail_pink.glb
+HILANG /assets/library/character/char-1797480322252-b4imh/char-1797480322252-b4imh_glb-zip-1797480322061-qhja_Rambut_Perak.glb
+HILANG /assets/library/character/char-1797480322252-b4imh/manifest.json
+HILANG /assets/library/character/char-1797480322252-b4imh/material-config.json
+HILANG /assets/library/character/char-1797480322252-b4imh/thumbnail.png
+OK /assets/library/hair/glb-1797205760610-y9qq4/glb-1797205760610-y9qq4_ponytail_pink.glb
+OK /assets/library/hair/glb-1797412896135-izpaf/glb-1797412896135-izpaf_Rambut_Perak.glb
+HILANG /assets/library/hair/glb-zip-1797480322061-qhja/glb-zip-1797480322061-qhja_Rambut_Perak.glb
+HILANG /assets/library/hair/glb-zip-1797480322061-qhja/manifest.json
+HILANG /assets/library/hair/glb-zip-1797480322061-qhja/material-config.json
+HILANG /assets/library/hair/glb-zip-1797480322061-qhja/thumbnail.png
+character builtin-lumi-standar-utama Lumi - Standar Utama
+accessory builtin_acc_bonnet Bonnet
+accessory builtin_acc_bows Pita
+accessory builtin_acc_clips Jepit Rambut
+accessory builtin_acc_flowers Bunga
+accessory builtin_acc_hat Topi
+accessory builtin_acc_headband Bando
+accessory builtin_acc_headphones Headphone
+accessory builtin_acc_none Tanpa Aksesori
+body builtin_body_boy_child Anak Laki-laki
+body builtin_body_elder_female Lansia Perempuan
+body builtin_body_elder_male Lansia Laki-laki
+body builtin_body_female_adult Perempuan Dewasa
+body builtin_body_female_standard Perempuan Standar
+body builtin_body_girl_child Anak Perempuan
+body builtin_body_male_adult Laki-laki Dewasa
+body builtin_body_male_standard Laki-laki Standar
+body builtin_body_neutral_adult Dewasa Netral
+body builtin_body_profile_lumi_default Default Lumi
+body builtin_body_profile_male_r15_blocky Male R15 Blocky Body
+clothing builtin_clothing_lumi_pastel_default Lumi Pastel Original
+clothing builtin_clothing_vintage_plaid_streetwear Vintage Plaid Streetwear
+clothing builtin_clothing_black_ny_layered_streetwear Black NY Layered Streetwear
+clothing builtin_clothing_pink_sweater_baggy_denim Pink Sweater Baggy Denim
+clothing builtin_clothing_navy_hoodie_soft_wide_pants Navy Hoodie Soft Wide Pants
+clothing builtin_clothing_yellow_blue_raglan_88 Yellow Blue Raglan 88
+clothing builtin_clothing_peanuts_varsity_casual Peanuts Varsity Casual
+clothing builtin_clothing_black_flame_hoodie Black Flame Hoodie
+face builtin_face_calm_lavender Calm Lavender
+face builtin_face_doll_eyes Doll Eyes
+face builtin_face_dreamy_eyes Dreamy Eyes
+face builtin_face_editorial_gloss Editorial Gaze
+face builtin_face_fang_smirk Fang Smirk
+face builtin_face_fierce_slit Fierce Brow Slit
+face builtin_face_fox_stoic Fox Stoic
+face builtin_face_intimidating_face Intimidating Face
+face builtin_face_kawaii_eyes Kawaii Eyes
+face builtin_face_lilac_cat Lilac Cat Slit
+face builtin_face_original_lumi Original Lumi
+face builtin_face_stoic_slit Stoic Slit
+face builtin_face_sweet_anime Sweet Anime Eyes
+face builtin_face_uwu_chibi Cute UwU
+face builtin_face_xd_tongue Playful XD :D
+hair glb-1797205760610-y9qq4 ponytail pink
+head builtin_head_classic_boxy Classic Boxy
+head builtin_head_classic_rounded Classic Rounded
+head builtin_head_cute_chibi_box Cute Chibi Box
+head builtin_head_rounded_top_boxy Rounded Top Boxy
+head builtin_head_slim_boxy Slim Boxy
+head builtin_head_soft_boxy Soft Boxy
+head builtin_head_soft_oval Soft Oval
+head builtin_head_soft_round Soft Round
+head builtin_head_wide_boxy Wide Boxy
+hair glb-1797412896135-izpaf Rambut Perak
+character char-1797480322252-b4imh Kibo
+hair glb-zip-1797480322061-qhja Rambut Perak

@@ -1,0 +1,62 @@
+127.0.0.1 - - [19/Dec/2026 08:08:24] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 08:08:24] "GET /assets/index-DUPpa6OM.js HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 08:08:24] "GET /assets/index-C4akZ6VF.css HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 08:08:25] "GET /assets/fraunces-latin-600-normal-BAyo8ngR.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 08:08:25] "GET /assets/plus-jakarta-sans-latin-600-normal-DLTa1BUW.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 08:08:25] "GET /assets/plus-jakarta-sans-latin-400-normal-Dhut76fR.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 08:08:25] "GET /assets/plus-jakarta-sans-latin-500-normal-Bf-nb4oT.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 08:08:25] "GET /assets/hair/manifest.json HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 08:08:25] code 404, message File not found
+127.0.0.1 - - [19/Dec/2026 08:08:25] "GET /api/permanent-characters/list HTTP/1.1" 404 -
+127.0.0.1 - - [19/Dec/2026 08:08:25] code 404, message File not found
+127.0.0.1 - - [19/Dec/2026 08:08:25] "GET /api/permanent-library/list HTTP/1.1" 404 -
+127.0.0.1 - - [19/Dec/2026 08:08:25] code 404, message File not found
+127.0.0.1 - - [19/Dec/2026 08:08:25] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [19/Dec/2026 08:08:25] "GET /assets/hair/permanent-hair.glb HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 08:08:25] "GET /assets/hair/Rambut_Perak.glb HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 08:08:26] "GET /assets/characters/builtin-lumi-standar-utama/hair.glb HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 08:08:26] code 404, message File not found
+127.0.0.1 - - [19/Dec/2026 08:08:26] "GET /assets/characters/char-1797480322252-b4imh/hair.glb HTTP/1.1" 404 -
+127.0.0.1 - - [19/Dec/2026 08:08:26] "GET /assets/hair/Rambut_Perak.glb HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 08:08:26] "GET /assets/library/character/builtin-lumi-standar-utama/builtin-lumi-standar-utama_glb-1797205760610-y9qq4_ponytail_pink.glb HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 08:08:26] code 404, message File not found
+127.0.0.1 - - [19/Dec/2026 08:08:26] "GET /assets/characters/char-1797480322252-b4imh/thumbnail.png HTTP/1.1" 404 -
+127.0.0.1 - - [19/Dec/2026 08:08:26] "GET /assets/library/hair/glb-1797205760610-y9qq4/glb-1797205760610-y9qq4_ponytail_pink.glb HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 08:08:26] "GET /assets/characters/builtin-lumi-standar-utama/thumbnail.png HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 08:08:26] "GET /assets/library/hair/glb-1797412896135-izpaf/glb-1797412896135-izpaf_Rambut_Perak.glb HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 08:08:26] code 404, message File not found
+127.0.0.1 - - [19/Dec/2026 08:08:26] "GET /assets/library/character/char-1797480322252-b4imh/char-1797480322252-b4imh_glb-zip-1797480322061-qhja_Rambut_Perak.glb HTTP/1.1" 404 -
+127.0.0.1 - - [19/Dec/2026 08:08:26] code 404, message File not found
+127.0.0.1 - - [19/Dec/2026 08:08:26] "GET /assets/library/hair/glb-zip-1797480322061-qhja/glb-zip-1797480322061-qhja_Rambut_Perak.glb HTTP/1.1" 404 -
+127.0.0.1 - - [19/Dec/2026 08:08:26] code 404, message File not found
+127.0.0.1 - - [19/Dec/2026 08:08:26] "GET /api/episodes/list HTTP/1.1" 404 -
+127.0.0.1 - - [19/Dec/2026 08:08:36] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 08:08:36] "GET /assets/index-C4akZ6VF.css HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 08:08:36] "GET /assets/index-DUPpa6OM.js HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 08:08:36] "GET /assets/hair/manifest.json HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 08:08:36] code 404, message File not found
+127.0.0.1 - - [19/Dec/2026 08:08:36] "GET /api/permanent-characters/list HTTP/1.1" 404 -
+127.0.0.1 - - [19/Dec/2026 08:08:36] code 404, message File not found
+127.0.0.1 - - [19/Dec/2026 08:08:36] "GET /api/permanent-library/list HTTP/1.1" 404 -
+127.0.0.1 - - [19/Dec/2026 08:08:36] "GET /assets/fraunces-latin-600-normal-BAyo8ngR.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 08:08:36] "GET /assets/plus-jakarta-sans-latin-600-normal-DLTa1BUW.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 08:08:36] "GET /assets/plus-jakarta-sans-latin-500-normal-Bf-nb4oT.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 08:08:36] "GET /assets/hair/permanent-hair.glb HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 08:08:36] "GET /assets/hair/Rambut_Perak.glb HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 08:08:36] "GET /assets/plus-jakarta-sans-latin-400-normal-Dhut76fR.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 08:08:37] "GET /assets/characters/builtin-lumi-standar-utama/hair.glb HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 08:08:37] code 404, message File not found
+127.0.0.1 - - [19/Dec/2026 08:08:37] "GET /assets/characters/char-1797480322252-b4imh/hair.glb HTTP/1.1" 404 -
+127.0.0.1 - - [19/Dec/2026 08:08:37] "GET /assets/hair/Rambut_Perak.glb HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 08:08:37] "GET /assets/library/character/builtin-lumi-standar-utama/builtin-lumi-standar-utama_glb-1797205760610-y9qq4_ponytail_pink.glb HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 08:08:37] "GET /assets/characters/builtin-lumi-standar-utama/thumbnail.png HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 08:08:37] code 404, message File not found
+127.0.0.1 - - [19/Dec/2026 08:08:37] "GET /assets/characters/char-1797480322252-b4imh/thumbnail.png HTTP/1.1" 404 -
+127.0.0.1 - - [19/Dec/2026 08:08:37] "GET /assets/library/hair/glb-1797205760610-y9qq4/glb-1797205760610-y9qq4_ponytail_pink.glb HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 08:08:37] "GET /assets/library/hair/glb-1797412896135-izpaf/glb-1797412896135-izpaf_Rambut_Perak.glb HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 08:08:37] code 404, message File not found
+127.0.0.1 - - [19/Dec/2026 08:08:37] "GET /assets/library/character/char-1797480322252-b4imh/char-1797480322252-b4imh_glb-zip-1797480322061-qhja_Rambut_Perak.glb HTTP/1.1" 404 -
+127.0.0.1 - - [19/Dec/2026 08:08:37] code 404, message File not found
+127.0.0.1 - - [19/Dec/2026 08:08:37] "GET /assets/library/hair/glb-zip-1797480322061-qhja/glb-zip-1797480322061-qhja_Rambut_Perak.glb HTTP/1.1" 404 -
+127.0.0.1 - - [19/Dec/2026 08:08:38] code 404, message File not found
+127.0.0.1 - - [19/Dec/2026 08:08:38] "GET /api/episodes/list HTTP/1.1" 404 -
