@@ -49,6 +49,27 @@ for (const asset of json(catalog + 'index.json').assets) {
   assert.match(category, /^[a-z_]+$/);
   assert.ok(!ids.has(id), id);
   ids.add(id);
+  if (category === 'face') {
+    const base = catalog + 'face/' + id + '/';
+    const manifest = json(file(catalog, asset.manifest));
+    assert.equal(manifest.id, id);
+    for (const key of ['thumbnail', 'texture', 'material']) {
+      assert.equal(file(base, manifest[key]), file(catalog, asset[key]));
+    }
+    const { expressions } = json(file(base, manifest.expressions));
+    assert.equal(new Set(expressions.map(e => e.key)).size, 15);
+    for (const { texture } of expressions) {
+      const path = file(base, texture);
+      const png = readFileSync(path);
+      assert.equal(hash(path), manifest.sha256[texture]);
+      assert.equal(png.toString('ascii', 1, 4), 'PNG');
+      assert.equal(png.readUInt32BE(16), 1024);
+      assert.equal(png.readUInt32BE(20), 1024);
+      assert.equal(png[25], 6); // RGBA
+    }
+    console.log(id, '15 RGBA expression textures OK');
+    continue;
+  }
   for (const key of ['manifest', 'material', 'thumbnail', 'model']) file(catalog, asset[key]);
   for (const key of ['width', 'height', 'depth']) assert.ok(Number.isFinite(dimensionsCm[key]) && dimensionsCm[key] > 0);
   const manifest = json(catalog + asset.manifest);

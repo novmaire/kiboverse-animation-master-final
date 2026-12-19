@@ -204,7 +204,7 @@ import {
   type FaceStyleId,
   DEFAULT_EYE_CUSTOM_CONFIG,
   DEFAULT_FACE_STYLE,
-  EXPRESSION_PRESETS,
+  expressionsFor,
   sanitizeEyeCustomConfig,
   sanitizeFaceStyle,
 } from './studio/faceEngine';
@@ -9775,7 +9775,7 @@ function loadInitialMainTab(): MainStudioTab {
 
                 {/* Row 2: 21 Facial Expressions + Intensity & Blink trigger */}
                 <div className="flex items-center gap-1 bg-[#0E0E13] border border-[#26262E] p-1 rounded-lg overflow-x-auto">
-                  {EXPRESSION_PRESETS.map((exp) => {
+                  {expressionsFor(faceStyle).map((exp) => {
                     const active = expression === exp.key;
                     return (
                       <button

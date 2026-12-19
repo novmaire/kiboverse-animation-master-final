@@ -1,3 +1,4 @@
+import { isNpcFace } from './npcFace';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import type {
@@ -736,6 +737,12 @@ export function applyActorFrameToInstance(
     if (inst.lastLipKey !== 'off') {
       inst.lastLipKey = 'off';
       inst.rig.setLipSyncState?.(null);
+    }
+    if (isNpcFace(af.member.snapshotConfig.faceStyle) &&
+        (af.expressionId === 'berkedip' || af.expressionId === 'tertawa')) {
+      inst.rig.sampleNpcMotion?.(timeSec);
+      inst.lastBlinkClosed = false;
+      return;
     }
     const blinkClosed =
       af.member.snapshotConfig.autoBlink &&

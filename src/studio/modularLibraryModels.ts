@@ -1,3 +1,4 @@
+import { isNpcFace } from './npcFace';
 import {
   ACCESSORY_OPTIONS,
   type AccessoryConfig,
@@ -228,6 +229,7 @@ export function getBuiltinModularItemsForCategory(
     case 'face':
       return EYE_DESIGN_OPTIONS.map((opt) => ({
         id: `builtin_face_${opt.id}`,
+        ...(isNpcFace(opt.id) ? {thumbnail: `/assets/catalog/face/${opt.id}/thumbnail.png`} : {}),
         category: 'face',
         name: opt.label,
         subtitle: opt.subtitle,

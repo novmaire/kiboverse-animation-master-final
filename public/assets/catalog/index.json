@@ -32,6 +32,34 @@
       },
       "dimensionBasis": "Full exported rig bounds including hair and shoes",
       "unitsPerCm": 0.017642857142857144
+    },
+    {
+      "id": "npc_female",
+      "name": "NPC Female Universal Face",
+      "category": "face",
+      "group": "Universal NPC Face",
+      "dimensionsPx": {
+        "width": 1024,
+        "height": 1024
+      },
+      "manifest": "face/npc_female/manifest.json",
+      "texture": "face/npc_female/netral.png",
+      "material": "face/npc_female/material.json",
+      "thumbnail": "face/npc_female/thumbnail.png"
+    },
+    {
+      "id": "npc_male",
+      "name": "NPC Male Universal Face",
+      "category": "face",
+      "group": "Universal NPC Face",
+      "dimensionsPx": {
+        "width": 1024,
+        "height": 1024
+      },
+      "manifest": "face/npc_male/manifest.json",
+      "texture": "face/npc_male/netral.png",
+      "material": "face/npc_male/material.json",
+      "thumbnail": "face/npc_male/thumbnail.png"
     }
   ]
 }

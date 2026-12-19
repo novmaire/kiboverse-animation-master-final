@@ -112,6 +112,7 @@ export interface CharacterRig {
   setGaze?: (gx: number, gy: number) => void;
   triggerBlink?: () => void;
   setAutoBlink?: (enabled: boolean) => void;
+  sampleNpcMotion?: (seconds: number) => void;
   updateFace?: (dt: number, elapsedSec: number) => boolean;
   setAppearance?: (
     head: HeadConfig,

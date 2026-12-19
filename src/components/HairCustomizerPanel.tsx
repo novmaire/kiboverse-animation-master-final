@@ -1,3 +1,4 @@
+import { NPC_FACES, isNpcFace } from '../studio/npcFace';
 import { useEffect, useState } from 'react';
 import {
   BookmarkCheck,
@@ -63,7 +64,7 @@ import {
   type FaceStyleId,
   BROW_SHAPE_OPTIONS,
   BROW_SLIT_OPTIONS,
-  EXPRESSION_PRESETS,
+  expressionsFor,
   EYE_DESIGN_OPTIONS,
   IRIS_COLOR_SWATCHES,
 } from '../studio/faceEngine';
@@ -541,6 +542,7 @@ export function HairCustomizerPanel({
       const batch: Record<string, string> = {};
       for (let b = 0; b < 2 && idx < EYE_DESIGN_OPTIONS.length; b++, idx++) {
         const opt = EYE_DESIGN_OPTIONS[idx];
+        if (isNpcFace(opt.id)) continue;
         batch[`${head.shape}:${opt.id}:${eyeConfig.irisColor}:${skinColor}`] = getFaceThumbnail(
           head,
           opt.id,
@@ -762,13 +764,13 @@ export function HairCustomizerPanel({
             <section className="space-y-2.5">
               <div className="flex items-center justify-between">
                 <h3 className="text-xs font-semibold text-[#F8F7F4]">Kategori: Mata</h3>
-                <span className="text-xs text-[#8C8B86] tabular-nums">{EYE_DESIGN_OPTIONS.length} desain</span>
+                <span className="text-xs text-[#8C8B86] tabular-nums">{EYE_DESIGN_OPTIONS.length - NPC_FACES.length} desain</span>
               </div>
               <p className="text-xs text-[#8C8B86]">
-                Setiap desain mata mempertahankan bentuk, iris, bulu mata, eyeliner, dan kelopaknya di seluruh {EXPRESSION_PRESETS.length} ekspresi &amp; kedipan.
+                Setiap desain mata mempertahankan bentuk, iris, bulu mata, eyeliner, dan kelopaknya di seluruh {expressionsFor(faceStyle).length} ekspresi &amp; kedipan.
               </p>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                {EYE_DESIGN_OPTIONS.map((opt) => {
+                {EYE_DESIGN_OPTIONS.filter(opt => !isNpcFace(opt.id)).map((opt) => {
                   const active = faceStyle === opt.id;
                   const thumb = faceThumbs[`${head.shape}:${opt.id}:${eyeConfig.irisColor}:${skinColor}`];
                   return (
@@ -809,6 +811,20 @@ export function HairCustomizerPanel({
 
             <hr className="border-[#26262E]" />
 
+            <section className="space-y-2">
+              <h3 className="text-xs font-semibold text-[#E5B454]">Universal NPC Face</h3>
+              <div className="grid grid-cols-2 gap-2">
+                {NPC_FACES.map(opt => (
+                  <button type="button" key={opt.id} aria-pressed={faceStyle === opt.id}
+                    onClick={() => onChangeFaceStyle(opt.id)}
+                    className="rounded-xl border border-[#26262E] bg-[#131318] p-2 text-xs aria-pressed:border-[#E5B454]">
+                    <img src={`/assets/catalog/face/${opt.id}/thumbnail.png`} alt="" className="w-full rounded-lg mb-1"/>
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+            </section>
+            {!isNpcFace(faceStyle) && <>
             {/* Iris Color */}
             <section className="space-y-2.5">
               <div className="flex items-center justify-between">
@@ -1079,13 +1095,14 @@ export function HairCustomizerPanel({
 
             <hr className="border-[#26262E]" />
 
+            </>}
             {/* Facial Expressions V2 + 0-100% Intensity */}
             <section className="space-y-3">
               <div className="flex items-center justify-between">
                 <div>
                   <h3 className="text-xs font-semibold text-[#F8F7F4]">Ekspresi Wajah &amp; Intensitas</h3>
                   <p className="text-[11px] text-[#8C8B86]">
-                    {EXPRESSION_PRESETS.length} ekspresi dengan transisi halus 0–100%, kompatibel kedipan &amp; lip-sync.
+                    {expressionsFor(faceStyle).length} ekspresi dengan transisi halus 0–100%, kompatibel kedipan &amp; lip-sync.
                   </p>
                 </div>
                 <button
@@ -1112,7 +1129,7 @@ export function HairCustomizerPanel({
               />
 
               <div className="grid grid-cols-3 gap-1.5">
-                {EXPRESSION_PRESETS.map((exp) => {
+                {expressionsFor(faceStyle).map((exp) => {
                   const active = expression === exp.key;
                   return (
                     <button

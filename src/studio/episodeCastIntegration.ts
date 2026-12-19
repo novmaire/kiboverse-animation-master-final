@@ -70,7 +70,7 @@ import {
   DEFAULT_EYE_CUSTOM_CONFIG,
   DEFAULT_FACE_STYLE,
   EXPRESSION_PRESETS,
-  EYE_DESIGN_OPTIONS,
+  EYE_DESIGN_OPTIONS, LEGACY_EYES,
   type ExpressionKey,
   sanitizeEyeCustomConfig,
   sanitizeFaceStyle,
@@ -552,7 +552,7 @@ export function buildDeterministicNpcConfig(
   const faceOpt =
     (input.faceStyle
       ? EYE_DESIGN_OPTIONS.find((e) => e.id === input.faceStyle)
-      : undefined) ?? EYE_DESIGN_OPTIONS[(hash >>> 6) % EYE_DESIGN_OPTIONS.length];
+      : undefined) ?? LEGACY_EYES[(hash >>> 6) % LEGACY_EYES.length];
   const faceStyle = sanitizeFaceStyle(faceOpt.id);
   const validBrowShapes = new Set(['default', 'natural', 'arched', 'straight', 'soft']);
   const reqBrow =

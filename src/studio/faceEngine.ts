@@ -1,6 +1,8 @@
+import { drawNpcLayer, isNpcFace, NPC_FACES, NPC_EXPRESSIONS, type NpcFace } from './npcFace';
 import type { FaceAccent, FaceParams } from './engine';
 
 export type EyeDesignId =
+  | NpcFace
   | 'original_lumi'
   | 'doll_eyes'
   | 'kawaii_eyes'
@@ -44,7 +46,9 @@ export type ExpressionKey =
   | 'khawatir'
   | 'kecewa'
   | 'wink'
-  | 'berpikir';
+  | 'berpikir'
+  | 'mengantuk'
+  | 'berkedip';
 
 export interface EyeCustomConfig {
   size: number;               // 0.78 .. 1.26 (default 1.0)
@@ -95,7 +99,7 @@ export interface EyeDesignOption {
   defaultIrisHex: string;
 }
 
-export const EYE_DESIGN_OPTIONS: EyeDesignOption[] = [
+export const LEGACY_EYES: EyeDesignOption[] = [
   {
     id: 'original_lumi',
     label: 'Original Lumi',
@@ -188,6 +192,7 @@ export const EYE_DESIGN_OPTIONS: EyeDesignOption[] = [
   },
 ];
 
+export const EYE_DESIGN_OPTIONS: EyeDesignOption[] = [...LEGACY_EYES, ...NPC_FACES];
 // Alias for existing UI imports
 export const FACE_STYLE_OPTIONS = EYE_DESIGN_OPTIONS;
 
@@ -613,6 +618,17 @@ export const EXPRESSION_PRESETS: ExpressionPresetDef[] = [
     },
   },
 ];
+
+const originalExpressions = EXPRESSION_PRESETS.slice();
+EXPRESSION_PRESETS.push(
+  { key: 'mengantuk', label: 'Mengantuk', accent: 'none',
+    target: { ...originalExpressions[0].target, lidOpen: .32, mouthSmile: 0, gazeY: .45 } },
+  { key: 'berkedip', label: 'Berkedip', accent: 'none',
+    target: { ...originalExpressions[0].target, lidOpen: 0 } },
+);
+export function expressionsFor(style: EyeDesignId) {
+  return isNpcFace(style) ? NPC_EXPRESSIONS.map(getExpressionPreset) : originalExpressions;
+}
 
 export function getExpressionPreset(key: ExpressionKey): ExpressionPresetDef {
   return EXPRESSION_PRESETS.find((e) => e.key === key) ?? EXPRESSION_PRESETS[0];
@@ -4959,9 +4975,16 @@ export function drawLumiFaceFromState(
   design: EyeDesignId,
   anim: FaceAnimState,
   customCfg: EyeCustomConfig = DEFAULT_EYE_CUSTOM_CONFIG,
-  skinColor?: string
+  skinColor?: string,
+  aspect = 1
 ) {
   const safeDesign = sanitizeFaceStyle(design);
+  if (isNpcFace(safeDesign)) {
+    g.fillStyle = skinColor ?? SKIN_HEX;
+    g.fillRect(0,0,1024,1024);
+    drawNpcLayer(g, safeDesign, anim, aspect);
+    return;
+  }
   const cfg = sanitizeEyeCustomConfig(customCfg);
 
   drawSkinAndBlush(g, safeDesign, anim, cfg, skinColor);
@@ -5130,7 +5153,7 @@ export function drawLumiFace(
   eyeCustom: EyeCustomConfig = DEFAULT_EYE_CUSTOM_CONFIG,
   skinColor?: string
 ) {
-  const anim = faceParamsToAnimState(opts);
+  const anim = isNpcFace(faceStyle) ? getExpressionPreset('netral').target : faceParamsToAnimState(opts);
   drawLumiFaceFromState(g, faceStyle, anim, eyeCustom, skinColor);
 }
 

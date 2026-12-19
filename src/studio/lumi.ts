@@ -1,3 +1,4 @@
+import { animateNpcFace, isNpcFace } from './npcFace';
 import * as THREE from 'three';
 import {
   type FaceParams,
@@ -833,6 +834,7 @@ export function createLumiRig(kit: StudioKit): CharacterRig {
   accentSprite.visible = false;
   head.add(accentSprite);
 
+  let currentHeadConfig: HeadConfig = sanitizeHeadConfig(DEFAULT_HEAD_CONFIG);
   let currentFaceStyle: FaceStyleId = DEFAULT_FACE_STYLE;
   let currentEyeConfig: EyeCustomConfig = sanitizeEyeCustomConfig(DEFAULT_EYE_CUSTOM_CONFIG);
   let currentExpressionKey: ExpressionKey = 'netral';
@@ -851,7 +853,7 @@ export function createLumiRig(kit: StudioKit): CharacterRig {
 
   const renderFaceNow = (state: FaceAnimState) => {
     const ctx = faceCanvas.getContext('2d');
-    if (ctx) drawLumiFaceFromState(ctx, currentFaceStyle, state, currentEyeConfig, currentSkinColor);
+    if (ctx) drawLumiFaceFromState(ctx, currentFaceStyle, state, currentEyeConfig, currentSkinColor, currentHeadConfig.width / currentHeadConfig.height);
     faceTex.needsUpdate = true;
   };
 
@@ -874,6 +876,9 @@ export function createLumiRig(kit: StudioKit): CharacterRig {
       renderAnim.closedCurve = renderAnim.closedCurve * (1 - blinkWave * 0.5);
     }
 
+    if (isNpcFace(currentFaceStyle)) {
+      animateNpcFace(renderAnim, currentExpressionKey, elapsedSec, currentExpressionIntensity, !!lipSyncOverride?.active);
+    }
     if (lipSyncOverride?.active) {
       // Deterministic audio-driven mouth parameters preserving eyes, brows, and active expression
       if (lipSyncOverride.mouthOpen <= 0.01) {
@@ -1031,7 +1036,9 @@ export function createLumiRig(kit: StudioKit): CharacterRig {
       }
     }
 
-    const active = settling || blinking || isSpeaking;
+    const npcMotion = isNpcFace(currentFaceStyle) &&
+      (currentExpressionKey === 'tertawa' || currentExpressionKey === 'berkedip');
+    const active = settling || blinking || isSpeaking || npcMotion || (isNpcFace(currentFaceStyle) && blinkPhase < 0 && renderAnim.lidOpen !== currentAnim.lidOpen);
     if (active) {
       composeRenderState(elapsedSec);
       renderFaceNow(renderAnim);
@@ -1051,7 +1058,7 @@ export function createLumiRig(kit: StudioKit): CharacterRig {
   head.add(hairAnchor);
 
   const braids: [THREE.Group, THREE.Group] = [new THREE.Group(), new THREE.Group()];
-  let currentHeadConfig: HeadConfig = sanitizeHeadConfig(DEFAULT_HEAD_CONFIG);
+
   let currentAccessories: BuiltAccessoriesResult | null = null;
   let mountedExternalRoot: THREE.Group | null = null;
   let mountedExternalAccessoryRoot: THREE.Group | null = null;
@@ -1385,6 +1392,7 @@ export function createLumiRig(kit: StudioKit): CharacterRig {
       activeHeadGeo.dispose();
       activeHeadGeo = nextGeo;
       currentHeadConfig = nextHead;
+      if (isNpcFace(currentFaceStyle)) renderFaceNow(renderAnim);
     }
 
     const metrics = getHeadMetrics(nextHead);
@@ -1498,6 +1506,10 @@ export function createLumiRig(kit: StudioKit): CharacterRig {
     setGaze,
     triggerBlink,
     setAutoBlink,
+    sampleNpcMotion: (seconds) => {
+      composeRenderState(seconds);
+      renderFaceNow(renderAnim);
+    },
     updateFace,
     setAppearance,
     setExternalAccessory,
