@@ -1,0 +1,25 @@
+{
+  "schema": "kiboverse-structured-storyboard-v2",
+  "episodeId": "ep_smart_npc_review",
+  "episodeTitle": "Uji Smart NPC",
+  "genre": "Drama",
+  "scriptText": "Seorang warga berbicara. Tiga siswa memperhatikan.",
+  "cast": [
+    { "castId": "speaker", "name": "Warga", "kind": "npc", "smartNpc": true, "age": "34", "gender": "female", "profession": "citizen", "environment": "casual" },
+    { "castId": "students", "name": "Siswa", "kind": "npc", "smartNpc": true, "count": 3, "age": "14", "profession": "student", "environment": "school" }
+  ],
+  "scenes": [
+    {
+      "id": "opening", "title": "Pertemuan", "castIds": ["speaker", "students"],
+      "shots": [
+        { "id": "group", "title": "Kelompok", "durationSec": 3, "castRefs": ["speaker", "students"] }
+      ]
+    },
+    {
+      "id": "continuation", "title": "Jawaban", "castIds": ["speaker", "students"],
+      "shots": [
+        { "id": "return", "title": "Kembali ke kelompok", "durationSec": 3, "castRefs": ["speaker", "students"] }
+      ]
+    }
+  ]
+}

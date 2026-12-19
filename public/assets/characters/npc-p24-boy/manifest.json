@@ -1,0 +1,14 @@
+{
+  "id": "npc-p24-boy",
+  "name": "NPC · Anak laki-laki",
+  "category": "character",
+  "source": "P2.3A NPC prototype",
+  "face": "/assets/prototypes/p2.3a/boy.png",
+  "hair": "/assets/prototypes/p2.3a/npc-swept.glb",
+  "thumbnail": "/assets/characters/npc-p24-boy/thumbnail.png",
+  "character": "/assets/characters/npc-p24-boy/character.json",
+  "materials": "/assets/characters/npc-p24-boy/materials/material-config.json",
+  "clothing": "/assets/characters/npc-p24-boy/clothing/clothing-spec.json",
+  "accessories": "/assets/characters/npc-p24-boy/accessories/accessory-spec.json",
+  "rig": "/assets/characters/npc-p24-boy/r15/r15-rig-spec.json"
+}

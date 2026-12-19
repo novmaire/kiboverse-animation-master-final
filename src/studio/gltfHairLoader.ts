@@ -63,7 +63,7 @@ export function sanitizeExternalHairConfig(
   const c = raw ?? {};
   const mode: ExternalMaterialMode =
     c.materialMode === 'tint' || c.materialMode === 'override' ? c.materialMode : 'original';
-  const fitVersion = c.fitVersion === 2 ? 2 : 1;
+  const fitVersion = c.fitVersion === 3 ? 3 : c.fitVersion === 2 ? 2 : 1;
   return {
     enabled: Boolean(c.enabled),
     activeId: typeof c.activeId === 'string' && c.activeId.length > 0 ? c.activeId : null,
@@ -957,7 +957,12 @@ export function applyExternalHairTransform(
 ): void {
   const cfg = sanitizeExternalHairConfig(rawCfg);
   const headConfig = sanitizeHeadConfig(rawHeadConfig);
-  const fit =
+  const native = cfg.fitVersion === 3 && ['npc-swept.glb','npc-layered.glb'].includes(asset.fileName.split('/').pop() ?? '') &&
+    headConfig.shape === 'classic_rounded' && headConfig.width === .82 && headConfig.height === .74 &&
+    headConfig.depth === .76 && headConfig.topCurve === .76 && headConfig.cornerRadius === .165;
+  const fit = native
+    ? {fitScaleX:1,fitScaleY:1,fitScaleZ:1,pivotLocal:new THREE.Vector3(),anchorWorldY:0,anchorWorldZ:0}
+    :
     cfg.fitVersion === 2
       ? computeHeadAdaptiveExternalFit(asset, headConfig)
       : computeHeadAdaptiveExternalFitV1(asset, headConfig);

@@ -1,0 +1,23 @@
+KIBOVERSE Master Final P2.4
+Node.js v24.22.3, production server port 3124, Chromium Linux / SwiftShader
+
+TypeScript: npm run lint, exit 0.
+Production: npm run build, exit 0. Vite reported configuration and chunk size warnings.
+Production HTTP: JS and CSS return 200 with the expected MIME types; 427 files
+were byte-identical to dist; 57 permanent registry URLs were valid; missing URLs
+returned 404. Kibo and Lumi returned locked physical character and library entries.
+
+Permanent assets: 191 checksums and 57 physical registry URLs verified.
+P2.3A: four RGBA PNG files, two NPC GLBs, two original-identity hair variants,
+crown clearance samples, and prototype checksums passed.
+Regression: 6 stability/performance checks (including a simulated browsing loop),
+12 Clothing Library V2 checks, 7 P2.2.1 checks, 6 cinematic lighting profiles,
+270 legacy NPC cast combinations, and archived visual checksums passed.
+Smart NPC: nine body profiles, deterministic appearance after rename, explicit
+missing_asset, group expansion and spacing, stable IDs in two scenes, serialized
+snapshot round-trip, shot override, four presets and original hero profiles passed.
+Chromium: four verified presets in the production API and Character Library.
+Production export render: two different PNG frames, both 1080 x 1920, same four
+actor IDs, two unique GLB loads, no missing actor assets and no context loss.
+Physical Safari/iPhone, 24–48 actor GPU/FPS load, full MP4/audio encoding and
+exhaustive world interaction coverage remain unmeasured.

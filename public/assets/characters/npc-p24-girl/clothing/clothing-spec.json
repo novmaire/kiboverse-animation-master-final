@@ -1,0 +1,12 @@
+{
+  "id": "npc-p24-girl",
+  "outfitStyle": "navy_hoodie_soft_wide_pants",
+  "outfitFitting": {
+    "shirtOversize": 1,
+    "shirtLength": 1,
+    "sleeveSpread": 1,
+    "jeansBaggy": 1.1,
+    "hemStack": 0.01,
+    "shoeScale": 1
+  }
+}

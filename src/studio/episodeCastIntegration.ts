@@ -1,3 +1,4 @@
+import { inferSmartBody, selectSmartWardrobe, smartFaceAndHair, isSmartHairId, SMART_NPC_ASSETS } from './smartNpc';
 import type { CharacterPreset } from '../components/HairCustomizerPanel';
 import {
   DEFAULT_ISOLATED_DRAFT_ID,
@@ -103,6 +104,11 @@ export const EPISODE_DRAFT_STORAGE_KEY = 'kiboverse_episode_draft_p1_3_v1';
 const EPISODE_DRAFT_IDB_RECORD_ID = 'kiboverse_episode_draft_p1_3_v1';
 
 export interface StructuredCastInput {
+  smartNpc?: boolean;
+  profession?: string;
+  environment?: string;
+  style?: string;
+  count?: number;
   castId?: string;
   name: string;
   role?: string;
@@ -110,6 +116,7 @@ export interface StructuredCastInput {
   gender?: string;
   heightCm?: number;
   shoeStyle?: string;
+  accessoryId?: string;
   kind?: 'library' | 'npc';
   sourceCharacterId?: string | null;
   characterType?: CharacterTypeId;
@@ -527,11 +534,12 @@ export function buildDeterministicNpcConfig(
   validationMessage: string | null;
 } {
   const hash = fnv1aHash(seedKey);
+  const smart = input.smartNpc === true;
 
   // Deterministic Character Type (9 P0 types)
   const requestedType = input.characterType
     ? sanitizeCharacterType(input.characterType)
-    : CHARACTER_TYPE_OPTIONS[hash % CHARACTER_TYPE_OPTIONS.length].id;
+    : smart ? inferSmartBody(input.age,input.gender,hash) : CHARACTER_TYPE_OPTIONS[hash % CHARACTER_TYPE_OPTIONS.length].id;
   const typeSpec = CHARACTER_TYPE_SPECS[requestedType];
   const bodyProfile = input.bodyProfile
     ? sanitizeBodyProfile(input.bodyProfile)
@@ -539,20 +547,21 @@ export function buildDeterministicNpcConfig(
   const bodyScale = sanitizeBodyScale(input.bodyScale ?? typeSpec.defaultBodyScale);
 
   // Default #ECC0A3 skin color when unspecified
-  const skinColor = sanitizeSkinColor(input.skinColor, DEFAULT_SKIN_COLOR);
+  const selection = smartFaceAndHair(requestedType,hash);
+  const skinColor = sanitizeSkinColor(input.skinColor, smart ? selection.skin : DEFAULT_SKIN_COLOR);
 
   // Deterministic Head Shape
   const headPreset =
     (input.headShape
       ? HEAD_SHAPE_PRESETS.find((h) => h.id === input.headShape)
-      : undefined) ?? HEAD_SHAPE_PRESETS[(hash >>> 3) % HEAD_SHAPE_PRESETS.length];
+      : undefined) ?? (smart ? HEAD_SHAPE_PRESETS.find(h=>h.id==='classic_rounded')! : HEAD_SHAPE_PRESETS[(hash >>> 3) % HEAD_SHAPE_PRESETS.length]);
   const head = sanitizeHeadConfig({ ...DEFAULT_HEAD_CONFIG, ...headPreset.config });
 
   // Deterministic Eye/Face Design (15 P0 options)
   const faceOpt =
     (input.faceStyle
       ? EYE_DESIGN_OPTIONS.find((e) => e.id === input.faceStyle)
-      : undefined) ?? LEGACY_EYES[(hash >>> 6) % LEGACY_EYES.length];
+      : undefined) ?? (smart ? EYE_DESIGN_OPTIONS.find(e=>e.id===selection.face.id)! : LEGACY_EYES[(hash >>> 6) % LEGACY_EYES.length]);
   const faceStyle = sanitizeFaceStyle(faceOpt.id);
   const validBrowShapes = new Set(['default', 'natural', 'arched', 'straight', 'soft']);
   const reqBrow =
@@ -573,6 +582,7 @@ export function buildDeterministicNpcConfig(
   let resolvedOutfitStyle = DEFAULT_OUTFIT_ID;
   let missingOutfitId: string | null = null;
 
+  const wardrobe = smart && !input.outfitStyle ? selectSmartWardrobe(requestedType,hash,input) : null;
   if (input.outfitStyle && input.outfitStyle.trim()) {
     const reqOutfit = input.outfitStyle.trim();
     const matchedBuiltin = CLOTHING_LIBRARY.find((c) => c.id === reqOutfit);
@@ -594,13 +604,15 @@ export function buildDeterministicNpcConfig(
       validationStatus = 'missing_asset';
       validationMessage = `Pakaian "${reqOutfit}" untuk NPC "${input.name}" tidak ditemukan. Pilih pengganti atau gunakan pakaian sementara.`;
     }
+  } else if (wardrobe) {
+    resolvedOutfitStyle = wardrobe.baseId;
   } else {
     resolvedOutfitStyle =
       CLOTHING_LIBRARY[(hash >>> 9) % CLOTHING_LIBRARY.length]?.id ?? DEFAULT_OUTFIT_ID;
   }
 
   const outfitFitting = sanitizeOutfitFitting(
-    CLOTHING_LIBRARY.find((c) => c.id === resolvedOutfitStyle)?.defaultFitting ??
+    wardrobe?.legacyFit ?? CLOTHING_LIBRARY.find((c) => c.id === resolvedOutfitStyle)?.defaultFitting ??
       DEFAULT_OUTFIT_FITTING
   );
 
@@ -609,7 +621,13 @@ export function buildDeterministicNpcConfig(
   let resolvedHairRecord: StoredGlbHairRecord | null = null;
   let missingHairId: string | null = null;
   let missingHairFileName: string | null = null;
-  if (input.hairId || input.hairFileName) {
+  const nativeHair = smart && !input.hairFileName
+    ? (isSmartHairId(input.hairId) ? input.hairId : input.hairId === undefined ? selection.face.hair : null)
+    : null;
+  if (nativeHair && head.shape === 'classic_rounded') {
+    externalConfig = sanitizeExternalHairConfig({...externalConfig,enabled:true,fitVersion:3,
+      activeId:nativeHair,fileName:nativeHair+'.glb'});
+  } else if (input.hairId || input.hairFileName) {
     const matchedHair =
       ctx.storedHairs.find(
         (h) =>
@@ -644,6 +662,17 @@ export function buildDeterministicNpcConfig(
     }
   }
 
+  const missingSmart = [
+    ...(wardrobe?.missing ?? []),
+    ...(smart && input.faceStyle && !EYE_DESIGN_OPTIONS.some(f=>f.id===input.faceStyle) ? ['wajah:'+input.faceStyle] : []),
+    ...(smart && input.headShape && !HEAD_SHAPE_PRESETS.some(h=>h.id===input.headShape) ? ['kepala:'+input.headShape] : []),
+    ...(nativeHair && head.shape!=='classic_rounded' ? ['fitting rambut pada '+head.shape] : []),
+
+  ];
+  if(missingSmart.length) {
+    validationStatus='missing_asset';
+    validationMessage=[validationMessage,'missing_asset: '+missingSmart.join(', ')].filter(Boolean).join(' ');
+  }
   const snapshotConfig: CastCharacterSnapshotConfig = {
     characterType: requestedType,
     bodyProfile,
@@ -663,13 +692,20 @@ export function buildDeterministicNpcConfig(
     outfitFitting,
     outfitFittingMap: { [resolvedOutfitStyle]: outfitFitting },
     customOutfitFitMap: {},
-    accessories: sanitizeAccessoryConfig(input.accessories ?? EMPTY_ACCESSORY_CONFIG),
+    ...(wardrobe ? {smartWardrobe:{composition:wardrobe.composition,fitV2Map:wardrobe.fitV2Map}} : {}),
+    accessories: sanitizeAccessoryConfig(input.accessories ?? wardrobe?.composition.headAccessories ?? EMPTY_ACCESSORY_CONFIG),
     externalConfig,
     externalAccessoryConfig: { ...DEFAULT_EXTERNAL_ACCESSORY_CONFIG },
     motionMode: 'idle',
   };
 
   const assetRefs = buildAssetRefsFromSnapshot(snapshotConfig, resolvedHairRecord, null);
+  if(nativeHair && externalConfig.fitVersion===3) {
+    assetRefs.hairAssetId=nativeHair;
+    assetRefs.hairName=nativeHair;
+    assetRefs.hairFileName=nativeHair+'.glb';
+    assetRefs.hairAssetUrl=SMART_NPC_ASSETS+nativeHair+'.glb';
+  }
   if (missingHairId && !assetRefs.hairAssetId) {
     assetRefs.hairAssetId = missingHairId;
     assetRefs.hairFileName = missingHairFileName;
@@ -866,7 +902,7 @@ export function resolveNpcCastInput(
 ): EpisodeCastMember {
   const castId = input.castId?.trim() || `cast_npc_${slugifyCastId(input.name)}`;
   const role = input.role?.trim() || 'NPC';
-  const built = buildDeterministicNpcConfig(input, `${castId}::${input.name}`, ctx);
+  const built = buildDeterministicNpcConfig(input, input.smartNpc === true ? castId : `${castId}::${input.name}`, ctx);
 
   const baseline: EpisodeCastBaseline = {
     name: input.name.trim(),
@@ -1330,10 +1366,36 @@ export function parseStructuredStoryboardJson(rawText: string): {
       error: 'Struktur JSON wajib memuat daftar "cast" dan "scenes" terstruktur.',
     };
   }
-  const validCast = obj.cast.filter(
+  const rawCast = obj.cast.filter(
     (c): c is StructuredCastInput =>
       Boolean(c && typeof c === 'object' && typeof c.name === 'string' && c.name.trim().length > 0)
   );
+  const groupIds = new Map<string,string[]>();
+  const validCast:StructuredCastInput[] = [];
+  const occupied = new Set(rawCast.flatMap(item => typeof item.castId === 'string' ? [item.castId.trim()] : []));
+  for (const rawItem of rawCast) {
+    const age: unknown = rawItem.age;
+    const item = typeof age === 'number' && Number.isInteger(age) && age >= 0
+      ? { ...rawItem, age: String(age) }
+      : rawItem;
+    if (item.count === undefined || item.count === 1) {
+      validCast.push(item);
+      continue;
+    }
+    const id=typeof item.castId==='string' ? item.castId.trim() : '';
+    if (item.kind==='library' || item.sourceCharacterId || !id ||
+        !Number.isInteger(item.count) || item.count<2 || item.count>24 || groupIds.has(id)) {
+      return {ok:false,error:'Kelompok NPC memerlukan castId unik, kind npc, dan count 2–24.'};
+    }
+    const members=Array.from({length:item.count},(_,index)=>id+'_'+String(index+1).padStart(2,'0'));
+    if(members.some(member=>occupied.has(member)))return {ok:false,error:'ID anggota kelompok bertabrakan: '+id};
+    for(const member of members)occupied.add(member);
+    groupIds.set(id,members);
+    members.forEach((castId,index)=>validCast.push({...item,castId,count:undefined,kind:'npc',smartNpc:true,
+      name:item.name+' '+(index+1)}));
+  }
+  if (validCast.filter(item=>item.smartNpc).length>48) return {ok:false,error:'Maksimum 48 Smart NPC per impor storyboard.'};
+  const expandRefs=(ids:string[])=>Array.from(new Set(ids.flatMap(id=>groupIds.get(id)??[id])));
   if (validCast.length === 0 && obj.scenes.length === 0) {
     return {
       ok: false,
@@ -1392,7 +1454,7 @@ export function parseStructuredStoryboardJson(rawText: string): {
               return ls ? { lightingSpec: ls } : {};
             })()
           : {}),
-        ...(Array.isArray(sc?.castIds) ? { castIds: sc.castIds.filter((c): c is string => typeof c === 'string') } : {}),
+        ...(Array.isArray(sc?.castIds) ? { castIds: expandRefs(sc.castIds.filter((c): c is string => typeof c === 'string')) } : {}),
         ...(Array.isArray(sc?.props) ? { props: sc.props } : {}),
         durationSec: typeof sc?.durationSec === 'number' && Number.isFinite(sc.durationSec) ? Math.max(0, sc.durationSec) : 0,
         startTimecode: typeof sc?.startTimecode === 'string' ? sc.startTimecode : '00:00.000',
@@ -1404,6 +1466,19 @@ export function parseStructuredStoryboardJson(rawText: string): {
                 ? sh.castPlacements
                     .map((p) => normalizeRawPlacement3D(p))
                     .filter((p): p is ShotCastPlacement3D => p !== null)
+                    .flatMap(placement=>{
+                      const members=groupIds.get(placement.castId);
+                      if(!members)return [placement];
+                      const columns=Math.ceil(Math.sqrt(members.length));
+                      return members.map((castId,index)=>({
+                        ...placement,castId,actorId:castId,
+                        ...(placement.positionCm ? {positionCm:{
+                          ...placement.positionCm,
+                          x:placement.positionCm.x+(index%columns-(columns-1)/2)*95,
+                          z:placement.positionCm.z-Math.floor(index/columns)*95,
+                        }} : {}),
+                      }));
+                    })
                 : undefined;
               const rawSh = sh as unknown as Record<string, unknown> | undefined;
               const shotMotionCues = Array.isArray(rawSh?.motionCues)
@@ -1435,7 +1510,7 @@ export function parseStructuredStoryboardJson(rawText: string): {
                   : {}),
                 startTimecode: typeof sh?.startTimecode === 'string' ? sh.startTimecode : '00:00.000',
                 castRefs: Array.isArray(sh?.castRefs)
-                  ? sh.castRefs.filter((r): r is string => typeof r === 'string' && r.trim().length > 0)
+                  ? expandRefs(sh.castRefs.filter((r): r is string => typeof r === 'string' && r.trim().length > 0))
                   : [],
                 ...(placements ? { castPlacements: placements } : {}),
                 ...(shotMotionCues ? { motionCues: shotMotionCues } : {}),

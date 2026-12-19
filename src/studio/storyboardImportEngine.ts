@@ -708,6 +708,18 @@ export function inspectStoryboardPreflight(
     }
   });
 
+  // Accept stable individual IDs produced by grouped NPCs during normalization.
+  for (const member of input.cast) {
+    if (!member.smartNpc || !member.castId || castIdSet.has(member.castId)) continue;
+    castIdSet.add(member.castId);
+    resolvedCastIdList.push(member.castId);
+    const preview=resolveNpcCastInput(member,input.episodeId || 'preflight','preflight',resolutionCtx);
+    if(preview.validationStatus==='missing_asset')missingAssets.push({
+      category:'missing_asset',code:'missing_asset',field:'cast.'+member.castId,
+      sourceRef:member.castId,message:preview.validationMessage ?? 'missing_asset',
+    });
+  }
+
   // 4. World locations, props, path safety, buildability
   const rawWorld = body.world && typeof body.world === 'object' ? (body.world as Record<string, unknown>) : null;
   const locationIdSet = new Set<string>();

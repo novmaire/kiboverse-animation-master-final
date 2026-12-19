@@ -1,0 +1,14 @@
+{
+  "id": "npc-p24-adult-male",
+  "name": "NPC · Laki-laki dewasa",
+  "category": "character",
+  "source": "P2.3A NPC prototype",
+  "face": "/assets/prototypes/p2.3a/adult-male.png",
+  "hair": "/assets/prototypes/p2.3a/npc-swept.glb",
+  "thumbnail": "/assets/characters/npc-p24-adult-male/thumbnail.png",
+  "character": "/assets/characters/npc-p24-adult-male/character.json",
+  "materials": "/assets/characters/npc-p24-adult-male/materials/material-config.json",
+  "clothing": "/assets/characters/npc-p24-adult-male/clothing/clothing-spec.json",
+  "accessories": "/assets/characters/npc-p24-adult-male/accessories/accessory-spec.json",
+  "rig": "/assets/characters/npc-p24-adult-male/r15/r15-rig-spec.json"
+}

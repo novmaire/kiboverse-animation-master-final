@@ -1025,6 +1025,10 @@ export type CastValidationStatus =
   | 'unreferenced';
 
 export interface CastCharacterSnapshotConfig {
+  smartWardrobe?: {
+    composition: import('../studio/clothingCatalog').ActiveOutfitComposition;
+    fitV2Map: Record<string, import('../studio/clothingCatalog').SmartFitV2Config>;
+  };
   characterType: CharacterTypeId;
   bodyProfile: BodyProfileId;
   bodyScale: BodyScaleVec;

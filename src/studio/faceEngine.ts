@@ -1,8 +1,11 @@
+import { paintFace } from './smartNpcFace';
+import { faces as smartFaces, type Face as SmartFace } from '../../prototypes/p2.3a/presets';
 import { drawNpcLayer, isNpcFace, NPC_FACES, NPC_EXPRESSIONS, type NpcFace } from './npcFace';
 import type { FaceAccent, FaceParams } from './engine';
 
 export type EyeDesignId =
   | NpcFace
+  | SmartFace['id']
   | 'original_lumi'
   | 'doll_eyes'
   | 'kawaii_eyes'
@@ -192,7 +195,7 @@ export const LEGACY_EYES: EyeDesignOption[] = [
   },
 ];
 
-export const EYE_DESIGN_OPTIONS: EyeDesignOption[] = [...LEGACY_EYES, ...NPC_FACES];
+export const EYE_DESIGN_OPTIONS: EyeDesignOption[] = [...LEGACY_EYES, ...NPC_FACES, ...smartFaces.map(f=>({id:f.id,label:f.name,subtitle:'Smart NPC · P2.4', defaultIrisHex:'#493e43'}))];
 // Alias for existing UI imports
 export const FACE_STYLE_OPTIONS = EYE_DESIGN_OPTIONS;
 
@@ -4979,6 +4982,11 @@ export function drawLumiFaceFromState(
   aspect = 1
 ) {
   const safeDesign = sanitizeFaceStyle(design);
+  const smart = smartFaces.find(face=>face.id===safeDesign);
+  if (smart) {
+    paintFace(g,smart.id,anim,skinColor??SKIN_HEX);
+    return;
+  }
   if (isNpcFace(safeDesign)) {
     g.fillStyle = skinColor ?? SKIN_HEX;
     g.fillRect(0,0,1024,1024);

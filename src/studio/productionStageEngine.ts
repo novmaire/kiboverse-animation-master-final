@@ -1,3 +1,5 @@
+import { SMART_NPC_CATALOG } from './smartNpc';
+import { sanitizeComposition, sanitizeSmartFitV2Map } from './clothingCatalog';
 import { isNpcFace } from './npcFace';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
@@ -181,6 +183,8 @@ export const MASTER_EXPORT_QUALITY_PRESET: PreviewQualitySpec = {
 export const MASTER_EXPORT_WIDTH = 1080;
 export const MASTER_EXPORT_HEIGHT = 1920;
 
+const smartNpcCatalogById = new Map(SMART_NPC_CATALOG.map(item=>[item.id,item]));
+
 export function buildActorAppearanceKey(member: EpisodeCastMember): string {
   const s = member.snapshotConfig;
   return JSON.stringify({
@@ -192,6 +196,7 @@ export function buildActorAppearanceKey(member: EpisodeCastMember): string {
     bs: s.bodyScale,
     sk: s.skinColor,
     os: s.outfitStyle,
+    sw: member.kind==='npc' ? s.smartWardrobe : undefined,
     of: s.outfitFitting,
     ofm: s.outfitFittingMap,
     cofm: s.customOutfitFitMap,
@@ -632,6 +637,7 @@ export function applyShotPlacementAppearanceOverride(
   if (placement.outfitStyleOverride && placement.outfitStyleOverride.trim()) {
     const reqOutfit = sanitizeOutfitId(placement.outfitStyleOverride.trim());
     nextSnap.outfitStyle = reqOutfit;
+    delete nextSnap.smartWardrobe;
     const builtin = CLOTHING_LIBRARY.find((c) => c.id === reqOutfit);
     const fit = sanitizeOutfitFitting(
       nextSnap.outfitFittingMap?.[reqOutfit] ??
@@ -1073,6 +1079,15 @@ export function applyResolvedAppearanceToInstance(
       ? { asset: clothingAsset, fit: snap.customOutfitFitMap?.[outfitId] ?? null }
       : null
   );
+  if (member.kind === 'npc' && snap.smartWardrobe) {
+    inst.rig.setOutfitComposition?.({
+      composition:sanitizeComposition(snap.smartWardrobe.composition,outfitId),
+      fitV2Map:sanitizeSmartFitV2Map(snap.smartWardrobe.fitV2Map),
+      catalogById: smartNpcCatalogById,
+      bodyType: snap.characterType,
+      bodyProfile,
+    });
+  }
   inst.rig.setOutline(false);
 
   const maxAniso = Math.min(8, gpuInfo.maxAnisotropy);

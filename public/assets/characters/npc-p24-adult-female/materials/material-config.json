@@ -1,0 +1,25 @@
+{
+  "id": "npc-p24-adult-female",
+  "skinColor": "#DDB99A",
+  "hairMaterial": "original",
+  "eyeConfig": {
+    "size": 1,
+    "width": 1,
+    "height": 1,
+    "spacing": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "tiltDeg": 0,
+    "irisColor": "default",
+    "irisSize": 1,
+    "pupilSize": 1,
+    "lashLength": 1,
+    "lashThickness": 1,
+    "highlightIntensity": 1,
+    "browShape": "default",
+    "browThickness": 1,
+    "browSpacing": 1,
+    "browSlit": "default",
+    "blushIntensity": 1
+  }
+}

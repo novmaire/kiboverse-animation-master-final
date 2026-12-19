@@ -1,0 +1,12 @@
+{
+  "id": "npc-p24-adult-male",
+  "outfitStyle": "vintage_plaid_streetwear",
+  "outfitFitting": {
+    "shirtOversize": 1,
+    "shirtLength": 1,
+    "sleeveSpread": 1,
+    "jeansBaggy": 1,
+    "hemStack": 0,
+    "shoeScale": 1
+  }
+}

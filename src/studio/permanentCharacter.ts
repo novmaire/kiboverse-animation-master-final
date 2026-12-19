@@ -850,6 +850,15 @@ export async function loadPermanentSourceCharacters(): Promise<{
   let filePersistenceSupported: boolean | null = null;
   let serverDeletedIds: string[] = [...STATIC_DELETED_CHARACTER_IDS];
 
+  const hairRequests = new Map<string, ReturnType<typeof fetchVerifiedGlbBuffer>>();
+  const fetchHairOnce = (url: string, fileName: string) => {
+    let request=hairRequests.get(url);
+    if(!request) {
+      request=fetchVerifiedGlbBuffer(url,fileName);
+      hairRequests.set(url,request);
+    }
+    return request;
+  };
   try {
     const res = await fetch('/api/permanent-characters/list', { cache: 'no-cache' });
     if (res.ok) {
@@ -926,7 +935,7 @@ export async function loadPermanentSourceCharacters(): Promise<{
           id === KIBO_PERMANENT_CHARACTER_ID || extCfg.activeId === KIBO_DEFAULT_HAIR_ASSET.id;
         const primaryUrl = glbAssetUrl ?? (isKiboHair ? KIBO_DEFAULT_HAIR_ASSET.assetUrl : null);
         let verifiedHair = primaryUrl
-          ? await fetchVerifiedGlbBuffer(primaryUrl, glbFileName)
+          ? await fetchHairOnce(primaryUrl, glbFileName)
           : ({ ok: false } as const);
         let resolvedHairUrl = primaryUrl;
         if (!verifiedHair.ok && isKiboHair) {

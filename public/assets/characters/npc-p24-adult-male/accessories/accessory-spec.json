@@ -1,0 +1,12 @@
+{
+  "id": "npc-p24-adult-male",
+  "accessories": {
+    "clips": false,
+    "bows": false,
+    "flowers": false,
+    "headband": false,
+    "bonnet": false,
+    "hat": false,
+    "headphones": false
+  }
+}

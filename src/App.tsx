@@ -1,3 +1,4 @@
+import { isSmartHairId, SMART_NPC_ASSETS } from './studio/smartNpc';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Activity,
@@ -3862,6 +3863,9 @@ function loadInitialMainTab(): MainStudioTab {
     [modularUserItems]
   );
 
+  const smartHairRequestsRef = useRef(new Map<string, Promise<{
+    asset: LoadedExternalHairAsset | null; record: StoredGlbHairRecord | null; error?: string;
+  }>>());
   const resolveHairAssetForCast = useCallback(
     async (
       member: EpisodeCastMember,
@@ -3872,6 +3876,29 @@ function loadInitialMainTab(): MainStudioTab {
       error?: string;
     }> => {
       if (!hairId) return { asset: null, record: null };
+      if (isSmartHairId(hairId) && member.assetRefs.hairAssetUrl === SMART_NPC_ASSETS + hairId + '.glb') {
+        let request=smartHairRequestsRef.current.get(hairId);
+        if(!request) {
+          const fileName=hairId+'.glb';
+          const url=SMART_NPC_ASSETS+fileName;
+          request=(async()=>{
+            const fetched=await fetchVerifiedGlbBuffer(url,fileName);
+            if(!fetched.ok)throw new Error(fetched.reason);
+            const record:StoredGlbHairRecord={
+              id:hairId,name:hairId,fileName,assetUrl:url,mimeType:'model/gltf-binary',
+              buffer:fetched.buffer,thumbnail:'',createdAt:1,updatedAt:1,
+              config:{...DEFAULT_EXTERNAL_HAIR_CONFIG,enabled:true,activeId:hairId,fileName,fitVersion:3},
+            };
+            return {asset:await getOrLoadCachedAsset(record),record};
+          })().catch((error:unknown)=>{
+            smartHairRequestsRef.current.delete(hairId);
+            return {asset:null,record:null,error:'missing_asset: '+String(error)};
+          });
+          smartHairRequestsRef.current.set(hairId,request);
+        }
+        return request;
+      }
+
 
       let rec: StoredGlbHairRecord | null =
         storedHairsRef.current.find((r) => r.id === hairId) ??

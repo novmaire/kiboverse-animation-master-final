@@ -1,3 +1,5 @@
+import { resolveLayeredSlots, resolveSmartFitV2ForBodyType, smartFitV2ToLegacyOutfitFitting } from './clothingCatalog';
+import { smartFitV2ToCustomClothingFit } from './gltfClothingLoader';
 import { animateNpcFace, isNpcFace } from './npcFace';
 import * as THREE from 'three';
 import { getLruMap, setLruMap } from './stabilityHelpers';
@@ -1349,10 +1351,7 @@ export function createLumiRig(
     pose(lastPose);
   };
 
-  let compositionSeq = 0;
-
-  const setOutfitComposition: NonNullable<CharacterRig['setOutfitComposition']> = async (opts) => {
-    const mySeq = ++compositionSeq;
+  const setOutfitComposition: NonNullable<CharacterRig['setOutfitComposition']> = (opts) => {
     const {
       composition,
       catalogById,
@@ -1362,14 +1361,6 @@ export function createLumiRig(
       externalAssetsById,
       materialOverride,
     } = opts;
-    const {
-      resolveLayeredSlots,
-      resolveSmartFitV2ForBodyType,
-      smartFitV2ToLegacyOutfitFitting,
-    } = await import('./clothingCatalog');
-    const { smartFitV2ToCustomClothingFit } = await import('./gltfClothingLoader');
-    if (mySeq !== compositionSeq) return;
-
     if (bodyProfileOverride) {
       const nextBody = sanitizeBodyProfile(bodyProfileOverride);
       if (nextBody !== currentBodyProfile) applyBodyGeometrySpec(nextBody);

@@ -1,0 +1,14 @@
+{
+  "id": "npc-p24-girl",
+  "name": "NPC · Anak perempuan",
+  "category": "character",
+  "source": "P2.3A NPC prototype",
+  "face": "/assets/prototypes/p2.3a/girl.png",
+  "hair": "/assets/prototypes/p2.3a/npc-layered.glb",
+  "thumbnail": "/assets/characters/npc-p24-girl/thumbnail.png",
+  "character": "/assets/characters/npc-p24-girl/character.json",
+  "materials": "/assets/characters/npc-p24-girl/materials/material-config.json",
+  "clothing": "/assets/characters/npc-p24-girl/clothing/clothing-spec.json",
+  "accessories": "/assets/characters/npc-p24-girl/accessories/accessory-spec.json",
+  "rig": "/assets/characters/npc-p24-girl/r15/r15-rig-spec.json"
+}

@@ -1,0 +1,54 @@
+{
+  "identity": [
+    {
+      "id": "speaker",
+      "face": "adult-female",
+      "hair": "npc-layered",
+      "status": "valid",
+      "anchor": 3,
+      "mode": "mix_match"
+    },
+    {
+      "id": "students_01",
+      "face": "adult-female",
+      "hair": "npc-layered",
+      "status": "valid",
+      "anchor": 3,
+      "mode": "mix_match"
+    },
+    {
+      "id": "students_02",
+      "face": "adult-male",
+      "hair": "npc-swept",
+      "status": "valid",
+      "anchor": 3,
+      "mode": "mix_match"
+    },
+    {
+      "id": "students_03",
+      "face": "adult-female",
+      "hair": "npc-layered",
+      "status": "valid",
+      "anchor": 3,
+      "mode": "mix_match"
+    }
+  ],
+  "visible": [
+    [
+      "speaker",
+      "students_01",
+      "students_02",
+      "students_03"
+    ],
+    [
+      "speaker",
+      "students_01",
+      "students_02",
+      "students_03"
+    ]
+  ],
+  "actors": 4,
+  "missing": [],
+  "contextLost": false,
+  "loads": 2
+}

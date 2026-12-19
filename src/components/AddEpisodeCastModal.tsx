@@ -72,6 +72,10 @@ export function AddEpisodeCastModal({
 }: AddEpisodeCastModalProps) {
   const [tab, setTab] = useState<'library' | 'npc' | 'import'>('library');
   const [npcName, setNpcName] = useState('');
+  const [smart, setSmart] = useState(true);
+  const [npcAge, setNpcAge] = useState('');
+  const [npcGender, setNpcGender] = useState('');
+  const [npcEnvironment, setNpcEnvironment] = useState('');
   const [npcRole, setNpcRole] = useState('NPC');
   const [npcType, setNpcType] = useState<CharacterTypeId>('female_standard');
   const [npcHead, setNpcHead] = useState<HeadShapeId>(HEAD_SHAPE_PRESETS[0]?.id ?? 'soft_oval');
@@ -133,12 +137,11 @@ export function AddEpisodeCastModal({
       name: clean,
       role: npcRole.trim() || 'NPC',
       kind: 'npc',
-      characterType: npcType,
-      headShape: npcHead,
-      faceStyle: npcFace,
-      outfitStyle: npcOutfit,
-      skinColor: sanitizeSkinColor(npcSkin, DEFAULT_SKIN_COLOR),
-      hairId: npcHairId || null,
+      ...(smart ? {smartNpc:true,age:npcAge,gender:npcGender,environment:npcEnvironment,
+        ...(npcRole.trim() && npcRole.trim()!=='NPC' ? {profession:npcRole.trim()} : {})} : {
+        characterType: npcType, headShape:npcHead, faceStyle:npcFace, outfitStyle:npcOutfit,
+        skinColor:sanitizeSkinColor(npcSkin,DEFAULT_SKIN_COLOR), hairId:npcHairId || null,
+      }),
     };
     const resolved = resolveNpcCastInput(
       input,
@@ -394,6 +397,17 @@ export function AddEpisodeCastModal({
               <p className="text-[11px] text-[#8C8B86]">
                 NPC baru hanya ditambahkan ke draft episode ini dan tidak otomatis masuk ke Character Library.
               </p>
+              <label className="flex items-center gap-2 text-sm">
+                <input type="checkbox" checked={smart} onChange={e=>setSmart(e.target.checked)}/> Pilih aset otomatis
+              </label>
+              {smart && <div className="grid grid-cols-3 gap-2">
+                <input aria-label="Usia" placeholder="Usia, mis. 35" value={npcAge} onChange={e=>setNpcAge(e.target.value)} className="min-w-0 rounded bg-[#131318] p-2 text-xs"/>
+                <select aria-label="Gender" value={npcGender} onChange={e=>setNpcGender(e.target.value)} className="min-w-0 rounded bg-[#131318] p-2 text-xs">
+                  <option value="">Otomatis</option><option value="male">Laki-laki</option><option value="female">Perempuan</option><option value="neutral">Netral</option>
+                </select>
+                <input aria-label="Lingkungan" placeholder="Lingkungan, mis. school" value={npcEnvironment} onChange={e=>setNpcEnvironment(e.target.value)} className="min-w-0 rounded bg-[#131318] p-2 text-xs"/>
+              </div>}
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div className="space-y-1">
                   <label htmlFor="new-npc-name" className="block font-semibold text-[#F8F7F4]">
@@ -431,7 +445,7 @@ export function AddEpisodeCastModal({
                   <select
                     id="new-npc-type"
                     value={npcType}
-                    onChange={(e) => setNpcType(e.target.value as CharacterTypeId)}
+                    disabled={smart} onChange={(e) => setNpcType(e.target.value as CharacterTypeId)}
                     className="w-full min-h-[42px] px-3 rounded-lg border border-[#26262E] bg-[#0E0E13] text-[#F4F3EF]"
                   >
                     {CHARACTER_TYPE_OPTIONS.map((t) => (
@@ -448,7 +462,7 @@ export function AddEpisodeCastModal({
                   <select
                     id="new-npc-outfit"
                     value={npcOutfit}
-                    onChange={(e) => setNpcOutfit(e.target.value)}
+                    disabled={smart} onChange={(e) => setNpcOutfit(e.target.value)}
                     className="w-full min-h-[42px] px-3 rounded-lg border border-[#26262E] bg-[#0E0E13] text-[#F4F3EF]"
                   >
                     {CLOTHING_LIBRARY.map((c) => (
@@ -468,7 +482,7 @@ export function AddEpisodeCastModal({
                   <select
                     id="new-npc-head"
                     value={npcHead}
-                    onChange={(e) => setNpcHead(e.target.value as HeadShapeId)}
+                    disabled={smart} onChange={(e) => setNpcHead(e.target.value as HeadShapeId)}
                     className="w-full min-h-[42px] px-3 rounded-lg border border-[#26262E] bg-[#0E0E13] text-[#F4F3EF]"
                   >
                     {HEAD_SHAPE_PRESETS.map((h) => (
@@ -485,7 +499,7 @@ export function AddEpisodeCastModal({
                   <select
                     id="new-npc-face"
                     value={npcFace}
-                    onChange={(e) => setNpcFace(e.target.value as typeof npcFace)}
+                    disabled={smart} onChange={(e) => setNpcFace(e.target.value as typeof npcFace)}
                     className="w-full min-h-[42px] px-3 rounded-lg border border-[#26262E] bg-[#0E0E13] text-[#F4F3EF]"
                   >
                     {EYE_DESIGN_OPTIONS.map((f) => (
@@ -504,7 +518,7 @@ export function AddEpisodeCastModal({
                 <select
                   id="new-npc-hair"
                   value={npcHairId}
-                  onChange={(e) => setNpcHairId(e.target.value)}
+                  disabled={smart} onChange={(e) => setNpcHairId(e.target.value)}
                   className="w-full min-h-[42px] px-3 rounded-lg border border-[#26262E] bg-[#0E0E13] text-[#F4F3EF]"
                 >
                   <option value="">Tanpa Rambut GLB</option>
@@ -527,7 +541,7 @@ export function AddEpisodeCastModal({
                         key={sw.hex}
                         type="button"
                         title={sw.label}
-                        onClick={() => setNpcSkin(sw.hex)}
+                        disabled={smart} onClick={() => setNpcSkin(sw.hex)}
                         className={`w-7 h-7 rounded-lg border cursor-pointer ${cls} ${
                           active ? 'border-[#E5B454] ring-2 ring-[#E5B454]/50' : 'border-[#26262E]'
                         }`}

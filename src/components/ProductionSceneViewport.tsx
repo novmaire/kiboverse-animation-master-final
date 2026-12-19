@@ -478,6 +478,12 @@ export function ProductionSceneViewport({
       // Reconcile actor instances for the entire active episode (no reload across shot cuts)
       // plus any active-shot outfit/accessory override (reverts cleanly on other shots)
       const neededSpecs = collectEpisodeActorSpecs(ep);
+      const visibleIds = new Set(frame.actors.filter(actor=>actor.visible).map(actor=>actor.actorId));
+      if (frame.activeShot) {
+        for (const [id,member] of neededSpecs) {
+          if (member.kind==='npc' && member.snapshotConfig.smartWardrobe && !visibleIds.has(id)) neededSpecs.delete(id);
+        }
+      }
       const activeRawPlacements = frame.activeShot?.shot.castPlacements ?? [];
       const activePlacementByActorId = new Map(
         activeRawPlacements.map((p) => [p.actorId?.trim() || p.castId, p])

@@ -1,0 +1,17 @@
+{
+  "id": "npc-p24-adult-male",
+  "bodyProfile": "male_r15_blocky",
+  "bodyScale": {
+    "x": 1.04,
+    "y": 1.08,
+    "z": 1.03
+  },
+  "head": {
+    "shape": "classic_rounded",
+    "width": 0.82,
+    "height": 0.74,
+    "depth": 0.76,
+    "topCurve": 0.76,
+    "cornerRadius": 0.165
+  }
+}

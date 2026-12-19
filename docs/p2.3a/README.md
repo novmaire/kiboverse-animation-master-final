@@ -13,6 +13,8 @@ Tahap ini menguji empat wajah baru, delapan warna kulit, dan empat GLB rambut. P
 | Empat NPC dan dua karakter asli, seluruh tubuh | [Rig penuh](body.png) |
 | Satu frame vertikal 1080 × 1920 | [Full HD](full-hd.png) |
 
+Finalisasi tahap ini mendaftarkan empat preset NPC di Character Library pada [P2.4](../p2.4/README.md). Kedua varian rambut karakter utama tetap tersedia khusus untuk review.
+
 ## Keputusan desain
 
 - Semua NPC memakai Classic Rounded pada 0.82 × 0.74 × 0.76, top curvature 0.76 dan corner roundness 0.165. Tipe anak menggunakan profil dan skala anak yang sudah tersedia.

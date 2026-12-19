@@ -1,0 +1,17 @@
+{
+  "id": "npc-p24-girl",
+  "bodyProfile": "lumi_default",
+  "bodyScale": {
+    "x": 0.87,
+    "y": 0.78,
+    "z": 0.87
+  },
+  "head": {
+    "shape": "classic_rounded",
+    "width": 0.82,
+    "height": 0.74,
+    "depth": 0.76,
+    "topCurve": 0.76,
+    "cornerRadius": 0.165
+  }
+}
