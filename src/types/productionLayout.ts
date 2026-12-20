@@ -643,14 +643,24 @@ export interface WorldPropCollider {
   isTrigger?: boolean;
 }
 
+export type WorldMechanicalControl='openRatio'|'slideRatio'|'doorRatio'|'liftRatio'|'stepRatio'|'wheelSpinDeg'|'steeringDeg'|'rotorDeg';
+
 export interface WorldPropPart {
   name: string;
-  shape: 'box' | 'cylinder' | 'sphere' | 'ellipsoid' | 'cone' | 'torus';
+  shape: 'box' | 'cylinder' | 'sphere' | 'ellipsoid' | 'cone' | 'torus' | 'wedge' | 'rock' | 'canopy-panel';
   positionCm: Vec3Cm;
   sizeCm: Vec3Cm;
   rotationDeg?: Vec3Cm;
   colorHex?: string;
   material?: WorldPropMaterial;
+  variant?: string;
+  motion?: {
+    channel: WorldMechanicalControl;
+    pivotCm?: Vec3Cm;
+    rotationDeg?: Vec3Cm;
+    translationCm?: Vec3Cm;
+    cyclePhase?: number;
+  };
   partRole?:
     | 'body'
     | 'door_leaf'
@@ -667,7 +677,7 @@ export interface WorldPropPart {
 
 export interface WorldInteractionAnchor {
   anchorId: string;
-  type: 'handGrip' | 'seat' | 'foot' | 'button' | 'doorHandle' | 'entry' | 'exit';
+  type: 'handGrip' | 'seat' | 'foot' | 'button' | 'doorHandle' | 'entry' | 'exit' | 'back' | 'shoulder' | 'connection';
   /** Position in prop-local cm relative to prop pivot */
   localPositionCm: Vec3Cm;
   localRotationDeg?: Vec3Cm;
@@ -704,6 +714,8 @@ export interface WorldPropDef {
   secondaryColorHex?: string;
   material?: WorldPropMaterial;
   parts?: WorldPropPart[];
+  variants?: string[];
+  walkableTopCm?: number;
   collider?: WorldPropCollider;
   interactionAnchors?: WorldInteractionAnchor[];
 }
@@ -752,6 +764,7 @@ export type WorldPropCueOperation =
   | 'detach'
   | 'set_state'
   | 'visibility'
+  | 'mechanical'
   | 'move';
 
 export interface WorldPropCue {
@@ -766,6 +779,7 @@ export interface WorldPropCue {
   /** Optional exact contact frame (30 FPS) relative to timeBase */
   contactFrame?: number;
   operation: WorldPropCueOperation;
+  mechanicalControl?: WorldMechanicalControl;
   from?: number;
   to?: number;
   easing?: CameraEasing;

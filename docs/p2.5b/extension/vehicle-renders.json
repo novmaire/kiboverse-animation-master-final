@@ -1,0 +1,139 @@
+{
+  "size": [
+    560,
+    420
+  ],
+  "assets": 2,
+  "frames": [
+    {
+      "id": "motorcycle",
+      "time": 1,
+      "location": "Sepeda motor",
+      "camera": {
+        "x": 201.76,
+        "y": 158.32,
+        "z": 199.68
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 1983
+    },
+    {
+      "id": "bicycle",
+      "time": 4,
+      "location": "Sepeda",
+      "camera": {
+        "x": 172.66,
+        "y": 140.38,
+        "z": 170.88
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 403
+    },
+    {
+      "id": "pickup",
+      "time": 7,
+      "location": "Mobil pikap",
+      "camera": {
+        "x": 467.54,
+        "y": 308.62,
+        "z": 462.72
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 820
+    },
+    {
+      "id": "train",
+      "time": 10,
+      "location": "Kereta api",
+      "camera": {
+        "x": 1031.11,
+        "y": 656.45,
+        "z": 1020.48
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 772
+    },
+    {
+      "id": "passenger-plane",
+      "time": 13,
+      "location": "Pesawat penumpang",
+      "camera": {
+        "x": 1503.5,
+        "y": 889.38,
+        "z": 1488
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 770
+    },
+    {
+      "id": "helicopter",
+      "time": 16,
+      "location": "Helikopter",
+      "camera": {
+        "x": 773.5,
+        "y": 543.62,
+        "z": 1028.3
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 738
+    },
+    {
+      "id": "boat",
+      "time": 19,
+      "location": "Perahu motor",
+      "camera": {
+        "x": 466.57,
+        "y": 294.75,
+        "z": 461.76
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 976
+    },
+    {
+      "id": "passenger-ship",
+      "time": 22,
+      "location": "Kapal penumpang",
+      "camera": {
+        "x": 1290.1,
+        "y": 916.3,
+        "z": 1276.8
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 1675
+    }
+  ],
+  "labels": {
+    "motorcycle": "Sepeda motor",
+    "bicycle": "Sepeda",
+    "pickup": "Mobil pikap",
+    "train": "Kereta api",
+    "passenger-plane": "Pesawat penumpang",
+    "helicopter": "Helikopter",
+    "boat": "Perahu motor",
+    "passenger-ship": "Kapal penumpang"
+  }
+}

@@ -1,7 +1,7 @@
 import { addFacilityLayout, duplicateProductionLocation, FACILITY_LAYOUTS } from '../studio/worldProductionLayouts';
 import { WorldLibraryPanel } from './WorldLibraryPanel';
-import { addLibraryBuilding, type BuildingKey } from '../studio/worldLibraryBuildings';
-import { addLibraryEnvironment, applyLibrarySky, LIGHT_LIBRARY, type EnvironmentKey, type LibraryEntry } from '../studio/worldLibrary';
+import type {TowerOptions} from '../studio/worldExtensionBuildings';
+import { addCatalogBuilding, addLibraryEnvironment, applyLibrarySky, LIGHT_LIBRARY, type EnvironmentKey, type LibraryEntry } from '../studio/worldLibrary';
 import { addSmartWorld, smartWorldLighting, worldCameraFromAnchor, WORLD_LIGHTS, WORLD_MODULE_KIT, WORLD_PRESETS, type SmartWorldLight, type SmartWorldPreset } from '../studio/smartWorldPresets';
 import { findWorldRoute, fitWorldProp } from '../studio/smartWorldPlacement';
 import { useMemo, useRef, useState } from 'react';
@@ -10,6 +10,8 @@ import type {
   EpisodeWorldState,
   StoryboardSceneSkeleton,
   WorldModule,
+  WorldPropCue,
+  WorldMechanicalControl,
   WorldLocationDef,
   WorldPropDef,
   WorldPropInstance,
@@ -116,6 +118,7 @@ export function SceneWorldPanel({
   const [facility,setFacility]=useState<typeof FACILITY_LAYOUTS[number][0]>('school');
   const [npcDensity,setNpcDensity]=useState(0);
   const [layoutRoute,setLayoutRoute]=useState('');
+  const [carrySocket,setCarrySocket]=useState('grip_right');
   const [routeEnd,setRouteEnd] = useState({x:0,y:0,z:0});
   const [selectedPropId, setSelectedPropId] = useState<string>(WORLD_PROP_REGISTRY[0]?.propId ?? 'prop_generic_box');
   const [uploadingGlb, setUploadingGlb] = useState(false);
@@ -233,6 +236,38 @@ export function SceneWorldPanel({
   const activeModule=activeLocation?.modules?.find(m=>m.id===moduleId);
   const selectedShot=scene.shots.find(s=>s.id===shotId)??scene.shots[0];
   const selectedActor=selectedShot?.castPlacements?.find(p=>(p.actorId??p.castId)===actorId)??selectedShot?.castPlacements?.[0];
+  const appendPropCue=(inst:WorldPropInstance,action:Partial<WorldPropCue> & Pick<WorldPropCue,'operation'|'startSec'|'endSec'>)=>{
+    if(!selectedShot)return;
+    const suffix=action.mechanicalControl??action.operation;
+    const cueId=`${selectedShot.id}_${inst.instanceId}_${suffix}_${action.startSec}`;
+    const cue:WorldPropCue={cueId,targetInstanceId:inst.instanceId,shotId:selectedShot.id,sceneId:scene.id,
+      timeBase:'shot',...action};
+    commitWorld({...safeWorld,propCues:[...safeWorld.propCues.filter(c=>c.cueId!==cueId),cue]});
+  };
+  const animateControl=(inst:WorldPropInstance,channel:WorldMechanicalControl)=>{
+    if(!selectedShot)return;
+    const range=channel.endsWith('Ratio');
+    appendPropCue(inst,{operation:'mechanical',mechanicalControl:channel,startSec:0,endSec:selectedShot.durationSec,
+      from:0,to:range?1:channel==='steeringDeg'?35:360,ikEnabled:false});
+  };
+  const carryProp=(inst:WorldPropInstance,def:WorldPropDef,operation:'pickup'|'pass'|'drop')=>{
+    if(!selectedShot||!selectedActor)return;
+    const other=selectedShot.castPlacements?.find(p=>p!==selectedActor&&p.visible!==false);
+    const actor=operation==='pass'?other:selectedActor;
+    if(!actor)return;
+    const duration=selectedShot.durationSec;
+    const time=duration*(operation==='pickup'?.18:operation==='pass'?.50:.74);
+    const canUseSocket=def.interactionAnchors?.some(a=>a.anchorId===carrySocket);
+    const anchorId=operation==='pass'?'grip_right':canUseSocket?carrySocket:'grip_right';
+    const point=actor.positionCm;
+    const yaw=(actor.yawDeg??actor.facingDeg??0)*Math.PI/180;
+    appendPropCue(inst,{
+      operation:operation==='drop'?'detach':'attach',actorId:actor.actorId??actor.castId,
+      startSec:time,endSec:time+duration*.12,contactTimeSec:time+duration*.07,anchorId,
+      hand:anchorId==='grip_left'?'left':'right',
+      targetPositionCm:operation==='drop'&&point?{x:point.x+Math.sin(yaw)*65,y:point.y,z:point.z+Math.cos(yaw)*65}:undefined,
+    });
+  };
   const moduleChange=(fn:(m:WorldModule)=>WorldModule)=>{
     if(!activeModule)return;
     updateLocation(loc=>({...loc,modules:loc.modules?.map(m=>m.id===activeModule.id?fn(m):m)}));
@@ -303,10 +338,10 @@ export function SceneWorldPanel({
     onNotice?.(`${added.length} NPC latar diterapkan pada shot.`);
   };
 
-  const useLibraryAsset=(item:LibraryEntry)=>{
+  const useLibraryAsset=(item:LibraryEntry,tower?:TowerOptions)=>{
     if(item.category==='building'||item.category==='environment'){
       const result=item.category==='building'
-        ? addLibraryBuilding(safeWorld,item.id as BuildingKey)
+        ? addCatalogBuilding(safeWorld,item.id,tower)
         : addLibraryEnvironment(safeWorld,item.id as EnvironmentKey);
       commitWorld(result.world,result.location.locationId);setSurface('');setModuleId('');
       return;
@@ -976,7 +1011,47 @@ export function SceneWorldPanel({
                               />
                             </label>
                           </div>
-                          {def?.category==='vehicle'&&<details className="text-[10px]">
+                          {def?.propId.startsWith('p25bx_')&&<details className="text-[10px]">
+                            <summary className="cursor-pointer text-[#C5BCAA]">Interaksi, warna, dan mekanisme</summary>
+                            <div className="flex flex-wrap gap-2 pt-1">
+                              {def.variants?.length&&<label>Varian <select value={String(inst.initialState?.custom?.variant??def.variants[0])}
+                                className="bg-[#101015]" onChange={e=>handlePatchProp(inst.instanceId,p=>({...p,initialState:{...p.initialState,
+                                  custom:{...p.initialState?.custom,variant:e.target.value}}}))}>
+                                {def.variants.map(variant=><option key={variant}>{variant}</option>)}
+                              </select></label>}
+                              {def.colorHex&&<label>Warna <input type="color" value={inst.colorOverrideHex??def.colorHex}
+                                onChange={e=>handlePatchProp(inst.instanceId,p=>({...p,colorOverrideHex:e.target.value}))}/></label>}
+                              {[...new Set(def.parts?.flatMap(part=>part.motion?[part.motion.channel]:[])??[])].map(channel=>{
+                                const range=channel.endsWith('Ratio');
+                                const titles={openRatio:'Bukaan',slideRatio:'Geser',doorRatio:'Pintu',liftRatio:'Platform lift',
+                                  stepRatio:'Siklus tangga',wheelSpinDeg:'Roda',steeringDeg:'Kemudi',rotorDeg:'Rotor'};
+                                return <div key={channel}><label>{titles[channel]} <input type="number" step={range ? 0.05 : 5}
+                                  min={range?0:undefined} max={range?1:undefined}
+                                  value={Number(inst.initialState?.custom?.[channel]??0)} className="w-14 rounded bg-[#0E0E13] p-1"
+                                  onChange={e=>handlePatchProp(inst.instanceId,p=>({...p,initialState:{...p.initialState,
+                                    custom:{...p.initialState?.custom,[channel]:range?Math.max(0,Math.min(1,Number(e.target.value))):Number(e.target.value)||0}}}))}/></label>
+                                  {selectedShot&&<button type="button" className="ml-1 rounded border border-[#464246] px-1"
+                                    onClick={()=>animateControl(inst,channel)}>Animasikan</button>}</div>;
+                              })}
+                            </div>
+                            {selectedActor&&def.interactionAnchors?.some(a=>a.anchorId==='grip_right')&&
+                              <div className="flex flex-wrap gap-2 pt-1">
+                                <select aria-label="Titik bawa" value={def.interactionAnchors.some(a=>a.anchorId===carrySocket)?carrySocket:'grip_right'}
+                                  className="bg-[#101015]" onChange={e=>setCarrySocket(e.target.value)}>
+                                  {def.interactionAnchors.filter(a=>['grip_right','grip_left','back_socket','shoulder_socket'].includes(a.anchorId))
+                                    .map(a=><option value={a.anchorId} key={a.anchorId}>
+                                      {({grip_right:'Tangan kanan',grip_left:'Tangan kiri',back_socket:'Punggung',shoulder_socket:'Bahu'} as Record<string,string>)[a.anchorId]}
+                                    </option>)}
+                                </select>
+                                <button type="button" onClick={()=>carryProp(inst,def,'pickup')}>Ambil</button>
+                                <button type="button" onClick={()=>carryProp(inst,def,'drop')}>Letakkan</button>
+                                {selectedShot?.castPlacements?.some(a=>a!==selectedActor&&a.visible!==false)&&
+                                  <button type="button" onClick={()=>carryProp(inst,def,'pass')}>Serahkan</button>}
+                              </div>}
+                            <p>{def.storyFunction}</p>
+                            <p>{def.interactionAnchors?.map(a=>a.anchorId).join(' · ')}</p>
+                          </details>}
+                          {def?.category==='vehicle'&&!def.propId.startsWith('p25bx_')&&<details className="text-[10px]">
                             <summary className="cursor-pointer text-[#C5BCAA]">Kabin dan kontrol kendaraan</summary>
                             <label><input type="checkbox" checked={inst.initialState?.custom?.cabinCutaway===true}
                               onChange={e=>handlePatchProp(inst.instanceId,p=>({...p,initialState:{...p.initialState,

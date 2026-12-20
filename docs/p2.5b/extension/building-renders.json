@@ -1,0 +1,139 @@
+{
+  "size": [
+    560,
+    420
+  ],
+  "assets": 2,
+  "frames": [
+    {
+      "id": "skyscraper",
+      "time": 1,
+      "location": "Gedung pencakar langit",
+      "camera": {
+        "x": -3435.23,
+        "y": 2521.61,
+        "z": 4933.58
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 2172,
+      "milliseconds": 5788
+    },
+    {
+      "id": "country-house",
+      "time": 4,
+      "location": "Rumah pedesaan",
+      "camera": {
+        "x": -1302.84,
+        "y": 672,
+        "z": 1871.1
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 150,
+      "milliseconds": 1444
+    },
+    {
+      "id": "traditional-market",
+      "time": 7,
+      "location": "Pasar tradisional",
+      "camera": {
+        "x": -2295.48,
+        "y": 940.8,
+        "z": 3296.7
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 183,
+      "milliseconds": 1272
+    },
+    {
+      "id": "railway-station",
+      "time": 10,
+      "location": "Stasiun kereta",
+      "camera": {
+        "x": -2574.4,
+        "y": 1305.5,
+        "z": -4082.63
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 226,
+      "milliseconds": 5182
+    },
+    {
+      "id": "bus-terminal",
+      "time": 13,
+      "location": "Terminal bus",
+      "camera": {
+        "x": -2270.66,
+        "y": 1030.4,
+        "z": 3261.06
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 194,
+      "milliseconds": 1419
+    },
+    {
+      "id": "fuel-station",
+      "time": 16,
+      "location": "SPBU",
+      "camera": {
+        "x": -1640.58,
+        "y": 900.8,
+        "z": 2356.16
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 165,
+      "milliseconds": 1542
+    },
+    {
+      "id": "airport",
+      "time": 19,
+      "location": "Bandara",
+      "camera": {
+        "x": -3077.51,
+        "y": 1533,
+        "z": -4880.5
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 251,
+      "milliseconds": 1429
+    },
+    {
+      "id": "cinema",
+      "time": 22,
+      "location": "Bioskop",
+      "camera": {
+        "x": -2171.4,
+        "y": 963.2,
+        "z": 3118.5
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 185,
+      "milliseconds": 1555
+    }
+  ],
+  "labels": {
+    "skyscraper": "Gedung pencakar langit",
+    "country-house": "Rumah pedesaan",
+    "traditional-market": "Pasar tradisional",
+    "railway-station": "Stasiun kereta",
+    "bus-terminal": "Terminal bus",
+    "fuel-station": "SPBU",
+    "airport": "Bandara",
+    "cinema": "Bioskop"
+  }
+}

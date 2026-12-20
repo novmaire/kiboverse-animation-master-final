@@ -1,3 +1,5 @@
+import { EXTENSION_VEHICLES } from './worldExtensionVehicles';
+import { EXTENSION_INTERIORS, EXTENSION_STORY, EXTENSION_ENVIRONMENT } from './worldExtensionObjects';
 import { WORLD_LIBRARY_PROPS } from './worldLibraryProps';
 import {
   type CameraEasing,
@@ -468,7 +470,8 @@ export const WORLD_PROP_REGISTRY: readonly WorldPropDef[] = [
 export const WORLD_PROP_REGISTRY_BY_ID = new Map<string, WorldPropDef>(
   [
     ...WORLD_PROP_REGISTRY.map((p) => [p.propId,p] as const),
-    ...WORLD_LIBRARY_PROPS.flatMap(p=>p.definition?[[p.propId,p.definition] as const]:[]),
+    ...[...WORLD_LIBRARY_PROPS,...EXTENSION_VEHICLES,...EXTENSION_INTERIORS,...EXTENSION_STORY,...EXTENSION_ENVIRONMENT]
+      .flatMap(p=>p.definition?[[p.propId,p.definition] as const]:[]),
   ]
 );
 
@@ -545,8 +548,10 @@ const VALID_CUE_OPS = new Set([
   'detach',
   'set_state',
   'visibility',
+  'mechanical',
   'move',
 ]);
+const MECHANICAL_CONTROLS=new Set(['openRatio','slideRatio','doorRatio','liftRatio','stepRatio','wheelSpinDeg','steeringDeg','rotorDeg']);
 const VALID_EASINGS = new Set<CameraEasing>(['linear', 'ease_in', 'ease_out', 'ease_in_out', 'step']);
 
 /** Inspects raw (pre-sanitized) world JSON so invalid dimensions/scales/paths/timings are never silently hidden. */
@@ -1053,6 +1058,8 @@ export function sanitizeEpisodeWorldState(raw: unknown): EpisodeWorldState {
               textureKind: typeof matRaw.textureKind === 'string' ? (matRaw.textureKind as WorldPropDef['material'] extends { textureKind?: infer T } ? T : never) : undefined,
             }
           : undefined,
+        walkableTopCm: isFinitePositive(d.walkableTopCm) ? d.walkableTopCm : undefined,
+        variants: Array.isArray(d.variants) ? d.variants.filter((value):value is string=>typeof value==='string').slice(0,12) : undefined,
         parts: Array.isArray(d.parts)
           ? (d.parts as WorldPropDef['parts'])!.filter((p) => p && typeof p === 'object').map((p, pIdx) => ({
               ...p,
@@ -1090,7 +1097,7 @@ export function sanitizeEpisodeWorldState(raw: unknown): EpisodeWorldState {
                   a.type === 'seat' ||
                   a.type === 'foot' ||
                   a.type === 'button' ||
-                  a.type === 'doorHandle' || a.type === 'entry' || a.type === 'exit'
+                  a.type === 'doorHandle' || a.type === 'entry' || a.type === 'exit' || a.type === 'back' || a.type === 'shoulder' || a.type === 'connection'
                     ? a.type
                     : 'handGrip',
                 localPositionCm: sanitizeVec3(a.localPositionCm, { x: 0, y: 10, z: 0 }),
@@ -1157,6 +1164,7 @@ export function sanitizeEpisodeWorldState(raw: unknown): EpisodeWorldState {
         contactTimeSec: isFiniteNum(c.contactTimeSec) ? Math.max(0, c.contactTimeSec) : undefined,
         contactFrame: isFiniteNum(c.contactFrame) ? Math.max(0, c.contactFrame) : undefined,
         operation: VALID_CUE_OPS.has(c.operation as string) ? (c.operation as WorldPropCue['operation']) : 'set_state',
+        mechanicalControl: MECHANICAL_CONTROLS.has(c.mechanicalControl as string) ? c.mechanicalControl as WorldPropCue['mechanicalControl'] : undefined,
         from: isFiniteNum(c.from) ? c.from : undefined,
         to: isFiniteNum(c.to) ? c.to : undefined,
         easing: VALID_EASINGS.has(c.easing as CameraEasing) ? (c.easing as CameraEasing) : 'ease_in_out',
@@ -1818,6 +1826,23 @@ export function sampleWalkableHeightCm(
   return bestY;
 }
 
+export function supportsWorldFootprint(collider:WorldColliderBox,x:number,z:number,radiusCm=0):boolean{
+  if(!collider.walkableSupport)return false;
+  const local=rotateXZ(x-collider.centerCm.x,z-collider.centerCm.z,-collider.yawRad);
+  return Math.abs(local.x)+radiusCm<=collider.halfExtentsCm.x&&Math.abs(local.z)+radiusCm<=collider.halfExtentsCm.z;
+}
+
+export function sampleEvaluatedGroundCm(
+  loc:WorldLocationDef|null, colliders:WorldColliderBox[], x:number,z:number,referenceY:number,
+):number{
+  let ground=sampleWalkableHeightCm(loc,x,z,referenceY);
+  for(const support of colliders){
+    if(!support.walkableSupport||support.maxYCm>referenceY+55||support.maxYCm<=ground)continue;
+    if(supportsWorldFootprint(support,x,z))ground=support.maxYCm;
+  }
+  return ground;
+}
+
 // ---------- Shared Door Hinge & OBB Geometry ----------
 
 export function getDoorHingeLocalOffset(
@@ -1871,6 +1896,7 @@ export interface WorldColliderBox {
   maxYCm: number;
   /** True when collider should block actors/cameras (false for carried pickups or triggers) */
   solid: boolean;
+  walkableSupport?: boolean;
 }
 
 export function rotateXZ(x: number, z: number, yawRad: number): { x: number; z: number } {
@@ -2266,13 +2292,13 @@ export function evaluateWorldState(
   }> = [];
   for (const inst of orderedInstances) {
     const def = getResolvedPropDef(world, inst.propId);
-    if (!def) continue;
+    if (!def||inst.visible===false||hiddenTraffic?.has(inst.instanceId)) continue;
     const cat = def.category ?? 'generic';
     if (cat === 'door' || cat === 'window' || cat === 'cup' || cat === 'book' || cat === 'alarm_clock') continue;
     const dims = inst.dimensionsOverrideCm ?? def.dimensionsCm;
     const sc = inst.scale ?? { x: 1, y: 1, z: 1 };
     const w = dims.x * sc.x;
-    const h = dims.y * sc.y;
+    const h = dims.y*sc.y*(def.walkableTopCm===undefined?1:def.walkableTopCm/def.dimensionsCm.y);
     const d = dims.z * sc.z;
     staticSupports.push({
       instanceId: inst.instanceId,
@@ -2515,10 +2541,21 @@ export function evaluateWorldState(
           state.slideRatio = lerpNum(fromS, toS, u);
           break;
         }
+        case 'mechanical': {
+          const key=cue.mechanicalControl;
+          if(key&&def?.parts?.some(part=>part.motion?.channel===key)){
+            const from=cue.from??state.custom?.[key];
+            const start=typeof from==='number'?from:0;
+            const amount=lerpNum(start,cue.to??1,u);
+            state.custom={...state.custom,[key]:key.endsWith('Ratio')?clamp01Num(amount):amount};
+          }
+          break;
+        }
         case 'attach': {
           if (timeSec >= contactSec - 0.005) {
             state.ownerActorId = cue.actorId ?? state.ownerActorId ?? null;
             state.ownerHand = cue.hand ?? 'right';
+            if(def?.propId.startsWith('p25bx_'))state.custom={...state.custom,carryAnchorId:cue.anchorId??null};
           }
           break;
         }
@@ -2526,6 +2563,7 @@ export function evaluateWorldState(
           if (timeSec >= contactSec - 0.005) {
             state.ownerActorId = null;
             state.ownerHand = null;
+            if(state.custom?.carryAnchorId)state.custom={...state.custom,carryAnchorId:null};
             if (cue.targetPositionCm) {
               const supportY = computeSupportSurfaceY(
                 cue.targetPositionCm.x,
@@ -2754,7 +2792,18 @@ export function evaluateWorldState(
         y: geomCenterY + fullHy,
         z: worldPos.z + secondaryOffsetCm.z + ez,
       };
-      if (visible && colEnabled && !isCarried && !colDef?.isTrigger) {
+      if(visible&&colEnabled&&!isCarried&&inst.propId==='p25bx_automatic-door'){
+        const open=clamp01Num(isFiniteNum(state.custom?.openRatio)?state.custom.openRatio:state.openRatio??0);
+        for(const side of [-1,1]){
+          const inset=65*open,half=(145-inset)/2;
+          const offset=rotateXZ(side*(145-half)*scale.x,0,baseYawRad);
+          const leafCenter={x:centerCm.x+offset.x,y:centerCm.y,z:centerCm.z+offset.z};
+          const leaf:WorldColliderBox={id:inst.instanceId+'_leaf_'+side,sourceKind:'prop',instanceId:inst.instanceId,
+            layer:'door',centerCm:leafCenter,halfExtentsCm:{x:half*scale.x,y:hy,z:hz},
+            yawRad:baseYawRad,minYCm:leafCenter.y-hy,maxYCm:leafCenter.y+hy,solid:true};
+          colliders.push(leaf);collider??=leaf;
+        }
+      }else if (visible && colEnabled && !isCarried && !colDef?.isTrigger) {
         collider = {
           id: `${inst.instanceId}_col`,
           sourceKind: 'prop',
@@ -2767,6 +2816,12 @@ export function evaluateWorldState(
           maxYCm: centerCm.y + hy,
           solid: true,
         };
+        if(def?.walkableTopCm){
+          const support=def.walkableTopCm*scaledDims.y/def.dimensionsCm.y;
+          collider={...collider,sourceKind:'floor',walkableSupport:true,
+            centerCm:{...centerCm,y:worldMinCm.y+support*.5},halfExtentsCm:{x:hx,y:support*.5,z:hz},
+            minYCm:worldMinCm.y,maxYCm:worldMinCm.y+support};
+        }
         colliders.push(collider);
       }
     }

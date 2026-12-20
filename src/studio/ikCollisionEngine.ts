@@ -32,7 +32,8 @@ import {
   evaluateWorldState,
   lerpNum,
   resolveCircleVsObb2D,
-  sampleWalkableHeightCm,
+  sampleEvaluatedGroundCm,
+  supportsWorldFootprint,
 } from './worldEngine';
 
 // Exact R15 bone lengths from src/studio/lumi.ts (in rig units)
@@ -837,6 +838,7 @@ export function evaluateWorldProductionFrame(
     missingAssetKeys: options?.missingAssetKeys,
     sceneId:baseFrame.activeShot?.sceneId,
   });
+  const floorSupports=world.colliders.filter(collider=>collider.walkableSupport);
 
   if (!episode || !baseFrame.activeShot) {
     return {
@@ -1018,7 +1020,8 @@ export function evaluateWorldProductionFrame(
       // Snap walkable height unless airborne
       if (af.groundingMode !== 'airborne') {
         const location=world.location;
-        if(location?.environment?.hideBaseFloor && location.walkableAreas?.length){
+        if(location?.environment?.hideBaseFloor && location.walkableAreas?.length&&
+          !floorSupports.some(support=>supportsWorldFootprint(support,posCm.x,posCm.z,metrics.capsuleRadiusCm))){
           const margin=metrics.capsuleRadiusCm;
           let nearest=posCm,best=Infinity;
           for(const area of location.walkableAreas){
@@ -1029,7 +1032,7 @@ export function evaluateWorldProductionFrame(
           }
           if(best>.1){posCm=nearest;blocked=true;blockedBy=[...blockedBy,location.locationId+'_edge'];}
         }
-        const floorY = sampleWalkableHeightCm(world.location, posCm.x, posCm.z, posCm.y);
+        const floorY = sampleEvaluatedGroundCm(world.location,floorSupports,posCm.x,posCm.z,posCm.y);
         posCm = { ...posCm, y: floorY + (world.location?.environment?.hoverCm ?? 0) };
       }
     }
@@ -1096,12 +1099,16 @@ export function evaluateWorldProductionFrame(
     // 5a. Seat height alignment (pelvis matches chair/bed seat surface, feet stay on floor)
     if (wa.seatedPropInstanceId && world.propsById[wa.seatedPropInstanceId]) {
       const prop = world.propsById[wa.seatedPropInstanceId];
-      const seatAnchor =
-        Object.values(prop.anchorsWorld).find((a) => a.anchor.type === 'seat') ?? null;
-      const seatY = seatAnchor ? seatAnchor.positionCm.y : prop.worldMaxCm.y * 0.5;
       const sitCue = wa.actorCues.find(
         (c) => c.motionId === 'sit' && baseFrame.timeSec >= c.startSec && baseFrame.timeSec <= c.endSec
       );
+      const extensionVehicle=prop.category==='vehicle'&&prop.propId.startsWith('p25bx_');
+      const heldCue=extensionVehicle ? [...wa.actorCues].reverse().find(c=>c.motionId==='sit'&&c.endSec<=baseFrame.timeSec) : undefined;
+      const requested=extensionVehicle?(sitCue?.targetRef?.anchorId??heldCue?.targetRef?.anchorId??wa.placement?.targetAnchorId):undefined;
+      const requestedAnchor=requested?prop.anchorsWorld[requested]:undefined;
+      const seatAnchor=requestedAnchor?.anchor.type==='seat'?requestedAnchor:
+        Object.values(prop.anchorsWorld).find((a) => a.anchor.type === 'seat') ?? null;
+      const seatY = seatAnchor ? seatAnchor.positionCm.y : prop.worldMaxCm.y * 0.5;
       const standCue = wa.actorCues.find(
         (c) => c.motionId === 'stand_up' && baseFrame.timeSec >= c.startSec && baseFrame.timeSec <= c.endSec
       );
@@ -1112,6 +1119,13 @@ export function evaluateWorldProductionFrame(
         sitWeight = 1 - applyWorldEasing((baseFrame.timeSec - standCue.startSec) / Math.max(0.1, standCue.endSec - standCue.startSec), 'ease_in_out');
       }
       if (sitWeight > 0.05) {
+        if(extensionVehicle&&seatAnchor){
+          wa.posCm={...wa.posCm,x:lerpNum(wa.posCm.x,seatAnchor.positionCm.x,sitWeight),
+            z:lerpNum(wa.posCm.z,seatAnchor.positionCm.z,sitWeight)};
+          const yaw=prop.rotationDeg.y+(seatAnchor.anchor.localRotationDeg?.y??0);
+          const delta=((yaw-wa.yawDeg+540)%360)-180;
+          wa.yawDeg+=delta*sitWeight;
+        }
         const targetHipsRigY = cmToRig(seatY - wa.posCm.y + 4); // slight thigh cushion thickness
         const desiredOffsetY = targetHipsRigY - spec.hipsY;
         pose.y = lerpNum(pose.y ?? 0, desiredOffsetY, sitWeight);
@@ -1216,7 +1230,7 @@ export function evaluateWorldProductionFrame(
     if (wa.base.groundingMode !== 'airborne' && !isLying && !world.location?.environment?.hoverCm) {
       const fkCheck = computeActorRigFK(wa.base.member, wa.posCm, wa.yawDeg, pose);
       const minSoleY = Math.min(fkCheck.soleLCm.y, fkCheck.soleRCm.y);
-      const floorY = hasWorld ? sampleWalkableHeightCm(world.location, wa.posCm.x, wa.posCm.z, wa.posCm.y) : wa.posCm.y;
+      const floorY = hasWorld ? sampleEvaluatedGroundCm(world.location,floorSupports,wa.posCm.x,wa.posCm.z,wa.posCm.y) : wa.posCm.y;
       if (minSoleY < floorY - 0.35) {
         pose.y = (pose.y ?? 0) + cmToRig(floorY - minSoleY);
       } else if (!wa.seatedPropInstanceId && wa.base.groundingMode !== 'seated' && minSoleY > floorY + 0.8) {
@@ -1265,13 +1279,29 @@ export function evaluateWorldProductionFrame(
     if (!ownerFk || !ownerActor) continue;
     const isLeft = prop.state.ownerHand === 'left';
     const palm = isLeft ? ownerFk.palmLCm : ownerFk.palmRCm;
-    const gripAnchor = Object.values(prop.anchorsWorld).find((a) => a.anchor.type === 'handGrip');
-    const offsetY = gripAnchor ? gripAnchor.anchor.localPositionCm.y : prop.dimensionsCm.y * 0.5;
-    prop.positionCm = {
-      x: Number(palm.x.toFixed(2)),
-      y: Number((palm.y - offsetY * 0.5).toFixed(2)),
-      z: Number(palm.z.toFixed(2)),
-    };
+    const gripAnchors=Object.values(prop.anchorsWorld);
+    const customAnchor=prop.state.custom?.carryAnchorId;
+    const selected=typeof customAnchor==='string'?prop.anchorsWorld[customAnchor]:undefined;
+    const extension=prop.propId.startsWith('p25bx_');
+    const gripAnchor=selected??gripAnchors.find(a=>a.anchor.type==='handGrip'&&a.anchor.hand===(isLeft?'left':'right'))
+      ??gripAnchors.find(a=>a.anchor.type==='handGrip');
+    const offsetY=gripAnchor?gripAnchor.anchor.localPositionCm.y:prop.dimensionsCm.y*.5;
+    if(extension&&gripAnchor){
+      const angle=ownerActor.yawDeg*Math.PI/180;
+      const sin=Math.sin(angle),cos=Math.cos(angle);
+      const offset=gripAnchor.anchor.localPositionCm;
+      const dimensions=prop.def?.dimensionsCm??prop.dimensionsCm;
+      const local={x:offset.x*prop.dimensionsCm.x/dimensions.x,y:offset.y*prop.dimensionsCm.y/dimensions.y,
+        z:offset.z*prop.dimensionsCm.z/dimensions.z};
+      const anchorType=gripAnchor.anchor.type;
+      const shoulders={x:(ownerFk.shoulderLCm.x+ownerFk.shoulderRCm.x)*.5,
+        y:(ownerFk.shoulderLCm.y+ownerFk.shoulderRCm.y)*.5,z:(ownerFk.shoulderLCm.z+ownerFk.shoulderRCm.z)*.5};
+      const socket=anchorType==='back'?{x:shoulders.x-sin*18,y:shoulders.y-22,z:shoulders.z-cos*18}:
+        anchorType==='shoulder'?(isLeft?ownerFk.shoulderLCm:ownerFk.shoulderRCm):palm;
+      prop.positionCm={x:socket.x-local.x*cos-local.z*sin,y:socket.y-local.y,z:socket.z+local.x*sin-local.z*cos};
+    }else{
+      prop.positionCm={x:Number(palm.x.toFixed(2)),y:Number((palm.y-offsetY*.5).toFixed(2)),z:Number(palm.z.toFixed(2))};
+    }
     prop.rotationDeg = { x: 0, y: ownerActor.yawDeg, z: 0 };
     const hx = prop.dimensionsCm.x * 0.5;
     const hz = prop.dimensionsCm.z * 0.5;

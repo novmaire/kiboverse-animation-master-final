@@ -1,0 +1,171 @@
+{
+  "size": [
+    560,
+    420
+  ],
+  "assets": 2,
+  "frames": [
+    {
+      "id": "toilet",
+      "time": 1,
+      "location": "Toilet duduk",
+      "camera": {
+        "x": 79.54,
+        "y": 81.18,
+        "z": 78.72
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 1971
+    },
+    {
+      "id": "shower",
+      "time": 4,
+      "location": "Shower bilik",
+      "camera": {
+        "x": 187,
+        "y": 217.8,
+        "z": 248.6
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 760
+    },
+    {
+      "id": "bathroom-basin",
+      "time": 7,
+      "location": "Wastafel kamar mandi",
+      "camera": {
+        "x": 79.9,
+        "y": 93.06,
+        "z": 106.22
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 242
+    },
+    {
+      "id": "mirror",
+      "time": 10,
+      "location": "Cermin berbingkai",
+      "camera": {
+        "x": 73.95,
+        "y": 86.13,
+        "z": 98.31
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 427
+    },
+    {
+      "id": "double-bed",
+      "time": 13,
+      "location": "Tempat tidur double",
+      "camera": {
+        "x": 175.95,
+        "y": 149.49,
+        "z": 233.91
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 575
+    },
+    {
+      "id": "washing-machine",
+      "time": 16,
+      "location": "Mesin cuci",
+      "camera": {
+        "x": 74.8,
+        "y": 87.12,
+        "z": 99.44
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 549
+    },
+    {
+      "id": "checkout",
+      "time": 19,
+      "location": "Meja kasir",
+      "camera": {
+        "x": 141.1,
+        "y": 144.18,
+        "z": 187.58
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 442
+    },
+    {
+      "id": "elevator",
+      "time": 22,
+      "location": "Lift",
+      "camera": {
+        "x": 374,
+        "y": 435.6,
+        "z": 497.2
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 452
+    },
+    {
+      "id": "escalator",
+      "time": 25,
+      "location": "Eskalator",
+      "camera": {
+        "x": 324.95,
+        "y": 292.45,
+        "z": 321.6
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 3438
+    },
+    {
+      "id": "automatic-door",
+      "time": 28,
+      "location": "Pintu otomatis",
+      "camera": {
+        "x": 246.5,
+        "y": 263.02,
+        "z": 327.7
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 720
+    }
+  ],
+  "labels": {
+    "toilet": "Toilet duduk",
+    "shower": "Shower bilik",
+    "bathroom-basin": "Wastafel kamar mandi",
+    "mirror": "Cermin berbingkai",
+    "double-bed": "Tempat tidur double",
+    "washing-machine": "Mesin cuci",
+    "checkout": "Meja kasir",
+    "elevator": "Lift",
+    "escalator": "Eskalator",
+    "automatic-door": "Pintu otomatis"
+  }
+}

@@ -1,3 +1,4 @@
+import type { Vec3Cm, WorldPropPart } from '../types/productionLayout';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
@@ -1119,28 +1120,56 @@ export function buildParametricPropGroup(prop: EvaluatedPropInstance): THREE.Gro
 
   // Custom explicit parts list from JSON
   if (def?.parts && def.parts.length > 0) {
-    const libraryDefinition=def.propId.startsWith('p25b_')||def.category==='vehicle';
+    const extended=def.propId.startsWith('p25bx_');
+    const libraryDefinition=extended||def.propId.startsWith('p25b_')||def.category==='vehicle';
     const sizeRatios=libraryDefinition ? [W/def.dimensionsCm.x,H/def.dimensionsCm.y,D/def.dimensionsCm.z] : [1,1,1];
+    const configuredVariant=prop.state.custom?.variant;
+    const variant=typeof configuredVariant==='string'&&def.variants?.includes(configuredVariant)?configuredVariant:def.variants?.[0];
+    const materials=new Map<string,THREE.Material>();
     for (const part of def.parts) {
+      if(part.variant&&part.variant!==variant)continue;
       const pw = cmToRig(part.sizeCm.x);
       const ph = cmToRig(part.sizeCm.y);
       const pd = cmToRig(part.sizeCm.z);
       let geo: THREE.BufferGeometry;
-      if (part.shape === 'cylinder') geo = new THREE.CylinderGeometry(pw * 0.5, pw * 0.5, ph, 18);
+      if(part.shape==='canopy-panel'){
+        const thick=Math.min(pw,ph,pd)*.055;
+        geo=new THREE.BufferGeometry();
+        geo.setAttribute('position',new THREE.Float32BufferAttribute([
+          0,ph*.5,-pd*.5, -pw*.5,-ph*.5,pd*.5, pw*.5,-ph*.5,pd*.5,
+          0,ph*.5-thick,-pd*.5, -pw*.5,-ph*.5-thick,pd*.5, pw*.5,-ph*.5-thick,pd*.5,
+        ],3));
+        geo.setIndex([0,2,1,3,4,5,0,1,4,0,4,3,1,2,5,1,5,4,2,0,3,2,3,5]);
+        geo.computeVertexNormals();
+      }
+      else if(part.shape==='rock')geo=new THREE.DodecahedronGeometry(.5,0).scale(pw,ph,pd);
+      else if(part.shape==='wedge'){
+        const section=new THREE.Shape();
+        section.moveTo(-.5,-.5);section.lineTo(.5,-.5);section.lineTo(0,.5);section.closePath();
+        geo=new THREE.ExtrudeGeometry(section,{depth:1,bevelEnabled:false}).translate(0,0,-.5).scale(pw,ph,pd);
+      }
+      else if (part.shape === 'cylinder') geo = extended ? new THREE.CylinderGeometry(.5,.5,1,18).scale(pw,ph,pd)
+        : new THREE.CylinderGeometry(pw * 0.5, pw * 0.5, ph, 18);
       else if (part.shape === 'ellipsoid') geo = new THREE.SphereGeometry(.5, 12, 8).scale(pw,ph,pd);
       else if (part.shape === 'sphere') geo = new THREE.SphereGeometry(Math.max(pw, ph, pd) * 0.5, 16, 12);
       else if (part.shape === 'cone') geo = new THREE.ConeGeometry(pw * 0.5, ph, 16);
-      else if (part.shape === 'torus') geo = new THREE.TorusGeometry(pw * 0.42, Math.max(0.01, ph * 0.2), 10, 20);
+      else if (part.shape === 'torus') geo = extended
+        ? new THREE.TorusGeometry(pw*.42,Math.max(pw*.038,Math.min(pw*.08,ph*.28)),10,24)
+          .scale(1,pd/pw,1)
+        : new THREE.TorusGeometry(pw * 0.42, Math.max(0.01, ph * 0.2), 10, 20);
       else geo = new THREE.BoxGeometry(pw, ph, pd);
       const isGlass = part.partRole === 'glass' || (part.material?.opacity !== undefined && part.material.opacity < 0.95);
-      const mat = isGlass
+      const color=extended&&part.colorHex&&def.colorHex&&part.colorHex===def.colorHex?primary:part.colorHex;
+      const materialKey=JSON.stringify([isGlass,color,part.material]);
+      const mat = (extended ? materials.get(materialKey) : undefined) ?? (isGlass
         ? makeGlassMat(part.colorHex ?? '#C6E2F5', part.material?.opacity ?? 0.3)
         : makeOpaqueMat(
-            part.colorHex ?? primary,
+            color ?? primary,
             part.material?.roughness ?? rBase,
             part.material?.metalness ?? mBase,
             part.material?.textureKind ?? 'none'
-          );
+          ));
+      if(extended)materials.set(materialKey,mat);
       const mesh = addPart(root, geo, mat, part.positionCm.x, part.positionCm.y, part.positionCm.z, !isGlass, !isGlass);
       if (part.rotationDeg) {
         mesh.rotation.set(
@@ -1148,6 +1177,13 @@ export function buildParametricPropGroup(prop: EvaluatedPropInstance): THREE.Gro
           THREE.MathUtils.degToRad(part.rotationDeg.y),
           THREE.MathUtils.degToRad(part.rotationDeg.z)
         );
+      }
+      if(part.motion){
+        const hinge=new THREE.Group();
+        const origin=part.motion.pivotCm??part.positionCm;
+        hinge.position.set(cmToRig(origin.x),cmToRig(origin.y),cmToRig(origin.z));
+        root.add(hinge);hinge.add(mesh);mesh.position.sub(hinge.position);
+        (root.userData.mechanisms??=[]).push({hinge,origin,motion:part.motion,mesh});
       }
       if(part.partRole==='wheel'||part.partRole==='steering'||part.partRole==='cabin_roof'||part.partRole==='cabin_door'){
         const parts=(root.userData.vehicleParts??={});
@@ -1719,7 +1755,7 @@ export function syncWorldSceneGraph(
       }
     }
 
-    const sig = `${prop.propId}|${prop.dimensionsCm.x.toFixed(1)},${prop.dimensionsCm.y.toFixed(1)},${prop.dimensionsCm.z.toFixed(1)}|${prop.colorHex}|${prop.isMissingAsset ? 'M' : 'O'}|${glbStatus}`;
+    const sig = `${prop.propId}|${prop.dimensionsCm.x.toFixed(1)},${prop.dimensionsCm.y.toFixed(1)},${prop.dimensionsCm.z.toFixed(1)}|${prop.colorHex}|${prop.isMissingAsset ? 'M' : 'O'}|${glbStatus}|${prop.state.custom?.variant??''}`;
     let entry = handle.propNodes.get(prop.instanceId);
 
     if (!entry || entry.signature !== sig) {
@@ -1799,6 +1835,22 @@ export function syncWorldSceneGraph(
           body.rotation.z = 0;
         }
       }
+    }
+
+    const mechanisms=g.userData.mechanisms as Array<{hinge:THREE.Group;origin:Vec3Cm;motion:NonNullable<WorldPropPart['motion']>;mesh:THREE.Mesh}>|undefined;
+    for(const {hinge,origin,motion,mesh} of mechanisms??[]){
+      const key=motion.channel;
+      const custom=prop.state.custom?.[key];
+      const value=typeof custom==='number'?custom:key==='openRatio'||key==='doorRatio'?(prop.state.openRatio??0):
+        key==='slideRatio'||key==='liftRatio'||key==='stepRatio'?(prop.state.slideRatio??0):0;
+      const amount=key.endsWith('Ratio')?THREE.MathUtils.clamp(value,0,1):value;
+      const r=motion.rotationDeg,t=motion.translationCm;
+      if(r)hinge.rotation.set(...[r.x,r.y,r.z].map(degrees=>THREE.MathUtils.degToRad(degrees*amount)) as [number,number,number]);
+      if(t){
+        const delta=motion.cyclePhase===undefined?amount:((motion.cyclePhase+amount)%1-motion.cyclePhase);
+        hinge.position.set(cmToRig(origin.x+t.x*delta),cmToRig(origin.y+t.y*delta),cmToRig(origin.z+t.z*delta));
+      }
+      if(motion.cyclePhase!==undefined)mesh.visible=((motion.cyclePhase+amount)%1)>.015;
     }
 
     const vehicleParts=g.userData.vehicleParts as Partial<Record<'wheel'|'steering'|'cabin_roof'|'cabin_door',THREE.Mesh[]>>|undefined;

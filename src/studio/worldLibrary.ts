@@ -1,6 +1,10 @@
 import type {EpisodeWorldState,ShotLightingSpec3D,WorldLocationDef,WorldModule} from '../types/productionLayout';
 import {addSmartWorld,type SmartWorldPreset} from './smartWorldPresets';
-import {BUILDING_LIBRARY} from './worldLibraryBuildings';
+import {BUILDING_LIBRARY,addLibraryBuilding,type BuildingKey} from './worldLibraryBuildings';
+import {EXTENSION_BUILDINGS,addExtensionBuilding,type ExtensionBuildingKey,type TowerOptions} from './worldExtensionBuildings';
+import {EXTENSION_VEHICLES} from './worldExtensionVehicles';
+import {EXTENSION_INTERIORS,EXTENSION_STORY,EXTENSION_ENVIRONMENT} from './worldExtensionObjects';
+import type {ExtensionCategory} from './worldExtensionGeometry';
 import {v,WORLD_LIBRARY_PROPS} from './worldLibraryProps';
 import {dressEnvironment} from './worldProductionLayouts';
 
@@ -44,10 +48,20 @@ export const LIGHT_LIBRARY:ReadonlyArray<readonly[string,string,ShotLightingSpec
 ];
 
 type PresetCategory='building'|'environment'|'sky'|'lighting';
-export type LibraryEntry={id:string;label:string;category:PresetCategory|typeof WORLD_LIBRARY_PROPS[number]['category'];propId?:string};
+export type LibraryEntry={id:string;label:string;category:PresetCategory|ExtensionCategory|typeof WORLD_LIBRARY_PROPS[number]['category'];propId?:string;extension?:true;reused?:boolean};
+export function addCatalogBuilding(world:EpisodeWorldState,id:string,options?:TowerOptions){
+  return EXTENSION_BUILDINGS.some(item=>item[0]===id) ? addExtensionBuilding(world,id as ExtensionBuildingKey,options)
+    : addLibraryBuilding(world,id as BuildingKey);
+}
+export const WORLD_EXTENSION_LIBRARY: readonly LibraryEntry[]=[
+  ...EXTENSION_BUILDINGS.map(([id,label])=>({id,label,category:'building' as const,extension:true as const})),
+  ...[...EXTENSION_VEHICLES,...EXTENSION_INTERIORS,...EXTENSION_STORY,...EXTENSION_ENVIRONMENT]
+    .map(({id,label,category,propId,reused})=>({id,label,category,propId,reused,extension:true as const})),
+];
 export const WORLD_LIBRARY_CATEGORIES=[
   ['building','Bangunan'],['environment','Lingkungan'],['road','Jalan'],['sky','Langit'],['vegetation','Vegetasi'],
-  ['vehicle','Kendaraan'],['exterior','Eksterior'],['interior','Interior'],['lighting','Pencahayaan'],
+  ['vehicle','Kendaraan'],['exterior','Eksterior'],['interior','Interior'],['story','Properti cerita'],
+  ['environment-component','Komponen lingkungan'],['lighting','Pencahayaan'],
 ] as const;
 export const WORLD_LIBRARY: readonly LibraryEntry[]=[
   ...BUILDING_LIBRARY.map(([id,label])=>({id,label,category:'building' as const})),
@@ -55,6 +69,7 @@ export const WORLD_LIBRARY: readonly LibraryEntry[]=[
   ...WORLD_LIBRARY_PROPS.map(({id,label,category,propId})=>({id,label,category,propId})),
   ...SKY_LIBRARY.map(([id,label])=>({id,label,category:'sky' as const})),
   ...LIGHT_LIBRARY.map(([id,label])=>({id,label,category:'lighting' as const})),
+  ...WORLD_EXTENSION_LIBRARY,
 ];
 
 export function applyLibrarySky(loc:WorldLocationDef,key:string):WorldLocationDef{

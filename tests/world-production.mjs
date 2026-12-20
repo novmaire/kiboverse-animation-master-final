@@ -6,7 +6,7 @@ import {createEmptyEpisodeWorldState,evaluateWorldState,getResolvedPropDef,sanit
 import {findWorldRoute,fitWorldProp} from '../src/studio/smartWorldPlacement.ts';
 import {buildParametricPropGroup} from '../src/studio/worldBuilder.ts';
 
-assert.equal(WORLD_LIBRARY.length,164);
+assert.equal(WORLD_LIBRARY.filter(item=>!item.extension).length,164);
 const empty=createEmptyEpisodeWorldState();
 let composite=empty;
 const layouts=[];

@@ -1,5 +1,5 @@
 import type { EpisodeWorldState, Vec3Cm, WorldLocationDef, WorldPropDef, WorldPropInstance } from '../types/productionLayout';
-import { evaluateWorldState, intersectSegmentObb3D, rotateXZ, sampleWalkableHeightCm, type WorldColliderBox } from './worldEngine';
+import { evaluateWorldState, intersectSegmentObb3D, rotateXZ, sampleEvaluatedGroundCm, supportsWorldFootprint, type WorldColliderBox } from './worldEngine';
 
 const radians=(deg:number)=>deg*Math.PI/180;
 const dot=(a:{x:number;z:number},b:{x:number;z:number})=>a.x*b.x+a.z*b.z;
@@ -55,6 +55,7 @@ export function fitWorldProp(
     return {ok:false,reason:'Permukaan penempatan tidak tersedia.'};
   const tableBounds=surface?{minX:surface.worldMinCm.x,maxX:surface.worldMaxCm.x,minZ:surface.worldMinCm.z,maxZ:surface.worldMaxCm.z}:null;
   const bounds={minX:loc.originCm.x,maxX:loc.originCm.x+loc.sizeCm.x,minZ:loc.originCm.z,maxZ:loc.originCm.z+loc.sizeCm.z};
+  const supportColliders=evaluated.colliders.filter(c=>c.walkableSupport&&c.instanceId!==instance.instanceId);
   const blockers=evaluated.colliders.filter(c=>c.solid&&c.instanceId!==instance.instanceId&&c.instanceId!==surface?.instanceId);
   const furniture=['bed','nightstand','desk','chair'].includes(def.category??'');
   const restricted=(loc.zones??[]).filter(z=>(z.kind==='route'&&def.category!=='road'&&def.category!=='sidewalk')||z.kind==='no_placement').map(routeBox);
@@ -73,7 +74,7 @@ export function fitWorldProp(
       if(Math.max(Math.abs(dx),Math.abs(dz))!==ring)continue;
       const x=targetX+dx*step,z=targetZ+dz*step;
       const halfH=def.pivot==='center'?(instance.dimensionsOverrideCm??def.dimensionsCm).y*(instance.scale?.y??1)/2:0;
-      const base=surface?.worldMaxCm.y??sampleWalkableHeightCm(loc,x,z,floorRef);
+      const base=surface?.worldMaxCm.y??sampleEvaluatedGroundCm(loc,supportColliders,x,z,floorRef);
       const candidate={...instance,positionCm:{x,y:base+halfH,z}};
       const b=box(candidate,def);
       const f=footprint(b);
@@ -91,13 +92,16 @@ export function fitWorldProp(
 export function findWorldRoute(world:EpisodeWorldState,loc:WorldLocationDef,start:Vec3Cm,end:Vec3Cm,sceneId?:string):Vec3Cm[]|null{
   const step=30, capsule=27;
   const colliders=evaluateWorldState(world,loc.locationId,0,[],{sceneId}).colliders;
-  const onGround=(p:Vec3Cm)=>!loc.environment?.hideBaseFloor || (loc.walkableAreas??[]).some(a=>covers(a,p.x,p.z,capsule,capsule));
+  const supportColliders=colliders.filter(c=>c.walkableSupport);
+  const onGround=(p:Vec3Cm)=>!loc.environment?.hideBaseFloor||
+    (loc.walkableAreas??[]).some(a=>covers(a,p.x,p.z,capsule,capsule))||
+    supportColliders.some(s=>supportsWorldFootprint(s,p.x,p.z,capsule));
   const clear=(a:Vec3Cm,b:Vec3Cm)=>{
     const samples=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.z-a.z)/step));
     let priorY=a.y;
     for(let i=0;i<=samples;i++){
       const t=i/samples,x=a.x+(b.x-a.x)*t,z=a.z+(b.z-a.z)*t,y=a.y+(b.y-a.y)*t;
-      const support=sampleWalkableHeightCm(loc,x,z,priorY);
+      const support=sampleEvaluatedGroundCm(loc,supportColliders,x,z,priorY);
       if(!onGround({x,y,z})||Math.abs(support-priorY)>55||Math.abs(support-y)>55)return false;
       priorY=support;
     }
@@ -108,7 +112,7 @@ export function findWorldRoute(world:EpisodeWorldState,loc:WorldLocationDef,star
   if(clear(start,end))return [end];
   const snap=(p:Vec3Cm)=>[Math.round(p.x/step),Math.round(p.z/step)] as const;
   const [sx,sz]=snap(start),[ex,ez]=snap(end);
-  const point=(x:number,z:number,height:number)=>({x:x*step,y:sampleWalkableHeightCm(loc,x*step,z*step,height),z:z*step});
+  const point=(x:number,z:number,height:number)=>({x:x*step,y:sampleEvaluatedGroundCm(loc,supportColliders,x*step,z*step,height),z:z*step});
   const first=point(sx,sz,start.y);
   if(!clear(start,first))return null;
   type Node={x:number;z:number;point:Vec3Cm;cost:number;priority:number;previous?:Node};

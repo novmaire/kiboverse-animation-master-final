@@ -2,17 +2,19 @@
   "schemaVersion": 1,
   "unit": "cm",
   "categoryCounts": {
-    "building": 20,
+    "building": 28,
     "environment": 10,
     "road": 20,
     "sky": 10,
     "vegetation": 20,
-    "vehicle": 10,
+    "vehicle": 18,
     "exterior": 25,
-    "interior": 35,
+    "interior": 45,
+    "story": 15,
+    "environment-component": 10,
     "lighting": 14
   },
-  "total": 164,
+  "total": 215,
   "items": [
     {
       "id": "simple-house",
@@ -4007,6 +4009,3777 @@
         "hemiSkyColorHex": "#99D7D8",
         "exposure": 0.86
       }
+    },
+    {
+      "id": "skyscraper",
+      "label": "Gedung pencakar langit",
+      "category": "building",
+      "thumbnail": "thumbs/skyscraper.png",
+      "extension": true,
+      "source": "modular-world",
+      "reference": "skyscraper",
+      "dimensionsCm": {
+        "x": 3510,
+        "y": 3840,
+        "z": 2910
+      },
+      "modules": 2172,
+      "materials": [
+        "concrete",
+        "plaster",
+        "metal",
+        "glass",
+        "plastic",
+        "wood"
+      ],
+      "anchors": [
+        "Fasad · establishing",
+        "Lobi · wide"
+      ],
+      "storyFunction": "Kantor bertingkat dan skyline perkotaan",
+      "footprintCm": {
+        "width": 2110,
+        "depth": 1560
+      },
+      "floors": 10,
+      "storeyHeightCm": 332,
+      "configuration": {
+        "floors": [
+          6,
+          16
+        ],
+        "storeyHeightCm": [
+          305,
+          420
+        ],
+        "facades": [
+          "glass",
+          "stone",
+          "bronze"
+        ]
+      }
+    },
+    {
+      "id": "country-house",
+      "label": "Rumah pedesaan",
+      "category": "building",
+      "thumbnail": "thumbs/country-house.png",
+      "extension": true,
+      "source": "modular-world",
+      "reference": "country-house",
+      "dimensionsCm": {
+        "x": 2100,
+        "y": 813,
+        "z": 2100
+      },
+      "modules": 150,
+      "materials": [
+        "wood",
+        "plaster",
+        "metal",
+        "glass",
+        "plastic",
+        "concrete",
+        "soil"
+      ],
+      "anchors": [
+        "Fasad · establishing",
+        "Lobi · wide"
+      ],
+      "storyFunction": "Rumah beranda, dapur dan kamar di pedesaan",
+      "footprintCm": {
+        "width": 1000,
+        "depth": 750
+      },
+      "floors": 1,
+      "storeyHeightCm": 293
+    },
+    {
+      "id": "traditional-market",
+      "label": "Pasar tradisional",
+      "category": "building",
+      "thumbnail": "thumbs/traditional-market.png",
+      "extension": true,
+      "source": "modular-world",
+      "reference": "traditional-market",
+      "dimensionsCm": {
+        "x": 3700,
+        "y": 870,
+        "z": 2940
+      },
+      "modules": 183,
+      "materials": [
+        "concrete",
+        "plaster",
+        "metal",
+        "glass",
+        "plastic",
+        "wood"
+      ],
+      "anchors": [
+        "Fasad · establishing",
+        "Lobi · wide"
+      ],
+      "storyFunction": "Los perdagangan, lorong pasar dan akses pemasok",
+      "footprintCm": {
+        "width": 2600,
+        "depth": 1590
+      },
+      "floors": 1,
+      "storeyHeightCm": 350
+    },
+    {
+      "id": "railway-station",
+      "label": "Stasiun kereta",
+      "category": "building",
+      "thumbnail": "thumbs/railway-station.png",
+      "extension": true,
+      "source": "modular-world",
+      "reference": "railway-station",
+      "dimensionsCm": {
+        "x": 3940,
+        "y": 911,
+        "z": 3730
+      },
+      "modules": 226,
+      "materials": [
+        "concrete",
+        "plaster",
+        "metal",
+        "glass",
+        "plastic",
+        "wood",
+        "stone"
+      ],
+      "anchors": [
+        "Fasad · establishing",
+        "Lobi · wide"
+      ],
+      "storyFunction": "Peron, loket tiket, ruang tunggu, dan rel",
+      "footprintCm": {
+        "width": 2840,
+        "depth": 1510
+      },
+      "floors": 1,
+      "storeyHeightCm": 391
+    },
+    {
+      "id": "bus-terminal",
+      "label": "Terminal bus",
+      "category": "building",
+      "thumbnail": "thumbs/bus-terminal.png",
+      "extension": true,
+      "source": "modular-world",
+      "reference": "bus-terminal",
+      "dimensionsCm": {
+        "x": 3660,
+        "y": 894,
+        "z": 3220
+      },
+      "modules": 194,
+      "materials": [
+        "concrete",
+        "plaster",
+        "metal",
+        "glass",
+        "plastic",
+        "wood",
+        "asphalt"
+      ],
+      "anchors": [
+        "Fasad · establishing",
+        "Lobi · wide"
+      ],
+      "storyFunction": "Hall transit dengan tiga teluk bus",
+      "footprintCm": {
+        "width": 2560,
+        "depth": 1400
+      },
+      "floors": 1,
+      "storeyHeightCm": 374
+    },
+    {
+      "id": "fuel-station",
+      "label": "SPBU",
+      "category": "building",
+      "thumbnail": "thumbs/fuel-station.png",
+      "extension": true,
+      "source": "modular-world",
+      "reference": "fuel-station",
+      "dimensionsCm": {
+        "x": 2340,
+        "y": 835,
+        "z": 2815
+      },
+      "modules": 165,
+      "materials": [
+        "concrete",
+        "plaster",
+        "metal",
+        "glass",
+        "plastic",
+        "wood",
+        "asphalt"
+      ],
+      "anchors": [
+        "Fasad · establishing",
+        "Lobi · wide"
+      ],
+      "storyFunction": "Pompa bahan bakar, kanopi dan toko kecil",
+      "footprintCm": {
+        "width": 1240,
+        "depth": 835
+      },
+      "floors": 1,
+      "storeyHeightCm": 315
+    },
+    {
+      "id": "airport",
+      "label": "Bandara",
+      "category": "building",
+      "thumbnail": "thumbs/airport.png",
+      "extension": true,
+      "source": "modular-world",
+      "reference": "airport",
+      "dimensionsCm": {
+        "x": 4710,
+        "y": 1005,
+        "z": 4380
+      },
+      "modules": 251,
+      "materials": [
+        "concrete",
+        "plaster",
+        "metal",
+        "glass",
+        "plastic",
+        "wood",
+        "asphalt"
+      ],
+      "anchors": [
+        "Fasad · establishing",
+        "Lobi · wide"
+      ],
+      "storyFunction": "Terminal check-in, area bagasi dan apron",
+      "footprintCm": {
+        "width": 3610,
+        "depth": 2010
+      },
+      "floors": 1,
+      "storeyHeightCm": 485
+    },
+    {
+      "id": "cinema",
+      "label": "Bioskop",
+      "category": "building",
+      "thumbnail": "thumbs/cinema.png",
+      "extension": true,
+      "source": "modular-world",
+      "reference": "cinema",
+      "dimensionsCm": {
+        "x": 3500,
+        "y": 968,
+        "z": 3010
+      },
+      "modules": 185,
+      "materials": [
+        "concrete",
+        "plaster",
+        "metal",
+        "glass",
+        "plastic",
+        "wood",
+        "fabric"
+      ],
+      "anchors": [
+        "Fasad · establishing",
+        "Lobi · wide"
+      ],
+      "storyFunction": "Lobi tiket dan auditorium dengan layar dan kursi",
+      "footprintCm": {
+        "width": 2400,
+        "depth": 1660
+      },
+      "floors": 1,
+      "storeyHeightCm": 448
+    },
+    {
+      "id": "motorcycle",
+      "label": "Sepeda motor",
+      "category": "vehicle",
+      "thumbnail": "thumbs/motorcycle.png",
+      "extension": true,
+      "source": "procedural-3d",
+      "reference": "p25bx_motorcycle",
+      "dimensionsCm": {
+        "x": 82,
+        "y": 123,
+        "z": 208
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "static"
+      },
+      "materials": [
+        "none"
+      ],
+      "reused": false,
+      "storyFunction": "Perjalanan dan pose berkendara R15",
+      "interactionAnchors": [
+        {
+          "anchorId": "driver_seat",
+          "type": "seat",
+          "localPositionCm": {
+            "x": 0,
+            "y": 88,
+            "z": 1
+          },
+          "approachPositionCm": {
+            "x": -69,
+            "y": 0,
+            "z": -27
+          },
+          "approachPose": "ride"
+        },
+        {
+          "anchorId": "passenger_seat_1",
+          "type": "seat",
+          "localPositionCm": {
+            "x": 0,
+            "y": 88,
+            "z": -45
+          },
+          "approachPositionCm": {
+            "x": 69,
+            "y": 0,
+            "z": -27
+          },
+          "approachPose": "ride"
+        },
+        {
+          "anchorId": "entry_1",
+          "type": "entry",
+          "localPositionCm": {
+            "x": -69,
+            "y": 0,
+            "z": -27
+          },
+          "approachPositionCm": {
+            "x": -69,
+            "y": 0,
+            "z": -27
+          }
+        },
+        {
+          "anchorId": "exit_1",
+          "type": "exit",
+          "localPositionCm": {
+            "x": -69,
+            "y": 0,
+            "z": -27
+          },
+          "approachPositionCm": {
+            "x": -69,
+            "y": 0,
+            "z": -27
+          }
+        },
+        {
+          "anchorId": "entry_2",
+          "type": "entry",
+          "localPositionCm": {
+            "x": 69,
+            "y": 0,
+            "z": -27
+          },
+          "approachPositionCm": {
+            "x": 69,
+            "y": 0,
+            "z": -27
+          }
+        },
+        {
+          "anchorId": "exit_2",
+          "type": "exit",
+          "localPositionCm": {
+            "x": 69,
+            "y": 0,
+            "z": -27
+          },
+          "approachPositionCm": {
+            "x": 69,
+            "y": 0,
+            "z": -27
+          }
+        },
+        {
+          "anchorId": "handlebar_left",
+          "type": "handGrip",
+          "hand": "left",
+          "localPositionCm": {
+            "x": -35.26,
+            "y": 103,
+            "z": 50.72
+          }
+        },
+        {
+          "anchorId": "handlebar_right",
+          "type": "handGrip",
+          "hand": "right",
+          "localPositionCm": {
+            "x": 35.26,
+            "y": 103,
+            "z": 50.72
+          }
+        }
+      ],
+      "variants": [],
+      "controls": [
+        "wheelSpinDeg",
+        "steeringDeg"
+      ]
+    },
+    {
+      "id": "bicycle",
+      "label": "Sepeda",
+      "category": "vehicle",
+      "thumbnail": "thumbs/bicycle.png",
+      "extension": true,
+      "source": "procedural-3d",
+      "reference": "p25bx_bicycle",
+      "dimensionsCm": {
+        "x": 62,
+        "y": 114,
+        "z": 178
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "static"
+      },
+      "materials": [
+        "none"
+      ],
+      "reused": false,
+      "storyFunction": "Perjalanan dan pose berkendara R15",
+      "interactionAnchors": [
+        {
+          "anchorId": "driver_seat",
+          "type": "seat",
+          "localPositionCm": {
+            "x": 0,
+            "y": 88,
+            "z": -22
+          },
+          "approachPositionCm": {
+            "x": -59,
+            "y": 0,
+            "z": -27
+          },
+          "approachPose": "ride"
+        },
+        {
+          "anchorId": "entry_1",
+          "type": "entry",
+          "localPositionCm": {
+            "x": -59,
+            "y": 0,
+            "z": -27
+          },
+          "approachPositionCm": {
+            "x": -59,
+            "y": 0,
+            "z": -27
+          }
+        },
+        {
+          "anchorId": "exit_1",
+          "type": "exit",
+          "localPositionCm": {
+            "x": -59,
+            "y": 0,
+            "z": -27
+          },
+          "approachPositionCm": {
+            "x": -59,
+            "y": 0,
+            "z": -27
+          }
+        },
+        {
+          "anchorId": "entry_2",
+          "type": "entry",
+          "localPositionCm": {
+            "x": 59,
+            "y": 0,
+            "z": -27
+          },
+          "approachPositionCm": {
+            "x": 59,
+            "y": 0,
+            "z": -27
+          }
+        },
+        {
+          "anchorId": "exit_2",
+          "type": "exit",
+          "localPositionCm": {
+            "x": 59,
+            "y": 0,
+            "z": -27
+          },
+          "approachPositionCm": {
+            "x": 59,
+            "y": 0,
+            "z": -27
+          }
+        },
+        {
+          "anchorId": "handlebar_left",
+          "type": "handGrip",
+          "hand": "left",
+          "localPositionCm": {
+            "x": -26.66,
+            "y": 103,
+            "z": 40.52
+          }
+        },
+        {
+          "anchorId": "handlebar_right",
+          "type": "handGrip",
+          "hand": "right",
+          "localPositionCm": {
+            "x": 26.66,
+            "y": 103,
+            "z": 40.52
+          }
+        }
+      ],
+      "variants": [],
+      "controls": [
+        "wheelSpinDeg",
+        "steeringDeg"
+      ]
+    },
+    {
+      "id": "pickup",
+      "label": "Mobil pikap",
+      "category": "vehicle",
+      "thumbnail": "thumbs/pickup.png",
+      "extension": true,
+      "source": "procedural-3d",
+      "reference": "p25bx_pickup",
+      "dimensionsCm": {
+        "x": 198,
+        "y": 181,
+        "z": 482
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "static"
+      },
+      "materials": [
+        "none",
+        "glass",
+        "fabric"
+      ],
+      "reused": false,
+      "storyFunction": "Mengangkut barang di bak terbuka",
+      "interactionAnchors": [
+        {
+          "anchorId": "driver_seat",
+          "type": "seat",
+          "localPositionCm": {
+            "x": -39,
+            "y": 87,
+            "z": 91
+          },
+          "approachPositionCm": {
+            "x": -134,
+            "y": 0,
+            "z": 70
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_1",
+          "type": "seat",
+          "localPositionCm": {
+            "x": 39,
+            "y": 87,
+            "z": 91
+          },
+          "approachPositionCm": {
+            "x": 134,
+            "y": 0,
+            "z": 70
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "entry_1",
+          "type": "entry",
+          "localPositionCm": {
+            "x": -134,
+            "y": 0,
+            "z": 70
+          },
+          "approachPositionCm": {
+            "x": -134,
+            "y": 0,
+            "z": 70
+          }
+        },
+        {
+          "anchorId": "exit_1",
+          "type": "exit",
+          "localPositionCm": {
+            "x": -134,
+            "y": 0,
+            "z": 70
+          },
+          "approachPositionCm": {
+            "x": -134,
+            "y": 0,
+            "z": 70
+          }
+        },
+        {
+          "anchorId": "entry_2",
+          "type": "entry",
+          "localPositionCm": {
+            "x": 134,
+            "y": 0,
+            "z": 70
+          },
+          "approachPositionCm": {
+            "x": 134,
+            "y": 0,
+            "z": 70
+          }
+        },
+        {
+          "anchorId": "exit_2",
+          "type": "exit",
+          "localPositionCm": {
+            "x": 134,
+            "y": 0,
+            "z": 70
+          },
+          "approachPositionCm": {
+            "x": 134,
+            "y": 0,
+            "z": 70
+          }
+        }
+      ],
+      "variants": [],
+      "controls": [
+        "steeringDeg",
+        "doorRatio",
+        "wheelSpinDeg"
+      ]
+    },
+    {
+      "id": "train",
+      "label": "Kereta api",
+      "category": "vehicle",
+      "thumbnail": "thumbs/train.png",
+      "extension": true,
+      "source": "procedural-3d",
+      "reference": "p25bx_train",
+      "dimensionsCm": {
+        "x": 290,
+        "y": 356,
+        "z": 1063
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "static"
+      },
+      "materials": [
+        "none",
+        "glass",
+        "fabric"
+      ],
+      "reused": false,
+      "storyFunction": "Rangkaian rel, kabin masinis dan kursi penumpang",
+      "interactionAnchors": [
+        {
+          "anchorId": "driver_seat",
+          "type": "seat",
+          "localPositionCm": {
+            "x": -51,
+            "y": 130,
+            "z": 408
+          },
+          "approachPositionCm": {
+            "x": -173,
+            "y": 82,
+            "z": 0
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_1",
+          "type": "seat",
+          "localPositionCm": {
+            "x": -66,
+            "y": 132,
+            "z": 260
+          },
+          "approachPositionCm": {
+            "x": 173,
+            "y": 82,
+            "z": 0
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_2",
+          "type": "seat",
+          "localPositionCm": {
+            "x": 66,
+            "y": 132,
+            "z": 260
+          },
+          "approachPositionCm": {
+            "x": -173,
+            "y": 82,
+            "z": 0
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_3",
+          "type": "seat",
+          "localPositionCm": {
+            "x": -66,
+            "y": 132,
+            "z": 143
+          },
+          "approachPositionCm": {
+            "x": 173,
+            "y": 82,
+            "z": 0
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_4",
+          "type": "seat",
+          "localPositionCm": {
+            "x": 66,
+            "y": 132,
+            "z": 143
+          },
+          "approachPositionCm": {
+            "x": -173,
+            "y": 82,
+            "z": 0
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_5",
+          "type": "seat",
+          "localPositionCm": {
+            "x": -66,
+            "y": 132,
+            "z": 26
+          },
+          "approachPositionCm": {
+            "x": 173,
+            "y": 82,
+            "z": 0
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_6",
+          "type": "seat",
+          "localPositionCm": {
+            "x": 66,
+            "y": 132,
+            "z": 26
+          },
+          "approachPositionCm": {
+            "x": -173,
+            "y": 82,
+            "z": 0
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_7",
+          "type": "seat",
+          "localPositionCm": {
+            "x": -66,
+            "y": 132,
+            "z": -91
+          },
+          "approachPositionCm": {
+            "x": 173,
+            "y": 82,
+            "z": 0
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_8",
+          "type": "seat",
+          "localPositionCm": {
+            "x": 66,
+            "y": 132,
+            "z": -91
+          },
+          "approachPositionCm": {
+            "x": -173,
+            "y": 82,
+            "z": 0
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_9",
+          "type": "seat",
+          "localPositionCm": {
+            "x": -66,
+            "y": 132,
+            "z": -208
+          },
+          "approachPositionCm": {
+            "x": 173,
+            "y": 82,
+            "z": 0
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_10",
+          "type": "seat",
+          "localPositionCm": {
+            "x": 66,
+            "y": 132,
+            "z": -208
+          },
+          "approachPositionCm": {
+            "x": -173,
+            "y": 82,
+            "z": 0
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_11",
+          "type": "seat",
+          "localPositionCm": {
+            "x": -66,
+            "y": 132,
+            "z": -325
+          },
+          "approachPositionCm": {
+            "x": 173,
+            "y": 82,
+            "z": 0
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_12",
+          "type": "seat",
+          "localPositionCm": {
+            "x": 66,
+            "y": 132,
+            "z": -325
+          },
+          "approachPositionCm": {
+            "x": -173,
+            "y": 82,
+            "z": 0
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "entry_1",
+          "type": "entry",
+          "localPositionCm": {
+            "x": -173,
+            "y": 82,
+            "z": 0
+          },
+          "approachPositionCm": {
+            "x": -173,
+            "y": 82,
+            "z": 0
+          }
+        },
+        {
+          "anchorId": "exit_1",
+          "type": "exit",
+          "localPositionCm": {
+            "x": -173,
+            "y": 82,
+            "z": 0
+          },
+          "approachPositionCm": {
+            "x": -173,
+            "y": 82,
+            "z": 0
+          }
+        },
+        {
+          "anchorId": "entry_2",
+          "type": "entry",
+          "localPositionCm": {
+            "x": 173,
+            "y": 82,
+            "z": 0
+          },
+          "approachPositionCm": {
+            "x": 173,
+            "y": 82,
+            "z": 0
+          }
+        },
+        {
+          "anchorId": "exit_2",
+          "type": "exit",
+          "localPositionCm": {
+            "x": 173,
+            "y": 82,
+            "z": 0
+          },
+          "approachPositionCm": {
+            "x": 173,
+            "y": 82,
+            "z": 0
+          }
+        }
+      ],
+      "variants": [],
+      "controls": [
+        "steeringDeg",
+        "doorRatio",
+        "wheelSpinDeg"
+      ]
+    },
+    {
+      "id": "passenger-plane",
+      "label": "Pesawat penumpang",
+      "category": "vehicle",
+      "thumbnail": "thumbs/passenger-plane.png",
+      "extension": true,
+      "source": "procedural-3d",
+      "reference": "p25bx_passenger-plane",
+      "dimensionsCm": {
+        "x": 985,
+        "y": 398,
+        "z": 1550
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "static"
+      },
+      "materials": [
+        "none",
+        "fabric",
+        "glass"
+      ],
+      "reused": false,
+      "storyFunction": "Pesawat lorong tunggal dengan kabin dan sayap",
+      "interactionAnchors": [
+        {
+          "anchorId": "driver_seat",
+          "type": "seat",
+          "localPositionCm": {
+            "x": -31,
+            "y": 135,
+            "z": 645
+          },
+          "approachPositionCm": {
+            "x": -177,
+            "y": 116,
+            "z": 505
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_1",
+          "type": "seat",
+          "localPositionCm": {
+            "x": 31,
+            "y": 135,
+            "z": 645
+          },
+          "approachPositionCm": {
+            "x": 177,
+            "y": 116,
+            "z": 505
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_2",
+          "type": "seat",
+          "localPositionCm": {
+            "x": -86,
+            "y": 132,
+            "z": 445
+          },
+          "approachPositionCm": {
+            "x": -177,
+            "y": 116,
+            "z": 505
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_3",
+          "type": "seat",
+          "localPositionCm": {
+            "x": -35,
+            "y": 132,
+            "z": 445
+          },
+          "approachPositionCm": {
+            "x": 177,
+            "y": 116,
+            "z": 505
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_4",
+          "type": "seat",
+          "localPositionCm": {
+            "x": 38,
+            "y": 132,
+            "z": 445
+          },
+          "approachPositionCm": {
+            "x": -177,
+            "y": 116,
+            "z": 505
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_5",
+          "type": "seat",
+          "localPositionCm": {
+            "x": 87,
+            "y": 132,
+            "z": 445
+          },
+          "approachPositionCm": {
+            "x": 177,
+            "y": 116,
+            "z": 505
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_6",
+          "type": "seat",
+          "localPositionCm": {
+            "x": -86,
+            "y": 132,
+            "z": 327
+          },
+          "approachPositionCm": {
+            "x": -177,
+            "y": 116,
+            "z": 505
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_7",
+          "type": "seat",
+          "localPositionCm": {
+            "x": -35,
+            "y": 132,
+            "z": 327
+          },
+          "approachPositionCm": {
+            "x": 177,
+            "y": 116,
+            "z": 505
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_8",
+          "type": "seat",
+          "localPositionCm": {
+            "x": 38,
+            "y": 132,
+            "z": 327
+          },
+          "approachPositionCm": {
+            "x": -177,
+            "y": 116,
+            "z": 505
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_9",
+          "type": "seat",
+          "localPositionCm": {
+            "x": 87,
+            "y": 132,
+            "z": 327
+          },
+          "approachPositionCm": {
+            "x": 177,
+            "y": 116,
+            "z": 505
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_10",
+          "type": "seat",
+          "localPositionCm": {
+            "x": -86,
+            "y": 132,
+            "z": 209
+          },
+          "approachPositionCm": {
+            "x": -177,
+            "y": 116,
+            "z": 505
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_11",
+          "type": "seat",
+          "localPositionCm": {
+            "x": -35,
+            "y": 132,
+            "z": 209
+          },
+          "approachPositionCm": {
+            "x": 177,
+            "y": 116,
+            "z": 505
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_12",
+          "type": "seat",
+          "localPositionCm": {
+            "x": 38,
+            "y": 132,
+            "z": 209
+          },
+          "approachPositionCm": {
+            "x": -177,
+            "y": 116,
+            "z": 505
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_13",
+          "type": "seat",
+          "localPositionCm": {
+            "x": 87,
+            "y": 132,
+            "z": 209
+          },
+          "approachPositionCm": {
+            "x": 177,
+            "y": 116,
+            "z": 505
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_14",
+          "type": "seat",
+          "localPositionCm": {
+            "x": -86,
+            "y": 132,
+            "z": 91
+          },
+          "approachPositionCm": {
+            "x": -177,
+            "y": 116,
+            "z": 505
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_15",
+          "type": "seat",
+          "localPositionCm": {
+            "x": -35,
+            "y": 132,
+            "z": 91
+          },
+          "approachPositionCm": {
+            "x": 177,
+            "y": 116,
+            "z": 505
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_16",
+          "type": "seat",
+          "localPositionCm": {
+            "x": 38,
+            "y": 132,
+            "z": 91
+          },
+          "approachPositionCm": {
+            "x": -177,
+            "y": 116,
+            "z": 505
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_17",
+          "type": "seat",
+          "localPositionCm": {
+            "x": 87,
+            "y": 132,
+            "z": 91
+          },
+          "approachPositionCm": {
+            "x": 177,
+            "y": 116,
+            "z": 505
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_18",
+          "type": "seat",
+          "localPositionCm": {
+            "x": -86,
+            "y": 132,
+            "z": -27
+          },
+          "approachPositionCm": {
+            "x": -177,
+            "y": 116,
+            "z": 505
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_19",
+          "type": "seat",
+          "localPositionCm": {
+            "x": -35,
+            "y": 132,
+            "z": -27
+          },
+          "approachPositionCm": {
+            "x": 177,
+            "y": 116,
+            "z": 505
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_20",
+          "type": "seat",
+          "localPositionCm": {
+            "x": 38,
+            "y": 132,
+            "z": -27
+          },
+          "approachPositionCm": {
+            "x": -177,
+            "y": 116,
+            "z": 505
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_21",
+          "type": "seat",
+          "localPositionCm": {
+            "x": 87,
+            "y": 132,
+            "z": -27
+          },
+          "approachPositionCm": {
+            "x": 177,
+            "y": 116,
+            "z": 505
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_22",
+          "type": "seat",
+          "localPositionCm": {
+            "x": -86,
+            "y": 132,
+            "z": -145
+          },
+          "approachPositionCm": {
+            "x": -177,
+            "y": 116,
+            "z": 505
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_23",
+          "type": "seat",
+          "localPositionCm": {
+            "x": -35,
+            "y": 132,
+            "z": -145
+          },
+          "approachPositionCm": {
+            "x": 177,
+            "y": 116,
+            "z": 505
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_24",
+          "type": "seat",
+          "localPositionCm": {
+            "x": 38,
+            "y": 132,
+            "z": -145
+          },
+          "approachPositionCm": {
+            "x": -177,
+            "y": 116,
+            "z": 505
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_25",
+          "type": "seat",
+          "localPositionCm": {
+            "x": 87,
+            "y": 132,
+            "z": -145
+          },
+          "approachPositionCm": {
+            "x": 177,
+            "y": 116,
+            "z": 505
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_26",
+          "type": "seat",
+          "localPositionCm": {
+            "x": -86,
+            "y": 132,
+            "z": -263
+          },
+          "approachPositionCm": {
+            "x": -177,
+            "y": 116,
+            "z": 505
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_27",
+          "type": "seat",
+          "localPositionCm": {
+            "x": -35,
+            "y": 132,
+            "z": -263
+          },
+          "approachPositionCm": {
+            "x": 177,
+            "y": 116,
+            "z": 505
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_28",
+          "type": "seat",
+          "localPositionCm": {
+            "x": 38,
+            "y": 132,
+            "z": -263
+          },
+          "approachPositionCm": {
+            "x": -177,
+            "y": 116,
+            "z": 505
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_29",
+          "type": "seat",
+          "localPositionCm": {
+            "x": 87,
+            "y": 132,
+            "z": -263
+          },
+          "approachPositionCm": {
+            "x": 177,
+            "y": 116,
+            "z": 505
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_30",
+          "type": "seat",
+          "localPositionCm": {
+            "x": -86,
+            "y": 132,
+            "z": -381
+          },
+          "approachPositionCm": {
+            "x": -177,
+            "y": 116,
+            "z": 505
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_31",
+          "type": "seat",
+          "localPositionCm": {
+            "x": -35,
+            "y": 132,
+            "z": -381
+          },
+          "approachPositionCm": {
+            "x": 177,
+            "y": 116,
+            "z": 505
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_32",
+          "type": "seat",
+          "localPositionCm": {
+            "x": 38,
+            "y": 132,
+            "z": -381
+          },
+          "approachPositionCm": {
+            "x": -177,
+            "y": 116,
+            "z": 505
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_33",
+          "type": "seat",
+          "localPositionCm": {
+            "x": 87,
+            "y": 132,
+            "z": -381
+          },
+          "approachPositionCm": {
+            "x": 177,
+            "y": 116,
+            "z": 505
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "entry_1",
+          "type": "entry",
+          "localPositionCm": {
+            "x": -177,
+            "y": 116,
+            "z": 505
+          },
+          "approachPositionCm": {
+            "x": -177,
+            "y": 116,
+            "z": 505
+          }
+        },
+        {
+          "anchorId": "exit_1",
+          "type": "exit",
+          "localPositionCm": {
+            "x": -177,
+            "y": 116,
+            "z": 505
+          },
+          "approachPositionCm": {
+            "x": -177,
+            "y": 116,
+            "z": 505
+          }
+        },
+        {
+          "anchorId": "entry_2",
+          "type": "entry",
+          "localPositionCm": {
+            "x": 177,
+            "y": 116,
+            "z": 505
+          },
+          "approachPositionCm": {
+            "x": 177,
+            "y": 116,
+            "z": 505
+          }
+        },
+        {
+          "anchorId": "exit_2",
+          "type": "exit",
+          "localPositionCm": {
+            "x": 177,
+            "y": 116,
+            "z": 505
+          },
+          "approachPositionCm": {
+            "x": 177,
+            "y": 116,
+            "z": 505
+          }
+        }
+      ],
+      "variants": [],
+      "controls": [
+        "doorRatio",
+        "wheelSpinDeg"
+      ]
+    },
+    {
+      "id": "helicopter",
+      "label": "Helikopter",
+      "category": "vehicle",
+      "thumbnail": "thumbs/helicopter.png",
+      "extension": true,
+      "source": "procedural-3d",
+      "reference": "p25bx_helicopter",
+      "dimensionsCm": {
+        "x": 628,
+        "y": 272,
+        "z": 910
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "static"
+      },
+      "materials": [
+        "none",
+        "glass",
+        "fabric"
+      ],
+      "reused": false,
+      "storyFunction": "Rotor utama dan ekor, kabin empat kursi",
+      "interactionAnchors": [
+        {
+          "anchorId": "driver_seat",
+          "type": "seat",
+          "localPositionCm": {
+            "x": -39,
+            "y": 99,
+            "z": 140
+          },
+          "approachPositionCm": {
+            "x": -128,
+            "y": 77,
+            "z": 88
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_1",
+          "type": "seat",
+          "localPositionCm": {
+            "x": 39,
+            "y": 99,
+            "z": 140
+          },
+          "approachPositionCm": {
+            "x": 128,
+            "y": 77,
+            "z": 88
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_2",
+          "type": "seat",
+          "localPositionCm": {
+            "x": -38,
+            "y": 98,
+            "z": 25
+          },
+          "approachPositionCm": {
+            "x": -128,
+            "y": 77,
+            "z": 88
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_3",
+          "type": "seat",
+          "localPositionCm": {
+            "x": 38,
+            "y": 98,
+            "z": 25
+          },
+          "approachPositionCm": {
+            "x": 128,
+            "y": 77,
+            "z": 88
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "entry_1",
+          "type": "entry",
+          "localPositionCm": {
+            "x": -128,
+            "y": 77,
+            "z": 88
+          },
+          "approachPositionCm": {
+            "x": -128,
+            "y": 77,
+            "z": 88
+          }
+        },
+        {
+          "anchorId": "exit_1",
+          "type": "exit",
+          "localPositionCm": {
+            "x": -128,
+            "y": 77,
+            "z": 88
+          },
+          "approachPositionCm": {
+            "x": -128,
+            "y": 77,
+            "z": 88
+          }
+        },
+        {
+          "anchorId": "entry_2",
+          "type": "entry",
+          "localPositionCm": {
+            "x": 128,
+            "y": 77,
+            "z": 88
+          },
+          "approachPositionCm": {
+            "x": 128,
+            "y": 77,
+            "z": 88
+          }
+        },
+        {
+          "anchorId": "exit_2",
+          "type": "exit",
+          "localPositionCm": {
+            "x": 128,
+            "y": 77,
+            "z": 88
+          },
+          "approachPositionCm": {
+            "x": 128,
+            "y": 77,
+            "z": 88
+          }
+        }
+      ],
+      "variants": [],
+      "controls": [
+        "steeringDeg",
+        "rotorDeg",
+        "doorRatio"
+      ]
+    },
+    {
+      "id": "boat",
+      "label": "Perahu motor",
+      "category": "vehicle",
+      "thumbnail": "thumbs/boat.png",
+      "extension": true,
+      "source": "procedural-3d",
+      "reference": "p25bx_boat",
+      "dimensionsCm": {
+        "x": 187,
+        "y": 157,
+        "z": 481
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "static"
+      },
+      "materials": [
+        "none",
+        "wood",
+        "fabric",
+        "glass"
+      ],
+      "reused": false,
+      "storyFunction": "Perjalanan air jarak pendek",
+      "interactionAnchors": [
+        {
+          "anchorId": "driver_seat",
+          "type": "seat",
+          "localPositionCm": {
+            "x": -36,
+            "y": 88,
+            "z": 73
+          },
+          "approachPositionCm": {
+            "x": -131.5,
+            "y": 57,
+            "z": 0
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_1",
+          "type": "seat",
+          "localPositionCm": {
+            "x": 36,
+            "y": 88,
+            "z": 73
+          },
+          "approachPositionCm": {
+            "x": 131.5,
+            "y": 57,
+            "z": 0
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_2",
+          "type": "seat",
+          "localPositionCm": {
+            "x": -36,
+            "y": 88,
+            "z": -77
+          },
+          "approachPositionCm": {
+            "x": -131.5,
+            "y": 57,
+            "z": 0
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_3",
+          "type": "seat",
+          "localPositionCm": {
+            "x": 36,
+            "y": 88,
+            "z": -77
+          },
+          "approachPositionCm": {
+            "x": 131.5,
+            "y": 57,
+            "z": 0
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "entry_1",
+          "type": "entry",
+          "localPositionCm": {
+            "x": -131.5,
+            "y": 57,
+            "z": 0
+          },
+          "approachPositionCm": {
+            "x": -131.5,
+            "y": 57,
+            "z": 0
+          }
+        },
+        {
+          "anchorId": "exit_1",
+          "type": "exit",
+          "localPositionCm": {
+            "x": -131.5,
+            "y": 57,
+            "z": 0
+          },
+          "approachPositionCm": {
+            "x": -131.5,
+            "y": 57,
+            "z": 0
+          }
+        },
+        {
+          "anchorId": "entry_2",
+          "type": "entry",
+          "localPositionCm": {
+            "x": 131.5,
+            "y": 57,
+            "z": 0
+          },
+          "approachPositionCm": {
+            "x": 131.5,
+            "y": 57,
+            "z": 0
+          }
+        },
+        {
+          "anchorId": "exit_2",
+          "type": "exit",
+          "localPositionCm": {
+            "x": 131.5,
+            "y": 57,
+            "z": 0
+          },
+          "approachPositionCm": {
+            "x": 131.5,
+            "y": 57,
+            "z": 0
+          }
+        }
+      ],
+      "variants": [],
+      "controls": [
+        "steeringDeg",
+        "rotorDeg"
+      ]
+    },
+    {
+      "id": "passenger-ship",
+      "label": "Kapal penumpang",
+      "category": "vehicle",
+      "thumbnail": "thumbs/passenger-ship.png",
+      "extension": true,
+      "source": "procedural-3d",
+      "reference": "p25bx_passenger-ship",
+      "dimensionsCm": {
+        "x": 410,
+        "y": 615,
+        "z": 1330
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "static"
+      },
+      "materials": [
+        "none",
+        "wood",
+        "fabric",
+        "glass"
+      ],
+      "reused": false,
+      "storyFunction": "Feri untuk perjalanan penumpang",
+      "interactionAnchors": [
+        {
+          "anchorId": "driver_seat",
+          "type": "seat",
+          "localPositionCm": {
+            "x": -58,
+            "y": 378,
+            "z": 340
+          },
+          "approachPositionCm": {
+            "x": -243,
+            "y": 168,
+            "z": 288
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_1",
+          "type": "seat",
+          "localPositionCm": {
+            "x": -87,
+            "y": 206,
+            "z": 174
+          },
+          "approachPositionCm": {
+            "x": 243,
+            "y": 168,
+            "z": 288
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_2",
+          "type": "seat",
+          "localPositionCm": {
+            "x": 87,
+            "y": 206,
+            "z": 174
+          },
+          "approachPositionCm": {
+            "x": -243,
+            "y": 168,
+            "z": 288
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_3",
+          "type": "seat",
+          "localPositionCm": {
+            "x": -87,
+            "y": 206,
+            "z": 25
+          },
+          "approachPositionCm": {
+            "x": 243,
+            "y": 168,
+            "z": 288
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_4",
+          "type": "seat",
+          "localPositionCm": {
+            "x": 87,
+            "y": 206,
+            "z": 25
+          },
+          "approachPositionCm": {
+            "x": -243,
+            "y": 168,
+            "z": 288
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_5",
+          "type": "seat",
+          "localPositionCm": {
+            "x": -87,
+            "y": 206,
+            "z": -123
+          },
+          "approachPositionCm": {
+            "x": 243,
+            "y": 168,
+            "z": 288
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_6",
+          "type": "seat",
+          "localPositionCm": {
+            "x": 87,
+            "y": 206,
+            "z": -123
+          },
+          "approachPositionCm": {
+            "x": -243,
+            "y": 168,
+            "z": 288
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_7",
+          "type": "seat",
+          "localPositionCm": {
+            "x": -87,
+            "y": 206,
+            "z": -275
+          },
+          "approachPositionCm": {
+            "x": 243,
+            "y": 168,
+            "z": 288
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "passenger_seat_8",
+          "type": "seat",
+          "localPositionCm": {
+            "x": 87,
+            "y": 206,
+            "z": -275
+          },
+          "approachPositionCm": {
+            "x": -243,
+            "y": 168,
+            "z": 288
+          },
+          "approachPose": "sit"
+        },
+        {
+          "anchorId": "entry_1",
+          "type": "entry",
+          "localPositionCm": {
+            "x": -243,
+            "y": 168,
+            "z": 288
+          },
+          "approachPositionCm": {
+            "x": -243,
+            "y": 168,
+            "z": 288
+          }
+        },
+        {
+          "anchorId": "exit_1",
+          "type": "exit",
+          "localPositionCm": {
+            "x": -243,
+            "y": 168,
+            "z": 288
+          },
+          "approachPositionCm": {
+            "x": -243,
+            "y": 168,
+            "z": 288
+          }
+        },
+        {
+          "anchorId": "entry_2",
+          "type": "entry",
+          "localPositionCm": {
+            "x": 243,
+            "y": 168,
+            "z": 288
+          },
+          "approachPositionCm": {
+            "x": 243,
+            "y": 168,
+            "z": 288
+          }
+        },
+        {
+          "anchorId": "exit_2",
+          "type": "exit",
+          "localPositionCm": {
+            "x": 243,
+            "y": 168,
+            "z": 288
+          },
+          "approachPositionCm": {
+            "x": 243,
+            "y": 168,
+            "z": 288
+          }
+        }
+      ],
+      "variants": [],
+      "controls": [
+        "steeringDeg",
+        "rotorDeg",
+        "doorRatio"
+      ]
+    },
+    {
+      "id": "toilet",
+      "label": "Toilet duduk",
+      "category": "interior",
+      "thumbnail": "thumbs/toilet.png",
+      "extension": true,
+      "source": "procedural-3d",
+      "reference": "p25bx_toilet",
+      "dimensionsCm": {
+        "x": 43,
+        "y": 82,
+        "z": 69
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "furniture"
+      },
+      "materials": [
+        "none"
+      ],
+      "reused": false,
+      "storyFunction": "Sanitasi dan pose duduk",
+      "interactionAnchors": [
+        {
+          "anchorId": "seat",
+          "type": "seat",
+          "localPositionCm": {
+            "x": 0,
+            "y": 44,
+            "z": 11
+          }
+        },
+        {
+          "anchorId": "flush",
+          "type": "button",
+          "localPositionCm": {
+            "x": 0,
+            "y": 83,
+            "z": -20
+          },
+          "approachPositionCm": {
+            "x": 0,
+            "y": 0,
+            "z": 35
+          }
+        }
+      ],
+      "variants": [],
+      "controls": [
+        "openRatio"
+      ]
+    },
+    {
+      "id": "shower",
+      "label": "Shower bilik",
+      "category": "interior",
+      "thumbnail": "thumbs/shower.png",
+      "extension": true,
+      "source": "procedural-3d",
+      "reference": "p25bx_shower",
+      "dimensionsCm": {
+        "x": 99,
+        "y": 220,
+        "z": 93
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "furniture"
+      },
+      "materials": [
+        "none",
+        "tile",
+        "glass"
+      ],
+      "reused": false,
+      "storyFunction": "Bilik mandi dengan panel kaca dan keran",
+      "interactionAnchors": [
+        {
+          "anchorId": "water_control",
+          "type": "button",
+          "localPositionCm": {
+            "x": 0,
+            "y": 107,
+            "z": -34
+          },
+          "approachPositionCm": {
+            "x": 0,
+            "y": 0,
+            "z": 21
+          }
+        },
+        {
+          "anchorId": "entry",
+          "type": "entry",
+          "localPositionCm": {
+            "x": 0,
+            "y": 0,
+            "z": 72
+          }
+        }
+      ],
+      "variants": [],
+      "controls": [
+        "openRatio"
+      ]
+    },
+    {
+      "id": "bathroom-basin",
+      "label": "Wastafel kamar mandi",
+      "category": "interior",
+      "thumbnail": "thumbs/bathroom-basin.png",
+      "extension": true,
+      "source": "procedural-3d",
+      "reference": "p25bx_bathroom-basin",
+      "dimensionsCm": {
+        "x": 54,
+        "y": 94,
+        "z": 44
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "furniture"
+      },
+      "materials": [
+        "none"
+      ],
+      "reused": false,
+      "storyFunction": "Wastafel porselen dengan pedestal",
+      "interactionAnchors": [
+        {
+          "anchorId": "tap",
+          "type": "button",
+          "localPositionCm": {
+            "x": 0,
+            "y": 92,
+            "z": -7
+          },
+          "approachPositionCm": {
+            "x": 0,
+            "y": 0,
+            "z": 48
+          }
+        }
+      ],
+      "variants": [],
+      "controls": []
+    },
+    {
+      "id": "mirror",
+      "label": "Cermin berbingkai",
+      "category": "interior",
+      "thumbnail": "thumbs/mirror.png",
+      "extension": true,
+      "source": "procedural-3d",
+      "reference": "p25bx_mirror",
+      "dimensionsCm": {
+        "x": 64,
+        "y": 87,
+        "z": 7
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "furniture"
+      },
+      "materials": [
+        "wood",
+        "none"
+      ],
+      "reused": false,
+      "storyFunction": "Cermin dinding dengan logam reflektif",
+      "interactionAnchors": [
+        {
+          "anchorId": "view",
+          "type": "foot",
+          "localPositionCm": {
+            "x": 0,
+            "y": 0,
+            "z": 52
+          }
+        }
+      ],
+      "variants": [],
+      "controls": []
+    },
+    {
+      "id": "double-bed",
+      "label": "Tempat tidur double",
+      "category": "interior",
+      "thumbnail": "thumbs/double-bed.png",
+      "extension": true,
+      "source": "procedural-3d",
+      "reference": "p25bx_double-bed",
+      "dimensionsCm": {
+        "x": 169,
+        "y": 108,
+        "z": 207
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "furniture"
+      },
+      "materials": [
+        "wood",
+        "fabric"
+      ],
+      "reused": false,
+      "storyFunction": "Tempat tidur dua orang dan dua titik duduk",
+      "interactionAnchors": [
+        {
+          "anchorId": "seat_0",
+          "type": "seat",
+          "localPositionCm": {
+            "x": -55,
+            "y": 57,
+            "z": 38
+          },
+          "approachPositionCm": {
+            "x": -118,
+            "y": 0,
+            "z": 38
+          }
+        },
+        {
+          "anchorId": "seat_1",
+          "type": "seat",
+          "localPositionCm": {
+            "x": 55,
+            "y": 57,
+            "z": 38
+          },
+          "approachPositionCm": {
+            "x": 118,
+            "y": 0,
+            "z": 38
+          }
+        }
+      ],
+      "variants": [],
+      "controls": []
+    },
+    {
+      "id": "washing-machine",
+      "label": "Mesin cuci",
+      "category": "interior",
+      "thumbnail": "thumbs/washing-machine.png",
+      "extension": true,
+      "source": "procedural-3d",
+      "reference": "p25bx_washing-machine",
+      "dimensionsCm": {
+        "x": 62,
+        "y": 88,
+        "z": 65
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "furniture"
+      },
+      "materials": [
+        "none",
+        "glass"
+      ],
+      "reused": false,
+      "storyFunction": "Mesin cuci bukaan depan, engsel dan kontrol",
+      "interactionAnchors": [
+        {
+          "anchorId": "control",
+          "type": "button",
+          "localPositionCm": {
+            "x": 19,
+            "y": 78,
+            "z": 34
+          },
+          "approachPositionCm": {
+            "x": 19,
+            "y": 0,
+            "z": 89
+          }
+        },
+        {
+          "anchorId": "grip_right",
+          "type": "handGrip",
+          "hand": "right",
+          "localPositionCm": {
+            "x": 21,
+            "y": 48,
+            "z": 36
+          }
+        },
+        {
+          "anchorId": "grip_left",
+          "type": "handGrip",
+          "hand": "left",
+          "localPositionCm": {
+            "x": -21,
+            "y": 48,
+            "z": 36
+          }
+        }
+      ],
+      "variants": [],
+      "controls": [
+        "openRatio"
+      ]
+    },
+    {
+      "id": "checkout",
+      "label": "Meja kasir",
+      "category": "interior",
+      "thumbnail": "thumbs/checkout.png",
+      "extension": true,
+      "source": "procedural-3d",
+      "reference": "p25bx_checkout",
+      "dimensionsCm": {
+        "x": 166,
+        "y": 130,
+        "z": 79
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "furniture"
+      },
+      "materials": [
+        "wood",
+        "none"
+      ],
+      "reused": false,
+      "storyFunction": "Konter toko, laci uang dan pemindai",
+      "interactionAnchors": [
+        {
+          "anchorId": "scanner",
+          "type": "button",
+          "localPositionCm": {
+            "x": 43,
+            "y": 115,
+            "z": 18
+          },
+          "approachPositionCm": {
+            "x": 43,
+            "y": 0,
+            "z": 73
+          }
+        },
+        {
+          "anchorId": "grip_right",
+          "type": "handGrip",
+          "hand": "right",
+          "localPositionCm": {
+            "x": 41,
+            "y": 99,
+            "z": 41
+          }
+        },
+        {
+          "anchorId": "grip_left",
+          "type": "handGrip",
+          "hand": "left",
+          "localPositionCm": {
+            "x": -41,
+            "y": 99,
+            "z": 41
+          }
+        }
+      ],
+      "variants": [],
+      "controls": [
+        "slideRatio"
+      ]
+    },
+    {
+      "id": "elevator",
+      "label": "Lift",
+      "category": "interior",
+      "thumbnail": "thumbs/elevator.png",
+      "extension": true,
+      "source": "procedural-3d",
+      "reference": "p25bx_elevator",
+      "dimensionsCm": {
+        "x": 250,
+        "y": 440,
+        "z": 179
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "static",
+        "sizeCm": {
+          "x": 249,
+          "y": 438,
+          "z": 10
+        },
+        "offsetCm": {
+          "x": 0,
+          "y": 0,
+          "z": -83
+        }
+      },
+      "materials": [
+        "none"
+      ],
+      "reused": false,
+      "storyFunction": "Kabin lift, pintu geser dan platform",
+      "interactionAnchors": [
+        {
+          "anchorId": "call_button",
+          "type": "button",
+          "localPositionCm": {
+            "x": 101,
+            "y": 128,
+            "z": 90
+          },
+          "approachPositionCm": {
+            "x": 101,
+            "y": 0,
+            "z": 145
+          }
+        },
+        {
+          "anchorId": "entry",
+          "type": "entry",
+          "localPositionCm": {
+            "x": 0,
+            "y": 0,
+            "z": 120
+          }
+        },
+        {
+          "anchorId": "inside",
+          "type": "foot",
+          "localPositionCm": {
+            "x": 0,
+            "y": 14,
+            "z": 0
+          }
+        }
+      ],
+      "variants": [],
+      "controls": [
+        "openRatio",
+        "liftRatio"
+      ]
+    },
+    {
+      "id": "escalator",
+      "label": "Eskalator",
+      "category": "interior",
+      "thumbnail": "thumbs/escalator.png",
+      "extension": true,
+      "source": "procedural-3d",
+      "reference": "p25bx_escalator",
+      "dimensionsCm": {
+        "x": 139,
+        "y": 265,
+        "z": 335
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "static",
+        "sizeCm": {
+          "x": 136,
+          "y": 25,
+          "z": 332
+        },
+        "offsetCm": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materials": [
+        "none",
+        "glass"
+      ],
+      "reused": false,
+      "storyFunction": "Tangga berjalan dengan anak tangga berulang",
+      "interactionAnchors": [
+        {
+          "anchorId": "step_on",
+          "type": "entry",
+          "localPositionCm": {
+            "x": 0,
+            "y": 18,
+            "z": -162
+          }
+        },
+        {
+          "anchorId": "step_off",
+          "type": "exit",
+          "localPositionCm": {
+            "x": 0,
+            "y": 178,
+            "z": 165
+          }
+        }
+      ],
+      "variants": [],
+      "controls": [
+        "stepRatio"
+      ]
+    },
+    {
+      "id": "automatic-door",
+      "label": "Pintu otomatis",
+      "category": "interior",
+      "thumbnail": "thumbs/automatic-door.png",
+      "extension": true,
+      "source": "procedural-3d",
+      "reference": "p25bx_automatic-door",
+      "dimensionsCm": {
+        "x": 290,
+        "y": 247,
+        "z": 16
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "furniture"
+      },
+      "materials": [
+        "none",
+        "glass"
+      ],
+      "reused": false,
+      "storyFunction": "Sensor masuk dan daun kaca geser",
+      "interactionAnchors": [
+        {
+          "anchorId": "sensor",
+          "type": "button",
+          "localPositionCm": {
+            "x": 0,
+            "y": 229,
+            "z": 10
+          },
+          "approachPositionCm": {
+            "x": 0,
+            "y": 0,
+            "z": 65
+          }
+        },
+        {
+          "anchorId": "entry",
+          "type": "entry",
+          "localPositionCm": {
+            "x": 0,
+            "y": 0,
+            "z": 46
+          }
+        }
+      ],
+      "variants": [],
+      "controls": [
+        "openRatio"
+      ]
+    },
+    {
+      "id": "smartphone",
+      "label": "Smartphone",
+      "category": "story",
+      "thumbnail": "thumbs/smartphone.png",
+      "extension": true,
+      "source": "procedural-3d",
+      "reference": "p25bx_smartphone",
+      "dimensionsCm": {
+        "x": 8,
+        "y": 7,
+        "z": 16
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "pickup"
+      },
+      "materials": [
+        "none"
+      ],
+      "reused": false,
+      "storyFunction": "Telepon, pesan, dan penyangga lipat",
+      "interactionAnchors": [
+        {
+          "anchorId": "grip_right",
+          "type": "handGrip",
+          "hand": "right",
+          "localPositionCm": {
+            "x": 0,
+            "y": 1.4,
+            "z": 0
+          }
+        },
+        {
+          "anchorId": "grip_left",
+          "type": "handGrip",
+          "hand": "left",
+          "localPositionCm": {
+            "x": 0,
+            "y": 1.4,
+            "z": 0
+          }
+        }
+      ],
+      "variants": [],
+      "controls": [
+        "openRatio"
+      ]
+    },
+    {
+      "id": "laptop",
+      "label": "Laptop",
+      "category": "story",
+      "thumbnail": "thumbs/laptop.png",
+      "extension": true,
+      "source": "procedural-3d",
+      "reference": "p25bx_laptop",
+      "dimensionsCm": {
+        "x": 35,
+        "y": 28,
+        "z": 27
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "pickup"
+      },
+      "materials": [
+        "none"
+      ],
+      "reused": false,
+      "storyFunction": "Layar berengsel, keyboard dan trackpad",
+      "interactionAnchors": [
+        {
+          "anchorId": "grip_right",
+          "type": "handGrip",
+          "hand": "right",
+          "localPositionCm": {
+            "x": 0,
+            "y": 3,
+            "z": 0
+          }
+        },
+        {
+          "anchorId": "grip_left",
+          "type": "handGrip",
+          "hand": "left",
+          "localPositionCm": {
+            "x": 0,
+            "y": 3,
+            "z": 0
+          }
+        }
+      ],
+      "variants": [],
+      "controls": [
+        "openRatio"
+      ]
+    },
+    {
+      "id": "school-backpack",
+      "label": "Tas sekolah",
+      "category": "story",
+      "thumbnail": "thumbs/school-backpack.png",
+      "extension": true,
+      "source": "procedural-3d",
+      "reference": "p25bx_school-backpack",
+      "dimensionsCm": {
+        "x": 39,
+        "y": 47,
+        "z": 24
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "pickup"
+      },
+      "materials": [
+        "fabric",
+        "none"
+      ],
+      "reused": false,
+      "storyFunction": "Tas ritsleting dengan tali dan titik punggung",
+      "interactionAnchors": [
+        {
+          "anchorId": "grip_right",
+          "type": "handGrip",
+          "hand": "right",
+          "localPositionCm": {
+            "x": 0,
+            "y": 41,
+            "z": 0
+          }
+        },
+        {
+          "anchorId": "grip_left",
+          "type": "handGrip",
+          "hand": "left",
+          "localPositionCm": {
+            "x": 0,
+            "y": 41,
+            "z": 0
+          }
+        },
+        {
+          "anchorId": "back_socket",
+          "type": "back",
+          "localPositionCm": {
+            "x": 0,
+            "y": 27.259999999999998,
+            "z": -10.8
+          }
+        },
+        {
+          "anchorId": "shoulder_socket",
+          "type": "shoulder",
+          "localPositionCm": {
+            "x": 0,
+            "y": 36.660000000000004,
+            "z": 0
+          }
+        }
+      ],
+      "variants": [],
+      "controls": []
+    },
+    {
+      "id": "suitcase",
+      "label": "Koper",
+      "category": "story",
+      "thumbnail": "thumbs/suitcase.png",
+      "extension": true,
+      "source": "procedural-3d",
+      "reference": "p25bx_suitcase",
+      "dimensionsCm": {
+        "x": 43,
+        "y": 76,
+        "z": 27
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "pickup"
+      },
+      "materials": [
+        "none"
+      ],
+      "reused": false,
+      "storyFunction": "Bagasi dengan roda, pegangan, dan penutup berengsel",
+      "interactionAnchors": [
+        {
+          "anchorId": "grip_right",
+          "type": "handGrip",
+          "hand": "right",
+          "localPositionCm": {
+            "x": 0,
+            "y": 72,
+            "z": 0
+          }
+        },
+        {
+          "anchorId": "grip_left",
+          "type": "handGrip",
+          "hand": "left",
+          "localPositionCm": {
+            "x": 0,
+            "y": 72,
+            "z": 0
+          }
+        }
+      ],
+      "variants": [],
+      "controls": [
+        "slideRatio",
+        "openRatio"
+      ]
+    },
+    {
+      "id": "wallet",
+      "label": "Dompet",
+      "category": "story",
+      "thumbnail": "thumbs/wallet.png",
+      "extension": true,
+      "source": "procedural-3d",
+      "reference": "p25bx_wallet",
+      "dimensionsCm": {
+        "x": 13,
+        "y": 13,
+        "z": 12
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "pickup"
+      },
+      "materials": [
+        "fabric",
+        "none"
+      ],
+      "reused": false,
+      "storyFunction": "Dompet lipat dengan saku kartu",
+      "interactionAnchors": [
+        {
+          "anchorId": "grip_right",
+          "type": "handGrip",
+          "hand": "right",
+          "localPositionCm": {
+            "x": 0,
+            "y": 2,
+            "z": 0
+          }
+        },
+        {
+          "anchorId": "grip_left",
+          "type": "handGrip",
+          "hand": "left",
+          "localPositionCm": {
+            "x": 0,
+            "y": 2,
+            "z": 0
+          }
+        }
+      ],
+      "variants": [],
+      "controls": [
+        "openRatio"
+      ]
+    },
+    {
+      "id": "cash",
+      "label": "Uang kertas dan koin",
+      "category": "story",
+      "thumbnail": "thumbs/cash.png",
+      "extension": true,
+      "source": "procedural-3d",
+      "reference": "p25bx_cash",
+      "dimensionsCm": {
+        "x": 21,
+        "y": 3,
+        "z": 12
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "pickup"
+      },
+      "materials": [
+        "none"
+      ],
+      "reused": false,
+      "storyFunction": "Pembayaran dengan uang kertas dan koin",
+      "interactionAnchors": [
+        {
+          "anchorId": "grip_right",
+          "type": "handGrip",
+          "hand": "right",
+          "localPositionCm": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "anchorId": "grip_left",
+          "type": "handGrip",
+          "hand": "left",
+          "localPositionCm": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        }
+      ],
+      "variants": [],
+      "controls": []
+    },
+    {
+      "id": "plate",
+      "label": "Piring",
+      "category": "story",
+      "thumbnail": "thumbs/plate.png",
+      "extension": true,
+      "source": "procedural-3d",
+      "reference": "p25bx_plate",
+      "dimensionsCm": {
+        "x": 26,
+        "y": 4,
+        "z": 26
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "pickup"
+      },
+      "materials": [
+        "none"
+      ],
+      "reused": false,
+      "storyFunction": "Sajian makanan dan properti meja",
+      "interactionAnchors": [
+        {
+          "anchorId": "grip_right",
+          "type": "handGrip",
+          "hand": "right",
+          "localPositionCm": {
+            "x": 0,
+            "y": 2,
+            "z": 0
+          }
+        },
+        {
+          "anchorId": "grip_left",
+          "type": "handGrip",
+          "hand": "left",
+          "localPositionCm": {
+            "x": 0,
+            "y": 2,
+            "z": 0
+          }
+        }
+      ],
+      "variants": [],
+      "controls": []
+    },
+    {
+      "id": "spoon",
+      "label": "Sendok",
+      "category": "story",
+      "thumbnail": "thumbs/spoon.png",
+      "extension": true,
+      "source": "procedural-3d",
+      "reference": "p25bx_spoon",
+      "dimensionsCm": {
+        "x": 5,
+        "y": 2,
+        "z": 19
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "pickup"
+      },
+      "materials": [
+        "none"
+      ],
+      "reused": false,
+      "storyFunction": "Alat makan dengan gagang melengkung",
+      "interactionAnchors": [
+        {
+          "anchorId": "grip_right",
+          "type": "handGrip",
+          "hand": "right",
+          "localPositionCm": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "anchorId": "grip_left",
+          "type": "handGrip",
+          "hand": "left",
+          "localPositionCm": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        }
+      ],
+      "variants": [],
+      "controls": []
+    },
+    {
+      "id": "drink-bottle",
+      "label": "Botol minuman",
+      "category": "story",
+      "thumbnail": "thumbs/drink-bottle.png",
+      "extension": true,
+      "source": "procedural-3d",
+      "reference": "p25bx_drink-bottle",
+      "dimensionsCm": {
+        "x": 8,
+        "y": 24,
+        "z": 8
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "pickup"
+      },
+      "materials": [
+        "none",
+        "glass"
+      ],
+      "reused": false,
+      "storyFunction": "Minuman dengan leher, label dan tutup",
+      "interactionAnchors": [
+        {
+          "anchorId": "grip_right",
+          "type": "handGrip",
+          "hand": "right",
+          "localPositionCm": {
+            "x": 0,
+            "y": 12,
+            "z": 0
+          }
+        },
+        {
+          "anchorId": "grip_left",
+          "type": "handGrip",
+          "hand": "left",
+          "localPositionCm": {
+            "x": 0,
+            "y": 12,
+            "z": 0
+          }
+        }
+      ],
+      "variants": [],
+      "controls": []
+    },
+    {
+      "id": "food",
+      "label": "Makanan",
+      "category": "story",
+      "thumbnail": "thumbs/food.png",
+      "extension": true,
+      "source": "procedural-3d",
+      "reference": "p25bx_food",
+      "dimensionsCm": {
+        "x": 24,
+        "y": 16,
+        "z": 24
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "pickup"
+      },
+      "materials": [
+        "none"
+      ],
+      "reused": false,
+      "storyFunction": "Pilihan burger, pizza dan nasi untuk sajian",
+      "interactionAnchors": [
+        {
+          "anchorId": "grip_right",
+          "type": "handGrip",
+          "hand": "right",
+          "localPositionCm": {
+            "x": 0,
+            "y": 3,
+            "z": 0
+          }
+        },
+        {
+          "anchorId": "grip_left",
+          "type": "handGrip",
+          "hand": "left",
+          "localPositionCm": {
+            "x": 0,
+            "y": 3,
+            "z": 0
+          }
+        }
+      ],
+      "variants": [
+        "burger",
+        "pizza",
+        "nasi"
+      ],
+      "controls": []
+    },
+    {
+      "id": "tv-remote",
+      "label": "Remote televisi",
+      "category": "story",
+      "thumbnail": "thumbs/tv-remote.png",
+      "extension": true,
+      "source": "procedural-3d",
+      "reference": "p25bx_tv-remote",
+      "dimensionsCm": {
+        "x": 6,
+        "y": 3,
+        "z": 19
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "pickup"
+      },
+      "materials": [
+        "none"
+      ],
+      "reused": false,
+      "storyFunction": "Kendali televisi dengan tombol fisik",
+      "interactionAnchors": [
+        {
+          "anchorId": "grip_right",
+          "type": "handGrip",
+          "hand": "right",
+          "localPositionCm": {
+            "x": 0,
+            "y": 1.6,
+            "z": 0
+          }
+        },
+        {
+          "anchorId": "grip_left",
+          "type": "handGrip",
+          "hand": "left",
+          "localPositionCm": {
+            "x": 0,
+            "y": 1.6,
+            "z": 0
+          }
+        }
+      ],
+      "variants": [],
+      "controls": []
+    },
+    {
+      "id": "gamepad",
+      "label": "Stik game",
+      "category": "story",
+      "thumbnail": "thumbs/gamepad.png",
+      "extension": true,
+      "source": "procedural-3d",
+      "reference": "p25bx_gamepad",
+      "dimensionsCm": {
+        "x": 19,
+        "y": 5,
+        "z": 13
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "pickup"
+      },
+      "materials": [
+        "none"
+      ],
+      "reused": false,
+      "storyFunction": "Gamepad analog dua grip dan tombol muka",
+      "interactionAnchors": [
+        {
+          "anchorId": "grip_right",
+          "type": "handGrip",
+          "hand": "right",
+          "localPositionCm": {
+            "x": 0,
+            "y": 3,
+            "z": 0
+          }
+        },
+        {
+          "anchorId": "grip_left",
+          "type": "handGrip",
+          "hand": "left",
+          "localPositionCm": {
+            "x": 0,
+            "y": 3,
+            "z": 0
+          }
+        }
+      ],
+      "variants": [],
+      "controls": []
+    },
+    {
+      "id": "cardboard-carton",
+      "label": "Kardus",
+      "category": "story",
+      "thumbnail": "thumbs/cardboard-carton.png",
+      "extension": true,
+      "source": "procedural-3d",
+      "reference": "p25bx_cardboard-carton",
+      "dimensionsCm": {
+        "x": 48,
+        "y": 63,
+        "z": 38
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "pickup"
+      },
+      "materials": [
+        "none"
+      ],
+      "reused": false,
+      "storyFunction": "Kardus berongga dengan empat flap lipat",
+      "interactionAnchors": [
+        {
+          "anchorId": "grip_right",
+          "type": "handGrip",
+          "hand": "right",
+          "localPositionCm": {
+            "x": 0,
+            "y": 16,
+            "z": 0
+          }
+        },
+        {
+          "anchorId": "grip_left",
+          "type": "handGrip",
+          "hand": "left",
+          "localPositionCm": {
+            "x": 0,
+            "y": 16,
+            "z": 0
+          }
+        }
+      ],
+      "variants": [],
+      "controls": [
+        "openRatio"
+      ]
+    },
+    {
+      "id": "handheld-umbrella",
+      "label": "Payung",
+      "category": "story",
+      "thumbnail": "thumbs/handheld-umbrella.png",
+      "extension": true,
+      "source": "procedural-3d",
+      "reference": "p25bx_handheld-umbrella",
+      "dimensionsCm": {
+        "x": 102,
+        "y": 87,
+        "z": 102
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "pickup"
+      },
+      "materials": [
+        "none",
+        "fabric"
+      ],
+      "reused": false,
+      "storyFunction": "Payung genggam dengan kanopi bersegmen dan engsel radial",
+      "interactionAnchors": [
+        {
+          "anchorId": "grip_right",
+          "type": "handGrip",
+          "hand": "right",
+          "localPositionCm": {
+            "x": 0,
+            "y": 10,
+            "z": 0
+          }
+        },
+        {
+          "anchorId": "grip_left",
+          "type": "handGrip",
+          "hand": "left",
+          "localPositionCm": {
+            "x": 0,
+            "y": 10,
+            "z": 0
+          }
+        }
+      ],
+      "variants": [],
+      "controls": [
+        "openRatio"
+      ]
+    },
+    {
+      "id": "key",
+      "label": "Kunci",
+      "category": "story",
+      "thumbnail": "thumbs/key.png",
+      "extension": true,
+      "source": "procedural-3d",
+      "reference": "p25bx_key",
+      "dimensionsCm": {
+        "x": 5,
+        "y": 2,
+        "z": 11
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "pickup"
+      },
+      "materials": [
+        "none"
+      ],
+      "reused": false,
+      "storyFunction": "Kunci rumah bertangkai, cincin dan gerigi",
+      "interactionAnchors": [
+        {
+          "anchorId": "grip_right",
+          "type": "handGrip",
+          "hand": "right",
+          "localPositionCm": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "anchorId": "grip_left",
+          "type": "handGrip",
+          "hand": "left",
+          "localPositionCm": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        }
+      ],
+      "variants": [],
+      "controls": []
+    },
+    {
+      "id": "rock-set",
+      "label": "Bebatuan",
+      "category": "environment-component",
+      "thumbnail": "thumbs/rock-set.png",
+      "extension": true,
+      "source": "procedural-3d",
+      "reference": "p25bx_rock-set",
+      "dimensionsCm": {
+        "x": 218,
+        "y": 140,
+        "z": 180
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "static"
+      },
+      "materials": [
+        "concrete"
+      ],
+      "reused": false,
+      "storyFunction": "Formasi batu bulat, pipih, atau runcing",
+      "interactionAnchors": [],
+      "variants": [
+        "bulat",
+        "pipih",
+        "runcing"
+      ],
+      "controls": []
+    },
+    {
+      "id": "modular-cliff",
+      "label": "Tebing modular",
+      "category": "environment-component",
+      "thumbnail": "thumbs/modular-cliff.png",
+      "extension": true,
+      "source": "procedural-3d",
+      "reference": "p25bx_modular-cliff",
+      "dimensionsCm": {
+        "x": 572,
+        "y": 360,
+        "z": 365
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "static"
+      },
+      "materials": [
+        "concrete",
+        "grass"
+      ],
+      "reused": false,
+      "storyFunction": "Bibir tebing batu dan muka berlapis untuk pengulangan",
+      "interactionAnchors": [],
+      "variants": [],
+      "controls": []
+    },
+    {
+      "id": "modular-hill",
+      "label": "Bukit modular",
+      "category": "environment-component",
+      "thumbnail": "thumbs/modular-hill.png",
+      "extension": true,
+      "source": "procedural-3d",
+      "reference": "p25bx_modular-hill",
+      "dimensionsCm": {
+        "x": 920,
+        "y": 270,
+        "z": 720
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "static"
+      },
+      "materials": [
+        "grass",
+        "concrete"
+      ],
+      "reused": false,
+      "storyFunction": "Bukit tanah bertajuk rumput untuk lapisan lanskap",
+      "interactionAnchors": [],
+      "variants": [],
+      "controls": []
+    },
+    {
+      "id": "rice-field",
+      "label": "Petak sawah",
+      "category": "environment-component",
+      "thumbnail": "thumbs/rice-field.png",
+      "extension": true,
+      "source": "procedural-3d",
+      "reference": "p25bx_rice-field",
+      "dimensionsCm": {
+        "x": 484,
+        "y": 38,
+        "z": 572
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "static"
+      },
+      "materials": [
+        "none",
+        "grass"
+      ],
+      "reused": false,
+      "storyFunction": "Sawah berair, pematang dan baris padi",
+      "interactionAnchors": [],
+      "variants": [],
+      "controls": []
+    },
+    {
+      "id": "wood-fence",
+      "label": "Pagar kayu",
+      "category": "environment-component",
+      "thumbnail": "thumbs/wood-fence.png",
+      "extension": true,
+      "source": "procedural-3d",
+      "reference": "prop_fence_segment",
+      "dimensionsCm": {
+        "x": 200,
+        "y": 110,
+        "z": 12
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "static"
+      },
+      "materials": [
+        "wood"
+      ],
+      "reused": true,
+      "storyFunction": "Pagar modular untuk batas halaman dan jalur",
+      "interactionAnchors": [],
+      "variants": [],
+      "controls": []
+    },
+    {
+      "id": "utility-pole",
+      "label": "Tiang listrik",
+      "category": "environment-component",
+      "thumbnail": "thumbs/utility-pole.png",
+      "extension": true,
+      "source": "procedural-3d",
+      "reference": "p25bx_utility-pole",
+      "dimensionsCm": {
+        "x": 148,
+        "y": 548,
+        "z": 56
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "static"
+      },
+      "materials": [
+        "wood",
+        "concrete",
+        "none"
+      ],
+      "reused": false,
+      "storyFunction": "Tiang dengan palang dan isolator kabel",
+      "interactionAnchors": [
+        {
+          "anchorId": "line_0",
+          "type": "connection",
+          "localPositionCm": {
+            "x": -52,
+            "y": 504,
+            "z": 0
+          }
+        },
+        {
+          "anchorId": "line_1",
+          "type": "connection",
+          "localPositionCm": {
+            "x": 0,
+            "y": 504,
+            "z": 0
+          }
+        },
+        {
+          "anchorId": "line_2",
+          "type": "connection",
+          "localPositionCm": {
+            "x": 52,
+            "y": 504,
+            "z": 0
+          }
+        }
+      ],
+      "variants": [],
+      "controls": []
+    },
+    {
+      "id": "power-line",
+      "label": "Kabel listrik",
+      "category": "environment-component",
+      "thumbnail": "thumbs/power-line.png",
+      "extension": true,
+      "source": "procedural-3d",
+      "reference": "p25bx_power-line",
+      "dimensionsCm": {
+        "x": 9,
+        "y": 57,
+        "z": 610
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": false,
+        "shape": "none"
+      },
+      "materials": [
+        "none"
+      ],
+      "reused": false,
+      "storyFunction": "Segmen kabel melendut dengan soket sambungan",
+      "interactionAnchors": [
+        {
+          "anchorId": "start",
+          "type": "connection",
+          "localPositionCm": {
+            "x": 0,
+            "y": 51,
+            "z": -305
+          }
+        },
+        {
+          "anchorId": "end",
+          "type": "connection",
+          "localPositionCm": {
+            "x": 0,
+            "y": 51,
+            "z": 305
+          }
+        }
+      ],
+      "variants": [],
+      "controls": []
+    },
+    {
+      "id": "billboard",
+      "label": "Papan reklame",
+      "category": "environment-component",
+      "thumbnail": "thumbs/billboard.png",
+      "extension": true,
+      "source": "procedural-3d",
+      "reference": "p25bx_billboard",
+      "dimensionsCm": {
+        "x": 488,
+        "y": 432,
+        "z": 67
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "static"
+      },
+      "materials": [
+        "none",
+        "concrete"
+      ],
+      "reused": false,
+      "storyFunction": "Panel reklame berbingkai, tiang dan lampu",
+      "interactionAnchors": [],
+      "variants": [],
+      "controls": []
+    },
+    {
+      "id": "wood-bridge",
+      "label": "Jembatan kayu",
+      "category": "environment-component",
+      "thumbnail": "thumbs/wood-bridge.png",
+      "extension": true,
+      "source": "procedural-3d",
+      "reference": "p25bx_wood-bridge",
+      "dimensionsCm": {
+        "x": 210,
+        "y": 141,
+        "z": 624
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "static"
+      },
+      "materials": [
+        "wood"
+      ],
+      "reused": false,
+      "storyFunction": "Modul jembatan pejalan kaki dengan balok dan pagar",
+      "interactionAnchors": [],
+      "variants": [],
+      "controls": []
+    },
+    {
+      "id": "road-guardrail",
+      "label": "Pagar pembatas jalan",
+      "category": "environment-component",
+      "thumbnail": "thumbs/road-guardrail.png",
+      "extension": true,
+      "source": "procedural-3d",
+      "reference": "p25bx_road-guardrail",
+      "dimensionsCm": {
+        "x": 256,
+        "y": 85,
+        "z": 34
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "static"
+      },
+      "materials": [
+        "none"
+      ],
+      "reused": false,
+      "storyFunction": "Pengaman jalan bergelombang dengan penyangga",
+      "interactionAnchors": [],
+      "variants": [],
+      "controls": []
     }
   ]
 }

@@ -1,0 +1,13 @@
+{
+  "browser": "Chromium, viewport ponsel 430\u00d7900",
+  "tower": {
+    "floors": 12,
+    "facade": "bronze"
+  },
+  "searched": "laptop",
+  "thumbnail": true,
+  "placed": true,
+  "previewRatio": 0.4,
+  "cue": "mechanical",
+  "pageErrors": []
+}

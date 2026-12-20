@@ -1,0 +1,251 @@
+{
+  "size": [
+    560,
+    420
+  ],
+  "assets": 2,
+  "frames": [
+    {
+      "id": "smartphone",
+      "time": 1,
+      "location": "Smartphone",
+      "camera": {
+        "x": 22.31,
+        "y": 26.46,
+        "z": 22.08
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 1687
+    },
+    {
+      "id": "laptop",
+      "time": 4,
+      "location": "Laptop",
+      "camera": {
+        "x": 29.75,
+        "y": 49.98,
+        "z": 39.55
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 295
+    },
+    {
+      "id": "school-backpack",
+      "time": 7,
+      "location": "Tas sekolah",
+      "camera": {
+        "x": 39.95,
+        "y": 72.38,
+        "z": 53.11
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 418
+    },
+    {
+      "id": "suitcase",
+      "time": 10,
+      "location": "Koper",
+      "camera": {
+        "x": 64.6,
+        "y": 117.04,
+        "z": 85.88
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 211
+    },
+    {
+      "id": "wallet",
+      "time": 13,
+      "location": "Dompet",
+      "camera": {
+        "x": 19.55,
+        "y": 29.82,
+        "z": 25.99
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 355
+    },
+    {
+      "id": "cash",
+      "time": 16,
+      "location": "Uang kertas dan koin",
+      "camera": {
+        "x": 19.55,
+        "y": 24.22,
+        "z": 25.99
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 226
+    },
+    {
+      "id": "plate",
+      "time": 19,
+      "location": "Piring",
+      "camera": {
+        "x": 22.1,
+        "y": 27.72,
+        "z": 29.38
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 280
+    },
+    {
+      "id": "spoon",
+      "time": 22,
+      "location": "Sendok",
+      "camera": {
+        "x": 22.31,
+        "y": 23.66,
+        "z": 22.08
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 212
+    },
+    {
+      "id": "drink-bottle",
+      "time": 25,
+      "location": "Botol minuman",
+      "camera": {
+        "x": 20.4,
+        "y": 36.96,
+        "z": 27.12
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 444
+    },
+    {
+      "id": "food",
+      "time": 28,
+      "location": "Makanan",
+      "camera": {
+        "x": 20.4,
+        "y": 32.48,
+        "z": 27.12
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 270
+    },
+    {
+      "id": "tv-remote",
+      "time": 31,
+      "location": "Remote televisi",
+      "camera": {
+        "x": 22.31,
+        "y": 24.22,
+        "z": 22.08
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 260
+    },
+    {
+      "id": "gamepad",
+      "time": 34,
+      "location": "Stik game",
+      "camera": {
+        "x": 19.55,
+        "y": 25.34,
+        "z": 25.99
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 229
+    },
+    {
+      "id": "cardboard-carton",
+      "time": 37,
+      "location": "Kardus",
+      "camera": {
+        "x": 53.55,
+        "y": 97.02,
+        "z": 71.19
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 269
+    },
+    {
+      "id": "handheld-umbrella",
+      "time": 40,
+      "location": "Payung",
+      "camera": {
+        "x": 86.7,
+        "y": 148.68,
+        "z": 115.26
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 3699
+    },
+    {
+      "id": "key",
+      "time": 43,
+      "location": "Kunci",
+      "camera": {
+        "x": 22.31,
+        "y": 23.66,
+        "z": 22.08
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 220
+    }
+  ],
+  "labels": {
+    "smartphone": "Smartphone",
+    "laptop": "Laptop",
+    "school-backpack": "Tas sekolah",
+    "suitcase": "Koper",
+    "wallet": "Dompet",
+    "cash": "Uang kertas dan koin",
+    "plate": "Piring",
+    "spoon": "Sendok",
+    "drink-bottle": "Botol minuman",
+    "food": "Makanan",
+    "tv-remote": "Remote televisi",
+    "gamepad": "Stik game",
+    "cardboard-carton": "Kardus",
+    "handheld-umbrella": "Payung",
+    "key": "Kunci"
+  }
+}

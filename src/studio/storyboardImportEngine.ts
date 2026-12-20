@@ -69,7 +69,7 @@ import {
 import { buildWordByWordSubtitleChunks } from './subtitleEngine';
 import { createDefaultVisualSpec, sanitizeVisualSpec } from './visualPresetEngine';
 import {
-  WORLD_PROP_REGISTRY,
+  WORLD_PROP_REGISTRY_BY_ID,
   isSafeWorldAssetUrl,
   sanitizeEpisodeWorldState,
   validateEpisodeWorld,
@@ -89,6 +89,7 @@ const SUPPORTED_PROP_OPERATIONS: ReadonlySet<WorldPropCueOperation> = new Set([
   'detach',
   'set_state',
   'visibility',
+  'mechanical',
   'move',
 ]);
 
@@ -724,7 +725,7 @@ export function inspectStoryboardPreflight(
   const rawWorld = body.world && typeof body.world === 'object' ? (body.world as Record<string, unknown>) : null;
   const locationIdSet = new Set<string>();
   const propDefMap = new Map<string, { anchors: Set<string>; missingAsset: boolean }>();
-  for (const builtProp of WORLD_PROP_REGISTRY) {
+  for (const builtProp of WORLD_PROP_REGISTRY_BY_ID.values()) {
     propDefMap.set(builtProp.propId, {
       anchors: new Set((builtProp.interactionAnchors ?? []).map((a) => a.anchorId)),
       missingAsset: false,
@@ -1298,7 +1299,7 @@ export function inspectStoryboardPreflight(
           shotId: sId,
           field: `world.propCues[${idx}].operation`,
           sourceRef: op,
-          message: `Operasi interaksi properti "${op}" tidak didukung world/IK engine (didukung: open, close, press, release, slide, attach, detach, set_state, visibility, move).`,
+          message: `Operasi interaksi properti "${op}" tidak didukung world/IK engine (didukung: open, close, press, release, slide, attach, detach, set_state, visibility, mechanical, move).`,
         });
       }
       if (typeof pc.anchorId === 'string' && pc.anchorId.trim() && targetInstId) {
@@ -2362,7 +2363,7 @@ export function buildStoryboardFormatTemplate(): {
         Kibo: KIBO_PERMANENT_CHARACTER_ID,
         Lumi: LUMI_PERMANENT_CHARACTER_ID,
       },
-      worldPropIds: WORLD_PROP_REGISTRY.map((p) => p.propId),
+      worldPropIds: [...WORLD_PROP_REGISTRY_BY_ID.keys()],
       lightingProfiles: [
         'siang_outdoor',
         'interior_siang',

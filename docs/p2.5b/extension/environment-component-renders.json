@@ -1,0 +1,171 @@
+{
+  "size": [
+    560,
+    420
+  ],
+  "assets": 2,
+  "frames": [
+    {
+      "id": "rock-set",
+      "time": 1,
+      "location": "Bebatuan",
+      "camera": {
+        "x": 185.3,
+        "y": 172.14,
+        "z": 246.34
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 1957
+    },
+    {
+      "id": "modular-cliff",
+      "time": 4,
+      "location": "Tebing modular",
+      "camera": {
+        "x": 486.2,
+        "y": 447.56,
+        "z": 646.36
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 476
+    },
+    {
+      "id": "modular-hill",
+      "time": 7,
+      "location": "Bukit modular",
+      "camera": {
+        "x": 782,
+        "y": 546.8,
+        "z": 1039.6
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 480
+    },
+    {
+      "id": "rice-field",
+      "time": 10,
+      "location": "Petak sawah",
+      "camera": {
+        "x": 486.2,
+        "y": 267.24,
+        "z": 646.36
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 382
+    },
+    {
+      "id": "wood-fence",
+      "time": 13,
+      "location": "Pagar kayu",
+      "camera": {
+        "x": 170,
+        "y": 147.6,
+        "z": 226
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 401
+    },
+    {
+      "id": "utility-pole",
+      "time": 16,
+      "location": "Tiang listrik",
+      "camera": {
+        "x": 465.8,
+        "y": 542.52,
+        "z": 619.24
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 393
+    },
+    {
+      "id": "power-line",
+      "time": 19,
+      "location": "Kabel listrik",
+      "camera": {
+        "x": 591.7,
+        "y": 294.22,
+        "z": 585.6
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 195
+    },
+    {
+      "id": "billboard",
+      "time": 22,
+      "location": "Papan reklame",
+      "camera": {
+        "x": 414.8,
+        "y": 451.76,
+        "z": 551.44
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 482
+    },
+    {
+      "id": "wood-bridge",
+      "time": 25,
+      "location": "Jembatan kayu",
+      "camera": {
+        "x": 605.28,
+        "y": 347.28,
+        "z": 599.04
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 437
+    },
+    {
+      "id": "road-guardrail",
+      "time": 28,
+      "location": "Pagar pembatas jalan",
+      "camera": {
+        "x": 217.6,
+        "y": 157.68,
+        "z": 289.28
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 206
+    }
+  ],
+  "labels": {
+    "rock-set": "Bebatuan",
+    "modular-cliff": "Tebing modular",
+    "modular-hill": "Bukit modular",
+    "rice-field": "Petak sawah",
+    "wood-fence": "Pagar kayu",
+    "utility-pole": "Tiang listrik",
+    "power-line": "Kabel listrik",
+    "billboard": "Papan reklame",
+    "wood-bridge": "Jembatan kayu",
+    "road-guardrail": "Pagar pembatas jalan"
+  }
+}

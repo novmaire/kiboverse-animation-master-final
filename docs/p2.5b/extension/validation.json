@@ -1,0 +1,79 @@
+{
+  "counts": {
+    "building": 28,
+    "environment": 10,
+    "road": 20,
+    "sky": 10,
+    "vegetation": 20,
+    "vehicle": 18,
+    "exterior": 25,
+    "interior": 45,
+    "story": 15,
+    "environment-component": 10,
+    "lighting": 14
+  },
+  "structures": [
+    {
+      "key": "skyscraper",
+      "levels": 10,
+      "modules": 2172,
+      "frontAndRear": true
+    },
+    {
+      "key": "country-house",
+      "levels": 1,
+      "modules": 150,
+      "frontAndRear": true
+    },
+    {
+      "key": "traditional-market",
+      "levels": 1,
+      "modules": 183,
+      "frontAndRear": true
+    },
+    {
+      "key": "railway-station",
+      "levels": 1,
+      "modules": 226,
+      "frontAndRear": true
+    },
+    {
+      "key": "bus-terminal",
+      "levels": 1,
+      "modules": 194,
+      "frontAndRear": true
+    },
+    {
+      "key": "fuel-station",
+      "levels": 1,
+      "modules": 165,
+      "frontAndRear": true
+    },
+    {
+      "key": "airport",
+      "levels": 1,
+      "modules": 251,
+      "frontAndRear": true
+    },
+    {
+      "key": "cinema",
+      "levels": 1,
+      "modules": 185,
+      "frontAndRear": true
+    }
+  ],
+  "additionalVolumes": 43,
+  "reused": 1,
+  "towerLevels": [
+    6,
+    16
+  ],
+  "attachmentTransfer": true,
+  "animatedHinge": true,
+  "r15DriverAndPassenger": true,
+  "automaticDoorCollision": true,
+  "bridgeGroundingCm": 36.5,
+  "snap": true,
+  "fitCompatible": 43,
+  "thumbnails": 51
+}
