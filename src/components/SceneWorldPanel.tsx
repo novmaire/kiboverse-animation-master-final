@@ -23,7 +23,7 @@ import type {
   WorldPropInstance,
   WorldWallSide,
 } from '../types/productionLayout';
-import { saveEpisodeMediaBinary } from '../studio/episodeStorage';
+import { generateUniqueEntityId, saveEpisodeMediaBinary } from '../studio/episodeStorage';
 import { computeSha256Hex, isValidGltfOrGlbBuffer } from '../studio/gltfAssetUtils';
 import {
   buildLocationWallSegments,
@@ -363,7 +363,7 @@ export function SceneWorldPanel({
     }
     if(!activeLocation)return;
     if(item.category==='animal'||item.category==='monster'||item.category==='weather'||item.category==='vfx'){
-      if(!selectedShot){onError?.('Tambahkan shot sebelum menempatkan makhluk atau cue.');return;}
+      if(!selectedShot||!activeLocation){onError?.('Pilih shot dengan lokasi aktif.');return;}
       const origin={x:activeLocation.originCm.x+activeLocation.sizeCm.x*.5,y:activeLocation.floorLevelCm,
         z:activeLocation.originCm.z+activeLocation.sizeCm.z*.5};
       if(item.category==='animal'||item.category==='monster'){
@@ -372,7 +372,7 @@ export function SceneWorldPanel({
         if(motion==='swim')origin.y+=35;
         onAddCreature(item.id,selectedShot.id,origin);
       }else{
-        const cue=sanitizeFantasyCue({id:crypto.randomUUID(),presetId:item.id,shotId:selectedShot.id,
+        const cue=sanitizeFantasyCue({id:generateUniqueEntityId("fantasy_cue"),presetId:item.id,shotId:selectedShot.id,
           locationId:activeLocation.locationId,positionCm:{...origin,y:origin.y+(item.category==='weather'?230:64)},
           durationSec:selectedShot.durationSec});
         if(cue && (safeWorld.fantasyCues?.length??0)<128)commitWorld({...safeWorld,

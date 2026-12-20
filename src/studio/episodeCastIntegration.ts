@@ -1,3 +1,4 @@
+import {CREATURE_EXPRESSIONS, isCreatureMotion, sanitizeCreatureLook, type CreatureExpression, type CreatureLook} from './creatureCatalog';
 import { fitCollectionHair, getCollectionHair, HAIR_COLLECTION_URL, pickCollectionHair } from './hairCollection';
 import { inferSmartBody, selectSmartWardrobe, smartFaceAndHair, isSmartHairId, SMART_NPC_ASSETS } from './smartNpc';
 import type { CharacterPreset } from '../components/HairCustomizerPanel';
@@ -100,8 +101,6 @@ import {
   LUMI_DEFAULT_HAIR_ASSET,
   STANDARD_MAIN_PRESET_ID,
 } from './permanentCharacter';
-
-import {CREATURE_EXPRESSIONS, isCreatureMotion, sanitizeCreatureLook, type CreatureExpression, type CreatureLook} from './creatureCatalog';
 
 export const EPISODE_DRAFT_STORAGE_KEY = 'kiboverse_episode_draft_p1_3_v1';
 const EPISODE_DRAFT_IDB_RECORD_ID = 'kiboverse_episode_draft_p1_3_v1';
@@ -927,7 +926,7 @@ export function resolveNpcCastInput(
   }
 
   const baseline: EpisodeCastBaseline = {
-    creature,
+    ...(creature ? {creature} : {}),
     name: input.name.trim(),
     role,
     ...(input.age ? { age: input.age } : {}),
@@ -943,7 +942,7 @@ export function resolveNpcCastInput(
     draftId,
     castId,
     name: baseline.name,
-    creature,
+    ...(creature ? {creature} : {}),
     role,
     ...(input.age ? { age: input.age } : {}),
     ...(input.gender ? { gender: input.gender } : {}),

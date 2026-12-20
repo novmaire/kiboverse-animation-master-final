@@ -1,3 +1,4 @@
+import {sanitizeFantasyCue, type FantasyFrame, type CreatureStageActor} from './fantasyCatalog';
 import { EXTENSION_VEHICLES } from './worldExtensionVehicles';
 import { EXTENSION_INTERIORS, EXTENSION_STORY, EXTENSION_ENVIRONMENT } from './worldExtensionObjects';
 import { WORLD_LIBRARY_PROPS } from './worldLibraryProps';
@@ -790,8 +791,6 @@ function sanitizeEnvironmentRules(raw: unknown): WorldLocationDef['environment']
       ? [fog[0],fog[1]] : undefined};
 }
 
-import {sanitizeFantasyCue, type FantasyFrame, type CreatureStageActor} from './fantasyCatalog';
-
 export function sanitizeEpisodeWorldState(raw: unknown): EpisodeWorldState {
   if (!raw || typeof raw !== 'object') return createEmptyEpisodeWorldState();
   const obj = raw as Record<string, unknown>;
@@ -1330,6 +1329,20 @@ export function validateEpisodeWorld(
         if (pl.castId) actorIds.add(pl.castId);
       }
       for (const cid of sh.castRefs ?? []) actorIds.add(cid);
+    }
+  }
+
+  const shotIds=new Set((context?.scenes??[]).flatMap(sc=>sc.shots.map(sh=>sh.id)));
+  for(const cue of world.fantasyCues??[]){
+    const invalidLocation=!locById.has(cue.locationId);
+    const invalidShot=Boolean(cue.shotId&&context?.scenes&&!shotIds.has(cue.shotId));
+    const attachment=cue.attachment;
+    const invalidAttachment=attachment && (attachment.kind==='prop' ?
+      instById.get(attachment.id)?.locationId!==cue.locationId :
+      Boolean(context?.cast&&!actorIds.has(attachment.id)));
+    if(invalidLocation||invalidShot||invalidAttachment){
+      issues.push({severity:'warning',code:'invalid_ref',cueId:cue.id,locationId:cue.locationId,shotId:cue.shotId,
+        message:`Cue "${cue.presetId}" merujuk ${invalidLocation?'lokasi':invalidShot?'shot':'attachment'} yang tidak tersedia.`});
     }
   }
 

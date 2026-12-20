@@ -1,0 +1,22 @@
+{
+  "browser": "Chromium, viewport ponsel 430×900",
+  "catalog": 267,
+  "placements": [
+    "desert",
+    "cat-tabby",
+    "slime",
+    "rain",
+    "portal"
+  ],
+  "changed": [
+    "motion",
+    "expression",
+    "scale",
+    "positionCm.x",
+    "intensity",
+    "density",
+    "attachment"
+  ],
+  "previewPlayback": true,
+  "pageErrors": []
+}

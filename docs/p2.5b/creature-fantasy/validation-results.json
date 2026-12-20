@@ -1,0 +1,279 @@
+{
+  "catalog": 267,
+  "representativeResults": [
+    {
+      "id": "cat-tabby",
+      "family": "quadruped",
+      "meshes": 34,
+      "joints": 15
+    },
+    {
+      "id": "chicken",
+      "family": "biped",
+      "meshes": 26,
+      "joints": 13
+    },
+    {
+      "id": "bird-parrot",
+      "family": "winged",
+      "meshes": 28,
+      "joints": 12
+    },
+    {
+      "id": "fish-koi",
+      "family": "swimmer",
+      "meshes": 18,
+      "joints": 8
+    }
+  ],
+  "creatures": [
+    {
+      "id": "cat-tabby",
+      "family": "quadruped",
+      "meshes": 34,
+      "joints": 15
+    },
+    {
+      "id": "cat-siamese",
+      "family": "quadruped",
+      "meshes": 30,
+      "joints": 15
+    },
+    {
+      "id": "cat-persian",
+      "family": "quadruped",
+      "meshes": 30,
+      "joints": 15
+    },
+    {
+      "id": "dog-shiba",
+      "family": "quadruped",
+      "meshes": 30,
+      "joints": 14
+    },
+    {
+      "id": "dog-corgi",
+      "family": "quadruped",
+      "meshes": 30,
+      "joints": 15
+    },
+    {
+      "id": "dog-retriever",
+      "family": "quadruped",
+      "meshes": 30,
+      "joints": 15
+    },
+    {
+      "id": "bird-sparrow",
+      "family": "winged",
+      "meshes": 28,
+      "joints": 12
+    },
+    {
+      "id": "bird-kingfisher",
+      "family": "winged",
+      "meshes": 28,
+      "joints": 12
+    },
+    {
+      "id": "bird-parrot",
+      "family": "winged",
+      "meshes": 28,
+      "joints": 12
+    },
+    {
+      "id": "chicken",
+      "family": "biped",
+      "meshes": 26,
+      "joints": 13
+    },
+    {
+      "id": "duck",
+      "family": "biped",
+      "meshes": 23,
+      "joints": 13
+    },
+    {
+      "id": "rabbit",
+      "family": "quadruped",
+      "meshes": 31,
+      "joints": 13
+    },
+    {
+      "id": "mouse",
+      "family": "quadruped",
+      "meshes": 30,
+      "joints": 15
+    },
+    {
+      "id": "cow",
+      "family": "quadruped",
+      "meshes": 37,
+      "joints": 15
+    },
+    {
+      "id": "goat",
+      "family": "quadruped",
+      "meshes": 33,
+      "joints": 15
+    },
+    {
+      "id": "horse",
+      "family": "quadruped",
+      "meshes": 33,
+      "joints": 15
+    },
+    {
+      "id": "butterfly",
+      "family": "winged",
+      "meshes": 19,
+      "joints": 7
+    },
+    {
+      "id": "frog",
+      "family": "quadruped",
+      "meshes": 28,
+      "joints": 13
+    },
+    {
+      "id": "fish-koi",
+      "family": "swimmer",
+      "meshes": 18,
+      "joints": 8
+    },
+    {
+      "id": "fish-angelfish",
+      "family": "swimmer",
+      "meshes": 18,
+      "joints": 8
+    },
+    {
+      "id": "slime",
+      "family": "amorphous",
+      "meshes": 13,
+      "joints": 5
+    },
+    {
+      "id": "shadow-being",
+      "family": "amorphous",
+      "meshes": 17,
+      "joints": 10
+    },
+    {
+      "id": "cyclops",
+      "family": "biped",
+      "meshes": 18,
+      "joints": 12
+    },
+    {
+      "id": "floating-ghost",
+      "family": "amorphous",
+      "meshes": 15,
+      "joints": 10
+    },
+    {
+      "id": "mimic",
+      "family": "amorphous",
+      "meshes": 17,
+      "joints": 4
+    },
+    {
+      "id": "alien",
+      "family": "biped",
+      "meshes": 26,
+      "joints": 13
+    },
+    {
+      "id": "golem",
+      "family": "biped",
+      "meshes": 25,
+      "joints": 13
+    },
+    {
+      "id": "giant-spider",
+      "family": "arachnid",
+      "meshes": 28,
+      "joints": 21
+    },
+    {
+      "id": "living-plant",
+      "family": "plant",
+      "meshes": 21,
+      "joints": 12
+    },
+    {
+      "id": "floating-eye",
+      "family": "amorphous",
+      "meshes": 12,
+      "joints": 10
+    }
+  ],
+  "locations": [
+    {
+      "id": "desert",
+      "modules": 17,
+      "props": 20,
+      "route": true,
+      "anchors": 2
+    },
+    {
+      "id": "snow-country",
+      "modules": 34,
+      "props": 28,
+      "route": true,
+      "anchors": 2
+    },
+    {
+      "id": "cave",
+      "modules": 70,
+      "props": 17,
+      "route": true,
+      "anchors": 2
+    },
+    {
+      "id": "underworld",
+      "modules": 85,
+      "props": 18,
+      "route": true,
+      "anchors": 2
+    },
+    {
+      "id": "outer-space",
+      "modules": 69,
+      "props": 6,
+      "route": true,
+      "anchors": 2
+    },
+    {
+      "id": "anomaly-world",
+      "modules": 162,
+      "props": 6,
+      "route": true,
+      "anchors": 2
+    }
+  ],
+  "fx": [
+    "rain",
+    "snowfall",
+    "lightning",
+    "wind",
+    "fog",
+    "thunderstorm",
+    "fire",
+    "smoke",
+    "dust",
+    "water-splash",
+    "stylized-burst",
+    "portal",
+    "teleport",
+    "energy-aura",
+    "light-flash",
+    "magic-particles"
+  ],
+  "roundTrips": [
+    "JSON",
+    "duplicate",
+    "ZIP"
+  ],
+  "demoFrames": 24
+}

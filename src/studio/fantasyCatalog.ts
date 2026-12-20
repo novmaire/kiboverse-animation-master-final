@@ -1,3 +1,4 @@
+import type {CreatureExpression,CreatureLook,CreatureMotion} from './creatureCatalog';
 import type {Vec3Cm} from '../types/productionLayout';
 
 export const SPECIAL_ENVIRONMENTS=[

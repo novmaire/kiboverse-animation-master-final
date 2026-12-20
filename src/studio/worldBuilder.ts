@@ -1,3 +1,4 @@
+import {FantasyStage} from './fantasyStage';
 import type { Vec3Cm, WorldPropPart } from '../types/productionLayout';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
@@ -1657,8 +1658,6 @@ function buildFittedGlbClone(template: THREE.Group, prop: EvaluatedPropInstance)
 }
 
 // ---------- Live World Scene Graph Synchronizer ----------
-
-import {FantasyStage} from './fantasyStage';
 
 export interface WorldSceneHandle {
   fantasy: FantasyStage;

@@ -1,4 +1,5 @@
 import {CREATURE_BY_ID} from '../studio/creatureCatalog';
+import {generateUniqueEntityId} from '../studio/episodeStorage';
 import { useMemo, useState } from 'react';
 import {
   AlertCircle,
@@ -218,7 +219,8 @@ export function StoryboardView({
   const [resolveIssueCastId, setResolveIssueCastId] = useState<string | null>(null);
 
   const permanentCast = draft.cast.filter((c) => c.kind === 'library');
-  const npcCast = draft.cast.filter((c) => c.kind === 'npc');
+  const npcCast = draft.cast.filter((c) => c.kind === 'npc' && !c.creature);
+  const creatureCast = draft.cast.filter(c => c.creature);
   const castById = new Map(draft.cast.map((c) => [c.castId, c]));
   const cuesList = draft.cues ?? [];
   const allShots = draft.scenes.flatMap((sc) =>
@@ -332,6 +334,8 @@ export function StoryboardView({
 
   const renderCastCard = (member: EpisodeCastMember) => {
     const isDeleteConfirmOpen = confirmDeleteCastId === member.castId;
+    const creature = member.creature && CREATURE_BY_ID.get(member.creature.assetId);
+    const thumbnail = creature ? '/assets/world/p2.5b/thumbs/'+creature.id+'.png' : member.thumbnail;
     const isMetaOpen = editingCastMetaId === member.castId;
     const isConflict = member.validationStatus === 'id_conflict';
     const isMissing =
@@ -344,9 +348,9 @@ export function StoryboardView({
       >
         <div className="flex items-start gap-3">
           <div className="w-11 h-11 rounded-lg border border-[#26262E] bg-[#131318] overflow-hidden shrink-0 flex items-center justify-center font-display text-base font-semibold text-[#E5B454]">
-            {member.thumbnail ? (
+            {thumbnail ? (
               <img
-                src={member.thumbnail}
+                src={thumbnail}
                 alt={member.name}
                 className="w-full h-full object-cover"
               />
@@ -447,6 +451,7 @@ export function StoryboardView({
         )}
 
         <div className="flex items-center flex-wrap gap-x-3 gap-y-1.5 pt-0.5 text-xs">
+          {creature ? <span className="text-[#8C8B86]">Pratinjau dan pengaturan 3D tersedia pada shot.</span> : <>
           <button
             type="button"
             onClick={() => {
@@ -503,6 +508,7 @@ export function StoryboardView({
               Simpan ke Library
             </button>
           )}
+          </>}
 
           <button
             type="button"
@@ -1595,6 +1601,10 @@ export function StoryboardView({
                     </div>
                   )}
 
+                  {creatureCast.length > 0 && <section className="space-y-2">
+                    <h3 className="font-semibold text-[#E5B454]">HEWAN, MONSTER &amp; ANOMALI</h3>
+                    {creatureCast.map(renderCastCard)}
+                  </section>}
                   {npcCast.length > 0 && (
                     <div className="space-y-2">
                       <div className="text-[11px] font-semibold tracking-wider uppercase text-[#8C8B86]">
@@ -2098,14 +2108,14 @@ export function StoryboardView({
                           scene={scene}
                           world={draft.world}
                           worldIssues={worldValidation.issues}
-                          npcCastIds={npcCast.filter(member=>!member.creature).map(member=>member.castId)}
+                          npcCastIds={npcCast.map(member=>member.castId)}
                           cast={draft.cast}
                           onCreatureLook={(castId,look)=>onChangeDraft({...draft,cast:draft.cast.map(member=>
                             member.castId===castId ? {...member,creature:look,baselineSnapshot:{...member.baselineSnapshot,creature:look}} : member)})}
                           onAddCreature={(id,shotId,positionCm)=>{
                             const spec=CREATURE_BY_ID.get(id);
                             if(!spec)return;
-                            const castId='creature_'+id+'_'+crypto.randomUUID();
+                            const castId=generateUniqueEntityId('creature_'+id);
                             const creature=resolveNpcCastInput({castId,name:spec.name,kind:'npc',creature:{assetId:id}},
                               episodeId,draft.draftId,resolutionCtx);
                             onChangeDraft(updateSceneInStoryboard({...draft,cast:[...draft.cast,creature]},scene.id,{

@@ -64,9 +64,9 @@ class ParticleNode {
     this.pointsMat.opacity=opacity*(id==='smoke'||id==='fog'?.28:.9);
     this.linesMat.opacity=id==='lightning'?pulse*.94:Math.max(opacity,pulse*.95);
     // PointSize is in world-space because Three attenuates it with depth.
-    this.pointsMat.size=size*({fog:.64,smoke:.37,dust:.18,fire:.16,snowfall:.029,
-      'water-splash':.054,'stylized-burst':.16} as Partial<Record<typeof id,number>>)[id]!;
-    if(!this.pointsMat.size) this.pointsMat.size=size*.064;
+    const pointScale:Partial<Record<typeof id,number>>={fog:.64,smoke:.37,dust:.18,fire:.16,snowfall:.029,
+      'water-splash':.054,'stylized-burst':.16};
+    this.pointsMat.size=size*(pointScale[id]??.064);
     let pointCount=0,lineCount=0;
     const line=(x:number,y:number,z:number,a:number,b:number,c:number)=>{
       this.l.set([x,y,z,a,b,c],lineCount++*6);

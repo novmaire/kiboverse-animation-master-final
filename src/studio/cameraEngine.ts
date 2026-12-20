@@ -1,3 +1,4 @@
+import {CREATURE_BY_ID} from './creatureCatalog';
 import * as THREE from 'three';
 import {
   type CameraEasing,
@@ -311,8 +312,6 @@ interface ResolvedSubjectBounds {
   headCm?: Vec3Cm;
   missing: boolean;
 }
-
-import {CREATURE_BY_ID} from './creatureCatalog';
 
 function resolveSubjectBounds(
   ref: CameraSubjectRef | null | undefined,
@@ -950,6 +949,9 @@ export function evaluateProductionCamera(
           ? ac.positionCm.y + ac.metricsCm.heightCm * 0.72
           : ac.positionCm.y + ac.metricsCm.heightCm * 0.56;
       tgtCm = { x: ac.positionCm.x + off.x, y: aimY + off.y, z: ac.positionCm.z + off.z };
+    } else {
+      const bounds=resolveSubjectBounds({kind:'actor',id:spec.lookAtActorId,offsetCm:spec.lookAtOffsetCm},frame);
+      if(bounds&&!bounds.missing)tgtCm={...bounds.centerCm};
     }
   } else if (shotType === 'two_shot' && primarySubject && secondarySubject && !spec.targetCm) {
     tgtCm = lerpVec3(primarySubject.centerCm, secondarySubject.centerCm, 0.5);

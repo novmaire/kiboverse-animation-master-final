@@ -63,7 +63,7 @@ export function sanitizeCreatureLook(value:unknown):CreatureLook|undefined {
   if(!value||typeof value!=='object')return;
   const look=value as Partial<CreatureLook>;
   if(typeof look.assetId!=='string'||!CREATURE_BY_ID.has(look.assetId))return;
-  return {assetId:look.assetId,color:typeof look.color==='string'&&/^#[0-9a-f]{6}$/i.test(look.color)?look.color:undefined,
+  return {assetId:look.assetId,...(typeof look.color==='string'&&/^#[0-9a-f]{6}$/i.test(look.color)?{color:look.color}:{}),
     scale:typeof look.scale==='number'&&Number.isFinite(look.scale)?Math.min(4,Math.max(.25,look.scale)):1,
     expression:CREATURE_EXPRESSIONS.includes(look.expression!)?look.expression:'neutral'};
 }

@@ -622,7 +622,7 @@ function sampleWaypointPath(
   if (waypoints.length === 0) return { posCm: startPos, yawDeg: startYawDeg };
   const pts: Array<{ x: number; y: number; z: number; yawDeg?: number; timeSec?: number }> = [];
   const first = waypoints[0];
-  if (Math.hypot(first.x - startPos.x, first.z - startPos.z) > 2) {
+  if (Math.hypot(first.x - startPos.x, (first.y ?? startPos.y) - startPos.y, first.z - startPos.z) > 2) {
     pts.push({ x: startPos.x, y: startPos.y, z: startPos.z, yawDeg: startYawDeg, timeSec: 0 });
   }
   for (const wp of waypoints) {
@@ -885,8 +885,11 @@ export function evaluateWorldProductionFrame(
           const scale=creature?.scale??1;
           const metrics = dimensions ? {capsuleRadiusCm:Math.min(dimensions[0],dimensions[2])*.42*scale,heightCm:dimensions[1]*scale}
             : member ? measureActorRigMetrics(member) : { capsuleRadiusCm: 25, heightCm: 168 };
-          const swept = sweepWaypointPath(startPos, sampled, metrics.capsuleRadiusCm, metrics.heightCm, fsWorld.colliders, new Set());
-          nextMap.set(actorId, { posCm: swept.posCm, yawDeg: sampled.yawDeg });
+          const creatureMotion=creature&&(pl.creatureMotion??CREATURE_BY_ID.get(creature.assetId)?.naturalMotion);
+          const airborne=creatureMotion==='fly'||creatureMotion==='swim'||creatureMotion==='hover';
+          const endPos=airborne?sampled.posCm:
+            sweepWaypointPath(startPos,sampled,metrics.capsuleRadiusCm,metrics.heightCm,fsWorld.colliders,new Set()).posCm;
+          nextMap.set(actorId, {posCm:endPos,yawDeg:sampled.yawDeg});
         } else {
           nextMap.set(actorId, { posCm: startPos, yawDeg: startYaw });
         }
@@ -941,7 +944,7 @@ export function evaluateWorldProductionFrame(
       if (world.location && !airborne) positionCm.y=sampleEvaluatedGroundCm(
         world.location,floorSupports,positionCm.x,positionCm.z,positionCm.y);
       creatures.push({actorId:af.actorId,castId:af.member.castId,name:af.name,look,motion,
-        expression:pl?.creatureExpression??'neutral',positionCm,yawDeg,timeSec:baseFrame.timeSec});
+        expression:pl?.creatureExpression??look.expression??'neutral',positionCm,yawDeg,timeSec:baseFrame.timeSec});
       continue;
     }
     const metrics = measureActorRigMetrics(af.member);
