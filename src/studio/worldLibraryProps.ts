@@ -131,24 +131,47 @@ const vehicle=(id:string,label:string,kind:string,W:number,H:number,D:number,col
   const p:P[]=[b(0,wheel+22,0,W*.91,26,D*.93,dark),
     b(0,H*.34,0,W*.94,H*.30,D*.956,color),
     b(0,H*.35,0,W*.98,H*.12,D*.96,kind==='police'?'#344761':color)];
-  if(bus||truck){
-    const z=truck?front-cab*.22:0,span=truck?cab:D*.84;
-    p.push(b(0,H*.65,z,W*.88,H*.53,span,color));
-    for(const side of [-1,1])for(let i=0;i<(bus?6:2);i++){
-      const t=bus?(-.37+i*.147)*span:(i-.5)*span*.46;
-      p.push(b(side*W*.447,H*.76,z+t,3,H*.22,span*(bus?.115:.34),glass,'glass'));
+  const center=truck?front-cab*.24:bus?0:-D*.05;
+  const span=truck?cab:bus?D*.84:cab;
+  const bottom=H*.50,top=H*.95,half=W*.447,windshield=center+span*.50;
+  const role=(part:P,partRole:P['partRole']):P=>({...part,partRole});
+  p.push(role(b(0,top,center,W*.88,7,span,color),'cabin_roof'),
+    b(0,bottom-1,center,W*.88,5,span,dark),
+    b(0,H*.39,D*.38,W*.90,H*.16,D*.23,color),
+    b(0,H*.43,-D*.389,W*.90,H*.14,D*.2,color));
+  for(const x of [-half,half]){
+    for(const z of [center-span*.48,center+span*.48]){
+      p.push(b(x,(bottom+top)/2,z,6,top-bottom,7,color));
     }
-    p.push(b(0,H*.76,z+span*.505,W*.73,H*.23,4,glass,'glass'));
-    if(truck)p.push(b(0,H*.60,-D*.24,W*.94,H*(kind==='truck'?.61:.48),D*.47,kind==='fire'?'#A63832':kind==='ambulance'?'#E6E9DE':'#B6B5A6'));
-  }else{
-    p.push(b(0,H*.70,-D*.05,W*.77,H*.46,cab,color),b(0,H*.93,-D*.05,W*.73,H*.11,cab*.83,color));
-    for(const side of [-1,1])p.push(b(side*W*.392,H*.72,-D*.05,4,H*.25,cab*.85,glass,'glass'),
-      b(side*W*.397,H*.71,-D*.04,5,H*.28,6,dark));
-    for(const side of [-1,1])p.push(b(0,H*.70,-D*.05+side*cab*.51,W*.73,H*.25,5,glass,'glass',v(side*16,0,0)));
+    const driverSide=x<0;
+    const doorZ=center+span*.18;
+    const doorLength=span*(bus?.22:.38);
+    p.push(role(b(x,H*.56,doorZ,5,H*.17,doorLength,color),'cabin_door'),
+      role(b(x,H*.74,doorZ,3,H*.20,doorLength,glass,'glass'),'cabin_door'),
+      role(b(x+(driverSide?-4:4),H*.62,doorZ-doorLength*.30,3,4,13,dark),'cabin_door'),
+      b(x,H*.69,center-span*.28,3,H*.27,span*.34,glass,'glass'));
+    if(bus)for(const z of [-.40,-.28,-.14,0,.30,.42]){
+      p.push(b(x,H*.71,center+span*z,4,H*.31,5,color));
+    }
   }
-  for(const z of (bus?[-D*.32,D*.3]:[-D*.31,D*.31]))for(const x of [-W*.46,W*.46]){
-    p.push(c(x,wheel,z,wheel*2,wheel*.59,wheel*2,'#292F36','none',v(0,0,90)),
-      c(x*1.04,wheel,z,wheel*1.18,wheel*.64,wheel*1.18,'#A5AEB0','none',v(0,0,90)));
+  p.push(b(0,H*.73,windshield,W*.86,H*.31,4,glass,'glass'),
+    b(0,H*.73,center-span*.5,W*.86,H*.31,4,glass,'glass'),
+    b(0,H*.62,windshield-19,W*.79,11,30,dark));
+  if(truck)p.push(b(0,H*.60,-D*.275,W*.94,H*(kind==='truck'?.60:.48),D*.405,kind==='fire'?'#A63832':kind==='ambulance'?'#E6E9DE':'#B6B5A6'));
+  const seatY=bottom+H*.086,driverZ=center+span*.15;
+  const seatPoints=[[-W*.22,driverZ],[W*.22,driverZ]];
+  if(bus||!truck)for(const z of (kind==='bus'?[-.35,-.22,-.08]:[-.29])){
+    seatPoints.push([-W*.22,center+span*z],[W*.22,center+span*z]);
+  }
+  for(const [x,z] of seatPoints){
+    p.push(b(x,seatY,z,W*.29,H*.10,32,'#69676A','fabric'),
+      b(x,seatY+H*.105,z-17,W*.29,H*.25,7,'#565760','fabric',v(9,0,0)));
+  }
+  p.push(role(part('torus',-W*.22,H*.68,driverZ+30,30,7,30,dark),'steering'),
+    b(-W*.22,H*.68,driverZ+40,6,5,21,dark));
+  for(const z of [-D*.31,D*.31])for(const x of [-W*.46,W*.46]){
+    p.push(role(c(x,wheel,z,wheel*2,wheel*.59,wheel*2,'#292F36','none',v(0,0,90)),'wheel'),
+      role(c(x*1.04,wheel,z,wheel*1.18,wheel*.64,wheel*1.18,'#A5AEB0','none',v(0,0,90)),'wheel'));
   }
   for(const x of [-W*.35,W*.35]){
     p.push(b(x,H*.39,D*.485,W*.22,H*.092,5,'#FAE5B2'));
@@ -160,10 +183,18 @@ const vehicle=(id:string,label:string,kind:string,W:number,H:number,D:number,col
     p.push(b(-W*.15,H*.975,D*.13,W*.28,12,26,'#537EC6'),b(W*.15,H*.975,D*.13,W*.28,12,26,'#CE5E50'));
   }
   if(kind==='fire')for(let i=0;i<8;i++)p.push(b(0,H*.88,-D*.48+i*28,W*.51,7,9,'#C3C6BB'));
-  return entry(id,label,'vehicle',v(W,H,D),p);
+  const interactionAnchors:NonNullable<WorldPropDef['interactionAnchors']>=seatPoints.map(([x,z],i)=>({
+    anchorId:i===0?'driver_seat':`passenger_seat_${i}`,type:'seat',localPositionCm:v(x,seatY+H*.05,z),
+    approachPositionCm:v((x<0?-1:1)*(half+38),0,driverZ+12),approachYawDeg:x<0?90:-90,
+  }));
+  for(const side of [-1,1])for(const type of ['entry','exit'] as const){
+    interactionAnchors.push({anchorId:(side<0?'driver_':'passenger_')+type,type,localPositionCm:v(side*(half+38),0,driverZ+12)});
+  }
+  const spec=entry(id,label,'vehicle',v(W,H,D),p,{interactionAnchors,material:{roughness:.40,metalness:.24}});
+  return id==='compact'?{...spec,propId:'prop_vehicle_compact',definition:{...spec.definition!,propId:'prop_vehicle_compact'}}:spec;
 };
 const vehicles=[
-  reuse('compact','Mobil kompak','vehicle','prop_vehicle_compact'),
+  vehicle('compact','Mobil kompak','compact',180,145,380,'#5B82A6'),
   vehicle('sedan','Sedan','sedan',183,149,457,'#6C8293'),vehicle('taxi','Taksi','taxi',180,152,439,'#E0AC4A'),
   vehicle('suv','SUV','suv',197,185,488,'#697769'),vehicle('van','Van pengiriman','van',205,228,505,'#C1B39B'),
   vehicle('bus','Bus kota','bus',249,299,935,'#548F8F'),vehicle('truck','Truk boks','truck',248,330,732,'#6C8C9F'),

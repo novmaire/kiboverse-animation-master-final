@@ -574,9 +574,9 @@ export function validateRawWorldInput(raw: unknown): WorldValidationIssue[] {
       }
       if (Array.isArray(loc.modules)) {
         const ids=new Set<string>();
-        if(loc.modules.length>1600)issues.push({severity:'error',code:'invalid_dimension',locationId:locId,
-          message:`Lokasi "${locId}" melewati batas 1.600 modul.`});
-        for(const [moduleIndex,value] of loc.modules.slice(0,1600).entries()){
+        if(loc.modules.length>4200)issues.push({severity:'error',code:'invalid_dimension',locationId:locId,
+          message:`Lokasi "${locId}" melewati batas 4.200 modul.`});
+        for(const [moduleIndex,value] of loc.modules.slice(0,4200).entries()){
           if(!value||typeof value!=='object')continue;
           const module=value as Record<string,unknown>;
           const id=typeof module.id==='string'?module.id.trim():'';
@@ -756,7 +756,7 @@ function allowedValue<T extends string>(value:unknown, options:readonly T[], fal
 function sanitizeLocationModules(raw: unknown): WorldLocationDef['modules'] {
   if (!Array.isArray(raw)) return undefined;
   const seen=new Set<string>();
-  return raw.slice(0,1600).flatMap((entry,index)=>{
+  return raw.slice(0,4200).flatMap((entry,index)=>{
     if (!entry || typeof entry!=='object') return [];
     const m=entry as Record<string,unknown>;
     let id=typeof m.id==='string' && m.id.trim() ? m.id.trim() : 'module_'+index;
@@ -938,6 +938,14 @@ export function sanitizeEpisodeWorldState(raw: unknown): EpisodeWorldState {
                 colorHex: s.colorHex ? sanitizeHexColor(s.colorHex, '#C5B8A5') : undefined,
               }))
           : [],
+        trafficDensityByScene: l.trafficDensityByScene&&typeof l.trafficDensityByScene==='object'&&!Array.isArray(l.trafficDensityByScene)
+          ? Object.fromEntries(Object.entries(l.trafficDensityByScene).slice(0,180)
+            .filter((entry):entry is [string,number]=>isFiniteNum(entry[1]))
+            .map(([id,count])=>[id,Math.round(clampNum(count,0,100))])) : undefined,
+        productionRoutes: Array.isArray(l.productionRoutes) ? l.productionRoutes.slice(0,32)
+          .flatMap((r:Record<string,unknown>)=>r && (r.kind==='vehicle'||r.kind==='pedestrian')&&
+            typeof r.id==='string'&&typeof r.label==='string'&&Array.isArray(r.pointsCm)&&r.pointsCm.length>=2
+            ? [{id:r.id,kind:r.kind,label:r.label,pointsCm:r.pointsCm.slice(0,80).map(p=>sanitizeVec3(p,originCm))}] : []) : undefined,
         cameraAnchors: Array.isArray(l.cameraAnchors)
           ? l.cameraAnchors
               .filter((a): a is Record<string, unknown> => Boolean(a && typeof a === 'object'))
@@ -946,6 +954,7 @@ export function sanitizeEpisodeWorldState(raw: unknown): EpisodeWorldState {
                 label: typeof a.label === 'string' ? a.label : undefined,
                 positionCm: sanitizeVec3(a.positionCm, { x: originCm.x + sizeCm.x * 0.5, y: 160, z: originCm.z + 40 }),
                 targetCm: a.targetCm ? sanitizeVec3(a.targetCm, { x: originCm.x + sizeCm.x * 0.5, y: 100, z: originCm.z + sizeCm.z * 0.5 }) : undefined,
+                verticalFovDeg: isFiniteNum(a.verticalFovDeg) ? clampNum(a.verticalFovDeg,18,85) : undefined,
                 yawDeg: isFiniteNum(a.yawDeg) ? a.yawDeg : undefined,
               }))
           : [],
@@ -1081,7 +1090,7 @@ export function sanitizeEpisodeWorldState(raw: unknown): EpisodeWorldState {
                   a.type === 'seat' ||
                   a.type === 'foot' ||
                   a.type === 'button' ||
-                  a.type === 'doorHandle'
+                  a.type === 'doorHandle' || a.type === 'entry' || a.type === 'exit'
                     ? a.type
                     : 'handGrip',
                 localPositionCm: sanitizeVec3(a.localPositionCm, { x: 0, y: 10, z: 0 }),
@@ -1619,6 +1628,8 @@ export function remapEpisodeWorldIdentifiers(
   // Remap linkedPropInstanceId in location openings
   cloned.locations = cloned.locations.map((loc) => ({
     ...loc,
+    trafficDensityByScene: loc.trafficDensityByScene ? Object.fromEntries(Object.entries(loc.trafficDensityByScene)
+      .map(([sceneId,count])=>[sceneIdMap.get(sceneId)??sceneId,count])) : undefined,
     openings: (loc.openings ?? []).map((op) => ({
       ...op,
       linkedPropInstanceId: op.linkedPropInstanceId
@@ -2186,6 +2197,7 @@ export function evaluateWorldState(
   shotSpans: ShotTimeSpanRef[] = [],
   options?: {
     missingAssetKeys?: Set<string>;
+    sceneId?: string;
   }
 ): EvaluatedWorldState {
   const timeSec = isFiniteNum(rawTimeSec) ? Math.max(0, rawTimeSec) : 0;
@@ -2207,6 +2219,9 @@ export function evaluateWorldState(
   const shotSpanById = new Map(shotSpans.map((s) => [s.shotId, s]));
   const locInstances = world.propInstances.filter((i) => i.locationId === location.locationId);
   const instById = new Map(locInstances.map((i) => [i.instanceId, i]));
+  const trafficCount=options?.sceneId ? location.trafficDensityByScene?.[options.sceneId] : undefined;
+  const hiddenTraffic=typeof trafficCount==='number' ? new Set(locInstances
+    .filter(i=>i.initialState?.custom?.layoutTraffic===true).slice(trafficCount).map(i=>i.instanceId)) : undefined;
 
   // Topological sort so parentId always evaluates before child
   const orderedInstances: WorldPropInstance[] = [];
@@ -2593,6 +2608,10 @@ export function evaluateWorldState(
       }
     }
 
+    if(hiddenTraffic?.has(inst.instanceId)){
+      visible=false;
+      state.visible=false;
+    }
     // Apply parent hierarchy transform (when not carried by an actor)
     let worldPos: Vec3Cm = { ...localPos };
     let worldRot: Vec3Cm = { ...localRot };

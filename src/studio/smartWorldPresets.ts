@@ -76,7 +76,7 @@ function anchors(location:WorldLocationDef, shots: Array<[string,string,Vec3Cm,V
 export function worldCameraFromAnchor(anchor: NonNullable<WorldLocationDef['cameraAnchors']>[number]): ShotCameraSpec3D {
   const shotType=anchor.anchorId.endsWith('establishing')?'establishing':anchor.anchorId.endsWith('wide')?'wide':anchor.anchorId.endsWith('close')?'close_up':'medium';
   return {shotType,moveType:'static',aspect:9/16,positionCm:anchor.positionCm,targetCm:anchor.targetCm,
-    verticalFovDeg:shotType==='establishing'?52:shotType==='wide'||anchor.anchorId.endsWith('bedroom')?55:shotType==='close_up'?27:41};
+    verticalFovDeg:anchor.verticalFovDeg??(shotType==='establishing'?52:shotType==='wide'||anchor.anchorId.endsWith('bedroom')?55:shotType==='close_up'?27:41)};
 }
 
 export function addSmartWorld(world: EpisodeWorldState,preset:SmartWorldPreset,lighting:SmartWorldLight='auto') {

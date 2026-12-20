@@ -2096,6 +2096,7 @@ export function StoryboardView({
                           scene={scene}
                           world={draft.world}
                           worldIssues={worldValidation.issues}
+                          npcCastIds={npcCast.map(member=>member.castId)}
                           onChangeWorld={(nextWorld, locationId) => {
                             const next = {...draft,world:nextWorld};
                             onChangeDraft(locationId ? updateSceneInStoryboard(next,scene.id,{locationId}) : next);

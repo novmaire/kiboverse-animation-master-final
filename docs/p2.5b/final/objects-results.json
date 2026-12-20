@@ -1,0 +1,187 @@
+{
+  "size": [
+    576,
+    360
+  ],
+  "assets": 2,
+  "frames": [
+    {
+      "id": "road-0",
+      "time": 1,
+      "location": "review_road_0",
+      "camera": {
+        "x": 1002.24,
+        "y": 8017.92,
+        "z": 6681.6
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 12353
+    },
+    {
+      "id": "road-1",
+      "time": 4,
+      "location": "review_road_1",
+      "camera": {
+        "x": 534.53,
+        "y": 4276.22,
+        "z": 3563.52
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 799
+    },
+    {
+      "id": "vehicle-0",
+      "time": 7,
+      "location": "review_vehicle_0",
+      "camera": {
+        "x": 390.46,
+        "y": 3123.65,
+        "z": 2603.04
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 4643
+    },
+    {
+      "id": "vegetation-0",
+      "time": 10,
+      "location": "review_vegetation_0",
+      "camera": {
+        "x": 181.03,
+        "y": 1448.24,
+        "z": 1206.86
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 2727
+    },
+    {
+      "id": "vegetation-1",
+      "time": 13,
+      "location": "review_vegetation_1",
+      "camera": {
+        "x": 102.31,
+        "y": 818.5,
+        "z": 682.08
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 1690
+    },
+    {
+      "id": "exterior-0",
+      "time": 16,
+      "location": "review_exterior_0",
+      "camera": {
+        "x": 137.81,
+        "y": 1102.46,
+        "z": 918.72
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 1323
+    },
+    {
+      "id": "exterior-1",
+      "time": 19,
+      "location": "review_exterior_1",
+      "camera": {
+        "x": 121.1,
+        "y": 968.83,
+        "z": 807.36
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 2043
+    },
+    {
+      "id": "exterior-2",
+      "time": 22,
+      "location": "review_exterior_2",
+      "camera": {
+        "x": 11.54,
+        "y": 92.29,
+        "z": 76.91
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 579
+    },
+    {
+      "id": "interior-0",
+      "time": 25,
+      "location": "review_interior_0",
+      "camera": {
+        "x": 91.87,
+        "y": 734.98,
+        "z": 612.48
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 1276
+    },
+    {
+      "id": "interior-1",
+      "time": 28,
+      "location": "review_interior_1",
+      "camera": {
+        "x": 91.45,
+        "y": 731.64,
+        "z": 609.7
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 742
+    },
+    {
+      "id": "interior-2",
+      "time": 31,
+      "location": "review_interior_2",
+      "camera": {
+        "x": 96.05,
+        "y": 768.38,
+        "z": 640.32
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 963
+    }
+  ],
+  "labels": {
+    "road-0": "Jalan 1",
+    "road-1": "Jalan 2",
+    "vehicle-0": "Kendaraan 1",
+    "vegetation-0": "Vegetasi 1",
+    "vegetation-1": "Vegetasi 2",
+    "exterior-0": "Properti eksterior 1",
+    "exterior-1": "Properti eksterior 2",
+    "exterior-2": "Properti eksterior 3",
+    "interior-0": "Properti interior 1",
+    "interior-1": "Properti interior 2",
+    "interior-2": "Properti interior 3"
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "count": 164,
+  "layouts": [
+    {
+      "key": "housing",
+      "name": "Perumahan",
+      "modules": 712,
+      "props": 126,
+      "vehicleSlots": 3,
+      "routes": 2,
+      "usablePedestrianRoutes": 1
+    },
+    {
+      "key": "urban",
+      "name": "Perkotaan",
+      "modules": 1229,
+      "props": 156,
+      "vehicleSlots": 6,
+      "routes": 3,
+      "usablePedestrianRoutes": 1
+    },
+    {
+      "key": "downtown",
+      "name": "Pusat kota",
+      "modules": 1809,
+      "props": 147,
+      "vehicleSlots": 6,
+      "routes": 3,
+      "usablePedestrianRoutes": 1
+    },
+    {
+      "key": "countryside",
+      "name": "Pedesaan",
+      "modules": 326,
+      "props": 72,
+      "vehicleSlots": 2,
+      "routes": 2,
+      "usablePedestrianRoutes": 1
+    },
+    {
+      "key": "woodland",
+      "name": "Hutan",
+      "modules": 30,
+      "props": 54,
+      "vehicleSlots": 0,
+      "routes": 1,
+      "usablePedestrianRoutes": 1
+    },
+    {
+      "key": "highland",
+      "name": "Pegunungan",
+      "modules": 37,
+      "props": 49,
+      "vehicleSlots": 2,
+      "routes": 2,
+      "usablePedestrianRoutes": 1
+    },
+    {
+      "key": "beach",
+      "name": "Pantai",
+      "modules": 16,
+      "props": 26,
+      "vehicleSlots": 0,
+      "routes": 1,
+      "usablePedestrianRoutes": 1
+    },
+    {
+      "key": "city-park",
+      "name": "Taman kota",
+      "modules": 7,
+      "props": 49,
+      "vehicleSlots": 0,
+      "routes": 1,
+      "usablePedestrianRoutes": 1
+    },
+    {
+      "key": "cloud-world",
+      "name": "Dunia di atas awan",
+      "modules": 284,
+      "props": 33,
+      "vehicleSlots": 0,
+      "routes": 3,
+      "usablePedestrianRoutes": 3
+    },
+    {
+      "key": "ocean-world",
+      "name": "Dunia bawah laut",
+      "modules": 353,
+      "props": 55,
+      "vehicleSlots": 0,
+      "routes": 1,
+      "usablePedestrianRoutes": 1
+    },
+    {
+      "key": "school",
+      "name": "Kawasan sekolah",
+      "modules": 590,
+      "props": 91,
+      "vehicleSlots": 3,
+      "routes": 2,
+      "usablePedestrianRoutes": 1
+    },
+    {
+      "key": "university",
+      "name": "Kawasan universitas",
+      "modules": 924,
+      "props": 97,
+      "vehicleSlots": 3,
+      "routes": 2,
+      "usablePedestrianRoutes": 1
+    },
+    {
+      "key": "hospital",
+      "name": "Kawasan rumah sakit",
+      "modules": 916,
+      "props": 74,
+      "vehicleSlots": 3,
+      "routes": 2,
+      "usablePedestrianRoutes": 1
+    },
+    {
+      "key": "office",
+      "name": "Kawasan perkantoran",
+      "modules": 918,
+      "props": 86,
+      "vehicleSlots": 3,
+      "routes": 2,
+      "usablePedestrianRoutes": 1
+    },
+    {
+      "key": "retail",
+      "name": "Kawasan pertokoan",
+      "modules": 372,
+      "props": 62,
+      "vehicleSlots": 3,
+      "routes": 2,
+      "usablePedestrianRoutes": 1
+    },
+    {
+      "key": "dining",
+      "name": "Kawasan restoran dan kafe",
+      "modules": 300,
+      "props": 66,
+      "vehicleSlots": 3,
+      "routes": 2,
+      "usablePedestrianRoutes": 1
+    },
+    {
+      "key": "hospitality",
+      "name": "Kawasan hotel",
+      "modules": 955,
+      "props": 83,
+      "vehicleSlots": 3,
+      "routes": 2,
+      "usablePedestrianRoutes": 1
+    },
+    {
+      "key": "industry",
+      "name": "Kawasan industri",
+      "modules": 565,
+      "props": 69,
+      "vehicleSlots": 3,
+      "routes": 2,
+      "usablePedestrianRoutes": 1
+    }
+  ],
+  "vehicles": 10,
+  "roundTrip": true,
+  "duplicate": true,
+  "snap": true
+}

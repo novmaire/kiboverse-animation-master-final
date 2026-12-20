@@ -803,7 +803,10 @@ function buildModularGeometry(modules: NonNullable<WorldLocationDef['modules']>)
     const map=new THREE.CanvasTexture(canvas);map.colorSpace=THREE.SRGBColorSpace;
     const plaque=new THREE.Mesh(new THREE.PlaneGeometry(cmToRig(part.sizeCm.x*.95),cmToRig(part.sizeCm.y*.91)),
       new THREE.MeshStandardMaterial({map,roughness:.82}));
-    plaque.position.set(cmToRig(part.centerCm.x),cmToRig(part.centerCm.y),cmToRig(part.centerCm.z+part.sizeCm.z*.5+.8));
+    const rotation=part.rotationDeg;
+    if(rotation)plaque.rotation.set(...[rotation.x,rotation.y,rotation.z].map(THREE.MathUtils.degToRad) as [number,number,number]);
+    const offset=new THREE.Vector3(0,0,cmToRig(part.sizeCm.z*.5+.8)).applyEuler(plaque.rotation);
+    plaque.position.set(cmToRig(part.centerCm.x),cmToRig(part.centerCm.y),cmToRig(part.centerCm.z)).add(offset);
     group.add(plaque);
   }
   return group;
@@ -1116,7 +1119,7 @@ export function buildParametricPropGroup(prop: EvaluatedPropInstance): THREE.Gro
 
   // Custom explicit parts list from JSON
   if (def?.parts && def.parts.length > 0) {
-    const libraryDefinition=def.propId.startsWith('p25b_');
+    const libraryDefinition=def.propId.startsWith('p25b_')||def.category==='vehicle';
     const sizeRatios=libraryDefinition ? [W/def.dimensionsCm.x,H/def.dimensionsCm.y,D/def.dimensionsCm.z] : [1,1,1];
     for (const part of def.parts) {
       const pw = cmToRig(part.sizeCm.x);
@@ -1145,6 +1148,10 @@ export function buildParametricPropGroup(prop: EvaluatedPropInstance): THREE.Gro
           THREE.MathUtils.degToRad(part.rotationDeg.y),
           THREE.MathUtils.degToRad(part.rotationDeg.z)
         );
+      }
+      if(part.partRole==='wheel'||part.partRole==='steering'||part.partRole==='cabin_roof'||part.partRole==='cabin_door'){
+        const parts=(root.userData.vehicleParts??={});
+        (parts[part.partRole]??=[]).push(mesh);
       }
       if (part.partRole === 'button') root.userData.alarmButton = mesh;
       if (part.partRole === 'drawer') root.userData.drawer = mesh;
@@ -1794,6 +1801,15 @@ export function syncWorldSceneGraph(
       }
     }
 
+    const vehicleParts=g.userData.vehicleParts as Partial<Record<'wheel'|'steering'|'cabin_roof'|'cabin_door',THREE.Mesh[]>>|undefined;
+    if(vehicleParts){
+      const configuration=prop.state.custom;
+      const degrees=(key:string)=>typeof configuration?.[key]==='number'?THREE.MathUtils.degToRad(configuration[key]):0;
+      for(const wheel of vehicleParts.wheel??[])wheel.rotation.x=degrees('wheelSpinDeg');
+      for(const steering of vehicleParts.steering??[])steering.rotation.z=degrees('steeringDeg');
+      for(const roof of vehicleParts.cabin_roof??[])roof.visible=configuration?.cabinCutaway!==true;
+      for(const door of vehicleParts.cabin_door??[])door.visible=configuration?.cabinCutaway!==true;
+    }
     if (g.userData.drawer) {
       const dr = g.userData.drawer as THREE.Object3D;
       dr.position.z = (dr.userData.restZ ?? 0) - cmToRig((prop.state.slideRatio ?? 0) * prop.dimensionsCm.z * 0.45);

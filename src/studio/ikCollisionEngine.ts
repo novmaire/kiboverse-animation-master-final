@@ -835,6 +835,7 @@ export function evaluateWorldProductionFrame(
   const locationRef = baseFrame.activeShot?.locationId || baseFrame.activeShot?.world3DRef || null;
   const world = evaluateWorldState(episode?.world, locationRef, baseFrame.timeSec, shotSpans, {
     missingAssetKeys: options?.missingAssetKeys,
+    sceneId:baseFrame.activeShot?.sceneId,
   });
 
   if (!episode || !baseFrame.activeShot) {
@@ -859,7 +860,7 @@ export function evaluateWorldProductionFrame(
     for (let i = 0; i < activeShotIdx; i++) {
       const fs = flatShots[i];
       const fsLocRef = fs.locationId || fs.world3DRef || null;
-      const fsWorld = evaluateWorldState(episode.world, fsLocRef, fs.endSec, shotSpans);
+      const fsWorld = evaluateWorldState(episode.world, fsLocRef, fs.endSec, shotSpans,{sceneId:fs.sceneId});
       const fsLocationId=fsWorld.location?.locationId??null;
       const isContiguous=i>0 && Math.abs(fs.startSec-prevEndSec)<=.05 && fsLocationId===prevLocationId;
       const nextMap = new Map<string, { posCm: Vec3Cm; yawDeg: number }>();

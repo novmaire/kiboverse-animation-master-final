@@ -1,0 +1,107 @@
+{
+  "size": [
+    1080,
+    1920
+  ],
+  "assets": 2,
+  "frames": [
+    {
+      "id": "urban",
+      "time": 1,
+      "location": "Perkotaan",
+      "camera": {
+        "x": -2548,
+        "y": 3253.6,
+        "z": 6899.2
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 1229,
+      "milliseconds": 20289
+    },
+    {
+      "id": "countryside",
+      "time": 4,
+      "location": "Pedesaan",
+      "camera": {
+        "x": -1787.5,
+        "y": 2282.5,
+        "z": 4840
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 326,
+      "milliseconds": 8277
+    },
+    {
+      "id": "housing",
+      "time": 7,
+      "location": "Perumahan",
+      "camera": {
+        "x": -1852.5,
+        "y": 2365.5,
+        "z": 5016
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 712,
+      "milliseconds": 9450
+    },
+    {
+      "id": "interior-restaurant",
+      "time": 10,
+      "location": "Restoran",
+      "camera": {
+        "x": -219.8,
+        "y": 181,
+        "z": 403.2
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 150,
+      "milliseconds": 9935
+    },
+    {
+      "id": "vehicle-0",
+      "time": 13,
+      "location": "review_vehicle_0",
+      "camera": {
+        "x": 101.89,
+        "y": 1347.27,
+        "z": 1268.02
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": null,
+      "milliseconds": 3351
+    },
+    {
+      "id": "cloud-world",
+      "time": 16,
+      "location": "Dunia di atas awan",
+      "camera": {
+        "x": -1774.5,
+        "y": 2265.9,
+        "z": 4804.8
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 284,
+      "milliseconds": 3773
+    }
+  ],
+  "labels": {
+    "urban": "Perkotaan",
+    "countryside": "Pedesaan",
+    "housing": "Perumahan",
+    "interior-restaurant": "Restoran",
+    "vehicle-0": "Kabin, kursi dan kemudi",
+    "cloud-world": "Dunia di atas awan"
+  }
+}

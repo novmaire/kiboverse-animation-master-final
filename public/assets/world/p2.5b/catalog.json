@@ -547,23 +547,23 @@
       "source": "modular-world",
       "reference": "housing",
       "dimensionsCm": {
-        "x": 3200,
-        "y": 1700,
-        "z": 3200
+        "x": 5700,
+        "y": 1005,
+        "z": 5700
       },
-      "modules": 433,
+      "modules": 712,
       "materials": [
+        "asphalt",
         "concrete",
-        "soil",
         "plaster",
         "plastic",
         "metal",
         "wood",
-        "glass",
-        "asphalt"
+        "glass"
       ],
       "anchors": [
-        "Lingkungan · establishing"
+        "Lokasi · establishing",
+        "Lokasi · jalur pemeran"
       ]
     },
     {
@@ -574,22 +574,24 @@
       "source": "modular-world",
       "reference": "urban",
       "dimensionsCm": {
-        "x": 3400,
-        "y": 1500,
-        "z": 4100
+        "x": 7840,
+        "y": 1187,
+        "z": 7840
       },
-      "modules": 1415,
+      "modules": 1229,
       "materials": [
         "asphalt",
         "concrete",
         "plaster",
+        "plastic",
         "metal",
         "glass",
-        "wood"
+        "wood",
+        "fabric"
       ],
       "anchors": [
-        "Jalan · establishing",
-        "Trotoar · medium"
+        "Lokasi · establishing",
+        "Lokasi · jalur pemeran"
       ]
     },
     {
@@ -600,23 +602,24 @@
       "source": "modular-world",
       "reference": "downtown",
       "dimensionsCm": {
-        "x": 3400,
-        "y": 1500,
-        "z": 4100
+        "x": 7840,
+        "y": 1492,
+        "z": 7840
       },
-      "modules": 1504,
+      "modules": 1809,
       "materials": [
         "asphalt",
         "concrete",
         "plaster",
+        "plastic",
         "metal",
         "glass",
-        "wood",
-        "plastic"
+        "fabric",
+        "wood"
       ],
       "anchors": [
-        "Jalan · establishing",
-        "Trotoar · medium"
+        "Lokasi · establishing",
+        "Lokasi · jalur pemeran"
       ]
     },
     {
@@ -627,17 +630,26 @@
       "source": "modular-world",
       "reference": "countryside",
       "dimensionsCm": {
-        "x": 3200,
-        "y": 1700,
-        "z": 3200
+        "x": 5500,
+        "y": 700,
+        "z": 5500
       },
-      "modules": 25,
+      "modules": 326,
       "materials": [
+        "soil",
         "concrete",
-        "soil"
+        "plaster",
+        "plastic",
+        "metal",
+        "wood",
+        "glass",
+        "water",
+        "grass",
+        "stone"
       ],
       "anchors": [
-        "Lingkungan · establishing"
+        "Lokasi · establishing",
+        "Lokasi · jalur pemeran"
       ]
     },
     {
@@ -648,16 +660,21 @@
       "source": "modular-world",
       "reference": "woodland",
       "dimensionsCm": {
-        "x": 3200,
-        "y": 1700,
-        "z": 3200
+        "x": 5320,
+        "y": 600,
+        "z": 5320
       },
-      "modules": 18,
+      "modules": 30,
       "materials": [
-        "grass"
+        "grass",
+        "soil",
+        "water",
+        "concrete",
+        "stone"
       ],
       "anchors": [
-        "Lingkungan · establishing"
+        "Lokasi · establishing",
+        "Lokasi · jalur pemeran"
       ]
     },
     {
@@ -668,16 +685,20 @@
       "source": "modular-world",
       "reference": "highland",
       "dimensionsCm": {
-        "x": 3200,
-        "y": 1700,
-        "z": 3200
+        "x": 5320,
+        "y": 1325.45,
+        "z": 5320
       },
-      "modules": 8,
+      "modules": 37,
       "materials": [
-        "stone"
+        "stone",
+        "soil",
+        "water",
+        "concrete"
       ],
       "anchors": [
-        "Lingkungan · establishing"
+        "Lokasi · establishing",
+        "Lokasi · jalur pemeran"
       ]
     },
     {
@@ -688,17 +709,18 @@
       "source": "modular-world",
       "reference": "beach",
       "dimensionsCm": {
-        "x": 3200,
-        "y": 1700,
-        "z": 3200
+        "x": 5800,
+        "y": 600,
+        "z": 5800
       },
-      "modules": 2,
+      "modules": 16,
       "materials": [
         "water",
         "concrete"
       ],
       "anchors": [
-        "Lingkungan · establishing"
+        "Lokasi · establishing",
+        "Lokasi · jalur pemeran"
       ]
     },
     {
@@ -709,16 +731,18 @@
       "source": "modular-world",
       "reference": "city-park",
       "dimensionsCm": {
-        "x": 3200,
-        "y": 1700,
-        "z": 3200
+        "x": 5020,
+        "y": 600,
+        "z": 5020
       },
-      "modules": 2,
+      "modules": 7,
       "materials": [
-        "concrete"
+        "concrete",
+        "water"
       ],
       "anchors": [
-        "Lingkungan · establishing"
+        "Lokasi · establishing",
+        "Lokasi · jalur pemeran"
       ]
     },
     {
@@ -729,21 +753,26 @@
       "source": "modular-world",
       "reference": "cloud-world",
       "dimensionsCm": {
-        "x": 3200,
-        "y": 1700,
-        "z": 3200
+        "x": 5460,
+        "y": 700,
+        "z": 5460
       },
-      "modules": 134,
+      "modules": 284,
       "materials": [
         "stone",
         "soil",
         "grass",
         "cloud",
-        "concrete"
+        "concrete",
+        "plaster",
+        "plastic",
+        "metal",
+        "wood",
+        "glass"
       ],
       "anchors": [
-        "Pulau · establishing",
-        "Gerbang · medium"
+        "Lokasi · establishing",
+        "Lokasi · jalur pemeran"
       ]
     },
     {
@@ -754,17 +783,23 @@
       "source": "modular-world",
       "reference": "ocean-world",
       "dimensionsCm": {
-        "x": 3200,
-        "y": 1700,
-        "z": 3200
+        "x": 5320,
+        "y": 700,
+        "z": 5320
       },
-      "modules": 40,
+      "modules": 353,
       "materials": [
         "stone",
-        "plastic"
+        "plastic",
+        "concrete",
+        "plaster",
+        "metal",
+        "glass",
+        "wood"
       ],
       "anchors": [
-        "Lingkungan · establishing"
+        "Lokasi · establishing",
+        "Lokasi · jalur pemeran"
       ]
     },
     {
@@ -1832,7 +1867,11 @@
         "shape": "obb",
         "layer": "static"
       },
-      "materials": [],
+      "materials": [
+        "none",
+        "glass",
+        "fabric"
+      ],
       "reused": true
     },
     {
@@ -1855,7 +1894,8 @@
       },
       "materials": [
         "none",
-        "glass"
+        "glass",
+        "fabric"
       ],
       "reused": false
     },
@@ -1879,7 +1919,8 @@
       },
       "materials": [
         "none",
-        "glass"
+        "glass",
+        "fabric"
       ],
       "reused": false
     },
@@ -1903,7 +1944,8 @@
       },
       "materials": [
         "none",
-        "glass"
+        "glass",
+        "fabric"
       ],
       "reused": false
     },
@@ -1927,7 +1969,8 @@
       },
       "materials": [
         "none",
-        "glass"
+        "glass",
+        "fabric"
       ],
       "reused": false
     },
@@ -1951,7 +1994,8 @@
       },
       "materials": [
         "none",
-        "glass"
+        "glass",
+        "fabric"
       ],
       "reused": false
     },
@@ -1975,7 +2019,8 @@
       },
       "materials": [
         "none",
-        "glass"
+        "glass",
+        "fabric"
       ],
       "reused": false
     },
@@ -1999,7 +2044,8 @@
       },
       "materials": [
         "none",
-        "glass"
+        "glass",
+        "fabric"
       ],
       "reused": false
     },
@@ -2023,7 +2069,8 @@
       },
       "materials": [
         "none",
-        "glass"
+        "glass",
+        "fabric"
       ],
       "reused": false
     },
@@ -2047,7 +2094,8 @@
       },
       "materials": [
         "none",
-        "glass"
+        "glass",
+        "fabric"
       ],
       "reused": false
     },
@@ -3475,17 +3523,19 @@
       "source": "sky-preset",
       "reference": "clear",
       "dimensionsCm": {
-        "x": 3200,
-        "y": 1700,
-        "z": 3200
+        "x": 5020,
+        "y": 600,
+        "z": 5020
       },
-      "modules": 12,
+      "modules": 17,
       "materials": [
         "concrete",
+        "water",
         "cloud"
       ],
       "anchors": [
-        "Lingkungan · establishing"
+        "Lokasi · establishing",
+        "Lokasi · jalur pemeran"
       ],
       "palette": {
         "floorHex": "#769258",
@@ -3502,17 +3552,19 @@
       "source": "sky-preset",
       "reference": "dawn",
       "dimensionsCm": {
-        "x": 3200,
-        "y": 1700,
-        "z": 3200
+        "x": 5020,
+        "y": 600,
+        "z": 5020
       },
-      "modules": 21,
+      "modules": 26,
       "materials": [
         "concrete",
+        "water",
         "cloud"
       ],
       "anchors": [
-        "Lingkungan · establishing"
+        "Lokasi · establishing",
+        "Lokasi · jalur pemeran"
       ],
       "palette": {
         "floorHex": "#769258",
@@ -3529,17 +3581,19 @@
       "source": "sky-preset",
       "reference": "golden",
       "dimensionsCm": {
-        "x": 3200,
-        "y": 1700,
-        "z": 3200
+        "x": 5020,
+        "y": 600,
+        "z": 5020
       },
-      "modules": 27,
+      "modules": 32,
       "materials": [
         "concrete",
+        "water",
         "cloud"
       ],
       "anchors": [
-        "Lingkungan · establishing"
+        "Lokasi · establishing",
+        "Lokasi · jalur pemeran"
       ],
       "palette": {
         "floorHex": "#769258",
@@ -3556,17 +3610,19 @@
       "source": "sky-preset",
       "reference": "overcast",
       "dimensionsCm": {
-        "x": 3200,
-        "y": 1700,
-        "z": 3200
+        "x": 5020,
+        "y": 600,
+        "z": 5020
       },
-      "modules": 47,
+      "modules": 52,
       "materials": [
         "concrete",
+        "water",
         "cloud"
       ],
       "anchors": [
-        "Lingkungan · establishing"
+        "Lokasi · establishing",
+        "Lokasi · jalur pemeran"
       ],
       "palette": {
         "floorHex": "#769258",
@@ -3583,17 +3639,19 @@
       "source": "sky-preset",
       "reference": "storm",
       "dimensionsCm": {
-        "x": 3200,
-        "y": 1700,
-        "z": 3200
+        "x": 5020,
+        "y": 600,
+        "z": 5020
       },
-      "modules": 56,
+      "modules": 61,
       "materials": [
         "concrete",
+        "water",
         "cloud"
       ],
       "anchors": [
-        "Lingkungan · establishing"
+        "Lokasi · establishing",
+        "Lokasi · jalur pemeran"
       ],
       "palette": {
         "floorHex": "#769258",
@@ -3610,17 +3668,19 @@
       "source": "sky-preset",
       "reference": "night",
       "dimensionsCm": {
-        "x": 3200,
-        "y": 1700,
-        "z": 3200
+        "x": 5020,
+        "y": 600,
+        "z": 5020
       },
-      "modules": 39,
+      "modules": 44,
       "materials": [
         "concrete",
+        "water",
         "cloud"
       ],
       "anchors": [
-        "Lingkungan · establishing"
+        "Lokasi · establishing",
+        "Lokasi · jalur pemeran"
       ],
       "palette": {
         "floorHex": "#769258",
@@ -3637,17 +3697,19 @@
       "source": "sky-preset",
       "reference": "moonrise",
       "dimensionsCm": {
-        "x": 3200,
-        "y": 1700,
-        "z": 3200
+        "x": 5020,
+        "y": 600,
+        "z": 5020
       },
-      "modules": 18,
+      "modules": 23,
       "materials": [
         "concrete",
+        "water",
         "cloud"
       ],
       "anchors": [
-        "Lingkungan · establishing"
+        "Lokasi · establishing",
+        "Lokasi · jalur pemeran"
       ],
       "palette": {
         "floorHex": "#769258",
@@ -3664,17 +3726,19 @@
       "source": "sky-preset",
       "reference": "mist",
       "dimensionsCm": {
-        "x": 3200,
-        "y": 1700,
-        "z": 3200
+        "x": 5020,
+        "y": 600,
+        "z": 5020
       },
-      "modules": 32,
+      "modules": 37,
       "materials": [
         "concrete",
+        "water",
         "cloud"
       ],
       "anchors": [
-        "Lingkungan · establishing"
+        "Lokasi · establishing",
+        "Lokasi · jalur pemeran"
       ],
       "palette": {
         "floorHex": "#769258",
@@ -3691,17 +3755,19 @@
       "source": "sky-preset",
       "reference": "above",
       "dimensionsCm": {
-        "x": 3200,
-        "y": 1700,
-        "z": 3200
+        "x": 5020,
+        "y": 600,
+        "z": 5020
       },
-      "modules": 66,
+      "modules": 71,
       "materials": [
         "concrete",
+        "water",
         "cloud"
       ],
       "anchors": [
-        "Lingkungan · establishing"
+        "Lokasi · establishing",
+        "Lokasi · jalur pemeran"
       ],
       "palette": {
         "floorHex": "#769258",
@@ -3718,17 +3784,19 @@
       "source": "sky-preset",
       "reference": "aurora",
       "dimensionsCm": {
-        "x": 3200,
-        "y": 1700,
-        "z": 3200
+        "x": 5020,
+        "y": 600,
+        "z": 5020
       },
-      "modules": 36,
+      "modules": 41,
       "materials": [
         "concrete",
+        "water",
         "cloud"
       ],
       "anchors": [
-        "Lingkungan · establishing"
+        "Lokasi · establishing",
+        "Lokasi · jalur pemeran"
       ],
       "palette": {
         "floorHex": "#769258",

@@ -2,6 +2,8 @@
 
 Dasar pekerjaan adalah `f8d4f16f8032fd47d850db59388d5af9869223c5`. Branch `backup/p2.5b-f8d4f16` menyimpan SHA dasar pada GitHub.
 
+[Penyelesaian lingkungan siap produksi, laporan audit, dan bukti render](final/README.md)
+
 ## Validasi tambahan geometri 360°
 
 Dua puluh bangunan diperbarui dengan cornice dan detail di seluruh keliling, bukaan belakang berbingkai, plafon, pembagian ruang, serta furnitur pada lantai atas. Dinding luar memakai panel setebal 18 cm dengan bukaan berbingkai dan panel kaca. Bangunan bertingkat memakai jalur tangga terpisah, bordes, pintu akses lantai, dan pegangan geometris. Bagian berulang memakai mesh modular instanced milik Smart World Builder.

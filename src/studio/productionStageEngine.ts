@@ -1233,12 +1233,17 @@ export function createMp4ExportStageSession(
   resolvers: ProductionAssetResolvers,
   options?: {
     allowSoftwareFallback?: boolean;
+    /** Smaller canvas for still-image review. Video export uses the master default. */
+    stillPreviewSize?: {width:number;height:number};
   }
 ): Mp4ExportStageSession {
   const isSoftwareGl = detectSoftwareGl();
   const canvas = document.createElement('canvas');
-  canvas.width = MASTER_EXPORT_WIDTH;
-  canvas.height = MASTER_EXPORT_HEIGHT;
+  const width = options?.stillPreviewSize?.width ?? MASTER_EXPORT_WIDTH;
+  const height = options?.stillPreviewSize?.height ?? MASTER_EXPORT_HEIGHT;
+  const aspect = width / height;
+  canvas.width = width;
+  canvas.height = height;
 
   let contextLost = false;
   const onContextLost = (e: Event) => {
@@ -1276,13 +1281,13 @@ export function createMp4ExportStageSession(
   };
 
   renderer.setPixelRatio(1);
-  renderer.setSize(MASTER_EXPORT_WIDTH, MASTER_EXPORT_HEIGHT, false);
+  renderer.setSize(width, height, false);
   renderer.shadowMap.enabled = !isSoftwareGl || Boolean(options?.allowSoftwareFallback);
   renderer.shadowMap.type = THREE.PCFShadowMap;
   setWorldTextureAnisotropy(Math.min(8, exportGpuInfo.maxAnisotropy));
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(44, 9 / 16, 0.05, 500);
+  const camera = new THREE.PerspectiveCamera(44, aspect, 0.05, 500);
   camera.position.set(0, 1.85, 6.8);
 
   const visualRig = createProductionVisualRig(scene, renderer, exportGpuInfo);
@@ -1699,17 +1704,17 @@ export function createMp4ExportStageSession(
       frozenEpisode,
       frame,
       worldHandle,
-      9 / 16
+      aspect
     );
     const evalCam = evaluateProductionCamera(frame, {
       prevShotEndCamera,
-      aspectOverride: 9 / 16,
+      aspectOverride: aspect,
     });
 
     if (evalCam.ready) {
       applyProductionCameraToThree(camera, evalCam, null);
     } else {
-      const diag = computeDiagnosticCameraPose(frame, 'auto', 9 / 16, actorMap);
+      const diag = computeDiagnosticCameraPose(frame, 'auto', aspect, actorMap);
       camera.fov = diag.fov;
       camera.near = diag.near;
       camera.far = diag.far;
@@ -1719,7 +1724,7 @@ export function createMp4ExportStageSession(
       camera.lookAt(diag.target[0], diag.target[1], diag.target[2]);
     }
 
-    renderer.setViewport(0, 0, MASTER_EXPORT_WIDTH, MASTER_EXPORT_HEIGHT);
+    renderer.setViewport(0, 0, width, height);
     renderer.render(scene, camera);
     await waitForWebGlRenderComplete(renderer, timeoutMs);
   };

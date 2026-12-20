@@ -1,0 +1,11 @@
+{
+  "browser": "Chromium, viewport ponsel 430\u00d7900",
+  "facility": "Kawasan rumah sakit",
+  "initialTraffic": 3,
+  "originalTrafficAfterCopy": 0,
+  "copyTraffic": 3,
+  "copyIndependent": true,
+  "cabinCutaway": true,
+  "steeringDegrees": 22,
+  "pageErrors": []
+}

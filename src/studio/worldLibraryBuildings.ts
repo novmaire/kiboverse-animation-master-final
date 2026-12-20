@@ -194,10 +194,12 @@ export function addLibraryBuilding(world:EpisodeWorldState,key:BuildingKey){
   const validRoom=room.map(i=>i==='p25b_desk'?'prop_desk_wood':i);
   for(const side of [-1,1]){
     const x=side*W*.59;
-    prop(validRoom[0],x,-D*.52,0,0);
-    prop(validRoom[1],x+side*118,-D*.51,0,90);
-    prop(validRoom[2],x,-D+38,0,0);
-    prop(style==='medical'?'p25b_reception':style==='market'?'p25b_display-shelf':'p25b_sofa',
+    if(style!=='education'||side>0){
+      prop(validRoom[0],x,-D*.52,0,0);
+      prop(validRoom[1],x+side*118,-D*.51,0,90);
+      prop(validRoom[2],x,-D+38,0,0);
+    }
+    if(style!=='dining')prop(style==='medical'?'p25b_reception':style==='market'?'p25b_display-shelf':'p25b_sofa',
       x,D*.42,0,side*90);
     prop('p25b_planter',side*(W+52),front+162);
   }
@@ -209,12 +211,65 @@ export function addLibraryBuilding(world:EpisodeWorldState,key:BuildingKey){
       prop('p25b_sofa',x,D*.31,floor*H,side*90);
     }
   }
-  prop('p25b_coffee-table',home?-W*.43:W*.43,D*.42,0,90);
+  if(style!=='dining'&&style!=='market')prop('p25b_coffee-table',home?-W*.43:W*.43,D*.42,0,90);
   if(style==='medical')prop('p25b_ambulance',-W*.61,front+302,0,90);
   if(key==='police')prop('p25b_patrol',-W*.58,front+268,0,90);
   if(style==='education')for(let j=0;j<4;j++){
     prop('prop_desk_wood',-W*.52+j*118,-43);
     prop('prop_chair_wood',-W*.52+j*118,39,0,180);
+  }
+  const furniture=(asset:string,x:number,z:number,y=0,yaw=0)=>prop(asset,x,z,y,yaw);
+  const usableX=W-110, backZ=-D+82;
+  if(home||style==='residence'){
+    furniture('p25b_rug',-W*.58,D*.60);
+    furniture('p25b_television',-usableX,D*.41,0,90);
+    furniture('p25b_lamp-floor',-usableX,D*.78);
+    if(key!=='hotel')for(const [asset,z] of [['p25b_kitchen',D*.08],['p25b_sink',D*.42],['p25b_stove',D*.67]] as const){
+      furniture(asset,usableX,z,0,-90);
+    }
+    if(style==='residence'){
+      furniture('p25b_reception',W*.45,D*.70,0,180);
+      furniture('p25b_planter',W*.24,D*.65);
+      furniture('p25b_lamp-floor',W*.77,D*.70);
+    }
+  }else if(style==='education'){
+    furniture('p25b_teacher-desk',-W*.69,backZ+112,0,180);
+    furniture('p25b_whiteboard',-W*.67,backZ-48);
+    for(const z of [-D*.62,-D*.38])for(const x of [-W*.75,-W*.59,-W*.43]){
+      furniture('prop_desk_wood',x,z,0,180);
+      furniture('prop_chair_wood',x,z+72,0,180);
+    }
+    furniture('p25b_bookshelf',usableX,-D*.34,0,-90);
+    for(const x of [W*.44,W*.62,W*.80]){
+      furniture('prop_desk_wood',x,D*.56);
+      furniture('prop_chair_wood',x,D*.56+83,0,180);
+    }
+  }else if(style==='medical'){
+    furniture('p25b_curtain',usableX,backZ+130,0,90);
+    furniture('p25b_sink',-usableX,-D*.29,0,90);
+    furniture('p25b_bench',W*.67,D*.77,0,180);
+    furniture('p25b_hospital-cart',W*.77,-D*.71);
+  }else if(style==='market'||style==='work'){
+    for(const z of [D*.16,D*.55]){
+      furniture('p25b_display-shelf',-usableX,z,0,90);
+      if(style==='market')furniture('p25b_display-shelf',usableX,z,0,-90);
+      else furniture('p25b_market-crate',usableX,z);
+    }
+    if(style==='market')furniture('p25b_fridge',usableX,backZ,0,-90);
+  }else if(style==='dining'){
+    furniture('p25b_sink',usableX,backZ+48,0,-90);
+    furniture('p25b_stove',usableX,backZ+158,0,-90);
+    for(const z of [D*.20,D*.68]){
+      furniture('p25b_dining-table',-W*.57,z);
+      for(const side of [-1,1])furniture('prop_chair_wood',-W*.57,z+side*75,0,side===1?180:0);
+    }
+  }else {
+    for(const side of [-1,1]){
+      furniture('prop_desk_wood',side*W*.61,D*.18);
+      furniture('p25b_computer',side*W*.61,D*.18,79,180);
+      furniture('p25b_office-chair',side*W*.61,D*.18+87,0,180);
+    }
+    furniture('p25b_filing',usableX,-D*.69,0,-90);
   }
   prop('prop_tree_stylized',-W-238,front+50,0,24,undefined);
   prop('prop_street_lamp',W+95,front+310);

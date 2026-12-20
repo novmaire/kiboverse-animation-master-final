@@ -9,7 +9,7 @@ import {evaluateProductionCamera} from '../src/studio/cameraEngine';
 
 const ctx={presets:profiles.slice(0,2) as unknown as CharacterPreset[],modularItems:[],storedHairs:[],bundledHairs:[],
   storedAccessories:[],modularBinaries:new Map()};
-export async function captureWorldStoryboard(storyboard:unknown,shots:ReadonlyArray<readonly [string,number]>,selected:string[]=[]){
+export async function captureWorldStoryboard(storyboard:unknown,shots:ReadonlyArray<readonly [string,number]>,selected:string[]=[],stillPreviewSize?:{width:number;height:number}){
   const preflight=inspectStoryboardPreflight(JSON.stringify(storyboard),{sourceKind:'json',sourceFileName:'storyboard-review.json'},ctx,[]);
   if(!preflight.ok)throw Error(preflight.fatalError);
   if(!preflight.report.canCommit)throw Error(JSON.stringify(preflight.report.fatalErrors));
@@ -33,7 +33,7 @@ export async function captureWorldStoryboard(storyboard:unknown,shots:ReadonlyAr
     },
     resolveClothingAsset:async()=>null,
     resolveAccessoryAsset:async()=>({asset:null,record:null}),
-  },{allowSoftwareFallback:true});
+  },{allowSoftwareFallback:!stillPreviewSize,stillPreviewSize});
   try{
     const preload=await stage.preloadAllAssets(120000);
     if(preload.missingActorAssets.length||preload.actorCount!==2)throw Error(JSON.stringify(preload));
@@ -41,7 +41,7 @@ export async function captureWorldStoryboard(storyboard:unknown,shots:ReadonlyAr
     for(const [id,time] of shots){
       if(selected.length && !selected.includes(id))continue;
       const worldFrame=evaluateWorldProductionFrame(episode,time);
-      const camera=evaluateProductionCamera(worldFrame,{aspectOverride:9/16});
+      const camera=evaluateProductionCamera(worldFrame,{aspectOverride:stage.canvas.width/stage.canvas.height});
       const started=performance.now();
       await stage.renderFrameAtTimecode(time,120000);
       if(stage.isContextLost())throw Error('WebGL context lost at '+id);
@@ -62,4 +62,4 @@ export async function captureWorldStoryboard(storyboard:unknown,shots:ReadonlyAr
       ['modern-house',1],['school',4],['hospital',7],
       ['patient-room',10],['city',13],['woodland',16],
     ] as const;
-Object.assign(window,{captureWorld:(selected:string[])=>captureWorldStoryboard(raw,shots,selected)});
+if(typeof window!=='undefined')Object.assign(window,{captureWorld:(selected:string[])=>captureWorldStoryboard(raw,shots,selected)});

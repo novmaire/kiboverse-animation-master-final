@@ -1,0 +1,155 @@
+{
+  "size": [
+    576,
+    360
+  ],
+  "assets": 2,
+  "frames": [
+    {
+      "id": "interior-modern-house",
+      "time": 1,
+      "location": "Rumah modern",
+      "camera": {
+        "x": -535.05,
+        "y": 198,
+        "z": 345.8
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 143,
+      "milliseconds": 8205
+    },
+    {
+      "id": "interior-simple-house",
+      "time": 4,
+      "location": "Rumah sederhana",
+      "camera": {
+        "x": -378,
+        "y": 175,
+        "z": -74.4
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 136,
+      "milliseconds": 1655
+    },
+    {
+      "id": "interior-two-storey-house",
+      "time": 7,
+      "location": "Rumah dua lantai",
+      "camera": {
+        "x": 156.8,
+        "y": 177,
+        "z": 284.4
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 281,
+      "milliseconds": 1912
+    },
+    {
+      "id": "interior-school",
+      "time": 10,
+      "location": "Sekolah",
+      "camera": {
+        "x": -1302,
+        "y": 210,
+        "z": -547.6
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 454,
+      "milliseconds": 6181
+    },
+    {
+      "id": "interior-office",
+      "time": 13,
+      "location": "Kantor",
+      "camera": {
+        "x": 273,
+        "y": 184,
+        "z": 548
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 564,
+      "milliseconds": 2053
+    },
+    {
+      "id": "interior-hospital",
+      "time": 16,
+      "location": "Rumah sakit",
+      "camera": {
+        "x": 760,
+        "y": 170,
+        "z": -175
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 767,
+      "milliseconds": 1782
+    },
+    {
+      "id": "interior-hotel",
+      "time": 19,
+      "location": "Hotel",
+      "camera": {
+        "x": 301.6,
+        "y": 191,
+        "z": 232.9
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 805,
+      "milliseconds": 1824
+    },
+    {
+      "id": "interior-restaurant",
+      "time": 22,
+      "location": "Restoran",
+      "camera": {
+        "x": -219.8,
+        "y": 181,
+        "z": 403.2
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 150,
+      "milliseconds": 9987
+    },
+    {
+      "id": "interior-minimarket",
+      "time": 25,
+      "location": "Minimarket",
+      "camera": {
+        "x": -187.6,
+        "y": 186,
+        "z": 335.8
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 150,
+      "milliseconds": 1775
+    }
+  ],
+  "labels": {
+    "interior-modern-house": "Ruang tamu",
+    "interior-simple-house": "Kamar tidur",
+    "interior-two-storey-house": "Dapur",
+    "interior-school": "Ruang kelas",
+    "interior-office": "Ruang kantor",
+    "interior-hospital": "Ruang pasien",
+    "interior-hotel": "Lobi hotel",
+    "interior-restaurant": "Restoran",
+    "interior-minimarket": "Minimarket"
+  }
+}

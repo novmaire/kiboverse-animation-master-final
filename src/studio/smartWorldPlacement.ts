@@ -46,10 +46,10 @@ export type SmartPlacementResult={ok:true;instance:WorldPropInstance}|{ok:false;
 /** Searches a snapped lattice around the preferred point and preserves floor or tabletop support. */
 export function fitWorldProp(
   world:EpisodeWorldState,loc:WorldLocationDef,def:WorldPropDef,instance:WorldPropInstance,
-  options:{gridCm?:number;surfaceId?:string;relocate?:boolean}={}
+  options:{gridCm?:number;surfaceId?:string;relocate?:boolean;sceneId?:string}={}
 ):SmartPlacementResult {
   const step=Math.max(5,Math.min(100,options.gridCm??20));
-  const evaluated=evaluateWorldState(world,loc.locationId,0);
+  const evaluated=evaluateWorldState(world,loc.locationId,0,[],{sceneId:options.sceneId});
   const surface=options.surfaceId?evaluated.propsById[options.surfaceId]:undefined;
   if(options.surfaceId && (!surface || surface.instanceId===instance.instanceId || !['desk','nightstand','box'].includes(surface.category)))
     return {ok:false,reason:'Permukaan penempatan tidak tersedia.'};
@@ -88,9 +88,9 @@ export function fitWorldProp(
 }
 
 /** Bounded 2D grid path with capsule clearance, followed by line-of-sight simplification. */
-export function findWorldRoute(world:EpisodeWorldState,loc:WorldLocationDef,start:Vec3Cm,end:Vec3Cm):Vec3Cm[]|null{
+export function findWorldRoute(world:EpisodeWorldState,loc:WorldLocationDef,start:Vec3Cm,end:Vec3Cm,sceneId?:string):Vec3Cm[]|null{
   const step=30, capsule=27;
-  const colliders=evaluateWorldState(world,loc.locationId,0).colliders;
+  const colliders=evaluateWorldState(world,loc.locationId,0,[],{sceneId}).colliders;
   const onGround=(p:Vec3Cm)=>!loc.environment?.hideBaseFloor || (loc.walkableAreas??[]).some(a=>covers(a,p.x,p.z,capsule,capsule));
   const clear=(a:Vec3Cm,b:Vec3Cm)=>{
     const samples=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.z-a.z)/step));

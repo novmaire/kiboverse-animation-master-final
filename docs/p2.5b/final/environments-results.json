@@ -1,0 +1,171 @@
+{
+  "size": [
+    576,
+    360
+  ],
+  "assets": 2,
+  "frames": [
+    {
+      "id": "housing",
+      "time": 1,
+      "location": "Perumahan",
+      "camera": {
+        "x": -1311,
+        "y": 1938,
+        "z": 3477
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 712,
+      "milliseconds": 6004
+    },
+    {
+      "id": "urban",
+      "time": 4,
+      "location": "Perkotaan",
+      "camera": {
+        "x": -1803.2,
+        "y": 2665.6,
+        "z": 4782.4
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 1229,
+      "milliseconds": 2758
+    },
+    {
+      "id": "downtown",
+      "time": 7,
+      "location": "Pusat kota",
+      "camera": {
+        "x": -1803.2,
+        "y": 2665.6,
+        "z": 4782.4
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 1807,
+      "milliseconds": 3645
+    },
+    {
+      "id": "countryside",
+      "time": 10,
+      "location": "Pedesaan",
+      "camera": {
+        "x": -1265,
+        "y": 1870,
+        "z": 3355
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 326,
+      "milliseconds": 2290
+    },
+    {
+      "id": "woodland",
+      "time": 13,
+      "location": "Hutan",
+      "camera": {
+        "x": -1223.6,
+        "y": 1808.8,
+        "z": 3245.2
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 30,
+      "milliseconds": 1450
+    },
+    {
+      "id": "highland",
+      "time": 16,
+      "location": "Pegunungan",
+      "camera": {
+        "x": -1223.6,
+        "y": 1808.8,
+        "z": 3245.2
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 37,
+      "milliseconds": 4023
+    },
+    {
+      "id": "beach",
+      "time": 19,
+      "location": "Pantai",
+      "camera": {
+        "x": -1334,
+        "y": 1972,
+        "z": 3538
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 16,
+      "milliseconds": 1163
+    },
+    {
+      "id": "city-park",
+      "time": 22,
+      "location": "Taman kota",
+      "camera": {
+        "x": -1154.6,
+        "y": 1706.8,
+        "z": 3062.2
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 7,
+      "milliseconds": 5356
+    },
+    {
+      "id": "cloud-world",
+      "time": 25,
+      "location": "Dunia di atas awan",
+      "camera": {
+        "x": -1255.8,
+        "y": 1856.4,
+        "z": 3330.6
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 284,
+      "milliseconds": 4696
+    },
+    {
+      "id": "ocean-world",
+      "time": 28,
+      "location": "Dunia bawah laut",
+      "camera": {
+        "x": -1120,
+        "y": 1250,
+        "z": 2700
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 353,
+      "milliseconds": 4077
+    }
+  ],
+  "labels": {
+    "housing": "Perumahan",
+    "urban": "Perkotaan",
+    "downtown": "Pusat kota",
+    "countryside": "Pedesaan",
+    "woodland": "Hutan",
+    "highland": "Pegunungan",
+    "beach": "Pantai",
+    "city-park": "Taman kota",
+    "cloud-world": "Dunia di atas awan",
+    "ocean-world": "Dunia bawah laut"
+  }
+}

@@ -1,3 +1,4 @@
+import { addFacilityLayout, duplicateProductionLocation, FACILITY_LAYOUTS } from '../studio/worldProductionLayouts';
 import { WorldLibraryPanel } from './WorldLibraryPanel';
 import { addLibraryBuilding, type BuildingKey } from '../studio/worldLibraryBuildings';
 import { addLibraryEnvironment, applyLibrarySky, LIGHT_LIBRARY, type EnvironmentKey, type LibraryEntry } from '../studio/worldLibrary';
@@ -33,6 +34,7 @@ interface SceneWorldPanelProps {
   scene: StoryboardSceneSkeleton;
   world: EpisodeWorldState | undefined;
   worldIssues: WorldValidationIssue[];
+  npcCastIds?: string[];
   onChangeWorld: (next: EpisodeWorldState, locationId?: string) => void;
   onChangeShots: (shots: StoryboardSceneSkeleton['shots']) => void;
   onChangeSceneLocationId: (locationId: string | undefined) => void;
@@ -93,6 +95,7 @@ export function SceneWorldPanel({
   scene,
   world,
   worldIssues,
+  npcCastIds = [],
   onChangeWorld,
   onChangeShots,
   onChangeSceneLocationId,
@@ -110,6 +113,9 @@ export function SceneWorldPanel({
   const [shotId,setShotId] = useState('');
   const [cameraId,setCameraId] = useState('');
   const [actorId,setActorId] = useState('');
+  const [facility,setFacility]=useState<typeof FACILITY_LAYOUTS[number][0]>('school');
+  const [npcDensity,setNpcDensity]=useState(0);
+  const [layoutRoute,setLayoutRoute]=useState('');
   const [routeEnd,setRouteEnd] = useState({x:0,y:0,z:0});
   const [selectedPropId, setSelectedPropId] = useState<string>(WORLD_PROP_REGISTRY[0]?.propId ?? 'prop_generic_box');
   const [uploadingGlb, setUploadingGlb] = useState(false);
@@ -240,7 +246,7 @@ export function SceneWorldPanel({
     const footprint:WorldPropDef={propId:id,name:part.role,source:'parametric',dimensionsCm:part.sizeCm};
     const fitted=fitWorldProp(safeWorld,activeLocation,footprint,{
       instanceId:id,propId:id,locationId:activeLocation.locationId,positionCm:{x,y:activeLocation.floorLevelCm,z},
-    },{gridCm:grid,relocate:true});
+    },{gridCm:grid,relocate:true,sceneId:scene.id});
     if(!fitted.ok){onError?.(fitted.reason);return;}
     const position=fitted.instance.positionCm;
     updateLocation(loc=>({...loc,modules:[...(loc.modules??[]),{
@@ -260,12 +266,41 @@ export function SceneWorldPanel({
   const applyRoute=()=>{
     if(!activeLocation||!selectedShot||!selectedActor?.positionCm)return;
     const start=selectedActor.positionCm;
-    const route=findWorldRoute(safeWorld,activeLocation,start,routeEnd);
+    const route=findWorldRoute(safeWorld,activeLocation,start,routeEnd,scene.id);
     if(!route){onError?.('Rute bebas tidak ditemukan. Periksa posisi awal, pintu, dan tujuan.');return;}
     onChangeShots(scene.shots.map(shot=>shot.id===selectedShot.id?{...shot,
       castPlacements:shot.castPlacements?.map(placement=>placement===selectedActor?{...placement,pathWaypointsCm:route}:placement),
     }:shot));
     onNotice?.(`Rute ${route.length} titik disimpan pada shot.`);
+  };
+
+  const trafficProps=locProps.filter(p=>p.initialState?.custom?.layoutTraffic===true);
+  const trafficCount=activeLocation?.trafficDensityByScene?.[scene.id]??trafficProps.filter(p=>p.visible!==false).length;
+  const hiddenTrafficIds=new Set(trafficProps.slice(trafficCount).map(p=>p.instanceId));
+  const setTrafficCount=(count:number)=>updateLocation(loc=>({...loc,
+    trafficDensityByScene:{...loc.trafficDensityByScene,[scene.id]:count},
+  }));
+  const placeBackgroundCast=()=>{
+    if(!activeLocation||!selectedShot)return;
+    const points=(activeLocation.productionRoutes??[]).filter(r=>r.kind==='pedestrian').flatMap(r=>r.pointsCm.flatMap((p,i)=>{
+      const last=r.pointsCm[i-1];
+      if(!last)return [p];
+      const steps=Math.max(1,Math.floor(Math.hypot(p.x-last.x,p.z-last.z)/185));
+      return Array.from({length:steps},(_,j)=>({
+        x:last.x+(p.x-last.x)*(j+1)/steps,y:last.y+(p.y-last.y)*(j+1)/steps,z:last.z+(p.z-last.z)*(j+1)/steps,
+      }));
+    })).filter(point=>findWorldRoute(safeWorld,activeLocation,point,point,scene.id));
+    const idPrefix='world_background_'+activeLocation.locationId+'_';
+    const current=selectedShot.castPlacements??[];
+    const manual=current.filter(p=>!p.actorId?.startsWith(idPrefix));
+    const used=new Set([...manual.map(p=>p.castId),...(selectedShot.castRefs??[]).filter(id=>!current.some(p=>p.castId===id&&p.actorId?.startsWith(idPrefix)))]);
+    const available=npcCastIds.filter(id=>!used.has(id)).slice(0,Math.min(npcDensity,points.length));
+    const added=available.map((castId,i)=>({castId,actorId:idPrefix+castId,
+      positionCm:points[Math.floor(i*points.length/available.length)],visible:true,motionId:'idle'}));
+    onChangeShots(scene.shots.map(shot=>shot.id===selectedShot.id?{...shot,
+      castRefs:[...used,...available],castPlacements:[...manual,...added],
+    }:shot));
+    onNotice?.(`${added.length} NPC latar diterapkan pada shot.`);
   };
 
   const useLibraryAsset=(item:LibraryEntry)=>{
@@ -314,7 +349,7 @@ export function SceneWorldPanel({
       visible: true,
       sceneRefs: [scene.id],
     };
-    const fitted=fitWorldProp(safeWorld,activeLocation,def,nextInst,{gridCm:grid,relocate:true,surfaceId:selectedSurface});
+    const fitted=fitWorldProp(safeWorld,activeLocation,def,nextInst,{gridCm:grid,relocate:true,sceneId:scene.id,surfaceId:selectedSurface});
     if(!fitted.ok){onError?.(fitted.reason);return;}
     commitWorld({...safeWorld,propInstances:[...safeWorld.propInstances,fitted.instance]});
   };
@@ -369,7 +404,7 @@ export function SceneWorldPanel({
         visible: true,
         sceneRefs: [scene.id],
       };
-      const fitted=fitWorldProp(safeWorld,activeLocation,newDef,newInst,{gridCm:grid,relocate:true,surfaceId:selectedSurface});
+      const fitted=fitWorldProp(safeWorld,activeLocation,newDef,newInst,{gridCm:grid,relocate:true,sceneId:scene.id,surfaceId:selectedSurface});
       if(!fitted.ok){onError?.(fitted.reason);return;}
       await saveEpisodeMediaBinary({
         mediaId,
@@ -443,6 +478,10 @@ export function SceneWorldPanel({
             stroke="#3A3A44"
             strokeWidth={strokeW * 0.6}
           />
+          {activeLocation.productionRoutes?.map(route=><polyline key={route.id}
+            points={route.pointsCm.map(p=>[p.x,mapZ(p.z)].join(',')).join(' ')}
+            fill="none" stroke={route.kind==='vehicle'?'#E9AD63':'#79CEAD'} strokeWidth={strokeW*.75}
+            strokeDasharray={route.kind==='vehicle'?`${strokeW*2} ${strokeW}`:undefined}><title>{route.label}</title></polyline>)}
           {wallSegments.map((seg, idx) => (
             <rect
               key={`ws_${idx}`}
@@ -481,7 +520,7 @@ export function SceneWorldPanel({
             );
           })}
           {locProps.map((inst) => {
-            if (inst.visible === false) return null;
+            if (inst.visible === false||hiddenTrafficIds.has(inst.instanceId)) return null;
             const def = getResolvedPropDef(safeWorld, inst.propId);
             const dim = inst.dimensionsOverrideCm ?? def?.dimensionsCm ?? { x: 40, y: 40, z: 40 };
             const sc = inst.scale ?? { x: 1, y: 1, z: 1 };
@@ -537,7 +576,7 @@ export function SceneWorldPanel({
         </div>
       </div>
     );
-  }, [activeLocation, wallSegments, locProps, safeWorld, missingInstanceIds,moduleId]);
+  }, [activeLocation, wallSegments, locProps, trafficCount, safeWorld, missingInstanceIds,moduleId]);
 
   return (
     <div className="rounded-lg border border-[#26262E] bg-[#131318] overflow-hidden text-[11px]">
@@ -657,6 +696,46 @@ export function SceneWorldPanel({
 
           <WorldLibraryPanel hasLocation={Boolean(activeLocation)} onUse={useLibraryAsset} />
 
+          <div className="flex flex-wrap items-center gap-2">
+            <label>Kawasan fasilitas <select aria-label="Kawasan fasilitas" value={facility}
+              onChange={e=>setFacility(e.target.value as typeof facility)} className="rounded bg-[#131318] p-1">
+              {FACILITY_LAYOUTS.map(([id,name])=><option key={id} value={id}>{name}</option>)}
+            </select></label>
+            <button type="button" className="rounded border border-[#464246] px-2" onClick={()=>{
+              const result=addFacilityLayout(safeWorld,facility);
+              commitWorld(result.world,result.location.locationId);setModuleId('');setSurface('');
+            }}>Tambah kawasan</button>
+            {activeLocation&&<button type="button" className="rounded border border-[#464246] px-2" onClick={()=>{
+              const result=duplicateProductionLocation(safeWorld,activeLocation,scene.id);
+              commitWorld(result.world,result.location.locationId);setModuleId('');setSurface('');
+            }}>Duplikat lokasi</button>}
+          </div>
+          {Boolean(activeLocation?.productionRoutes?.length)&&<div className="flex flex-wrap items-center gap-3">
+            {trafficProps.length>0&&<label>Kendaraan {trafficCount}
+              <input aria-label="Kepadatan kendaraan" type="range" min="0" max={trafficProps.length}
+                value={trafficCount} onChange={e=>setTrafficCount(Number(e.target.value))}/>
+            </label>}
+            {selectedShot&&<label>NPC latar <input aria-label="Jumlah NPC latar" type="number" min="0"
+              max={Math.min(12,npcCastIds.length)} value={npcDensity} className="w-12 rounded bg-[#131318]"
+              onChange={e=>setNpcDensity(Math.min(12,npcCastIds.length,Math.max(0,Number(e.target.value))))}/></label>}
+            {selectedShot&&<button type="button" onClick={placeBackgroundCast}
+              className="rounded border border-[#464246] px-2">Terapkan ke shot</button>}
+            {selectedShot&&selectedActor&&<label>Rute pejalan kaki <select aria-label="Rute lokasi" value={layoutRoute}
+              onChange={e=>setLayoutRoute(e.target.value)} className="rounded bg-[#131318] p-1">
+              <option value="">Pilih rute</option>
+              {activeLocation?.productionRoutes?.filter(r=>r.kind==='pedestrian').map(r=>
+                <option key={r.id} value={r.id}>{r.label}</option>)}
+            </select></label>}
+            {selectedShot&&selectedActor&&activeLocation?.productionRoutes?.some(r=>r.id===layoutRoute)&&
+              <button type="button" onClick={()=>{
+                const points=activeLocation.productionRoutes!.find(r=>r.id===layoutRoute)!.pointsCm;
+                const segments=points.slice(1).map((point,index)=>findWorldRoute(safeWorld,activeLocation,points[index],point,scene.id));
+                if(segments.some(segment=>!segment)){onError?.('Rute terhalang. Sesuaikan denah atau pilih rute lain.');return;}
+                onChangeShots(scene.shots.map(shot=>shot.id===selectedShot.id?{...shot,castPlacements:shot.castPlacements?.map(p=>
+                  p===selectedActor?{...p,positionCm:points[0],pathWaypointsCm:segments.flatMap(segment=>segment??[]),motionId:'walk'}:p)}:shot));
+              }} className="rounded border border-[#464246] px-2">Pakai rute lokasi</button>}
+            {npcCastIds.length===0&&<span>Tambahkan NPC ke cast episode untuk mengisi latar.</span>}
+          </div>}
           {blueprintSvg}
 
           {activeLocation && <details className="space-y-2 rounded border border-[#26262E] p-2"
@@ -815,7 +894,7 @@ export function SceneWorldPanel({
                             </span>
                             {def&&<button type="button" className="min-h-7 rounded border border-[#464246] px-1"
                               onClick={()=>{
-                                const result=fitWorldProp(safeWorld,activeLocation,def,inst,{gridCm:grid,surfaceId:selectedSurface});
+                                const result=fitWorldProp(safeWorld,activeLocation,def,inst,{gridCm:grid,surfaceId:selectedSurface,sceneId:scene.id});
                                 if(result.ok)handlePatchProp(inst.instanceId,()=>result.instance);
                                 else onError?.(result.reason);
                               }}>Snap</button>}
@@ -897,6 +976,17 @@ export function SceneWorldPanel({
                               />
                             </label>
                           </div>
+                          {def?.category==='vehicle'&&<details className="text-[10px]">
+                            <summary className="cursor-pointer text-[#C5BCAA]">Kabin dan kontrol kendaraan</summary>
+                            <label><input type="checkbox" checked={inst.initialState?.custom?.cabinCutaway===true}
+                              onChange={e=>handlePatchProp(inst.instanceId,p=>({...p,initialState:{...p.initialState,
+                                custom:{...p.initialState?.custom,cabinCutaway:e.target.checked}}}))}/> Lihat kabin</label>
+                            {([['steeringDeg','Sudut kemudi'],['wheelSpinDeg','Rotasi roda']] as const).map(([key,label])=>
+                              <label key={key} className="mx-1">{label}
+                                <input type="number" value={Number(inst.initialState?.custom?.[key]??0)} className="w-16 rounded bg-[#0E0E13] p-1"
+                                  onChange={e=>handlePatchProp(inst.instanceId,p=>({...p,initialState:{...p.initialState,
+                                    custom:{...p.initialState?.custom,[key]:parseFiniteInput(e.target.value,0)}}}))}/></label>)}
+                          </details>}
                           {dim&&<details className="text-[10px]">
                             <summary className="cursor-pointer text-[#C5BCAA]">Ukuran dan rotasi tambahan</summary>
                             <div className="grid grid-cols-3 gap-1 pt-1">

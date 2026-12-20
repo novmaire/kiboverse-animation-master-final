@@ -520,6 +520,7 @@ export interface WorldAnchorPoint {
   label?: string;
   positionCm: Vec3Cm;
   targetCm?: Vec3Cm;
+  verticalFovDeg?: number;
   yawDeg?: number;
   intensity?: number;
   colorHex?: string;
@@ -581,6 +582,8 @@ export interface WorldLocationDef {
   lightAnchors?: WorldAnchorPoint[];
   connectedLocationId?: string | null;
   modules?: WorldModule[];
+  productionRoutes?: Array<{id:string;kind:'pedestrian'|'vehicle';label:string;pointsCm:Vec3Cm[]}>;
+  trafficDensityByScene?: Record<string,number>;
   environment?: WorldEnvironmentRules;
   floorTextureKind?: 'none' | 'wood' | 'plaster' | 'concrete' | 'asphalt' | 'grass' | 'tile';
   /** P2.5 optional default mood profile & lighting baseline for this location */
@@ -658,12 +661,13 @@ export interface WorldPropPart {
     | 'curtain'
     | 'dial'
     | 'handle'
-    | 'lamp_glow';
+    | 'lamp_glow'
+    | 'wheel' | 'steering' | 'cabin_roof' | 'cabin_door';
 }
 
 export interface WorldInteractionAnchor {
   anchorId: string;
-  type: 'handGrip' | 'seat' | 'foot' | 'button' | 'doorHandle';
+  type: 'handGrip' | 'seat' | 'foot' | 'button' | 'doorHandle' | 'entry' | 'exit';
   /** Position in prop-local cm relative to prop pivot */
   localPositionCm: Vec3Cm;
   localRotationDeg?: Vec3Cm;

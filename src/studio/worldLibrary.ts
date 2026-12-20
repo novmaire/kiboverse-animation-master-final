@@ -1,7 +1,8 @@
-import type {EpisodeWorldState,ShotLightingSpec3D,WorldLocationDef,WorldModule,WorldPropInstance} from '../types/productionLayout';
+import type {EpisodeWorldState,ShotLightingSpec3D,WorldLocationDef,WorldModule} from '../types/productionLayout';
 import {addSmartWorld,type SmartWorldPreset} from './smartWorldPresets';
-import {addLibraryBuilding,BUILDING_LIBRARY,type BuildingKey} from './worldLibraryBuildings';
+import {BUILDING_LIBRARY} from './worldLibraryBuildings';
 import {v,WORLD_LIBRARY_PROPS} from './worldLibraryProps';
+import {dressEnvironment} from './worldProductionLayouts';
 
 export const WORLD_LIBRARY_URL='/assets/world/p2.5b/';
 export const ENVIRONMENT_LIBRARY=[
@@ -88,59 +89,15 @@ export function applyLibrarySky(loc:WorldLocationDef,key:string):WorldLocationDe
 export function addLibraryEnvironment(world:EpisodeWorldState,key:EnvironmentKey){
   const [,title,base]=ENVIRONMENT_LIBRARY.find(row=>row[0]===key)!;
   const result=addSmartWorld(world,base);
-  let loc={...result.location,name:title};
-  const props:WorldPropInstance[]=[];
-  const add=(propId:string,x:number,z:number,y=0,yaw=0)=>props.push({
-    instanceId:loc.locationId+'_lib_'+props.length,locationId:loc.locationId,propId,positionCm:v(x,y,z),rotationDeg:v(0,yaw,0),
-  });
-  const boxes:WorldModule[]=[];
-  const platform=(x:number,z:number,w:number,d:number,material:WorldModule['material'],colorHex:string)=>boxes.push({
-    id:loc.locationId+'_surface_'+boxes.length,kind:'box',role:'floor',material,colorHex,centerCm:v(x,3,z),sizeCm:v(w,6,d),
-  });
-  if(key==='housing'){
-    for(const [side,z] of [[-1,-690],[1,500],[-1,590]]){
-      const template=addLibraryBuilding(result.world,'simple-house');
-      const offsetX=side*775;
-      const stamp=(a:{x:number;y:number;z:number})=>v(a.x+offsetX,a.y,a.z+z);
-      const keyPrefix=loc.locationId+'_house_'+boxes.length+'_';
-      const allowed=new Set(template.location.modules!.filter(m=>m.role!=='floor'||m.sizeCm.x<1000));
-      for(const m of allowed)boxes.push({...m,id:keyPrefix+m.id,centerCm:stamp(m.centerCm)});
-      for(const p of template.world.propInstances.filter(p=>p.locationId===template.location.locationId&&p.positionCm.z<400)){
-        props.push({...p,locationId:loc.locationId,instanceId:keyPrefix+p.instanceId,positionCm:stamp(p.positionCm)});
-      }
-    }
-    platform(0,0,415,2790,'asphalt','#58626A');
-    platform(-251,0,117,2790,'concrete','#C6BCAC');platform(251,0,117,2790,'concrete','#C6BCAC');
-    add('prop_street_lamp',224,410);
-    add('p25b_sedan',147,750,7,0);
-  } else if(key==='downtown'){
-    const template=addLibraryBuilding(result.world,'office');
-    const stamp=(a:{x:number;y:number;z:number})=>v(a.x*.67-1040,a.y,a.z*.68-1460);
-    const baseModules=(loc.modules??[]).filter(m=>!(m.centerCm.x<-690&&m.centerCm.z<0));
-    loc={...loc,modules:baseModules};
-    for(const m of template.location.modules??[]){
-      if(m.centerCm.y>610&&m.role!=='roof')continue;
-      if(m.role==='floor'&&m.sizeCm.x>2200)continue;
-      boxes.push({...m,id:loc.locationId+'_office_'+m.id,centerCm:stamp(m.centerCm.y>610?{...m.centerCm,y:m.centerCm.y-305}:m.centerCm),
-        sizeCm:v(m.sizeCm.x*.67,m.sizeCm.y,m.sizeCm.z*.68)});
-    }
-    add('p25b_bus',-185,645,4,0);add('p25b_taxi',192,-446,4,-7);
-  } else if(key==='beach'){
-    loc={...loc,palette:{...loc.palette,floorHex:'#D2B991',groundHex:'#D8C7A0'}};
-    add('p25b_palm',-562,210);add('p25b_date-palm',-655,-360);
-    add('p25b_umbrella',-526,635);add('p25b_bench',-454,716,0,20);
-  } else if(key==='city-park'){
-    loc={...loc,modules:[],zones:[]};
-    platform(0,0,223,2545,'concrete','#D3BD9D');
-    platform(0,0,2280,178,'concrete','#D3BD9D');
-    add('p25b_fountain',0,-361);add('p25b_swing',-641,355);
-    add('p25b_slide',577,431);add('p25b_bench',197,48,6,90);
-    add('p25b_hedge',-590,-568);add('p25b_wildflowers',425,-615);
-  }
-  if(key==='urban'){add('p25b_taxi',185,150,3);add('p25b_bus-shelter',577,815,20,90);}
-  if(key==='woodland'){add('p25b_pine',-551,-484);add('p25b_fern',142,-263);}
-  if(key==='ocean-world')loc={...loc,lightingSpec:LIGHT_LIBRARY.find(item=>item[0]==='deep-blue')?.[2]};
-  loc={...loc,modules:[...(loc.modules??[]),...boxes]};
-  return {location:loc,world:{...result.world,locations:result.world.locations.map(l=>l.locationId===loc.locationId?loc:l),
-    propInstances:[...result.world.propInstances,...props]}};
+  const loc={...result.location,name:title,
+    ...(key==='ocean-world'?{
+      lightingSpec:{...LIGHT_LIBRARY.find(item=>item[0]==='deep-blue')![2],exposure:1.05,keyIntensity:2.6,fillIntensity:1.25},
+      environment:{theme:'underwater' as const,hoverCm:24,fogRangeCm:[2700,10600] as [number,number]},
+      palette:{...result.location.palette,skyHex:'#3B7685',fogHex:'#639AA1',floorHex:'#739794'},
+    }:{})};
+  const existingProps=result.world.propInstances.filter(p=>p.locationId===loc.locationId);
+  const composed=dressEnvironment(loc,existingProps,key);
+  return {location:composed.location,world:{...result.world,
+    locations:result.world.locations.map(l=>l.locationId===loc.locationId?composed.location:l),
+    propInstances:[...world.propInstances,...composed.props]}};
 }

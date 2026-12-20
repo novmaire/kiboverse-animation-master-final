@@ -1,0 +1,139 @@
+{
+  "size": [
+    576,
+    360
+  ],
+  "assets": 2,
+  "frames": [
+    {
+      "id": "site-school",
+      "time": 1,
+      "location": "Kawasan sekolah",
+      "camera": {
+        "x": -2180,
+        "y": 2820,
+        "z": 5050
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 590,
+      "milliseconds": 5445
+    },
+    {
+      "id": "site-university",
+      "time": 4,
+      "location": "Kawasan universitas",
+      "camera": {
+        "x": -2180,
+        "y": 2820,
+        "z": 5050
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 924,
+      "milliseconds": 2048
+    },
+    {
+      "id": "site-hospital",
+      "time": 7,
+      "location": "Kawasan rumah sakit",
+      "camera": {
+        "x": -2180,
+        "y": 2820,
+        "z": 5050
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 916,
+      "milliseconds": 1577
+    },
+    {
+      "id": "site-office",
+      "time": 10,
+      "location": "Kawasan perkantoran",
+      "camera": {
+        "x": -2180,
+        "y": 2820,
+        "z": 5050
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 918,
+      "milliseconds": 1735
+    },
+    {
+      "id": "site-retail",
+      "time": 13,
+      "location": "Kawasan pertokoan",
+      "camera": {
+        "x": -2180,
+        "y": 2820,
+        "z": 5050
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 372,
+      "milliseconds": 1874
+    },
+    {
+      "id": "site-dining",
+      "time": 16,
+      "location": "Kawasan restoran dan kafe",
+      "camera": {
+        "x": -2180,
+        "y": 2820,
+        "z": 5050
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 300,
+      "milliseconds": 1483
+    },
+    {
+      "id": "site-hospitality",
+      "time": 19,
+      "location": "Kawasan hotel",
+      "camera": {
+        "x": -2180,
+        "y": 2820,
+        "z": 5050
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 955,
+      "milliseconds": 1921
+    },
+    {
+      "id": "site-industry",
+      "time": 22,
+      "location": "Kawasan industri",
+      "camera": {
+        "x": -2180,
+        "y": 2820,
+        "z": 5050
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 565,
+      "milliseconds": 1649
+    }
+  ],
+  "labels": {
+    "site-school": "Kawasan sekolah",
+    "site-university": "Kawasan universitas",
+    "site-hospital": "Kawasan rumah sakit",
+    "site-office": "Kawasan perkantoran",
+    "site-retail": "Kawasan pertokoan",
+    "site-dining": "Kawasan restoran dan kafe",
+    "site-hospitality": "Kawasan hotel",
+    "site-industry": "Kawasan industri"
+  }
+}

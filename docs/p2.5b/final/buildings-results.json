@@ -1,0 +1,331 @@
+{
+  "size": [
+    576,
+    360
+  ],
+  "assets": 2,
+  "frames": [
+    {
+      "id": "simple-house",
+      "time": 1,
+      "location": "Rumah sederhana",
+      "camera": {
+        "x": 612,
+        "y": 570,
+        "z": 1056
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 136,
+      "milliseconds": 3709
+    },
+    {
+      "id": "modern-house",
+      "time": 4,
+      "location": "Rumah modern",
+      "camera": {
+        "x": 836.4,
+        "y": 570,
+        "z": 1390.8
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 143,
+      "milliseconds": 1618
+    },
+    {
+      "id": "two-storey-house",
+      "time": 7,
+      "location": "Rumah dua lantai",
+      "camera": {
+        "x": 761.6,
+        "y": 585.6,
+        "z": 1325.2
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 281,
+      "milliseconds": 1890
+    },
+    {
+      "id": "apartment",
+      "time": 10,
+      "location": "Apartemen",
+      "camera": {
+        "x": 1292,
+        "y": 1171.2,
+        "z": 2176
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 706,
+      "milliseconds": 2062
+    },
+    {
+      "id": "school",
+      "time": 13,
+      "location": "Sekolah",
+      "camera": {
+        "x": 1904,
+        "y": 585.6,
+        "z": 3016
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 454,
+      "milliseconds": 1362
+    },
+    {
+      "id": "university",
+      "time": 16,
+      "location": "Universitas",
+      "camera": {
+        "x": 2108,
+        "y": 878.4,
+        "z": 3466
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 774,
+      "milliseconds": 1490
+    },
+    {
+      "id": "hospital",
+      "time": 19,
+      "location": "Rumah sakit",
+      "camera": {
+        "x": 2040,
+        "y": 878.4,
+        "z": 3372
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 767,
+      "milliseconds": 1700
+    },
+    {
+      "id": "clinic",
+      "time": 22,
+      "location": "Klinik",
+      "camera": {
+        "x": 720.8,
+        "y": 570,
+        "z": 1228.6
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 149,
+      "milliseconds": 1649
+    },
+    {
+      "id": "office",
+      "time": 25,
+      "location": "Kantor",
+      "camera": {
+        "x": 1326,
+        "y": 878.4,
+        "z": 2304
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 564,
+      "milliseconds": 1747
+    },
+    {
+      "id": "government",
+      "time": 28,
+      "location": "Gedung pemerintahan",
+      "camera": {
+        "x": 1808.8,
+        "y": 585.6,
+        "z": 2825.6
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 453,
+      "milliseconds": 1682
+    },
+    {
+      "id": "police",
+      "time": 31,
+      "location": "Kantor polisi",
+      "camera": {
+        "x": 1067.6,
+        "y": 585.6,
+        "z": 1865.2
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 300,
+      "milliseconds": 1693
+    },
+    {
+      "id": "minimarket",
+      "time": 34,
+      "location": "Minimarket",
+      "camera": {
+        "x": 911.2,
+        "y": 570,
+        "z": 1570.4
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 150,
+      "milliseconds": 1696
+    },
+    {
+      "id": "supermarket",
+      "time": 37,
+      "location": "Supermarket",
+      "camera": {
+        "x": 1740.8,
+        "y": 570,
+        "z": 2815.6
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 222,
+      "milliseconds": 1263
+    },
+    {
+      "id": "mall",
+      "time": 40,
+      "location": "Mal",
+      "camera": {
+        "x": 2366.4,
+        "y": 878.4,
+        "z": 3838.8
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 840,
+      "milliseconds": 1578
+    },
+    {
+      "id": "restaurant",
+      "time": 43,
+      "location": "Restoran",
+      "camera": {
+        "x": 1067.6,
+        "y": 570,
+        "z": 1769.2
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 150,
+      "milliseconds": 1501
+    },
+    {
+      "id": "cafe",
+      "time": 46,
+      "location": "Kafe",
+      "camera": {
+        "x": 652.8,
+        "y": 570,
+        "z": 1131.6
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 150,
+      "milliseconds": 1834
+    },
+    {
+      "id": "hotel",
+      "time": 49,
+      "location": "Hotel",
+      "camera": {
+        "x": 1577.6,
+        "y": 1171.2,
+        "z": 2585.2
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 805,
+      "milliseconds": 2111
+    },
+    {
+      "id": "bank",
+      "time": 52,
+      "location": "Bank",
+      "camera": {
+        "x": 1149.2,
+        "y": 585.6,
+        "z": 1938.4
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 354,
+      "milliseconds": 3073
+    },
+    {
+      "id": "warehouse",
+      "time": 55,
+      "location": "Gudang",
+      "camera": {
+        "x": 1360,
+        "y": 570,
+        "z": 2342
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 156,
+      "milliseconds": 3760
+    },
+    {
+      "id": "factory",
+      "time": 58,
+      "location": "Pabrik",
+      "camera": {
+        "x": 1951.6,
+        "y": 739.2,
+        "z": 3249.2
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 409,
+      "milliseconds": 2350
+    }
+  ],
+  "labels": {
+    "simple-house": "Rumah sederhana",
+    "modern-house": "Rumah modern",
+    "two-storey-house": "Rumah dua lantai",
+    "apartment": "Apartemen",
+    "school": "Sekolah",
+    "university": "Universitas",
+    "hospital": "Rumah sakit",
+    "clinic": "Klinik",
+    "office": "Kantor",
+    "government": "Gedung pemerintahan",
+    "police": "Kantor polisi",
+    "minimarket": "Minimarket",
+    "supermarket": "Supermarket",
+    "mall": "Mal",
+    "restaurant": "Restoran",
+    "cafe": "Kafe",
+    "hotel": "Hotel",
+    "bank": "Bank",
+    "warehouse": "Gudang",
+    "factory": "Pabrik"
+  }
+}
