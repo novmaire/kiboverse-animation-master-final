@@ -46,6 +46,8 @@ export function addLibraryBuilding(world:EpisodeWorldState,key:BuildingKey){
   const front=D+15, doorWidth=home?104:style==='work'?235:158;
   const clearPath=home?123:184;
   const levelY=floors*H;
+  const backLanding=-D+92, frontLanding=D-92;
+  const flightWidth=124, laneSpace=146;
   const loc:WorldLocationDef={
     locationId:id,name,kind:'hybrid',originCm:v(-W-650,0,-D-650),
     sizeCm:v(width+1390,levelY+340,depth+1500),axes:{right:'+X',up:'+Y',forward:'+Z'},
@@ -61,6 +63,11 @@ export function addLibraryBuilding(world:EpisodeWorldState,key:BuildingKey){
     const y=floor*H, ht=H-18;
     // Keep the finished ground floor clear of the terrain and foundation top at Y=0.
     const finish=floor===0?1.2:0;
+    box('ceiling','plaster','#E5DFD1',v(0,y+H-9,7.5),v(width,18,depth+15),true);
+    for(const x of [-W*.57,W*.57]){
+      box('detail','plastic','#E6E1CF',v(x,y+H-19,-D*.41),v(104,4,26));
+      box('detail','metal',trim,v(x,y+H-18,0),v(84,4,23));
+    }
     box('floor',ft,floor===0&&home?'#B89169':'#BDB6A8',v(0,y-7+finish*.5,0),v(width,14+finish,depth),floor>0);
     loc.walkableAreas!.push({id:suffix('level'+floor),label:'Lantai '+(floor+1),minX:-W,maxX:W,minZ:-D,maxZ:D,yCm:y});
     const windows=Math.max(2,Math.round(width/(home?410:style==='work'?640:458)));
@@ -70,45 +77,59 @@ export function addLibraryBuilding(world:EpisodeWorldState,key:BuildingKey){
       .map(c=>windowAt(c,windowSpan,style==='market'?47:83,style==='work'?297:239));
     if(floor===0)frontage.push(entry(0,doorWidth));
     wall(box,'x',-W,W,front,y,ht,frontage,plaster);
-    wall(box,'x',-W,W,-D,y,ht,centers.map(c=>windowAt(c,windowSpan)),plaster);
+    const rear=centers.filter(c=>floor>0||Math.abs(c)>windowSpan/2+75).map(c=>windowAt(c,windowSpan));
+    if(floor===0)rear.push(entry(0,106));
+    wall(box,'x',-W,W,-D,y,ht,rear,plaster);
     const sideCount=Math.max(2,Math.round(depth/500));
     const sideWindows=Array.from({length:sideCount},(_,i)=>-D+(i+.5)*depth/sideCount);
     wall(box,'z',-D,front,-W,y,ht,sideWindows.map(c=>windowAt(c,144)),plaster);
-    const service=sideWindows.filter(z=>Math.abs(z-(D-20))>150).map(c=>windowAt(c,134));
-    if(floor>0)service.push(entry(D-92,106));
+    const serviceZ=floor%2===1?frontLanding:backLanding;
+    const service=sideWindows.filter(z=>floor===0||Math.abs(z-serviceZ)>139).map(c=>windowAt(c,134));
+    if(floor>0)service.push(entry(serviceZ,112));
     wall(box,'z',-D,front,W,y,ht,service,plaster);
-    box('facade','concrete',trim,v(0,y+ht+8,front+2),v(width+38,16,32));
-    if(style==='work'){
-      for(const x of [-W+65,W-65])box('pillar','metal',trim,v(x,y+ht*.5,front+17),v(32,ht,34),true);
-    } else {
-      const hallZ=-D*.15;
-      wall(box,'x',-W,-clearPath,hallZ,y,ht,[entry(-W*.58)],'#DED5C5');
-      wall(box,'x',clearPath,W,hallZ,y,ht,[entry(W*.58)],'#DED5C5');
-      // Open circulation spine with real side entrances and windowed rooms.
-      wall(box,'z',-D,hallZ-15,-clearPath,y,ht,[entry(-D*.55)],'#DED5C5');
-      wall(box,'z',-D,hallZ-15,clearPath,y,ht,[entry(-D*.55)],'#DED5C5');
+
+    // Cornice, plinth and corner pilasters wrap the full perimeter.
+    for(const z of [-D,front]){
+      box('facade','concrete',trim,v(0,y+ht+8,z),v(width+38,16,32));
+      for(const x of [-W+18,W-18])box('facade','plaster',ivory,v(x,y+ht/2,z),v(24,ht,28));
     }
-    if(floor>0){
-      box('balcony','concrete','#AAA8A0',v(W+85,y-8,D-90),v(170,16,190),true);
-      loc.walkableAreas!.push({id:suffix('landing'+floor),minX:W-6,maxX:W+172,minZ:D-190,maxZ:D+5,yCm:y});
-      box('balcony','metal',trim,v(W+81,y+98,D+5),v(166,8,8),true);
+    for(const x of [-W,W]){
+      box('facade','concrete',trim,v(x,y+ht+8,7.5),v(31,16,depth+15));
+      box('detail','metal',trim,v(x+Math.sign(x)*14,y+ht/2,-D+36),v(6,ht,8));
     }
+
+    const hallZ=-D*.15;
+    const internalWallHeight=style==='work'?Math.min(245,ht):ht;
+    wall(box,'x',-W,-clearPath,hallZ,y,internalWallHeight,[entry(-W*.58)],'#DED5C5');
+    wall(box,'x',clearPath,W,hallZ,y,internalWallHeight,[entry(W*.58)],'#DED5C5');
+    wall(box,'z',-D,hallZ-15,-clearPath,y,internalWallHeight,[entry(-D*.55)],'#DED5C5');
+    wall(box,'z',-D,hallZ-15,clearPath,y,internalWallHeight,[entry(-D*.55)],'#DED5C5');
   }
-  // Alternating outside stairs use a continuous side circulation bay with intermediate landings.
+  // Separate stair lanes give each level distinct walkable support in X/Z.
   for(let floor=1;floor<floors;floor++){
-    const descending=floor%2===0;
-    const minX=W+(descending?174:43),maxX=minX+103;
-    const z0=D-510,z1=D-83, y0=(floor-1)*H,y1=floor*H;
+    const forward=floor%2===1, y0=(floor-1)*H,y1=floor*H;
+    const minX=W+70+(floor-1)*laneSpace,maxX=minX+flightWidth;
+    const z0=backLanding+27,z1=frontLanding-27;
+    const end=forward?z1:z0;
     loc.stairs!.push({stairId:suffix('stair'+floor),minX,maxX,minZ:z0,maxZ:z1,startYCm:y0,endYCm:y1,
-      stepCount:Math.ceil(H/18),direction:descending?'south':'north',colorHex:'#9E9B91'});
-    if(descending){
-      box('floor','concrete',silver,v(W+143,y1-7,z0-27),v(287,14,111),true);
-      loc.walkableAreas!.push({id:suffix('back-landing'+floor),minX:W,maxX:W+287,minZ:z0-83,maxZ:z0+29,yCm:y1});
-      box('floor','concrete',silver,v(W+85,y1-7,(z0+z1)/2),v(123,14,z1-z0+12),true);
-      loc.walkableAreas!.push({id:suffix('walk'+floor),minX:W+23,maxX:W+147,minZ:z0,maxZ:z1,yCm:y1});
-    }else{
-      box('floor','concrete',silver,v(W+140,y1-7,z1+24),v(281,14,103),true);
-      loc.walkableAreas!.push({id:suffix('outer-landing'+floor),minX:W,maxX:W+279,minZ:z1-27,maxZ:z1+74,yCm:y1});
+      stepCount:Math.ceil(H/18),direction:forward?'north':'south',colorHex:'#9E9B91'});
+    const landingEnd=floor+1<floors?maxX+laneSpace+12:maxX+13;
+    const lowZ=forward?end-6:end-96,highZ=forward?end+96:end+6;
+    box('balcony','concrete','#A5A5A2',v((W+landingEnd)/2,y1-8,(lowZ+highZ)/2),
+      v(landingEnd-W+8,16,highZ-lowZ),true);
+    loc.walkableAreas!.push({id:suffix('landing'+floor),minX:W-5,maxX:landingEnd,minZ:lowZ,maxZ:highZ,yCm:y1});
+    const railZ=forward?highZ-3:lowZ+3;
+    box('balcony','metal',trim,v((W+landingEnd)/2,y1+94,railZ),v(landingEnd-W,7,8));
+    for(let x=W+18;x<landingEnd;x+=75){
+      box('balcony','metal',trim,v(x,y1+47,railZ),v(6,95,6));
+    }
+    const rise=y1-y0, run=z1-z0, angle=Math.atan2(rise,run)*180/Math.PI;
+    for(const x of [minX,maxX]){
+      box('balcony','metal',trim,v(x,y0+rise/2+94,(z0+z1)/2),v(7,7,Math.hypot(rise,run)),
+        false,v(forward?-angle:angle,0,0));
+      for(const t of [0,.33,.66,1]){
+        box('balcony','metal',trim,v(x,y0+rise*t+47,forward?z0+run*t:z1-run*t),v(6,94,6));
+      }
     }
   }
   const gable=style==='home'||style==='education'||style==='work';
@@ -120,6 +141,11 @@ export function addLibraryBuilding(world:EpisodeWorldState,key:BuildingKey){
   }else{
     box('roof','metal',trim,v(0,levelY+13,0),v(width+61,27,depth+74));
     for(const x of [-W,W])box('roof','concrete',plaster,v(x,levelY+37,5),v(16,51,depth+30));
+    for(const z of [-D-6,front+6])box('roof','concrete',plaster,v(0,levelY+37,z),v(width+16,51,16));
+    for(const x of [-W*.52,W*.52]){
+      box('roof','metal',silver,v(x,levelY+44,D*.38),v(81,40,69));
+      box('roof','metal',trim,v(x,levelY+67,D*.38),v(89,10,76));
+    }
     if(style==='medical')box('roof','concrete',silver,v(W*.45,levelY+66,-D*.23),v(width*.25,120,depth*.31));
   }
   const awning=style==='market'||style==='dining';
@@ -149,6 +175,8 @@ export function addLibraryBuilding(world:EpisodeWorldState,key:BuildingKey){
   }
   box('floor','concrete','#CFC5B2',v(0,0,front+336),v(width+245,2,646));
   box('floor','concrete','#AAA59A',v(0,1,front+365),v(doorWidth+89,3,688));
+  box('floor','concrete','#B6AA98',v(0,1,-D-114),v(184,4,228));
+  box('roof','metal',trim,v(0,237,-D-45),v(168,14,100));
   const leaves=home?[1]:[-1,1];
   for(const side of leaves){
     prop('prop_door_interior',side*(doorWidth/2-4),front,0,side>0?0:180);
@@ -172,6 +200,14 @@ export function addLibraryBuilding(world:EpisodeWorldState,key:BuildingKey){
     prop(style==='medical'?'p25b_reception':style==='market'?'p25b_display-shelf':'p25b_sofa',
       x,D*.42,0,side*90);
     prop('p25b_planter',side*(W+52),front+162);
+  }
+  for(let floor=1;floor<floors;floor++){
+    for(const side of [-1,1]){
+      const x=side*W*.56;
+      prop(validRoom[0],x,-D*.48,floor*H);
+      prop(validRoom[1],x+side*Math.min(112,W*.18),-D*.68,floor*H,90);
+      prop('p25b_sofa',x,D*.31,floor*H,side*90);
+    }
   }
   prop('p25b_coffee-table',home?-W*.43:W*.43,D*.42,0,90);
   if(style==='medical')prop('p25b_ambulance',-W*.61,front+302,0,90);

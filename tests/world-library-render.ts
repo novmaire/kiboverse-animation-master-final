@@ -9,8 +9,8 @@ import {evaluateProductionCamera} from '../src/studio/cameraEngine';
 
 const ctx={presets:profiles.slice(0,2) as unknown as CharacterPreset[],modularItems:[],storedHairs:[],bundledHairs:[],
   storedAccessories:[],modularBinaries:new Map()};
-async function captureWorld(selected:string[]=[]){
-  const preflight=inspectStoryboardPreflight(JSON.stringify(raw),{sourceKind:'json',sourceFileName:'storyboard-review.json'},ctx,[]);
+export async function captureWorldStoryboard(storyboard:unknown,shots:ReadonlyArray<readonly [string,number]>,selected:string[]=[]){
+  const preflight=inspectStoryboardPreflight(JSON.stringify(storyboard),{sourceKind:'json',sourceFileName:'storyboard-review.json'},ctx,[]);
   if(!preflight.ok)throw Error(preflight.fatalError);
   if(!preflight.report.canCommit)throw Error(JSON.stringify(preflight.report.fatalErrors));
   const built=await buildEpisodeFromStoryboardStaged(preflight.report,{resolutionCtx:ctx,existingEpisodes:[]});
@@ -37,10 +37,6 @@ async function captureWorld(selected:string[]=[]){
   try{
     const preload=await stage.preloadAllAssets(120000);
     if(preload.missingActorAssets.length||preload.actorCount!==2)throw Error(JSON.stringify(preload));
-    const shots=[
-      ['modern-house',1],['school',4],['hospital',7],
-      ['patient-room',10],['city',13],['woodland',16],
-    ] as const;
     const frames=[];
     for(const [id,time] of shots){
       if(selected.length && !selected.includes(id))continue;
@@ -62,4 +58,8 @@ async function captureWorld(selected:string[]=[]){
     for(const request of assets.values())(await request).dispose();
   }
 }
-Object.assign(window,{captureWorld});
+    const shots=[
+      ['modern-house',1],['school',4],['hospital',7],
+      ['patient-room',10],['city',13],['woodland',16],
+    ] as const;
+Object.assign(window,{captureWorld:(selected:string[])=>captureWorldStoryboard(raw,shots,selected)});

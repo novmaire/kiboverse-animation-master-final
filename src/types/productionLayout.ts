@@ -538,7 +538,7 @@ export interface WorldLocationPalette {
 export interface WorldModule {
   id: string;
   kind: 'box' | 'wedge' | 'rock' | 'cloud' | 'cylinder';
-  role: 'foundation' | 'floor' | 'wall' | 'door' | 'window' | 'roof' | 'balcony' | 'pillar' | 'facade' | 'terrain' | 'detail';
+  role: 'foundation' | 'floor' | 'ceiling' | 'wall' | 'door' | 'window' | 'roof' | 'balcony' | 'pillar' | 'facade' | 'terrain' | 'detail';
   /** World-space center in centimeters. Solid modules use yaw-oriented box colliders. */
   centerCm: Vec3Cm;
   sizeCm: Vec3Cm;

@@ -26,12 +26,13 @@
         "y": 645,
         "z": 2120
       },
-      "modules": 106,
+      "modules": 136,
       "materials": [
         "concrete",
-        "wood",
         "plaster",
+        "plastic",
         "metal",
+        "wood",
         "glass"
       ],
       "anchors": [
@@ -51,12 +52,13 @@
         "y": 645,
         "z": 2260
       },
-      "modules": 125,
+      "modules": 143,
       "materials": [
         "concrete",
-        "wood",
         "plaster",
+        "plastic",
         "metal",
+        "wood",
         "glass"
       ],
       "anchors": [
@@ -76,12 +78,13 @@
         "y": 950,
         "z": 2290
       },
-      "modules": 251,
+      "modules": 281,
       "materials": [
         "concrete",
-        "wood",
         "plaster",
+        "plastic",
         "metal",
+        "wood",
         "glass"
       ],
       "anchors": [
@@ -101,10 +104,11 @@
         "y": 1560,
         "z": 2720
       },
-      "modules": 592,
+      "modules": 706,
       "materials": [
         "concrete",
         "plaster",
+        "plastic",
         "metal",
         "glass",
         "wood"
@@ -126,10 +130,11 @@
         "y": 950,
         "z": 2980
       },
-      "modules": 407,
+      "modules": 454,
       "materials": [
         "concrete",
         "plaster",
+        "plastic",
         "metal",
         "glass",
         "wood"
@@ -151,10 +156,11 @@
         "y": 1255,
         "z": 3350
       },
-      "modules": 707,
+      "modules": 774,
       "materials": [
         "concrete",
         "plaster",
+        "plastic",
         "metal",
         "glass",
         "wood"
@@ -176,14 +182,14 @@
         "y": 1255,
         "z": 3320
       },
-      "modules": 712,
+      "modules": 767,
       "materials": [
         "concrete",
         "plaster",
+        "plastic",
         "metal",
         "glass",
-        "wood",
-        "plastic"
+        "wood"
       ],
       "anchors": [
         "Fasad · establishing",
@@ -202,14 +208,14 @@
         "y": 645,
         "z": 2205
       },
-      "modules": 122,
+      "modules": 149,
       "materials": [
         "concrete",
         "plaster",
+        "plastic",
         "metal",
         "glass",
-        "wood",
-        "plastic"
+        "wood"
       ],
       "anchors": [
         "Fasad · establishing",
@@ -228,10 +234,11 @@
         "y": 1255,
         "z": 2870
       },
-      "modules": 500,
+      "modules": 564,
       "materials": [
         "concrete",
         "plaster",
+        "plastic",
         "metal",
         "glass",
         "wood"
@@ -253,10 +260,11 @@
         "y": 950,
         "z": 2840
       },
-      "modules": 409,
+      "modules": 453,
       "materials": [
         "concrete",
         "plaster",
+        "plastic",
         "metal",
         "glass",
         "wood"
@@ -278,10 +286,11 @@
         "y": 950,
         "z": 2620
       },
-      "modules": 256,
+      "modules": 300,
       "materials": [
         "concrete",
         "plaster",
+        "plastic",
         "metal",
         "glass",
         "wood"
@@ -303,10 +312,11 @@
         "y": 645,
         "z": 2420
       },
-      "modules": 132,
+      "modules": 150,
       "materials": [
         "concrete",
         "plaster",
+        "plastic",
         "metal",
         "glass",
         "fabric",
@@ -329,10 +339,11 @@
         "y": 645,
         "z": 2950
       },
-      "modules": 195,
+      "modules": 222,
       "materials": [
         "concrete",
         "plaster",
+        "plastic",
         "metal",
         "glass",
         "fabric",
@@ -355,10 +366,11 @@
         "y": 1255,
         "z": 3490
       },
-      "modules": 758,
+      "modules": 840,
       "materials": [
         "concrete",
         "plaster",
+        "plastic",
         "metal",
         "glass",
         "fabric",
@@ -381,12 +393,13 @@
         "y": 645,
         "z": 2460
       },
-      "modules": 132,
+      "modules": 150,
       "materials": [
         "concrete",
-        "wood",
         "plaster",
+        "plastic",
         "metal",
+        "wood",
         "glass",
         "fabric"
       ],
@@ -407,12 +420,13 @@
         "y": 645,
         "z": 2170
       },
-      "modules": 114,
+      "modules": 150,
       "materials": [
         "concrete",
-        "wood",
         "plaster",
+        "plastic",
         "metal",
+        "wood",
         "glass",
         "fabric"
       ],
@@ -433,10 +447,11 @@
         "y": 1560,
         "z": 2870
       },
-      "modules": 727,
+      "modules": 805,
       "materials": [
         "concrete",
         "plaster",
+        "plastic",
         "metal",
         "glass",
         "wood"
@@ -458,10 +473,11 @@
         "y": 950,
         "z": 2590
       },
-      "modules": 301,
+      "modules": 354,
       "materials": [
         "concrete",
         "plaster",
+        "plastic",
         "metal",
         "glass",
         "wood"
@@ -483,10 +499,11 @@
         "y": 725,
         "z": 2870
       },
-      "modules": 122,
+      "modules": 156,
       "materials": [
         "concrete",
         "plaster",
+        "plastic",
         "metal",
         "glass",
         "wood"
@@ -508,10 +525,11 @@
         "y": 1110,
         "z": 3280
       },
-      "modules": 327,
+      "modules": 409,
       "materials": [
         "concrete",
         "plaster",
+        "plastic",
         "metal",
         "glass",
         "wood"
@@ -533,13 +551,14 @@
         "y": 1700,
         "z": 3200
       },
-      "modules": 343,
+      "modules": 433,
       "materials": [
         "concrete",
         "soil",
-        "wood",
         "plaster",
+        "plastic",
         "metal",
+        "wood",
         "glass",
         "asphalt"
       ],
@@ -585,14 +604,15 @@
         "y": 1500,
         "z": 4100
       },
-      "modules": 1563,
+      "modules": 1504,
       "materials": [
         "asphalt",
         "concrete",
         "plaster",
         "metal",
         "glass",
-        "wood"
+        "wood",
+        "plastic"
       ],
       "anchors": [
         "Jalan · establishing",

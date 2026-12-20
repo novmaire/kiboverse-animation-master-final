@@ -1,0 +1,107 @@
+{
+  "buildings": [
+    {
+      "key": "simple-house",
+      "floors": 1,
+      "modules": 136
+    },
+    {
+      "key": "modern-house",
+      "floors": 1,
+      "modules": 143
+    },
+    {
+      "key": "two-storey-house",
+      "floors": 2,
+      "modules": 281
+    },
+    {
+      "key": "apartment",
+      "floors": 4,
+      "modules": 706
+    },
+    {
+      "key": "school",
+      "floors": 2,
+      "modules": 454
+    },
+    {
+      "key": "university",
+      "floors": 3,
+      "modules": 774
+    },
+    {
+      "key": "hospital",
+      "floors": 3,
+      "modules": 767
+    },
+    {
+      "key": "clinic",
+      "floors": 1,
+      "modules": 149
+    },
+    {
+      "key": "office",
+      "floors": 3,
+      "modules": 564
+    },
+    {
+      "key": "government",
+      "floors": 2,
+      "modules": 453
+    },
+    {
+      "key": "police",
+      "floors": 2,
+      "modules": 300
+    },
+    {
+      "key": "minimarket",
+      "floors": 1,
+      "modules": 150
+    },
+    {
+      "key": "supermarket",
+      "floors": 1,
+      "modules": 222
+    },
+    {
+      "key": "mall",
+      "floors": 3,
+      "modules": 840
+    },
+    {
+      "key": "restaurant",
+      "floors": 1,
+      "modules": 150
+    },
+    {
+      "key": "cafe",
+      "floors": 1,
+      "modules": 150
+    },
+    {
+      "key": "hotel",
+      "floors": 4,
+      "modules": 805
+    },
+    {
+      "key": "bank",
+      "floors": 2,
+      "modules": 354
+    },
+    {
+      "key": "warehouse",
+      "floors": 1,
+      "modules": 156
+    },
+    {
+      "key": "factory",
+      "floors": 2,
+      "modules": 409
+    }
+  ],
+  "validatedStoreys": 40,
+  "testedFlights": 20,
+  "propsWithVolumetricMesh": 110
+}

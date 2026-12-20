@@ -116,7 +116,7 @@ export function addLibraryEnvironment(world:EpisodeWorldState,key:EnvironmentKey
   } else if(key==='downtown'){
     const template=addLibraryBuilding(result.world,'office');
     const stamp=(a:{x:number;y:number;z:number})=>v(a.x*.67-1040,a.y,a.z*.68-1460);
-    const baseModules=(loc.modules??[]).filter(m=>!(m.centerCm.x<0&&m.centerCm.z<-450));
+    const baseModules=(loc.modules??[]).filter(m=>!(m.centerCm.x<-690&&m.centerCm.z<0));
     loc={...loc,modules:baseModules};
     for(const m of template.location.modules??[]){
       if(m.centerCm.y>610&&m.role!=='roof')continue;

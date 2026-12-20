@@ -745,7 +745,7 @@ function sanitizePropState(raw: unknown): WorldPropState | undefined {
 }
 
 const moduleKinds = ['box','wedge','rock','cloud','cylinder'] as const;
-const moduleRoles = ['foundation','floor','wall','door','window','roof','balcony','pillar','facade','terrain','detail'] as const;
+const moduleRoles = ['foundation','floor','ceiling','wall','door','window','roof','balcony','pillar','facade','terrain','detail'] as const;
 const moduleMaterials = ['wood','concrete','glass','metal','plastic','fabric','soil','grass','stone','water','cloud','asphalt','plaster'] as const;
 const environmentThemes = ['urban','rural','indoor','mountain','forest','water','sky','underground','underwater','fantasy'] as const;
 
@@ -1796,7 +1796,7 @@ export function sampleWalkableHeightCm(
       else if (st.direction === 'east') u = (xCm - minX) / Math.max(1, maxX - minX);
       else u = (maxX - xCm) / Math.max(1, maxX - minX);
       const y = lerpNum(st.startYCm, st.endYCm, clamp01Num(u));
-      if (y > bestY) bestY = y;
+      if (y > bestY && (!layered || y <= referenceYCm! + 55)) bestY = y;
     }
   }
   for (const wa of loc.walkableAreas ?? []) {

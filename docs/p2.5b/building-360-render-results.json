@@ -1,0 +1,102 @@
+{
+  "size": [
+    1080,
+    1920
+  ],
+  "assets": 2,
+  "frames": [
+    {
+      "id": "front",
+      "time": 1,
+      "location": "Sekolah",
+      "camera": {
+        "x": 0,
+        "y": 850,
+        "z": 5150
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 464,
+      "milliseconds": 5035
+    },
+    {
+      "id": "rear",
+      "time": 4,
+      "location": "Sekolah",
+      "camera": {
+        "x": 0,
+        "y": 800,
+        "z": -5200
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 464,
+      "milliseconds": 2643
+    },
+    {
+      "id": "side",
+      "time": 7,
+      "location": "Sekolah",
+      "camera": {
+        "x": 4200,
+        "y": 870,
+        "z": 0
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 464,
+      "milliseconds": 2874
+    },
+    {
+      "id": "three-quarter",
+      "time": 10,
+      "location": "Sekolah",
+      "camera": {
+        "x": -3650,
+        "y": 1210,
+        "z": 4280
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 464,
+      "milliseconds": 2218
+    },
+    {
+      "id": "top",
+      "time": 13,
+      "location": "Sekolah",
+      "camera": {
+        "x": 860,
+        "y": 6250,
+        "z": 845
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "modules": 464,
+      "milliseconds": 3223
+    },
+    {
+      "id": "interior",
+      "time": 16,
+      "location": "Sekolah",
+      "camera": {
+        "x": -1200,
+        "y": 198,
+        "z": -535
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [
+        "char-1797480322252-b4imh",
+        "builtin-lumi-standar-utama"
+      ],
+      "modules": 464,
+      "milliseconds": 23042
+    }
+  ]
+}
