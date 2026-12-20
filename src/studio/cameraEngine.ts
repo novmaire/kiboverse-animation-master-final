@@ -1,4 +1,3 @@
-import {CREATURE_BY_ID} from './creatureCatalog';
 import * as THREE from 'three';
 import {
   type CameraEasing,
@@ -325,14 +324,11 @@ function resolveSubjectBounds(
       : frame.actors[0];
     const creature=frame.world.creatureActors?.find(a=>a.actorId===ref.id||a.castId===ref.id)
       ?? (!ref.id && !actor?.visible ? frame.world.creatureActors?.[0] : undefined);
-    const spec=creature && CREATURE_BY_ID.get(creature.look.assetId);
-    if (creature && spec) {
-      const [w,h,d]=spec.dimensionsCm.map(n=>n*(creature.look.scale??1));
-      const p=creature.positionCm, half=Math.max(w,d)*.5;
+    if (creature) {
+      const {min,max}=creature.boundsCm;
       return {kind:'actor',label:creature.name,actorId:creature.actorId,missing:false,
-        centerCm:{x:p.x+off.x,y:p.y+h*.55+off.y,z:p.z+off.z},
-        minCm:{x:p.x-half,y:p.y,z:p.z-half},maxCm:{x:p.x+half,y:p.y+h,z:p.z+half},
-        headCm:{x:p.x,y:p.y+h*.8,z:p.z}};
+        centerCm:{x:(min.x+max.x)*.5+off.x,y:(min.y+max.y)*.5+off.y,z:(min.z+max.z)*.5+off.z},
+        minCm:min,maxCm:max,headCm:creature.anchorsCm.eyes??creature.anchorsCm.head};
     }
     if (!actor || !actor.visible) {
       return {
@@ -565,6 +561,14 @@ function buildCameraColliders(
       maxYCm: a.positionCm.y + a.metricsCm.heightCm - 5,
       solid: true,
     });
+  }
+  for(const a of frame.world.creatureActors??[]){
+    if(a.actorId===ignoreActorId)continue;
+    const {min,max}=a.boundsCm;
+    out.push({id:'actor_cam_'+a.actorId,sourceKind:'prop',instanceId:'actor:'+a.actorId,layer:'furniture',
+      centerCm:{x:(min.x+max.x)*.5,y:(min.y+max.y)*.5,z:(min.z+max.z)*.5},
+      halfExtentsCm:{x:(max.x-min.x)*.5,y:(max.y-min.y)*.5,z:(max.z-min.z)*.5},
+      yawRad:0,minYCm:min.y,maxYCm:max.y,solid:true});
   }
   return out;
 }
@@ -974,6 +978,17 @@ export function evaluateProductionCamera(
         tgtCm = { ...secondarySubject.centerCm };
       } else if (!spec.targetCm) {
         tgtCm = { x: posCm.x + Math.sin(ac.yawRad) * 200, y: posCm.y - 8, z: posCm.z + Math.cos(ac.yawRad) * 200 };
+      }
+    } else {
+      const creature=frame.world.creatureActors?.find(a=>a.actorId===primarySubject.actorId);
+      const eye=creature?.anchorsCm.eyes;
+      if(creature&&eye){
+        povIgnoreActorId=creature.actorId;
+        const yaw=creature.yawDeg*Math.PI/180+(creature.targetYawRad??0);
+        const reach=Math.max(10,(creature.boundsCm.max.z-creature.boundsCm.min.z)*.21);
+        if(!spec.positionCm)posCm={x:eye.x+Math.sin(yaw)*reach,y:eye.y,z:eye.z+Math.cos(yaw)*reach};
+        if(!spec.targetCm)tgtCm=secondarySubject?.centerCm??
+          {x:posCm.x+Math.sin(yaw)*reach*10,y:eye.y,z:posCm.z+Math.cos(yaw)*reach*10};
       }
     }
   } else if (shotType === 'ots' && secondarySubject?.actorId) {

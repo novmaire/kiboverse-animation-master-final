@@ -40,7 +40,7 @@ export interface FantasyCue {
   speedCmSec:number;
   density:number;
   color:string;
-  attachment?:{kind:'actor'|'prop';id:string};
+  attachment?:{kind:'actor'|'prop';id:string;anchor?:string};
 }
 const number=(value:unknown,fallback:number,min:number,max:number)=>typeof value==='number'&&Number.isFinite(value)?
   Math.min(max,Math.max(min,value)):fallback;
@@ -63,7 +63,7 @@ export function sanitizeFantasyCue(value:unknown):FantasyCue|undefined{
     speedCmSec:number(item.speedCmSec,preset.speedCmSec,0,2400),density:Math.round(number(item.density,preset.density,1,260)),
     color:typeof item.color==='string'&&/^#[0-9a-f]{6}$/i.test(item.color)?item.color:preset.color,
     attachment:attachment&&(attachment.kind==='actor'||attachment.kind==='prop')&&typeof attachment.id==='string'&&attachment.id.trim()
-      ? {kind:attachment.kind,id:attachment.id.trim()}:undefined};
+      ? {kind:attachment.kind,id:attachment.id.trim(),...(typeof attachment.anchor==='string'?{anchor:attachment.anchor.slice(0,64)}:{})}:undefined};
 }
 
 export interface CreatureStageActor {
@@ -76,11 +76,18 @@ export interface CreatureStageActor {
   positionCm:Vec3Cm;
   yawDeg:number;
   timeSec:number;
+  targetYawRad?:number;
+  scaleXYZ:Vec3Cm;
+  boundsCm:{min:Vec3Cm;max:Vec3Cm};
+  anchorsCm:Record<string,Vec3Cm>;
+  verticalOffsetCm:number;
+  feetCm:Vec3Cm[];
+  blocked:boolean;
 }
 export interface FantasyFrame extends FantasyCue { ageSec:number }
 export function evaluateFantasyCues(
   cues:FantasyCue[]|undefined, locationId:string|undefined, shotId:string, shotStart:number, time:number,
-  resolve:(kind:'actor'|'prop',id:string)=>{positionCm:Vec3Cm;yawDeg:number}|undefined,
+  resolve:(kind:'actor'|'prop',id:string,anchor?:string)=>{positionCm:Vec3Cm;yawDeg:number;scaleXYZ?:Vec3Cm}|undefined,
 ):FantasyFrame[]{
   if(!locationId)return [];
   const result:FantasyFrame[]=[];
@@ -90,9 +97,11 @@ export function evaluateFantasyCues(
     if(ageSec<0||ageSec>=cue.durationSec)continue;
     let positionCm=cue.positionCm;
     if(cue.attachment){
-      const target=resolve(cue.attachment.kind,cue.attachment.id);
+      const target=resolve(cue.attachment.kind,cue.attachment.id,cue.attachment.anchor);
       if(!target)continue;
-      const {x,y,z}=cue.positionCm,a=target.yawDeg*Math.PI/180;
+      const scale=target.scaleXYZ??{x:1,y:1,z:1};
+      const x=cue.positionCm.x*scale.x,y=cue.positionCm.y*scale.y,z=cue.positionCm.z*scale.z;
+      const a=target.yawDeg*Math.PI/180;
       positionCm={x:target.positionCm.x+x*Math.cos(a)+z*Math.sin(a),y:target.positionCm.y+y,
         z:target.positionCm.z-x*Math.sin(a)+z*Math.cos(a)};
     }

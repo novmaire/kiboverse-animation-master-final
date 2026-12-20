@@ -1,3 +1,4 @@
+import {measureCreaturePose,resolveCreatureSize} from './creatureScale';
 import * as THREE from 'three';
 import {CREATURE_BY_ID} from './creatureCatalog';
 import {evaluateFantasyCues, type CreatureStageActor} from './fantasyCatalog';
@@ -723,7 +724,7 @@ function sweepActorPosition2D(
   const dx = toPos.x - fromPos.x;
   const dz = toPos.z - fromPos.z;
   const totalDist = Math.hypot(dx, dz);
-  const steps = Math.max(1, Math.ceil(totalDist / 7));
+  const steps = Math.max(1, Math.min(3000,Math.ceil(totalDist / Math.min(7,Math.max(1,radiusCm*.45)))));
   let cx = fromPos.x;
   let cz = fromPos.z;
   const blockedSet = new Set<string>();
@@ -739,8 +740,8 @@ function sweepActorPosition2D(
     cx += incX;
     cz += incZ;
 
-    const minY = stepY + 8;
-    const maxY = stepY + actorHeightCm - 10;
+    const minY = stepY + Math.min(8,actorHeightCm*.12);
+    const maxY = stepY + actorHeightCm - Math.min(10,actorHeightCm*.15);
 
     for (let iter = 0; iter < 4; iter++) {
       for (const box of colliders) {
@@ -796,6 +797,13 @@ function findPlacementInShot(
   );
 }
 
+const CREATURE_ROOT_SPEED={walk:85,run:175,hop:47,fly:142,swim:75,hover:45,prowl:110};
+function creatureRootSample(start:Vec3Cm,yawDeg:number,elapsed:number,motion:keyof typeof CREATURE_ROOT_SPEED|string|undefined,scale:Vec3Cm){
+  const speed=CREATURE_ROOT_SPEED[motion as keyof typeof CREATURE_ROOT_SPEED]??0;
+  const distance=Math.min(30000,Math.max(0,elapsed)*speed*scale.z);
+  const angle=THREE.MathUtils.degToRad(yawDeg);
+  return {posCm:{x:start.x+Math.sin(angle)*distance,y:start.y,z:start.z+Math.cos(angle)*distance},yawDeg};
+}
 function sweepWaypointPath(
   start:Vec3Cm,sample:ReturnType<typeof sampleWaypointPath>,radius:number,height:number,
   colliders:EvaluatedWorldState['colliders'],ignored:Set<string>
@@ -877,19 +885,20 @@ export function evaluateWorldProductionFrame(
           ? { ...prev.posCm }
           : { x: 0, y: 0, z: 0 };
         const startYaw = pl.yawDeg ?? pl.facingDeg ?? prev?.yawDeg ?? 0;
-        if (pl.pathWaypointsCm && pl.pathWaypointsCm.length > 0) {
-          const sampled = sampleWaypointPath(startPos, startYaw, pl.pathWaypointsCm, fs.startSec, fs.endSec, fs.endSec);
-          const member = episode.cast.find((c) => c.castId === pl.castId);
-          const creature=member?.creature;
-          const dimensions=creature && CREATURE_BY_ID.get(creature.assetId)?.dimensionsCm;
-          const scale=creature?.scale??1;
-          const metrics = dimensions ? {capsuleRadiusCm:Math.min(dimensions[0],dimensions[2])*.42*scale,heightCm:dimensions[1]*scale}
+        const member = episode.cast.find(c=>c.castId===pl.castId);
+        const creature=member?.creature;
+        const spec=creature&&CREATURE_BY_ID.get(creature.assetId);
+        const creatureSize=creature&&spec?resolveCreatureSize(creature,actorId):undefined;
+        const motion=pl.creatureMotion??spec?.naturalMotion;
+        const path=pl.pathWaypointsCm;
+        if (path?.length || (creatureSize && pl.rootMode==='root_motion')) {
+          const sampled = path?.length ? sampleWaypointPath(startPos,startYaw,path,fs.startSec,fs.endSec,fs.endSec)
+            : creatureRootSample(startPos,startYaw,fs.endSec-fs.startSec,motion,creatureSize!.scaleXYZ);
+          const dimensions=creatureSize?.dimensions;
+          const metrics = dimensions ? {capsuleRadiusCm:Math.max(dimensions.x,dimensions.z)*.5,heightCm:dimensions.y}
             : member ? measureActorRigMetrics(member) : { capsuleRadiusCm: 25, heightCm: 168 };
-          const creatureMotion=creature&&(pl.creatureMotion??CREATURE_BY_ID.get(creature.assetId)?.naturalMotion);
-          const airborne=creatureMotion==='fly'||creatureMotion==='swim'||creatureMotion==='hover';
-          const endPos=airborne?sampled.posCm:
-            sweepWaypointPath(startPos,sampled,metrics.capsuleRadiusCm,metrics.heightCm,fsWorld.colliders,new Set()).posCm;
-          nextMap.set(actorId, {posCm:endPos,yawDeg:sampled.yawDeg});
+          const end=sweepWaypointPath(startPos,sampled,metrics.capsuleRadiusCm,metrics.heightCm,fsWorld.colliders,new Set());
+          nextMap.set(actorId, {posCm:end.posCm,yawDeg:sampled.yawDeg});
         } else {
           nextMap.set(actorId, { posCm: startPos, yawDeg: startYaw });
         }
@@ -933,18 +942,40 @@ export function evaluateWorldProductionFrame(
       const motion=pl?.creatureMotion??spec.naturalMotion;
       const airborne=['fly','swim','hover'].includes(motion);
       let positionCm={...start};
-      const dims=spec.dimensionsCm.map(n=>n*(look.scale??1));
-      if (pl?.pathWaypointsCm?.length) {
-        const sampled=sampleWaypointPath(start,yawDeg,pl.pathWaypointsCm,
-          activeShot.startSec,activeShot.endSec,baseFrame.timeSec);
-        positionCm=airborne?sampled.posCm:sweepWaypointPath(start,sampled,Math.min(dims[0],dims[2])*.42,
-          dims[1],world.colliders,new Set()).posCm;
+      let blocked=false;
+      const size=resolveCreatureSize(look,af.actorId);
+      const expression=pl?.creatureExpression??look.expression??'neutral';
+      const path=pl?.pathWaypointsCm;
+      const sampled=path?.length ? sampleWaypointPath(start,yawDeg,path,activeShot.startSec,activeShot.endSec,baseFrame.timeSec)
+        : pl?.rootMode==='root_motion' ? creatureRootSample(start,yawDeg,baseFrame.timeSec-activeShot.startSec,motion,size.scaleXYZ) : undefined;
+      if (sampled) {
+        const swept=sweepWaypointPath(start,sampled,Math.max(size.dimensions.x,size.dimensions.z)*.5,
+          size.dimensions.y,world.colliders,new Set());
+        positionCm=swept.posCm;
+        blocked=swept.blocked;
         yawDeg=sampled.yawDeg;
       }
-      if (world.location && !airborne) positionCm.y=sampleEvaluatedGroundCm(
-        world.location,floorSupports,positionCm.x,positionCm.z,positionCm.y);
-      creatures.push({actorId:af.actorId,castId:af.member.castId,name:af.name,look,motion,
-        expression:pl?.creatureExpression??look.expression??'neutral',positionCm,yawDeg,timeSec:baseFrame.timeSec});
+      const targetActor=pl?.lookAtActorId?baseFrame.actors.find(candidate=>candidate.actorId===pl.lookAtActorId):undefined;
+      const target=pl?.lookAtTargetCm??targetActor?.positionCm;
+      const targetYawRad=target ? THREE.MathUtils.clamp(
+        Math.atan2(target.x-positionCm.x,target.z-positionCm.z)-THREE.MathUtils.degToRad(yawDeg),-1.24,1.24) : undefined;
+      const pose=measureCreaturePose(look.assetId,size.scaleXYZ,yawDeg,baseFrame.timeSec,motion,expression,targetYawRad);
+      let terrainLift=0;
+      if (world.location && !airborne) {
+        const ground=(x:number,z:number,y:number)=>sampleEvaluatedGroundCm(world.location,floorSupports,x,z,y);
+        const contactY=positionCm.y;
+        positionCm.y=ground(positionCm.x,positionCm.z,contactY);
+        for(const foot of pose.feet){
+          const lowerSurface=ground(positionCm.x+foot.x,positionCm.z+foot.z,contactY);
+          terrainLift=Math.max(terrainLift,lowerSurface-positionCm.y-foot.y);
+        }
+      }
+      const toWorld=(p:Vec3Cm)=>({x:positionCm.x+p.x,y:positionCm.y+p.y+terrainLift,z:positionCm.z+p.z});
+      creatures.push({actorId:af.actorId,castId:af.member.castId,name:af.name,look,motion,expression,
+        positionCm,yawDeg,timeSec:baseFrame.timeSec,targetYawRad,scaleXYZ:size.scaleXYZ,
+        boundsCm:{min:toWorld(pose.minCm),max:toWorld(pose.maxCm)},blocked,
+        anchorsCm:Object.fromEntries(Object.entries(pose.anchors).map(([key,p])=>[key,toWorld(p)])),
+        verticalOffsetCm:pose.offsetY+terrainLift,feetCm:pose.feet.map(toWorld)});
       continue;
     }
     const metrics = measureActorRigMetrics(af.member);
@@ -1350,13 +1381,14 @@ export function evaluateWorldProductionFrame(
 
   world.creatureActors=creatures;
   world.fantasyFrames=evaluateFantasyCues(episode.world?.fantasyCues,world.location?.locationId,
-    activeShot.shot.id,activeShot.startSec,baseFrame.timeSec,(kind,id)=>{
+    activeShot.shot.id,activeShot.startSec,baseFrame.timeSec,(kind,id,anchor)=>{
       if(kind==='prop') {
         const prop=world.propsById[id];
-        return prop?.visible ? {positionCm:prop.positionCm,yawDeg:prop.rotationDeg.y} : undefined;
+        return prop?.visible ? {positionCm:anchor?prop.anchorsWorld[anchor]?.positionCm??prop.positionCm:prop.positionCm,yawDeg:prop.rotationDeg.y} : undefined;
       }
-      return [...creatures,...finalActors.filter(a=>a.visible)].find(a=>a.actorId===id ||
-        ('castId' in a ? a.castId===id : a.castMemberId===id));
+      const creature=creatures.find(a=>a.actorId===id||a.castId===id);
+      if(creature) return {...creature,positionCm:anchor?creature.anchorsCm[anchor]??creature.positionCm:creature.positionCm};
+      return finalActors.find(a=>a.visible&&(a.actorId===id||a.castMemberId===id));
     });
 
   return {

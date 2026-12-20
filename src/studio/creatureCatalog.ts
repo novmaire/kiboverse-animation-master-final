@@ -1,3 +1,5 @@
+import type {Vec3Cm} from '../types/productionLayout';
+
 export type CreatureFamily='quadruped'|'biped'|'winged'|'swimmer'|'amorphous'|'arachnid'|'plant';
 export type CreatureMotion='idle'|'walk'|'run'|'hop'|'fly'|'swim'|'hover'|'prowl'|'bloom'|'react';
 export interface CreatureDefinition {
@@ -11,12 +13,22 @@ export interface CreatureDefinition {
   naturalMotion:CreatureMotion;
 }
 export const CREATURE_MOTIONS=['idle','walk','run','hop','fly','swim','hover','prowl','bloom','react'] as const;
-export const CREATURE_EXPRESSIONS=['neutral','happy','alert','sleepy'] as const;
+export const CREATURE_EXPRESSIONS=['neutral','happy','alert','sleepy','angry','threatening','startled','reactive'] as const;
 export type CreatureExpression=typeof CREATURE_EXPRESSIONS[number];
-export interface CreatureLook {
+export const CREATURE_MIN_SCALE=.01;
+export const CREATURE_MAX_SCALE=2500;
+export const CREATURE_SCALE_PRESETS={Mini:.25,Normal:1,Besar:2.5,Raksasa:12} as const;
+export const CREATURE_AXIS=['x','y','z'] as const;
+export interface CreatureSize {
+  scale?:number;
+  scaleXYZ?:Vec3Cm;
+  dimensionsCm?:Partial<Vec3Cm>;
+  proportionsLocked?:boolean;
+}
+export interface CreatureLook extends CreatureSize {
   assetId:string;
   color?:string;
-  scale?:number;
+  instanceSizes?:Record<string,CreatureSize>;
   expression?:CreatureExpression;
 }
 const animal=(id:string,name:string,family:CreatureFamily,anatomy:string,dimensionsCm:CreatureDefinition['dimensionsCm'],
@@ -47,24 +59,44 @@ export const CREATURES:readonly CreatureDefinition[]=[
   animal('frog','Katak','quadruped','frog',[26,21,32],['#6E9D55','#4E754E','#D0BA6F'],'hop'),
   animal('fish-koi','Ikan koi','swimmer','koi',[27,20,65],['#E2D5C0','#C7614E','#827B74'],'swim'),
   animal('fish-angelfish','Ikan manfish','swimmer','angelfish',[22,38,53],['#D6B167','#4B6075','#E8D9A1'],'swim'),
-  monster('slime','Slime','amorphous',[110,82,102],['#69A983','#B5D39F','#48766E'],'hop'),
-  monster('shadow-being','Makhluk bayangan','amorphous',[76,163,70],['#453951','#7A6F96','#DBAD87'],'hover'),
-  monster('cyclops','Monster mata satu','biped',[88,176,70],['#7F9B66','#B1BC80','#BF9A74'],'walk'),
-  monster('floating-ghost','Hantu melayang','amorphous',[87,143,74],['#B0C3D3','#DDE8E9','#8675A5'],'hover'),
-  monster('mimic','Peti mimic','amorphous',[105,100,77],['#946C55','#CBA56C','#8C5563'],'react'),
-  monster('alien','Alien antena','biped',[63,145,61],['#7DAEC1','#A4D6C4','#8680A7'],'walk'),
-  monster('golem','Monster batu','biped',[123,200,108],['#838782','#A6A392','#79B6AC'],'walk'),
-  monster('giant-spider','Laba-laba raksasa','arachnid',[185,99,158],['#625466','#92758C','#D39C7C'],'prowl'),
-  monster('living-plant','Tanaman hidup','plant',[112,158,89],['#6D965B','#A7B36F','#BB786D'],'bloom'),
-  monster('floating-eye','Mata melayang','amorphous',[94,94,98],['#D7CFB2','#8A718C','#70A9B0'],'hover'),
+  monster('slime','Slime','amorphous',[110,82,102],['#183332','#B5D39F','#48766E'],'hop'),
+  monster('shadow-being','Makhluk bayangan','amorphous',[76,163,70],['#11101B','#7A6F96','#DBAD87'],'hover'),
+  monster('cyclops','Monster mata satu','biped',[88,176,70],['#4D5540','#B1BC80','#BF9A74'],'walk'),
+  monster('floating-ghost','Hantu melayang','amorphous',[87,143,74],['#525461','#DDE8E9','#8675A5'],'hover'),
+  monster('mimic','Peti mimic','amorphous',[105,100,77],['#4A3228','#CBA56C','#8C5563'],'react'),
+  monster('alien','Alien antena','biped',[63,145,61],['#58675E','#A4D6C4','#8680A7'],'walk'),
+  monster('golem','Monster batu','biped',[123,200,108],['#3D4249','#A6A392','#79B6AC'],'walk'),
+  monster('giant-spider','Laba-laba raksasa','arachnid',[185,99,158],['#28262E','#92758C','#D39C7C'],'prowl'),
+  monster('living-plant','Tanaman hidup','plant',[112,158,89],['#464634','#A7B36F','#BB786D'],'bloom'),
+  monster('floating-eye','Mata melayang','amorphous',[94,94,98],['#AC9B83','#8A718C','#70A9B0'],'hover'),
 ];
 export const CREATURE_BY_ID=new Map(CREATURES.map(asset=>[asset.id,asset]));
+export function sanitizeCreatureSize(value:unknown):CreatureSize {
+  const size=value&&typeof value==='object'?value as CreatureSize:{};
+  const clamp=(v:unknown)=>typeof v==='number'&&Number.isFinite(v)
+    ? Math.min(CREATURE_MAX_SCALE,Math.max(CREATURE_MIN_SCALE,v)):1;
+  const xyz=size.scaleXYZ;
+  const cm=size.dimensionsCm;
+  const dimensions=Object.fromEntries(CREATURE_AXIS.flatMap(axis=>typeof cm?.[axis]==='number'&&Number.isFinite(cm[axis])
+    ? [[axis,Math.max(.5,Math.min(20000,cm[axis]!))]]:[]));
+  return {scale:clamp(size.scale),
+    ...(xyz&&typeof xyz==='object'?{scaleXYZ:{x:clamp(xyz.x),y:clamp(xyz.y),z:clamp(xyz.z)}}:{}),
+    ...(Object.keys(dimensions).length?{dimensionsCm:dimensions}:{}),
+    ...(typeof size.proportionsLocked==='boolean'?{proportionsLocked:size.proportionsLocked}:{})};
+}
+export function creatureSizeForActor(look:CreatureLook,actorId?:string):CreatureSize {
+  return actorId && Object.hasOwn(look.instanceSizes??{},actorId) ? look.instanceSizes![actorId] : look;
+}
 export function sanitizeCreatureLook(value:unknown):CreatureLook|undefined {
   if(!value||typeof value!=='object')return;
   const look=value as Partial<CreatureLook>;
   if(typeof look.assetId!=='string'||!CREATURE_BY_ID.has(look.assetId))return;
   return {assetId:look.assetId,...(typeof look.color==='string'&&/^#[0-9a-f]{6}$/i.test(look.color)?{color:look.color}:{}),
-    scale:typeof look.scale==='number'&&Number.isFinite(look.scale)?Math.min(4,Math.max(.25,look.scale)):1,
+    ...sanitizeCreatureSize(look),
+    ...(look.instanceSizes&&typeof look.instanceSizes==='object'?{
+      instanceSizes:Object.fromEntries(Object.entries(look.instanceSizes).filter(([id])=>id.length<=180).slice(0,128)
+        .map(([id,size])=>[id,sanitizeCreatureSize(size)])),
+    }:{}),
     expression:CREATURE_EXPRESSIONS.includes(look.expression!)?look.expression:'neutral'};
 }
 export function isCreatureMotion(value:unknown):value is CreatureMotion {

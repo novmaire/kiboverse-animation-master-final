@@ -1,3 +1,4 @@
+import {createMonsterRig} from './monsterRig';
 import * as THREE from 'three';
 import type {CreatureDefinition,CreatureExpression,CreatureMotion} from './creatureCatalog';
 
@@ -11,11 +12,12 @@ type Limb={joint:THREE.Group;tip:THREE.Group;side:number;front:number};
 export interface CreatureRig {
   root:THREE.Group;
   joints:Map<string,THREE.Group>;
-  animate:(time:number,motion:CreatureMotion,expression:CreatureExpression)=>void;
+  animate:(time:number,motion:CreatureMotion,expression:CreatureExpression,targetYawRad?:number)=>void;
   dispose:()=>void;
 }
 const radians=THREE.MathUtils.degToRad;
 export function createCreatureRig(spec:CreatureDefinition,overrideColor?:string):CreatureRig{
+  if(spec.category==='monster')return createMonsterRig(spec,overrideColor);
   const root=new THREE.Group();root.name=spec.id;
   const joints=new Map<string,THREE.Group>();
   const materials=new Map<string,THREE.MeshStandardMaterial>();
@@ -189,68 +191,9 @@ export function createCreatureRig(spec:CreatureDefinition,overrideColor?:string)
         limbs.push({joint:l,tip,side,front:-1});
       }
     }
-  }else if(family==='arachnid'){
-    part(torso,'round',primary,0,h*.49,-d*.20,w*.40,h*.62,d*.52);
-    part(torso,'round',accent,0,h*.44,d*.16,w*.32,h*.48,d*.35);
-    head.position.set(0,h*.45,d*.325);part(head,'round',primary,0,0,0,w*.28,h*.41,d*.27);
-    face(w*.28,h*.4,d*.27,false,highlight);
-    for(const s of [-1,1])for(let i=0;i<4;i++){
-      const upper=joint(`leg_${s}_${i}`,torso,s*w*.14,h*.47,d*(.25-i*.125)),tip=joint(`leg_tip_${s}_${i}`,upper,s*w*.20,h*.20,0);
-      upper.rotation.y=s*(i-1.5)*.26;
-      part(upper,'round',accent,s*w*.10,h*.10,0,w*.23,h*.14,d*.071,0,0,s*24);
-      part(tip,'round',primary,s*w*.10,-h*.28,0,w*.10,h*.63,d*.062,0,0,s*22);
-      limbs.push({joint:upper,tip,side:s,front:i%2?1:-1});
-    }
-  }else if(family==='plant'){
-    part(torso,'round',accent,0,h*.10,0,w*.55,h*.20,d*.66);
-    part(torso,'tube',primary,0,h*.46,0,w*.14,h*.76,w*.14);
-    head.position.set(0,h*.77,d*.05);
-    part(head,'round',accent,0,0,0,w*.60,h*.36,d*.56);
-    face(w*.60,h*.34,d*.56,false,highlight);
-    for(let i=0;i<7;i++){
-      const a=i*Math.PI*2/7,s=Math.sin(a),c=Math.cos(a);
-      const leaf=joint(`petal_${i}`,head,s*w*.21,c*h*.14,-d*.04);stems.push(leaf);
-      part(leaf,'round',highlight,s*w*.16,c*h*.087,0,w*.37,h*.16,d*.22,0,0,-a*180/Math.PI);
-    }
-    for(const side of [-1,1])part(torso,'round',primary,side*w*.29,h*.33,0,w*.57,h*.13,d*.28,0,0,side*33);
-  }else if(spec.anatomy==='mimic'){
-    part(torso,'box',primary,0,h*.29,0,w*.93,h*.52,d*.91);
-    for(const side of [-1,1])part(torso,'box',accent,side*w*.33,h*.31,d*.454,w*.12,h*.55,d*.046);
-    part(torso,'box',black,0,h*.51,d*.10,w*.81,h*.12,d*.80);
-    head.position.set(0,h*.50,-d*.40);
-    part(head,'round',primary,0,h*.12,d*.42,w*.98,h*.35,d*.90);
-    for(const side of [-1,1])part(head,'box',accent,side*w*.32,h*.11,d*.41,w*.089,h*.29,d*.89);
-    for(let i=0;i<7;i++)part(torso,'cone',white,w*(i*.107-.319),h*.54,d*.426,w*.082,h*.13,d*.11);
-    const latch=joint('eye_lock',head,0,h*.12,d*.87);
-    eyes.push(latch);part(latch,'box',accent,0,0,0,w*.21,h*.17,d*.09);
-    part(latch,'round',highlight,0,0,d*.05,w*.13,h*.12,d*.064);part(latch,'round',black,0,0,d*.078,w*.051,h*.076,d*.030);
-  }else{
-    const eye=spec.anatomy==='floating-eye',slime=spec.anatomy==='slime',shadow=spec.anatomy==='shadow-being';
-    const bw=w*(eye?.89:slime?.98:.83),bh=h*(eye?.91:slime?.88:.62),bd=d*.86;
-    head.position.set(0,h*(eye?.49:slime?.47:.69),0);
-    part(head,'round',primary,0,0,0,bw,bh,bd,0,0,0,shadow);
-    face(bw,bh,bd,eye,highlight);
-    if(!eye&&!slime){
-      for(let i=0;i<5;i++){
-        const x=w*(i*.167-.33);
-        const fold=joint(`fold_${i}`,torso,x,h*.28,0);stems.push(fold);
-        part(fold,'round',i%2?accent:primary,0,0,0,w*.29,h*(.46+i%2*.075),d*.57,0,0,i*7-14);
-      }
-      if(shadow)for(const side of [-1,1])part(head,'cone',primary,side*w*.34,h*.25,-d*.12,w*.25,h*.35,d*.26,0,0,-side*19);
-    }else if(slime){
-      part(head,'round',accent,0,-bh*.24,0,bw*.83,bh*.54,bd*.89);
-      for(const side of [-1,1])part(head,'round',highlight,side*bw*.37,-bh*.08,bd*.345,bw*.17,bh*.095,bd*.12);
-    }else{
-      for(let i=0;i<6;i++){
-        const a=i*Math.PI/3;
-        const nerve=joint(`nerve_${i}`,torso,Math.sin(a)*w*.32,h*.48+Math.cos(a)*h*.33,-d*.38);
-        part(nerve,'round',accent,0,0,-d*.09,w*.10,h*.092,d*.33,12,i*9,i*12);
-        stems.push(nerve);
-      }
-    }
   }
 
-  const animate=(time:number,motion:CreatureMotion,expression:CreatureExpression)=>{
+  const animate=(time:number,motion:CreatureMotion,expression:CreatureExpression,targetYawRad?:number)=>{
     const t=Math.max(0,time),phase=t*Math.PI*2;
     const running=motion==='run',walking=motion==='walk'||running||motion==='prowl';
     const flying=motion==='fly',swimming=motion==='swim',hover=motion==='hover';
@@ -260,22 +203,16 @@ export function createCreatureRig(spec:CreatureDefinition,overrideColor?:string)
       flying||hover?h*.14+Math.sin(phase*.94)*h*.055:swimming?Math.sin(phase*.71)*h*.048:breath*h*.009);
     torso.rotation.y=swimming?Math.sin(phase*1.78)*.17:flying?Math.sin(phase*.54)*.10:0;
     torso.scale.set(1-hop*.10,1+hop*.17,1-hop*.06);
-    head.rotation.y=Math.sin(phase*.38)*(expression==='alert'?.13:.08);
+    head.rotation.y=targetYawRad??Math.sin(phase*.38)*(expression==='alert'?.13:.08);
     head.rotation.x=expression==='sleepy'?.20:expression==='alert'?-.10:breath*.027;
     head.scale.setScalar(1);
     mouth.scale.y=expression==='happy'?1.8:expression==='alert'?1.46:1;
     const blink=Math.max(0,1-Math.abs(t%3.25-3.1)*21);
     for(const eye of eyes)eye.scale.y=expression==='sleepy'?.33:Math.max(.12,1-blink*.92);
-    if(spec.anatomy==='mimic')head.rotation.x=-(motion==='react'?.36+Math.abs(Math.sin(phase))* .56: .15+breath*.045);
-    if(spec.anatomy==='slime'){
-      head.scale.set(1-hop*.18,1+hop*.25,1-hop*.15);
-      head.rotation.z=Math.sin(phase*1.32)*.12;
-    }
     limbs.forEach(({joint:upper,tip,side,front},i)=>{
-      const wave=walking?Math.sin(phase*(running?2.1:1.18)+(side===front?0:Math.PI)+(family==='arachnid'?i*.55:0)):0;
+      const wave=walking?Math.sin(phase*(running?2.1:1.18)+(side===front?0:Math.PI)):0;
       upper.rotation.x=wave*(running?.89:.55)-hop*.52+(flying?.26:0);
       tip.rotation.x=Math.max(0,-wave)*.66+hop*.80;
-      if(family==='arachnid')upper.rotation.z=wave*side*.18;
     });
     wings.forEach((wing,i)=>{
       const sign=i%2===0?-1:1;

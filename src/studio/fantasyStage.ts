@@ -165,10 +165,10 @@ export class FantasyStage {
         this.creatures.set(actor.actorId,entry);this.root.add(entry.rig.root);
       }
       const {x,y,z}=actor.positionCm;
-      entry.rig.root.position.set(cmToRig(x),cmToRig(y),cmToRig(z));
+      entry.rig.root.position.set(cmToRig(x),cmToRig(y+actor.verticalOffsetCm),cmToRig(z));
       entry.rig.root.rotation.y=THREE.MathUtils.degToRad(actor.yawDeg);
-      entry.rig.root.scale.setScalar(cmToRig(actor.look.scale??1));
-      entry.rig.animate(actor.timeSec,actor.motion,actor.expression);
+      entry.rig.root.scale.set(cmToRig(actor.scaleXYZ.x),cmToRig(actor.scaleXYZ.y),cmToRig(actor.scaleXYZ.z));
+      entry.rig.animate(actor.timeSec,actor.motion,actor.expression,actor.targetYawRad);
     }
     const active=frames.slice(0,12);
     const effectIds=new Set(active.map(f=>f.id));

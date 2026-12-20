@@ -1,3 +1,4 @@
+import {CreatureSizeControls} from './CreatureSizeControls';
 import type {EpisodeCastMember,ShotCastPlacement3D,StoryboardShotSkeleton,WorldPropInstance} from '../types/productionLayout';
 import {CREATURE_BY_ID,CREATURE_EXPRESSIONS,CREATURE_MOTIONS,type CreatureLook} from '../studio/creatureCatalog';
 import {FANTASY_CUE_BY_ID,type FantasyCue} from '../studio/fantasyCatalog';
@@ -13,6 +14,8 @@ interface Props {
 }
 const field='rounded bg-[#101015] px-2 py-1';
 const axes=['x','y','z'] as const;
+const expressionLabels={neutral:'Netral',happy:'Senang',alert:'Waspada',sleepy:'Mengantuk',
+  angry:'Marah',threatening:'Mengancam',startled:'Terkejut',reactive:'Bereaksi'};
 
 export function FantasyShotControls({shot,cast,cues,props,onLook,onPlacement,onCue}:Props){
   const placed=shot.castPlacements??[];
@@ -33,11 +36,11 @@ export function FantasyShotControls({shot,cast,cues,props,onLook,onPlacement,onC
       </select></label>
       <label>Ekspresi <select className={field} value={p.creatureExpression??'neutral'}
         onChange={e=>onPlacement({...p,creatureExpression:e.target.value as typeof p.creatureExpression})}>
-        {CREATURE_EXPRESSIONS.map(m=><option key={m}>{m}</option>)}
+        {CREATURE_EXPRESSIONS.filter((_,i)=>spec.category==='monster'||i<4).map(m=><option key={m} value={m}>{expressionLabels[m]}</option>)}
       </select></label>
       <label>Warna <input type="color" value={look.color??spec.colors[0]} onChange={e=>onLook(member.castId,{...look,color:e.target.value})}/></label>
-      <label>Skala <input type="number" className={field+' w-16'} min=".25" max="4" step=".05" value={look.scale??1}
-        onChange={e=>onLook(member.castId,{...look,scale:Math.max(.25,Math.min(4,Number(e.target.value)))})}/></label>
+      <CreatureSizeControls look={look} castId={member.castId} actorId={p.actorId??p.castId}
+        onLook={next=>onLook(member.castId,next)}/>
       {axes.map(a=><label key={a}>{a.toUpperCase()} cm <input type="number" className={field+' w-20'}
         value={p.positionCm?.[a]??0} onChange={e=>onPlacement({...p,positionCm:{x:0,y:0,z:0,...p.positionCm,[a]:Number(e.target.value)}})}/></label>)}
     </fieldset>)}
@@ -66,6 +69,11 @@ export function FantasyShotControls({shot,cast,cues,props,onLook,onPlacement,onC
           {cast.find(m=>m.castId===p.castId)?.name??p.castId}</option>)}
         {props.map(p=><option key={p.instanceId} value={'prop:'+p.instanceId}>{p.name??p.propId}</option>)}
       </select></label>
+      {cue.attachment?.kind==='actor'&&<label>Titik attachment <select className={field} value={cue.attachment.anchor??''}
+        onChange={e=>onCue(cue.id,{...cue,attachment:{...cue.attachment!,anchor:e.target.value||undefined}})}>
+        <option value="">Akar</option><option value="head">Kepala</option><option value="eyes">Mata</option>
+        <option value="jaw">Rahang</option><option value="hand_-1">Tangan kiri</option><option value="hand_1">Tangan kanan</option>
+      </select></label>}
       <button type="button" onClick={()=>onCue(cue.id)} className="rounded border border-[#67504B] px-2 py-1">Hapus cue</button>
     </fieldset>)}
   </details>;

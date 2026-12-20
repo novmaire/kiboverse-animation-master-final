@@ -1,3 +1,4 @@
+import {sanitizeCreatureLook} from './creatureCatalog';
 import {
   buildEmptyDependencyManifest,
   createDefaultCoverSlot,
@@ -794,7 +795,14 @@ export function sanitizeEpisodeRecord(raw: unknown): KiboverseEpisodeRecord | nu
     : [];
 
   const linked = attachShotReferencesToCast(
-    rawCast.map((m) => ({ ...m, episodeId, draftId })),
+    rawCast.map(m=>{
+      if(!m.creature)return {...m,episodeId,draftId};
+      const creature=sanitizeCreatureLook(m.creature);
+      return {...m,episodeId,draftId,creature,
+        ...(!creature?{validationStatus:'missing_asset' as const,validationMessage:'ID makhluk tidak ditemukan di katalog.'}:{}),
+        baselineSnapshot:{...m.baselineSnapshot,creature:sanitizeCreatureLook(m.baselineSnapshot?.creature)},
+      };
+    }),
     rawScenes
   );
   const audioStudio = sanitizeAudioStudioState(r.audioStudio);
