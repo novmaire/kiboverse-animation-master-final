@@ -1,3 +1,4 @@
+import {applyFantasyAtmosphere} from '../studio/fantasyStage';
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -505,14 +506,14 @@ export function ProductionSceneViewport({
       const activeScene = frame.activeShot
         ? ep?.scenes.find((s) => s.id === frame.activeShot?.sceneId) ?? ep?.scenes[0] ?? null
         : ep?.scenes[0] ?? null;
-      const visual = resolveEffectiveVisualState({
+      const visual = applyFantasyAtmosphere(resolveEffectiveVisualState({
         episode: ep,
         scene: activeScene,
         shot: frame.activeShot?.shot ?? null,
         location: frame.world.location,
         timeSec: frame.timeSec,
         previewQualityOverride: previewQualityOverrideRef.current,
-      });
+      }),frame.world.fantasyFrames);
       const visualCaps = resolveActualPreviewCapabilities(
         visual.previewQuality,
         visual.shadows,

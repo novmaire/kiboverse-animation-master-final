@@ -1,0 +1,191 @@
+{
+  "size": [
+    480,
+    360
+  ],
+  "assets": 2,
+  "frames": [
+    {
+      "id": "rain",
+      "time": 0.88,
+      "location": "Hutan",
+      "camera": {
+        "x": 230,
+        "y": 212,
+        "z": 550
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [
+        "char-1797480322252-b4imh"
+      ],
+      "creatures": [],
+      "effects": [
+        {
+          "id": "rain",
+          "ageSec": 0.88,
+          "positionCm": {
+            "x": 0,
+            "y": 195,
+            "z": 90
+          }
+        }
+      ],
+      "modules": 30,
+      "milliseconds": 4634
+    },
+    {
+      "id": "snowfall",
+      "time": 4.48,
+      "location": "Hutan",
+      "camera": {
+        "x": 230,
+        "y": 212,
+        "z": 550
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [
+        "char-1797480322252-b4imh"
+      ],
+      "creatures": [],
+      "effects": [
+        {
+          "id": "snowfall",
+          "ageSec": 0.8800000000000003,
+          "positionCm": {
+            "x": 0,
+            "y": 195,
+            "z": 90
+          }
+        }
+      ],
+      "modules": 30,
+      "milliseconds": 1237
+    },
+    {
+      "id": "lightning",
+      "time": 7.74,
+      "location": "Hutan",
+      "camera": {
+        "x": 230,
+        "y": 212,
+        "z": 550
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [
+        "char-1797480322252-b4imh"
+      ],
+      "creatures": [],
+      "effects": [
+        {
+          "id": "lightning",
+          "ageSec": 0.54,
+          "positionCm": {
+            "x": 0,
+            "y": 195,
+            "z": 90
+          }
+        }
+      ],
+      "modules": 30,
+      "milliseconds": 2230
+    },
+    {
+      "id": "wind",
+      "time": 11.680000000000001,
+      "location": "Hutan",
+      "camera": {
+        "x": 230,
+        "y": 212,
+        "z": 550
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [
+        "char-1797480322252-b4imh"
+      ],
+      "creatures": [],
+      "effects": [
+        {
+          "id": "wind",
+          "ageSec": 0.8800000000000008,
+          "positionCm": {
+            "x": 0,
+            "y": 195,
+            "z": 90
+          }
+        }
+      ],
+      "modules": 30,
+      "milliseconds": 935
+    },
+    {
+      "id": "fog",
+      "time": 15.280000000000001,
+      "location": "Hutan",
+      "camera": {
+        "x": 230,
+        "y": 212,
+        "z": 550
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [
+        "char-1797480322252-b4imh"
+      ],
+      "creatures": [],
+      "effects": [
+        {
+          "id": "fog",
+          "ageSec": 0.8800000000000008,
+          "positionCm": {
+            "x": 0,
+            "y": 195,
+            "z": 90
+          }
+        }
+      ],
+      "modules": 30,
+      "milliseconds": 1226
+    },
+    {
+      "id": "thunderstorm",
+      "time": 18.54,
+      "location": "Hutan",
+      "camera": {
+        "x": 230,
+        "y": 212,
+        "z": 550
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [
+        "char-1797480322252-b4imh"
+      ],
+      "creatures": [],
+      "effects": [
+        {
+          "id": "thunderstorm",
+          "ageSec": 0.5399999999999991,
+          "positionCm": {
+            "x": 0,
+            "y": 195,
+            "z": 90
+          }
+        }
+      ],
+      "modules": 30,
+      "milliseconds": 866
+    }
+  ],
+  "labels": {
+    "rain": "Hujan",
+    "snowfall": "Salju",
+    "lightning": "Petir",
+    "wind": "Angin",
+    "fog": "Kabut",
+    "thunderstorm": "Badai"
+  }
+}

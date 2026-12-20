@@ -790,6 +790,8 @@ function sanitizeEnvironmentRules(raw: unknown): WorldLocationDef['environment']
       ? [fog[0],fog[1]] : undefined};
 }
 
+import {sanitizeFantasyCue, type FantasyFrame, type CreatureStageActor} from './fantasyCatalog';
+
 export function sanitizeEpisodeWorldState(raw: unknown): EpisodeWorldState {
   if (!raw || typeof raw !== 'object') return createEmptyEpisodeWorldState();
   const obj = raw as Record<string, unknown>;
@@ -1250,6 +1252,8 @@ export function sanitizeEpisodeWorldState(raw: unknown): EpisodeWorldState {
     propCues,
     secondaryCues,
     assetRefs,
+    ...(Array.isArray(obj.fantasyCues) ? {fantasyCues:[...new Map(obj.fantasyCues.slice(0,128)
+      .flatMap(rawCue=>{ const cue=sanitizeFantasyCue(rawCue); return cue?[[cue.id,cue] as const]:[]; })).values()]} : {}),
   };
 }
 
@@ -1607,6 +1611,13 @@ export function remapEpisodeWorldIdentifiers(
   cloned.propCues.forEach((cue, idx) => {
     cueIdMap.set(cue.cueId, makeRemappedId('pc', idx, uniqueSuffix));
   });
+
+  if (cloned.fantasyCues) cloned.fantasyCues = cloned.fantasyCues.map((cue,index)=>({
+    ...cue, id:makeRemappedId('fx',index,uniqueSuffix),
+    shotId:cue.shotId ? shotIdMap.get(cue.shotId) ?? cue.shotId : undefined,
+    attachment:cue.attachment?.kind==='prop'
+      ? {...cue.attachment,id:instanceIdMap.get(cue.attachment.id) ?? cue.attachment.id} : cue.attachment,
+  }));
 
   // Remap mediaIds on assetRefs & propDefinitions
   cloned.assetRefs = (cloned.assetRefs ?? []).map((ar, idx) => ({
@@ -2111,6 +2122,8 @@ export interface EvaluatedPropInstance {
 }
 
 export interface EvaluatedWorldState {
+  creatureActors?: CreatureStageActor[];
+  fantasyFrames?: FantasyFrame[];
   timeSec: number;
   location: WorldLocationDef | null;
   wallSegments: WallSegmentCm[];

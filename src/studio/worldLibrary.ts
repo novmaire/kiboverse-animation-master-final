@@ -1,3 +1,5 @@
+import {CREATURES} from './creatureCatalog';
+import {FANTASY_CUES,SPECIAL_ENVIRONMENTS} from './fantasyCatalog';
 import type {EpisodeWorldState,ShotLightingSpec3D,WorldLocationDef,WorldModule} from '../types/productionLayout';
 import {addSmartWorld,type SmartWorldPreset} from './smartWorldPresets';
 import {BUILDING_LIBRARY,addLibraryBuilding,type BuildingKey} from './worldLibraryBuildings';
@@ -47,8 +49,8 @@ export const LIGHT_LIBRARY:ReadonlyArray<readonly[string,string,ShotLightingSpec
   ['deep-blue','Bawah laut',{profileId:'mendung',keyColorHex:'#9DC8D3',ambientColorHex:'#88AFC9',hemiSkyColorHex:'#99D7D8',exposure:.86}],
 ];
 
-type PresetCategory='building'|'environment'|'sky'|'lighting';
-export type LibraryEntry={id:string;label:string;category:PresetCategory|ExtensionCategory|typeof WORLD_LIBRARY_PROPS[number]['category'];propId?:string;extension?:true;reused?:boolean};
+type PresetCategory='building'|'environment'|'sky'|'lighting'|'animal'|'monster'|'special-environment'|'weather'|'vfx';
+export type LibraryEntry={id:string;label:string;category:PresetCategory|ExtensionCategory|typeof WORLD_LIBRARY_PROPS[number]['category'];propId?:string;extension?:true;reused?:boolean;collection?:'fantasy'};
 export function addCatalogBuilding(world:EpisodeWorldState,id:string,options?:TowerOptions){
   return EXTENSION_BUILDINGS.some(item=>item[0]===id) ? addExtensionBuilding(world,id as ExtensionBuildingKey,options)
     : addLibraryBuilding(world,id as BuildingKey);
@@ -62,6 +64,8 @@ export const WORLD_LIBRARY_CATEGORIES=[
   ['building','Bangunan'],['environment','Lingkungan'],['road','Jalan'],['sky','Langit'],['vegetation','Vegetasi'],
   ['vehicle','Kendaraan'],['exterior','Eksterior'],['interior','Interior'],['story','Properti cerita'],
   ['environment-component','Komponen lingkungan'],['lighting','Pencahayaan'],
+  ['animal','Hewan'],['monster','Monster & Anomali'],['special-environment','Lingkungan khusus'],
+  ['weather','Cuaca dinamis'],['vfx','Efek visual 3D'],
 ] as const;
 export const WORLD_LIBRARY: readonly LibraryEntry[]=[
   ...BUILDING_LIBRARY.map(([id,label])=>({id,label,category:'building' as const})),
@@ -70,6 +74,9 @@ export const WORLD_LIBRARY: readonly LibraryEntry[]=[
   ...SKY_LIBRARY.map(([id,label])=>({id,label,category:'sky' as const})),
   ...LIGHT_LIBRARY.map(([id,label])=>({id,label,category:'lighting' as const})),
   ...WORLD_EXTENSION_LIBRARY,
+  ...CREATURES.map(({id,name,category}):LibraryEntry=>({id,label:name,category,collection:'fantasy'})),
+  ...SPECIAL_ENVIRONMENTS.map(([id,label]):LibraryEntry=>({id,label,category:'special-environment',collection:'fantasy'})),
+  ...FANTASY_CUES.map(({id,title,kind}):LibraryEntry=>({id,label:title,category:kind,collection:'fantasy'})),
 ];
 
 export function applyLibrarySky(loc:WorldLocationDef,key:string):WorldLocationDef{

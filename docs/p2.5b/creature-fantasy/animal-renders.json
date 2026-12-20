@@ -1,0 +1,591 @@
+{
+  "size": [
+    480,
+    360
+  ],
+  "assets": 2,
+  "frames": [
+    {
+      "id": "cat-tabby",
+      "time": 0.88,
+      "location": "Panggung makhluk",
+      "camera": {
+        "x": 57.66,
+        "y": 55.66,
+        "z": 84.27
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [
+        {
+          "id": "cat-tabby",
+          "assetId": "cat-tabby",
+          "motion": "walk",
+          "positionCm": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "effects": [],
+      "modules": null,
+      "milliseconds": 35065
+    },
+    {
+      "id": "cat-siamese",
+      "time": 4.48,
+      "location": "Panggung makhluk",
+      "camera": {
+        "x": 59.49,
+        "y": 57.28,
+        "z": 86.94
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [
+        {
+          "id": "cat-siamese",
+          "assetId": "cat-siamese",
+          "motion": "walk",
+          "positionCm": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "effects": [],
+      "modules": null,
+      "milliseconds": 230
+    },
+    {
+      "id": "cat-persian",
+      "time": 8.08,
+      "location": "Panggung makhluk",
+      "camera": {
+        "x": 57.66,
+        "y": 54,
+        "z": 84.27
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [
+        {
+          "id": "cat-persian",
+          "assetId": "cat-persian",
+          "motion": "walk",
+          "positionCm": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "effects": [],
+      "modules": null,
+      "milliseconds": 213
+    },
+    {
+      "id": "dog-shiba",
+      "time": 11.680000000000001,
+      "location": "Panggung makhluk",
+      "camera": {
+        "x": 71.39,
+        "y": 73.22,
+        "z": 104.33
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [
+        {
+          "id": "dog-shiba",
+          "assetId": "dog-shiba",
+          "motion": "run",
+          "positionCm": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "effects": [],
+      "modules": null,
+      "milliseconds": 199
+    },
+    {
+      "id": "dog-corgi",
+      "time": 15.280000000000001,
+      "location": "Panggung makhluk",
+      "camera": {
+        "x": 65.89,
+        "y": 59.22,
+        "z": 96.31
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [
+        {
+          "id": "dog-corgi",
+          "assetId": "dog-corgi",
+          "motion": "run",
+          "positionCm": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "effects": [],
+      "modules": null,
+      "milliseconds": 130
+    },
+    {
+      "id": "dog-retriever",
+      "time": 18.88,
+      "location": "Panggung makhluk",
+      "camera": {
+        "x": 97.93,
+        "y": 96.32,
+        "z": 143.12
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [
+        {
+          "id": "dog-retriever",
+          "assetId": "dog-retriever",
+          "motion": "run",
+          "positionCm": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "effects": [],
+      "modules": null,
+      "milliseconds": 241
+    },
+    {
+      "id": "bird-sparrow",
+      "time": 22.48,
+      "location": "Panggung makhluk",
+      "camera": {
+        "x": 40.56,
+        "y": 37.89,
+        "z": 59.28
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [
+        {
+          "id": "bird-sparrow",
+          "assetId": "bird-sparrow",
+          "motion": "fly",
+          "positionCm": {
+            "x": 0,
+            "y": 5.3999999999999995,
+            "z": 0
+          }
+        }
+      ],
+      "effects": [],
+      "modules": null,
+      "milliseconds": 246
+    },
+    {
+      "id": "bird-kingfisher",
+      "time": 26.08,
+      "location": "Panggung makhluk",
+      "camera": {
+        "x": 47.84,
+        "y": 46.69,
+        "z": 69.92
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [
+        {
+          "id": "bird-kingfisher",
+          "assetId": "bird-kingfisher",
+          "motion": "fly",
+          "positionCm": {
+            "x": 0,
+            "y": 6.8999999999999995,
+            "z": 0
+          }
+        }
+      ],
+      "effects": [],
+      "modules": null,
+      "milliseconds": 204
+    },
+    {
+      "id": "bird-parrot",
+      "time": 29.68,
+      "location": "Panggung makhluk",
+      "camera": {
+        "x": 68.64,
+        "y": 70.38,
+        "z": 100.32
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [
+        {
+          "id": "bird-parrot",
+          "assetId": "bird-parrot",
+          "motion": "fly",
+          "positionCm": {
+            "x": 0,
+            "y": 10.799999999999999,
+            "z": 0
+          }
+        }
+      ],
+      "effects": [],
+      "modules": null,
+      "milliseconds": 156
+    },
+    {
+      "id": "chicken",
+      "time": 33.28,
+      "location": "Panggung makhluk",
+      "camera": {
+        "x": 60.63,
+        "y": 70.22,
+        "z": 88.62
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [
+        {
+          "id": "chicken",
+          "assetId": "chicken",
+          "motion": "walk",
+          "positionCm": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "effects": [],
+      "modules": null,
+      "milliseconds": 136
+    },
+    {
+      "id": "duck",
+      "time": 36.88,
+      "location": "Panggung makhluk",
+      "camera": {
+        "x": 58.57,
+        "y": 66.01,
+        "z": 85.61
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [
+        {
+          "id": "duck",
+          "assetId": "duck",
+          "motion": "walk",
+          "positionCm": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "effects": [],
+      "modules": null,
+      "milliseconds": 163
+    },
+    {
+      "id": "rabbit",
+      "time": 40.480000000000004,
+      "location": "Panggung makhluk",
+      "camera": {
+        "x": 64.06,
+        "y": 74.2,
+        "z": 93.63
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [
+        {
+          "id": "rabbit",
+          "assetId": "rabbit",
+          "motion": "hop",
+          "positionCm": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "effects": [],
+      "modules": null,
+      "milliseconds": 122
+    },
+    {
+      "id": "mouse",
+      "time": 44.080000000000005,
+      "location": "Panggung makhluk",
+      "camera": {
+        "x": 36.61,
+        "y": 32.44,
+        "z": 53.5
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [
+        {
+          "id": "mouse",
+          "assetId": "mouse",
+          "motion": "run",
+          "positionCm": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "effects": [],
+      "modules": null,
+      "milliseconds": 147
+    },
+    {
+      "id": "cow",
+      "time": 47.68000000000001,
+      "location": "Panggung makhluk",
+      "camera": {
+        "x": 186.7,
+        "y": 191.17,
+        "z": 272.87
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [
+        {
+          "id": "cow",
+          "assetId": "cow",
+          "motion": "walk",
+          "positionCm": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "effects": [],
+      "modules": null,
+      "milliseconds": 177
+    },
+    {
+      "id": "goat",
+      "time": 51.28,
+      "location": "Panggung makhluk",
+      "camera": {
+        "x": 118.06,
+        "y": 124.12,
+        "z": 172.55
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [
+        {
+          "id": "goat",
+          "assetId": "goat",
+          "motion": "walk",
+          "positionCm": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "effects": [],
+      "modules": null,
+      "milliseconds": 178
+    },
+    {
+      "id": "horse",
+      "time": 54.88,
+      "location": "Panggung makhluk",
+      "camera": {
+        "x": 208.67,
+        "y": 228.07,
+        "z": 304.97
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [
+        {
+          "id": "horse",
+          "assetId": "horse",
+          "motion": "run",
+          "positionCm": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "effects": [],
+      "modules": null,
+      "milliseconds": 152
+    },
+    {
+      "id": "butterfly",
+      "time": 58.480000000000004,
+      "location": "Panggung makhluk",
+      "camera": {
+        "x": 38.48,
+        "y": 30.21,
+        "z": 56.24
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [
+        {
+          "id": "butterfly",
+          "assetId": "butterfly",
+          "motion": "fly",
+          "positionCm": {
+            "x": 0,
+            "y": 3.5999999999999996,
+            "z": 0
+          }
+        }
+      ],
+      "effects": [],
+      "modules": null,
+      "milliseconds": 210
+    },
+    {
+      "id": "frog",
+      "time": 62.080000000000005,
+      "location": "Panggung makhluk",
+      "camera": {
+        "x": 29.29,
+        "y": 30.1,
+        "z": 42.8
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [
+        {
+          "id": "frog",
+          "assetId": "frog",
+          "motion": "hop",
+          "positionCm": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "effects": [],
+      "modules": null,
+      "milliseconds": 227
+    },
+    {
+      "id": "fish-koi",
+      "time": 65.67999999999999,
+      "location": "Panggung makhluk",
+      "camera": {
+        "x": 59.49,
+        "y": 48.34,
+        "z": 86.94
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [
+        {
+          "id": "fish-koi",
+          "assetId": "fish-koi",
+          "motion": "swim",
+          "positionCm": {
+            "x": 0,
+            "y": 6,
+            "z": 0
+          }
+        }
+      ],
+      "effects": [],
+      "modules": null,
+      "milliseconds": 209
+    },
+    {
+      "id": "fish-angelfish",
+      "time": 69.28,
+      "location": "Panggung makhluk",
+      "camera": {
+        "x": 48.51,
+        "y": 63.93,
+        "z": 70.89
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [
+        {
+          "id": "fish-angelfish",
+          "assetId": "fish-angelfish",
+          "motion": "swim",
+          "positionCm": {
+            "x": 0,
+            "y": 11.4,
+            "z": 0
+          }
+        }
+      ],
+      "effects": [],
+      "modules": null,
+      "milliseconds": 267
+    }
+  ],
+  "labels": {
+    "cat-tabby": "Kucing belang",
+    "cat-siamese": "Kucing siam",
+    "cat-persian": "Kucing persia",
+    "dog-shiba": "Anjing shiba",
+    "dog-corgi": "Anjing corgi",
+    "dog-retriever": "Anjing retriever",
+    "bird-sparrow": "Burung pipit",
+    "bird-kingfisher": "Burung raja udang",
+    "bird-parrot": "Burung nuri",
+    "chicken": "Ayam",
+    "duck": "Bebek",
+    "rabbit": "Kelinci",
+    "mouse": "Tikus",
+    "cow": "Sapi",
+    "goat": "Kambing",
+    "horse": "Kuda",
+    "butterfly": "Kupu-kupu",
+    "frog": "Katak",
+    "fish-koi": "Ikan koi",
+    "fish-angelfish": "Ikan manfish"
+  }
+}

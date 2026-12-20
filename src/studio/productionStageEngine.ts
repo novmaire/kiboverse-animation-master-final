@@ -1,3 +1,4 @@
+import {applyFantasyAtmosphere} from './fantasyStage';
 import { SMART_NPC_CATALOG } from './smartNpc';
 import { sanitizeComposition, sanitizeSmartFitV2Map } from './clothingCatalog';
 import { isNpcFace } from './npcFace';
@@ -617,7 +618,7 @@ export function collectEpisodeActorSpecs(
     const placements = resolveShotPlacements(fs, {}, false);
     for (const pl of placements) {
       const member = castById.get(pl.castId);
-      if (member && !map.has(pl.actorId)) {
+      if (member && !member.creature && !map.has(pl.actorId)) {
         map.set(pl.actorId, member);
       }
     }
@@ -1637,14 +1638,14 @@ export function createMp4ExportStageSession(
         null
       : frozenEpisode.scenes[0] ?? null;
 
-    const visual = resolveEffectiveVisualState({
+    const visual = applyFantasyAtmosphere(resolveEffectiveVisualState({
       episode: frozenEpisode,
       scene: activeScene,
       shot: frame.activeShot?.shot ?? null,
       location: frame.world.location,
       timeSec: frame.timeSec,
       previewQualityOverride: exportQuality,
-    });
+    }),frame.world.fantasyFrames);
     const visualCaps = resolveActualPreviewCapabilities(
       exportQuality,
       visual.shadows,

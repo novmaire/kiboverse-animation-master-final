@@ -101,10 +101,13 @@ import {
   STANDARD_MAIN_PRESET_ID,
 } from './permanentCharacter';
 
+import {CREATURE_EXPRESSIONS, isCreatureMotion, sanitizeCreatureLook, type CreatureExpression, type CreatureLook} from './creatureCatalog';
+
 export const EPISODE_DRAFT_STORAGE_KEY = 'kiboverse_episode_draft_p1_3_v1';
 const EPISODE_DRAFT_IDB_RECORD_ID = 'kiboverse_episode_draft_p1_3_v1';
 
 export interface StructuredCastInput {
+  creature?: CreatureLook;
   smartNpc?: boolean;
   profession?: string;
   environment?: string;
@@ -915,10 +918,16 @@ export function resolveNpcCastInput(
   ctx: StoryboardResolutionContext
 ): EpisodeCastMember {
   const castId = input.castId?.trim() || `cast_npc_${slugifyCastId(input.name)}`;
-  const role = input.role?.trim() || 'NPC';
+  const creature = sanitizeCreatureLook(input.creature);
+  const role = input.role?.trim() || (creature ? 'Makhluk' : 'NPC');
   const built = buildDeterministicNpcConfig(input, input.smartNpc === true ? castId : `${castId}::${input.name}`, ctx);
 
+  if (input.creature !== undefined) {
+    for (const key of Object.keys(built.assetRefs) as Array<keyof CastAssetReferences>) built.assetRefs[key] = null;
+  }
+
   const baseline: EpisodeCastBaseline = {
+    creature,
     name: input.name.trim(),
     role,
     ...(input.age ? { age: input.age } : {}),
@@ -934,6 +943,7 @@ export function resolveNpcCastInput(
     draftId,
     castId,
     name: baseline.name,
+    creature,
     role,
     ...(input.age ? { age: input.age } : {}),
     ...(input.gender ? { gender: input.gender } : {}),
@@ -951,8 +961,8 @@ export function resolveNpcCastInput(
     assetRefs: structuredCloneSafe(built.assetRefs),
     baselineSnapshot: structuredCloneSafe(baseline),
     localOverride: false,
-    validationStatus: built.validationStatus,
-    validationMessage: built.validationMessage,
+    validationStatus: creature ? 'valid' : input.creature ? 'missing_asset' : built.validationStatus,
+    validationMessage: creature ? null : input.creature ? 'ID makhluk tidak ditemukan di katalog.' : built.validationMessage,
     conflictDetails: null,
     thumbnail: '',
     shotRefs: [],
@@ -1167,6 +1177,9 @@ export function normalizeRawPlacement3D(raw: unknown): ShotCastPlacement3D | nul
     ...(typeof visToRaw === 'number' && Number.isFinite(visToRaw) ? { visibleToSec: Math.max(0, visToRaw) } : {}),
     ...(typeof o.initialPose === 'string' && o.initialPose.trim() ? { initialPose: o.initialPose.trim() } : {}),
     ...(typeof o.pose === 'string' && o.pose.trim() ? { pose: o.pose.trim() } : {}),
+    ...(isCreatureMotion(o.creatureMotion) ? {creatureMotion:o.creatureMotion} : {}),
+    ...(CREATURE_EXPRESSIONS.includes(o.creatureExpression as CreatureExpression) ?
+      {creatureExpression:o.creatureExpression as CreatureExpression} : {}),
     ...(typeof o.motionId === 'string' && o.motionId.trim() ? { motionId: o.motionId.trim() } : {}),
     ...(o.rootMode === 'root_motion' || o.rootMode === 'in_place' ? { rootMode: o.rootMode } : {}),
     ...(typeof o.gesture === 'string' ? { gesture: o.gesture } : {}),

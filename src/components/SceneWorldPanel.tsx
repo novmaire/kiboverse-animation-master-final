@@ -1,3 +1,7 @@
+import {CREATURE_BY_ID,type CreatureLook} from '../studio/creatureCatalog';
+import {sanitizeFantasyCue,type SpecialEnvironmentId} from '../studio/fantasyCatalog';
+import {addSpecialEnvironment} from '../studio/specialEnvironment';
+import {FantasyShotControls} from './FantasyShotControls';
 import { addFacilityLayout, duplicateProductionLocation, FACILITY_LAYOUTS } from '../studio/worldProductionLayouts';
 import { WorldLibraryPanel } from './WorldLibraryPanel';
 import type {TowerOptions} from '../studio/worldExtensionBuildings';
@@ -8,6 +12,8 @@ import { useMemo, useRef, useState } from 'react';
 import { AlertTriangle, ChevronDown, ChevronRight, MapPin, Plus, Trash2, Upload } from 'lucide-react';
 import type {
   EpisodeWorldState,
+  EpisodeCastMember,
+  Vec3Cm,
   StoryboardSceneSkeleton,
   WorldModule,
   WorldPropCue,
@@ -37,6 +43,9 @@ interface SceneWorldPanelProps {
   world: EpisodeWorldState | undefined;
   worldIssues: WorldValidationIssue[];
   npcCastIds?: string[];
+  cast: EpisodeCastMember[];
+  onAddCreature: (id:string,shotId:string,positionCm:Vec3Cm)=>void;
+  onCreatureLook: (castId:string,look:CreatureLook)=>void;
   onChangeWorld: (next: EpisodeWorldState, locationId?: string) => void;
   onChangeShots: (shots: StoryboardSceneSkeleton['shots']) => void;
   onChangeSceneLocationId: (locationId: string | undefined) => void;
@@ -98,6 +107,7 @@ export function SceneWorldPanel({
   world,
   worldIssues,
   npcCastIds = [],
+  cast,onAddCreature,onCreatureLook,
   onChangeWorld,
   onChangeShots,
   onChangeSceneLocationId,
@@ -339,6 +349,11 @@ export function SceneWorldPanel({
   };
 
   const useLibraryAsset=(item:LibraryEntry,tower?:TowerOptions)=>{
+    if(item.category==='special-environment'){
+      const result=addSpecialEnvironment(safeWorld,item.id as SpecialEnvironmentId);
+      commitWorld(result.world,result.location.locationId);setSurface('');setModuleId('');
+      return;
+    }
     if(item.category==='building'||item.category==='environment'){
       const result=item.category==='building'
         ? addCatalogBuilding(safeWorld,item.id,tower)
@@ -347,6 +362,25 @@ export function SceneWorldPanel({
       return;
     }
     if(!activeLocation)return;
+    if(item.category==='animal'||item.category==='monster'||item.category==='weather'||item.category==='vfx'){
+      if(!selectedShot){onError?.('Tambahkan shot sebelum menempatkan makhluk atau cue.');return;}
+      const origin={x:activeLocation.originCm.x+activeLocation.sizeCm.x*.5,y:activeLocation.floorLevelCm,
+        z:activeLocation.originCm.z+activeLocation.sizeCm.z*.5};
+      if(item.category==='animal'||item.category==='monster'){
+        const motion=CREATURE_BY_ID.get(item.id)?.naturalMotion;
+        if(motion==='fly'||motion==='hover')origin.y+=100;
+        if(motion==='swim')origin.y+=35;
+        onAddCreature(item.id,selectedShot.id,origin);
+      }else{
+        const cue=sanitizeFantasyCue({id:crypto.randomUUID(),presetId:item.id,shotId:selectedShot.id,
+          locationId:activeLocation.locationId,positionCm:{...origin,y:origin.y+(item.category==='weather'?230:64)},
+          durationSec:selectedShot.durationSec});
+        if(cue && (safeWorld.fantasyCues?.length??0)<128)commitWorld({...safeWorld,
+          fantasyCues:[...(safeWorld.fantasyCues??[]),cue]});
+        else onError?.('Maksimum 128 cue cuaca dan VFX per episode.');
+      }
+      return;
+    }
     if(item.category==='sky'){
       updateLocation(loc=>applyLibrarySky(loc,item.id));
       return;
@@ -730,6 +764,15 @@ export function SceneWorldPanel({
           </div>
 
           <WorldLibraryPanel hasLocation={Boolean(activeLocation)} onUse={useLibraryAsset} />
+          {activeLocation && selectedShot && <FantasyShotControls shot={selectedShot} cast={cast}
+            cues={(safeWorld.fantasyCues??[]).filter(c=>c.locationId===activeLocation.locationId&&(!c.shotId||c.shotId===selectedShot.id))}
+            props={locProps} onLook={onCreatureLook}
+            onPlacement={placement=>onChangeShots(scene.shots.map(shot=>shot.id===selectedShot.id?{...shot,
+              castPlacements:shot.castPlacements?.map(p=>(p.actorId??p.castId)===(placement.actorId??placement.castId)?placement:p)}:shot))}
+            onCue={(id,next)=>{
+              const sanitized=next&&sanitizeFantasyCue(next);
+              commitWorld({...safeWorld,fantasyCues:(safeWorld.fantasyCues??[]).flatMap(cue=>cue.id!==id?[cue]:sanitized?[sanitized]:[])});
+            }}/> }
 
           <div className="flex flex-wrap items-center gap-2">
             <label>Kawasan fasilitas <select aria-label="Kawasan fasilitas" value={facility}

@@ -13,12 +13,12 @@ import {findWorldRoute,fitWorldProp} from '../src/studio/smartWorldPlacement.ts'
 const readJson=path=>JSON.parse(readFileSync(path,'utf8'));
 const catalogPath='public/assets/world/p2.5b/';
 const combined=readJson(catalogPath+'catalog.json');
-const items=combined.items.filter(item=>!item.extension);
+const items=combined.items.filter(item=>!item.extension&&!item.collection);
 const categoryCounts=Object.fromEntries([...new Set(items.map(item=>item.category))]
   .map(category=>[category,items.filter(item=>item.category===category).length]));
 const catalog={items,total:items.length,categoryCounts};
 assert.equal(catalog.total,164);
-assert.equal(WORLD_LIBRARY.filter(item=>!item.extension).length,catalog.total);
+assert.equal(WORLD_LIBRARY.filter(item=>!item.extension&&!item.collection).length,catalog.total);
 assert.equal(new Set(catalog.items.map(entry=>entry.id)).size,catalog.total);
 assert.deepEqual(Object.values(catalog.categoryCounts).sort((a,b)=>a-b),[10,10,10,14,20,20,20,25,35]);
 const empty=createEmptyEpisodeWorldState();

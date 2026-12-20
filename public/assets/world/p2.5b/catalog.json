@@ -12,9 +12,14 @@
     "interior": 45,
     "story": 15,
     "environment-component": 10,
-    "lighting": 14
+    "lighting": 14,
+    "animal": 20,
+    "monster": 10,
+    "special-environment": 6,
+    "weather": 6,
+    "vfx": 10
   },
-  "total": 215,
+  "total": 267,
   "items": [
     {
       "id": "simple-house",
@@ -7780,6 +7785,2184 @@
       "interactionAnchors": [],
       "variants": [],
       "controls": []
+    },
+    {
+      "id": "cat-tabby",
+      "label": "Kucing belang",
+      "category": "animal",
+      "thumbnail": "thumbs/cat-tabby.png",
+      "collection": "fantasy",
+      "source": "anatomical-3d-rig",
+      "reference": "cat-tabby",
+      "dimensionsCm": {
+        "x": 25,
+        "y": 37,
+        "z": 63
+      },
+      "family": "quadruped",
+      "anatomy": "cat-tabby",
+      "materials": [
+        "#BE8B53",
+        "#684D35",
+        "#F1D4A9"
+      ],
+      "pivot": "ground-center",
+      "defaultMotion": "walk",
+      "motions": [
+        "idle",
+        "walk",
+        "run",
+        "hop",
+        "fly",
+        "swim",
+        "hover",
+        "prowl",
+        "bloom",
+        "react"
+      ],
+      "expressions": [
+        "neutral",
+        "happy",
+        "alert",
+        "sleepy"
+      ]
+    },
+    {
+      "id": "cat-siamese",
+      "label": "Kucing siam",
+      "category": "animal",
+      "thumbnail": "thumbs/cat-siamese.png",
+      "collection": "fantasy",
+      "source": "anatomical-3d-rig",
+      "reference": "cat-siamese",
+      "dimensionsCm": {
+        "x": 22,
+        "y": 38,
+        "z": 65
+      },
+      "family": "quadruped",
+      "anatomy": "cat-siamese",
+      "materials": [
+        "#DEC5A0",
+        "#5D4945",
+        "#9DD7E3"
+      ],
+      "pivot": "ground-center",
+      "defaultMotion": "walk",
+      "motions": [
+        "idle",
+        "walk",
+        "run",
+        "hop",
+        "fly",
+        "swim",
+        "hover",
+        "prowl",
+        "bloom",
+        "react"
+      ],
+      "expressions": [
+        "neutral",
+        "happy",
+        "alert",
+        "sleepy"
+      ]
+    },
+    {
+      "id": "cat-persian",
+      "label": "Kucing persia",
+      "category": "animal",
+      "thumbnail": "thumbs/cat-persian.png",
+      "collection": "fantasy",
+      "source": "anatomical-3d-rig",
+      "reference": "cat-persian",
+      "dimensionsCm": {
+        "x": 31,
+        "y": 35,
+        "z": 63
+      },
+      "family": "quadruped",
+      "anatomy": "cat-persian",
+      "materials": [
+        "#BBC4CC",
+        "#73818E",
+        "#F0E0CB"
+      ],
+      "pivot": "ground-center",
+      "defaultMotion": "walk",
+      "motions": [
+        "idle",
+        "walk",
+        "run",
+        "hop",
+        "fly",
+        "swim",
+        "hover",
+        "prowl",
+        "bloom",
+        "react"
+      ],
+      "expressions": [
+        "neutral",
+        "happy",
+        "alert",
+        "sleepy"
+      ]
+    },
+    {
+      "id": "dog-shiba",
+      "label": "Anjing shiba",
+      "category": "animal",
+      "thumbnail": "thumbs/dog-shiba.png",
+      "collection": "fantasy",
+      "source": "anatomical-3d-rig",
+      "reference": "dog-shiba",
+      "dimensionsCm": {
+        "x": 35,
+        "y": 51,
+        "z": 78
+      },
+      "family": "quadruped",
+      "anatomy": "dog-shiba",
+      "materials": [
+        "#CB8950",
+        "#F2D9AE",
+        "#714D39"
+      ],
+      "pivot": "ground-center",
+      "defaultMotion": "run",
+      "motions": [
+        "idle",
+        "walk",
+        "run",
+        "hop",
+        "fly",
+        "swim",
+        "hover",
+        "prowl",
+        "bloom",
+        "react"
+      ],
+      "expressions": [
+        "neutral",
+        "happy",
+        "alert",
+        "sleepy"
+      ]
+    },
+    {
+      "id": "dog-corgi",
+      "label": "Anjing corgi",
+      "category": "animal",
+      "thumbnail": "thumbs/dog-corgi.png",
+      "collection": "fantasy",
+      "source": "anatomical-3d-rig",
+      "reference": "dog-corgi",
+      "dimensionsCm": {
+        "x": 35,
+        "y": 37,
+        "z": 72
+      },
+      "family": "quadruped",
+      "anatomy": "dog-corgi",
+      "materials": [
+        "#CE985E",
+        "#F0DBB7",
+        "#6A4C3D"
+      ],
+      "pivot": "ground-center",
+      "defaultMotion": "run",
+      "motions": [
+        "idle",
+        "walk",
+        "run",
+        "hop",
+        "fly",
+        "swim",
+        "hover",
+        "prowl",
+        "bloom",
+        "react"
+      ],
+      "expressions": [
+        "neutral",
+        "happy",
+        "alert",
+        "sleepy"
+      ]
+    },
+    {
+      "id": "dog-retriever",
+      "label": "Anjing retriever",
+      "category": "animal",
+      "thumbnail": "thumbs/dog-retriever.png",
+      "collection": "fantasy",
+      "source": "anatomical-3d-rig",
+      "reference": "dog-retriever",
+      "dimensionsCm": {
+        "x": 39,
+        "y": 65,
+        "z": 107
+      },
+      "family": "quadruped",
+      "anatomy": "dog-retriever",
+      "materials": [
+        "#B77B49",
+        "#7D5138",
+        "#E5B477"
+      ],
+      "pivot": "ground-center",
+      "defaultMotion": "run",
+      "motions": [
+        "idle",
+        "walk",
+        "run",
+        "hop",
+        "fly",
+        "swim",
+        "hover",
+        "prowl",
+        "bloom",
+        "react"
+      ],
+      "expressions": [
+        "neutral",
+        "happy",
+        "alert",
+        "sleepy"
+      ]
+    },
+    {
+      "id": "bird-sparrow",
+      "label": "Burung pipit",
+      "category": "animal",
+      "thumbnail": "thumbs/bird-sparrow.png",
+      "collection": "fantasy",
+      "source": "anatomical-3d-rig",
+      "reference": "bird-sparrow",
+      "dimensionsCm": {
+        "x": 39,
+        "y": 18,
+        "z": 26
+      },
+      "family": "winged",
+      "anatomy": "sparrow",
+      "materials": [
+        "#A77D52",
+        "#604839",
+        "#E3C497"
+      ],
+      "pivot": "ground-center",
+      "defaultMotion": "fly",
+      "motions": [
+        "idle",
+        "walk",
+        "run",
+        "hop",
+        "fly",
+        "swim",
+        "hover",
+        "prowl",
+        "bloom",
+        "react"
+      ],
+      "expressions": [
+        "neutral",
+        "happy",
+        "alert",
+        "sleepy"
+      ]
+    },
+    {
+      "id": "bird-kingfisher",
+      "label": "Burung raja udang",
+      "category": "animal",
+      "thumbnail": "thumbs/bird-kingfisher.png",
+      "collection": "fantasy",
+      "source": "anatomical-3d-rig",
+      "reference": "bird-kingfisher",
+      "dimensionsCm": {
+        "x": 46,
+        "y": 23,
+        "z": 37
+      },
+      "family": "winged",
+      "anatomy": "kingfisher",
+      "materials": [
+        "#3A8EAE",
+        "#305979",
+        "#D89454"
+      ],
+      "pivot": "ground-center",
+      "defaultMotion": "fly",
+      "motions": [
+        "idle",
+        "walk",
+        "run",
+        "hop",
+        "fly",
+        "swim",
+        "hover",
+        "prowl",
+        "bloom",
+        "react"
+      ],
+      "expressions": [
+        "neutral",
+        "happy",
+        "alert",
+        "sleepy"
+      ]
+    },
+    {
+      "id": "bird-parrot",
+      "label": "Burung nuri",
+      "category": "animal",
+      "thumbnail": "thumbs/bird-parrot.png",
+      "collection": "fantasy",
+      "source": "anatomical-3d-rig",
+      "reference": "bird-parrot",
+      "dimensionsCm": {
+        "x": 66,
+        "y": 36,
+        "z": 54
+      },
+      "family": "winged",
+      "anatomy": "parrot",
+      "materials": [
+        "#63955B",
+        "#C35D51",
+        "#E2B85F"
+      ],
+      "pivot": "ground-center",
+      "defaultMotion": "fly",
+      "motions": [
+        "idle",
+        "walk",
+        "run",
+        "hop",
+        "fly",
+        "swim",
+        "hover",
+        "prowl",
+        "bloom",
+        "react"
+      ],
+      "expressions": [
+        "neutral",
+        "happy",
+        "alert",
+        "sleepy"
+      ]
+    },
+    {
+      "id": "chicken",
+      "label": "Ayam",
+      "category": "animal",
+      "thumbnail": "thumbs/chicken.png",
+      "collection": "fantasy",
+      "source": "anatomical-3d-rig",
+      "reference": "chicken",
+      "dimensionsCm": {
+        "x": 38,
+        "y": 53,
+        "z": 65
+      },
+      "family": "biped",
+      "anatomy": "chicken",
+      "materials": [
+        "#E4D1AD",
+        "#B75142",
+        "#DB9D51"
+      ],
+      "pivot": "ground-center",
+      "defaultMotion": "walk",
+      "motions": [
+        "idle",
+        "walk",
+        "run",
+        "hop",
+        "fly",
+        "swim",
+        "hover",
+        "prowl",
+        "bloom",
+        "react"
+      ],
+      "expressions": [
+        "neutral",
+        "happy",
+        "alert",
+        "sleepy"
+      ]
+    },
+    {
+      "id": "duck",
+      "label": "Bebek",
+      "category": "animal",
+      "thumbnail": "thumbs/duck.png",
+      "collection": "fantasy",
+      "source": "anatomical-3d-rig",
+      "reference": "duck",
+      "dimensionsCm": {
+        "x": 37,
+        "y": 49,
+        "z": 64
+      },
+      "family": "biped",
+      "anatomy": "duck",
+      "materials": [
+        "#DCD4B4",
+        "#568677",
+        "#DDA55B"
+      ],
+      "pivot": "ground-center",
+      "defaultMotion": "walk",
+      "motions": [
+        "idle",
+        "walk",
+        "run",
+        "hop",
+        "fly",
+        "swim",
+        "hover",
+        "prowl",
+        "bloom",
+        "react"
+      ],
+      "expressions": [
+        "neutral",
+        "happy",
+        "alert",
+        "sleepy"
+      ]
+    },
+    {
+      "id": "rabbit",
+      "label": "Kelinci",
+      "category": "animal",
+      "thumbnail": "thumbs/rabbit.png",
+      "collection": "fantasy",
+      "source": "anatomical-3d-rig",
+      "reference": "rabbit",
+      "dimensionsCm": {
+        "x": 25,
+        "y": 56,
+        "z": 48
+      },
+      "family": "quadruped",
+      "anatomy": "rabbit",
+      "materials": [
+        "#D4C3B3",
+        "#B28888",
+        "#EFE2D8"
+      ],
+      "pivot": "ground-center",
+      "defaultMotion": "hop",
+      "motions": [
+        "idle",
+        "walk",
+        "run",
+        "hop",
+        "fly",
+        "swim",
+        "hover",
+        "prowl",
+        "bloom",
+        "react"
+      ],
+      "expressions": [
+        "neutral",
+        "happy",
+        "alert",
+        "sleepy"
+      ]
+    },
+    {
+      "id": "mouse",
+      "label": "Tikus",
+      "category": "animal",
+      "thumbnail": "thumbs/mouse.png",
+      "collection": "fantasy",
+      "source": "anatomical-3d-rig",
+      "reference": "mouse",
+      "dimensionsCm": {
+        "x": 15,
+        "y": 20,
+        "z": 40
+      },
+      "family": "quadruped",
+      "anatomy": "mouse",
+      "materials": [
+        "#8C858D",
+        "#AE858C",
+        "#CFC1B4"
+      ],
+      "pivot": "ground-center",
+      "defaultMotion": "run",
+      "motions": [
+        "idle",
+        "walk",
+        "run",
+        "hop",
+        "fly",
+        "swim",
+        "hover",
+        "prowl",
+        "bloom",
+        "react"
+      ],
+      "expressions": [
+        "neutral",
+        "happy",
+        "alert",
+        "sleepy"
+      ]
+    },
+    {
+      "id": "cow",
+      "label": "Sapi",
+      "category": "animal",
+      "thumbnail": "thumbs/cow.png",
+      "collection": "fantasy",
+      "source": "anatomical-3d-rig",
+      "reference": "cow",
+      "dimensionsCm": {
+        "x": 71,
+        "y": 133,
+        "z": 204
+      },
+      "family": "quadruped",
+      "anatomy": "cow",
+      "materials": [
+        "#E4DAD0",
+        "#504D4A",
+        "#BD9188"
+      ],
+      "pivot": "ground-center",
+      "defaultMotion": "walk",
+      "motions": [
+        "idle",
+        "walk",
+        "run",
+        "hop",
+        "fly",
+        "swim",
+        "hover",
+        "prowl",
+        "bloom",
+        "react"
+      ],
+      "expressions": [
+        "neutral",
+        "happy",
+        "alert",
+        "sleepy"
+      ]
+    },
+    {
+      "id": "goat",
+      "label": "Kambing",
+      "category": "animal",
+      "thumbnail": "thumbs/goat.png",
+      "collection": "fantasy",
+      "source": "anatomical-3d-rig",
+      "reference": "goat",
+      "dimensionsCm": {
+        "x": 45,
+        "y": 88,
+        "z": 129
+      },
+      "family": "quadruped",
+      "anatomy": "goat",
+      "materials": [
+        "#C2B6A1",
+        "#765845",
+        "#E5D7BD"
+      ],
+      "pivot": "ground-center",
+      "defaultMotion": "walk",
+      "motions": [
+        "idle",
+        "walk",
+        "run",
+        "hop",
+        "fly",
+        "swim",
+        "hover",
+        "prowl",
+        "bloom",
+        "react"
+      ],
+      "expressions": [
+        "neutral",
+        "happy",
+        "alert",
+        "sleepy"
+      ]
+    },
+    {
+      "id": "horse",
+      "label": "Kuda",
+      "category": "animal",
+      "thumbnail": "thumbs/horse.png",
+      "collection": "fantasy",
+      "source": "anatomical-3d-rig",
+      "reference": "horse",
+      "dimensionsCm": {
+        "x": 65,
+        "y": 166,
+        "z": 228
+      },
+      "family": "quadruped",
+      "anatomy": "horse",
+      "materials": [
+        "#916047",
+        "#4E3C37",
+        "#D0A278"
+      ],
+      "pivot": "ground-center",
+      "defaultMotion": "run",
+      "motions": [
+        "idle",
+        "walk",
+        "run",
+        "hop",
+        "fly",
+        "swim",
+        "hover",
+        "prowl",
+        "bloom",
+        "react"
+      ],
+      "expressions": [
+        "neutral",
+        "happy",
+        "alert",
+        "sleepy"
+      ]
+    },
+    {
+      "id": "butterfly",
+      "label": "Kupu-kupu",
+      "category": "animal",
+      "thumbnail": "thumbs/butterfly.png",
+      "collection": "fantasy",
+      "source": "anatomical-3d-rig",
+      "reference": "butterfly",
+      "dimensionsCm": {
+        "x": 37,
+        "y": 12,
+        "z": 18
+      },
+      "family": "winged",
+      "anatomy": "butterfly",
+      "materials": [
+        "#C87654",
+        "#493F65",
+        "#E6AC5D"
+      ],
+      "pivot": "ground-center",
+      "defaultMotion": "fly",
+      "motions": [
+        "idle",
+        "walk",
+        "run",
+        "hop",
+        "fly",
+        "swim",
+        "hover",
+        "prowl",
+        "bloom",
+        "react"
+      ],
+      "expressions": [
+        "neutral",
+        "happy",
+        "alert",
+        "sleepy"
+      ]
+    },
+    {
+      "id": "frog",
+      "label": "Katak",
+      "category": "animal",
+      "thumbnail": "thumbs/frog.png",
+      "collection": "fantasy",
+      "source": "anatomical-3d-rig",
+      "reference": "frog",
+      "dimensionsCm": {
+        "x": 26,
+        "y": 21,
+        "z": 32
+      },
+      "family": "quadruped",
+      "anatomy": "frog",
+      "materials": [
+        "#6E9D55",
+        "#4E754E",
+        "#D0BA6F"
+      ],
+      "pivot": "ground-center",
+      "defaultMotion": "hop",
+      "motions": [
+        "idle",
+        "walk",
+        "run",
+        "hop",
+        "fly",
+        "swim",
+        "hover",
+        "prowl",
+        "bloom",
+        "react"
+      ],
+      "expressions": [
+        "neutral",
+        "happy",
+        "alert",
+        "sleepy"
+      ]
+    },
+    {
+      "id": "fish-koi",
+      "label": "Ikan koi",
+      "category": "animal",
+      "thumbnail": "thumbs/fish-koi.png",
+      "collection": "fantasy",
+      "source": "anatomical-3d-rig",
+      "reference": "fish-koi",
+      "dimensionsCm": {
+        "x": 27,
+        "y": 20,
+        "z": 65
+      },
+      "family": "swimmer",
+      "anatomy": "koi",
+      "materials": [
+        "#E2D5C0",
+        "#C7614E",
+        "#827B74"
+      ],
+      "pivot": "ground-center",
+      "defaultMotion": "swim",
+      "motions": [
+        "idle",
+        "walk",
+        "run",
+        "hop",
+        "fly",
+        "swim",
+        "hover",
+        "prowl",
+        "bloom",
+        "react"
+      ],
+      "expressions": [
+        "neutral",
+        "happy",
+        "alert",
+        "sleepy"
+      ]
+    },
+    {
+      "id": "fish-angelfish",
+      "label": "Ikan manfish",
+      "category": "animal",
+      "thumbnail": "thumbs/fish-angelfish.png",
+      "collection": "fantasy",
+      "source": "anatomical-3d-rig",
+      "reference": "fish-angelfish",
+      "dimensionsCm": {
+        "x": 22,
+        "y": 38,
+        "z": 53
+      },
+      "family": "swimmer",
+      "anatomy": "angelfish",
+      "materials": [
+        "#D6B167",
+        "#4B6075",
+        "#E8D9A1"
+      ],
+      "pivot": "ground-center",
+      "defaultMotion": "swim",
+      "motions": [
+        "idle",
+        "walk",
+        "run",
+        "hop",
+        "fly",
+        "swim",
+        "hover",
+        "prowl",
+        "bloom",
+        "react"
+      ],
+      "expressions": [
+        "neutral",
+        "happy",
+        "alert",
+        "sleepy"
+      ]
+    },
+    {
+      "id": "slime",
+      "label": "Slime",
+      "category": "monster",
+      "thumbnail": "thumbs/slime.png",
+      "collection": "fantasy",
+      "source": "anatomical-3d-rig",
+      "reference": "slime",
+      "dimensionsCm": {
+        "x": 110,
+        "y": 82,
+        "z": 102
+      },
+      "family": "amorphous",
+      "anatomy": "slime",
+      "materials": [
+        "#69A983",
+        "#B5D39F",
+        "#48766E"
+      ],
+      "pivot": "ground-center",
+      "defaultMotion": "hop",
+      "motions": [
+        "idle",
+        "walk",
+        "run",
+        "hop",
+        "fly",
+        "swim",
+        "hover",
+        "prowl",
+        "bloom",
+        "react"
+      ],
+      "expressions": [
+        "neutral",
+        "happy",
+        "alert",
+        "sleepy"
+      ]
+    },
+    {
+      "id": "shadow-being",
+      "label": "Makhluk bayangan",
+      "category": "monster",
+      "thumbnail": "thumbs/shadow-being.png",
+      "collection": "fantasy",
+      "source": "anatomical-3d-rig",
+      "reference": "shadow-being",
+      "dimensionsCm": {
+        "x": 76,
+        "y": 163,
+        "z": 70
+      },
+      "family": "amorphous",
+      "anatomy": "shadow-being",
+      "materials": [
+        "#453951",
+        "#7A6F96",
+        "#DBAD87"
+      ],
+      "pivot": "ground-center",
+      "defaultMotion": "hover",
+      "motions": [
+        "idle",
+        "walk",
+        "run",
+        "hop",
+        "fly",
+        "swim",
+        "hover",
+        "prowl",
+        "bloom",
+        "react"
+      ],
+      "expressions": [
+        "neutral",
+        "happy",
+        "alert",
+        "sleepy"
+      ]
+    },
+    {
+      "id": "cyclops",
+      "label": "Monster mata satu",
+      "category": "monster",
+      "thumbnail": "thumbs/cyclops.png",
+      "collection": "fantasy",
+      "source": "anatomical-3d-rig",
+      "reference": "cyclops",
+      "dimensionsCm": {
+        "x": 88,
+        "y": 176,
+        "z": 70
+      },
+      "family": "biped",
+      "anatomy": "cyclops",
+      "materials": [
+        "#7F9B66",
+        "#B1BC80",
+        "#BF9A74"
+      ],
+      "pivot": "ground-center",
+      "defaultMotion": "walk",
+      "motions": [
+        "idle",
+        "walk",
+        "run",
+        "hop",
+        "fly",
+        "swim",
+        "hover",
+        "prowl",
+        "bloom",
+        "react"
+      ],
+      "expressions": [
+        "neutral",
+        "happy",
+        "alert",
+        "sleepy"
+      ]
+    },
+    {
+      "id": "floating-ghost",
+      "label": "Hantu melayang",
+      "category": "monster",
+      "thumbnail": "thumbs/floating-ghost.png",
+      "collection": "fantasy",
+      "source": "anatomical-3d-rig",
+      "reference": "floating-ghost",
+      "dimensionsCm": {
+        "x": 87,
+        "y": 143,
+        "z": 74
+      },
+      "family": "amorphous",
+      "anatomy": "floating-ghost",
+      "materials": [
+        "#B0C3D3",
+        "#DDE8E9",
+        "#8675A5"
+      ],
+      "pivot": "ground-center",
+      "defaultMotion": "hover",
+      "motions": [
+        "idle",
+        "walk",
+        "run",
+        "hop",
+        "fly",
+        "swim",
+        "hover",
+        "prowl",
+        "bloom",
+        "react"
+      ],
+      "expressions": [
+        "neutral",
+        "happy",
+        "alert",
+        "sleepy"
+      ]
+    },
+    {
+      "id": "mimic",
+      "label": "Peti mimic",
+      "category": "monster",
+      "thumbnail": "thumbs/mimic.png",
+      "collection": "fantasy",
+      "source": "anatomical-3d-rig",
+      "reference": "mimic",
+      "dimensionsCm": {
+        "x": 105,
+        "y": 100,
+        "z": 77
+      },
+      "family": "amorphous",
+      "anatomy": "mimic",
+      "materials": [
+        "#946C55",
+        "#CBA56C",
+        "#8C5563"
+      ],
+      "pivot": "ground-center",
+      "defaultMotion": "react",
+      "motions": [
+        "idle",
+        "walk",
+        "run",
+        "hop",
+        "fly",
+        "swim",
+        "hover",
+        "prowl",
+        "bloom",
+        "react"
+      ],
+      "expressions": [
+        "neutral",
+        "happy",
+        "alert",
+        "sleepy"
+      ]
+    },
+    {
+      "id": "alien",
+      "label": "Alien antena",
+      "category": "monster",
+      "thumbnail": "thumbs/alien.png",
+      "collection": "fantasy",
+      "source": "anatomical-3d-rig",
+      "reference": "alien",
+      "dimensionsCm": {
+        "x": 63,
+        "y": 145,
+        "z": 61
+      },
+      "family": "biped",
+      "anatomy": "alien",
+      "materials": [
+        "#7DAEC1",
+        "#A4D6C4",
+        "#8680A7"
+      ],
+      "pivot": "ground-center",
+      "defaultMotion": "walk",
+      "motions": [
+        "idle",
+        "walk",
+        "run",
+        "hop",
+        "fly",
+        "swim",
+        "hover",
+        "prowl",
+        "bloom",
+        "react"
+      ],
+      "expressions": [
+        "neutral",
+        "happy",
+        "alert",
+        "sleepy"
+      ]
+    },
+    {
+      "id": "golem",
+      "label": "Monster batu",
+      "category": "monster",
+      "thumbnail": "thumbs/golem.png",
+      "collection": "fantasy",
+      "source": "anatomical-3d-rig",
+      "reference": "golem",
+      "dimensionsCm": {
+        "x": 123,
+        "y": 200,
+        "z": 108
+      },
+      "family": "biped",
+      "anatomy": "golem",
+      "materials": [
+        "#838782",
+        "#A6A392",
+        "#79B6AC"
+      ],
+      "pivot": "ground-center",
+      "defaultMotion": "walk",
+      "motions": [
+        "idle",
+        "walk",
+        "run",
+        "hop",
+        "fly",
+        "swim",
+        "hover",
+        "prowl",
+        "bloom",
+        "react"
+      ],
+      "expressions": [
+        "neutral",
+        "happy",
+        "alert",
+        "sleepy"
+      ]
+    },
+    {
+      "id": "giant-spider",
+      "label": "Laba-laba raksasa",
+      "category": "monster",
+      "thumbnail": "thumbs/giant-spider.png",
+      "collection": "fantasy",
+      "source": "anatomical-3d-rig",
+      "reference": "giant-spider",
+      "dimensionsCm": {
+        "x": 185,
+        "y": 99,
+        "z": 158
+      },
+      "family": "arachnid",
+      "anatomy": "giant-spider",
+      "materials": [
+        "#625466",
+        "#92758C",
+        "#D39C7C"
+      ],
+      "pivot": "ground-center",
+      "defaultMotion": "prowl",
+      "motions": [
+        "idle",
+        "walk",
+        "run",
+        "hop",
+        "fly",
+        "swim",
+        "hover",
+        "prowl",
+        "bloom",
+        "react"
+      ],
+      "expressions": [
+        "neutral",
+        "happy",
+        "alert",
+        "sleepy"
+      ]
+    },
+    {
+      "id": "living-plant",
+      "label": "Tanaman hidup",
+      "category": "monster",
+      "thumbnail": "thumbs/living-plant.png",
+      "collection": "fantasy",
+      "source": "anatomical-3d-rig",
+      "reference": "living-plant",
+      "dimensionsCm": {
+        "x": 112,
+        "y": 158,
+        "z": 89
+      },
+      "family": "plant",
+      "anatomy": "living-plant",
+      "materials": [
+        "#6D965B",
+        "#A7B36F",
+        "#BB786D"
+      ],
+      "pivot": "ground-center",
+      "defaultMotion": "bloom",
+      "motions": [
+        "idle",
+        "walk",
+        "run",
+        "hop",
+        "fly",
+        "swim",
+        "hover",
+        "prowl",
+        "bloom",
+        "react"
+      ],
+      "expressions": [
+        "neutral",
+        "happy",
+        "alert",
+        "sleepy"
+      ]
+    },
+    {
+      "id": "floating-eye",
+      "label": "Mata melayang",
+      "category": "monster",
+      "thumbnail": "thumbs/floating-eye.png",
+      "collection": "fantasy",
+      "source": "anatomical-3d-rig",
+      "reference": "floating-eye",
+      "dimensionsCm": {
+        "x": 94,
+        "y": 94,
+        "z": 98
+      },
+      "family": "amorphous",
+      "anatomy": "floating-eye",
+      "materials": [
+        "#D7CFB2",
+        "#8A718C",
+        "#70A9B0"
+      ],
+      "pivot": "ground-center",
+      "defaultMotion": "hover",
+      "motions": [
+        "idle",
+        "walk",
+        "run",
+        "hop",
+        "fly",
+        "swim",
+        "hover",
+        "prowl",
+        "bloom",
+        "react"
+      ],
+      "expressions": [
+        "neutral",
+        "happy",
+        "alert",
+        "sleepy"
+      ]
+    },
+    {
+      "id": "desert",
+      "label": "Gurun",
+      "category": "special-environment",
+      "thumbnail": "thumbs/desert.png",
+      "collection": "fantasy",
+      "source": "modular-world",
+      "reference": "desert",
+      "dimensionsCm": {
+        "x": 3800,
+        "y": 1940,
+        "z": 3800
+      },
+      "modules": 17,
+      "materials": [
+        "soil",
+        "stone",
+        "water"
+      ],
+      "anchors": [
+        "Lokasi · establishing",
+        "Jalur · full"
+      ]
+    },
+    {
+      "id": "snow-country",
+      "label": "Kawasan bersalju",
+      "category": "special-environment",
+      "thumbnail": "thumbs/snow-country.png",
+      "collection": "fantasy",
+      "source": "modular-world",
+      "reference": "snow-country",
+      "dimensionsCm": {
+        "x": 3800,
+        "y": 1940,
+        "z": 3800
+      },
+      "modules": 34,
+      "materials": [
+        "stone",
+        "concrete",
+        "water"
+      ],
+      "anchors": [
+        "Lokasi · establishing",
+        "Jalur · full"
+      ]
+    },
+    {
+      "id": "cave",
+      "label": "Gua kristal",
+      "category": "special-environment",
+      "thumbnail": "thumbs/cave.png",
+      "collection": "fantasy",
+      "source": "modular-world",
+      "reference": "cave",
+      "dimensionsCm": {
+        "x": 3200,
+        "y": 1940,
+        "z": 3200
+      },
+      "modules": 70,
+      "materials": [
+        "stone",
+        "glass",
+        "water"
+      ],
+      "anchors": [
+        "Lokasi · establishing",
+        "Jalur · full"
+      ]
+    },
+    {
+      "id": "underworld",
+      "label": "Dunia bawah tanah",
+      "category": "special-environment",
+      "thumbnail": "thumbs/underworld.png",
+      "collection": "fantasy",
+      "source": "modular-world",
+      "reference": "underworld",
+      "dimensionsCm": {
+        "x": 3200,
+        "y": 1940,
+        "z": 3200
+      },
+      "modules": 85,
+      "materials": [
+        "stone",
+        "metal",
+        "plastic"
+      ],
+      "anchors": [
+        "Lokasi · establishing",
+        "Jalur · full"
+      ]
+    },
+    {
+      "id": "outer-space",
+      "label": "Luar angkasa",
+      "category": "special-environment",
+      "thumbnail": "thumbs/outer-space.png",
+      "collection": "fantasy",
+      "source": "modular-world",
+      "reference": "outer-space",
+      "dimensionsCm": {
+        "x": 4500,
+        "y": 1940,
+        "z": 4500
+      },
+      "modules": 69,
+      "materials": [
+        "stone",
+        "metal",
+        "glass",
+        "cloud"
+      ],
+      "anchors": [
+        "Lokasi · establishing",
+        "Jalur · full"
+      ]
+    },
+    {
+      "id": "anomaly-world",
+      "label": "Dunia anomali",
+      "category": "special-environment",
+      "thumbnail": "thumbs/anomaly-world.png",
+      "collection": "fantasy",
+      "source": "modular-world",
+      "reference": "anomaly-world",
+      "dimensionsCm": {
+        "x": 3200,
+        "y": 1940,
+        "z": 3200
+      },
+      "modules": 162,
+      "materials": [
+        "stone",
+        "soil",
+        "grass",
+        "cloud",
+        "concrete",
+        "glass"
+      ],
+      "anchors": [
+        "Lokasi · establishing",
+        "Jalur · full"
+      ]
+    },
+    {
+      "id": "rain",
+      "label": "Hujan",
+      "category": "weather",
+      "thumbnail": "thumbs/rain.png",
+      "collection": "fantasy",
+      "source": "deterministic-3d-cue",
+      "reference": "rain",
+      "preset": {
+        "title": "Hujan",
+        "kind": "weather",
+        "color": "#B2DBED",
+        "density": 92,
+        "speedCmSec": 490
+      },
+      "defaults": {
+        "presetId": "rain",
+        "startSec": 0,
+        "durationSec": 12,
+        "positionCm": {
+          "x": 0,
+          "y": 230,
+          "z": 0
+        },
+        "direction": {
+          "x": 0.18,
+          "y": -1,
+          "z": 0.08
+        },
+        "sizeCm": 960,
+        "intensity": 1,
+        "speedCmSec": 490,
+        "density": 92,
+        "color": "#B2DBED"
+      },
+      "parameters": [
+        "shotId",
+        "startSec",
+        "durationSec",
+        "positionCm",
+        "direction",
+        "sizeCm",
+        "intensity",
+        "speedCmSec",
+        "density",
+        "color",
+        "attachment",
+        "attachment"
+      ]
+    },
+    {
+      "id": "snowfall",
+      "label": "Salju",
+      "category": "weather",
+      "thumbnail": "thumbs/snowfall.png",
+      "collection": "fantasy",
+      "source": "deterministic-3d-cue",
+      "reference": "snowfall",
+      "preset": {
+        "title": "Salju",
+        "kind": "weather",
+        "color": "#E5EFFB",
+        "density": 90,
+        "speedCmSec": 83
+      },
+      "defaults": {
+        "presetId": "snowfall",
+        "startSec": 0,
+        "durationSec": 12,
+        "positionCm": {
+          "x": 0,
+          "y": 230,
+          "z": 0
+        },
+        "direction": {
+          "x": 0.18,
+          "y": -1,
+          "z": 0.08
+        },
+        "sizeCm": 960,
+        "intensity": 1,
+        "speedCmSec": 83,
+        "density": 90,
+        "color": "#E5EFFB"
+      },
+      "parameters": [
+        "shotId",
+        "startSec",
+        "durationSec",
+        "positionCm",
+        "direction",
+        "sizeCm",
+        "intensity",
+        "speedCmSec",
+        "density",
+        "color",
+        "attachment",
+        "attachment"
+      ]
+    },
+    {
+      "id": "lightning",
+      "label": "Petir",
+      "category": "weather",
+      "thumbnail": "thumbs/lightning.png",
+      "collection": "fantasy",
+      "source": "deterministic-3d-cue",
+      "reference": "lightning",
+      "preset": {
+        "title": "Petir",
+        "kind": "weather",
+        "color": "#EFF2F9",
+        "density": 20,
+        "speedCmSec": 245
+      },
+      "defaults": {
+        "presetId": "lightning",
+        "startSec": 0,
+        "durationSec": 12,
+        "positionCm": {
+          "x": 0,
+          "y": 230,
+          "z": 0
+        },
+        "direction": {
+          "x": 0.18,
+          "y": -1,
+          "z": 0.08
+        },
+        "sizeCm": 960,
+        "intensity": 1,
+        "speedCmSec": 245,
+        "density": 20,
+        "color": "#EFF2F9"
+      },
+      "parameters": [
+        "shotId",
+        "startSec",
+        "durationSec",
+        "positionCm",
+        "direction",
+        "sizeCm",
+        "intensity",
+        "speedCmSec",
+        "density",
+        "color",
+        "attachment",
+        "attachment"
+      ]
+    },
+    {
+      "id": "wind",
+      "label": "Angin",
+      "category": "weather",
+      "thumbnail": "thumbs/wind.png",
+      "collection": "fantasy",
+      "source": "deterministic-3d-cue",
+      "reference": "wind",
+      "preset": {
+        "title": "Angin",
+        "kind": "weather",
+        "color": "#C4CAB1",
+        "density": 55,
+        "speedCmSec": 196
+      },
+      "defaults": {
+        "presetId": "wind",
+        "startSec": 0,
+        "durationSec": 12,
+        "positionCm": {
+          "x": 0,
+          "y": 230,
+          "z": 0
+        },
+        "direction": {
+          "x": 0.18,
+          "y": -1,
+          "z": 0.08
+        },
+        "sizeCm": 960,
+        "intensity": 1,
+        "speedCmSec": 196,
+        "density": 55,
+        "color": "#C4CAB1"
+      },
+      "parameters": [
+        "shotId",
+        "startSec",
+        "durationSec",
+        "positionCm",
+        "direction",
+        "sizeCm",
+        "intensity",
+        "speedCmSec",
+        "density",
+        "color",
+        "attachment",
+        "attachment"
+      ]
+    },
+    {
+      "id": "fog",
+      "label": "Kabut",
+      "category": "weather",
+      "thumbnail": "thumbs/fog.png",
+      "collection": "fantasy",
+      "source": "deterministic-3d-cue",
+      "reference": "fog",
+      "preset": {
+        "title": "Kabut",
+        "kind": "weather",
+        "color": "#BEC9CF",
+        "density": 65,
+        "speedCmSec": 41
+      },
+      "defaults": {
+        "presetId": "fog",
+        "startSec": 0,
+        "durationSec": 12,
+        "positionCm": {
+          "x": 0,
+          "y": 230,
+          "z": 0
+        },
+        "direction": {
+          "x": 0.18,
+          "y": -1,
+          "z": 0.08
+        },
+        "sizeCm": 960,
+        "intensity": 1,
+        "speedCmSec": 41,
+        "density": 65,
+        "color": "#BEC9CF"
+      },
+      "parameters": [
+        "shotId",
+        "startSec",
+        "durationSec",
+        "positionCm",
+        "direction",
+        "sizeCm",
+        "intensity",
+        "speedCmSec",
+        "density",
+        "color",
+        "attachment",
+        "attachment"
+      ]
+    },
+    {
+      "id": "thunderstorm",
+      "label": "Badai",
+      "category": "weather",
+      "thumbnail": "thumbs/thunderstorm.png",
+      "collection": "fantasy",
+      "source": "deterministic-3d-cue",
+      "reference": "thunderstorm",
+      "preset": {
+        "title": "Badai",
+        "kind": "weather",
+        "color": "#A6BFCE",
+        "density": 122,
+        "speedCmSec": 640
+      },
+      "defaults": {
+        "presetId": "thunderstorm",
+        "startSec": 0,
+        "durationSec": 12,
+        "positionCm": {
+          "x": 0,
+          "y": 230,
+          "z": 0
+        },
+        "direction": {
+          "x": 0.18,
+          "y": -1,
+          "z": 0.08
+        },
+        "sizeCm": 960,
+        "intensity": 1,
+        "speedCmSec": 640,
+        "density": 122,
+        "color": "#A6BFCE"
+      },
+      "parameters": [
+        "shotId",
+        "startSec",
+        "durationSec",
+        "positionCm",
+        "direction",
+        "sizeCm",
+        "intensity",
+        "speedCmSec",
+        "density",
+        "color",
+        "attachment",
+        "attachment"
+      ]
+    },
+    {
+      "id": "fire",
+      "label": "Api",
+      "category": "vfx",
+      "thumbnail": "thumbs/fire.png",
+      "collection": "fantasy",
+      "source": "deterministic-3d-cue",
+      "reference": "fire",
+      "preset": {
+        "title": "Api",
+        "kind": "vfx",
+        "color": "#FF9B42",
+        "density": 76,
+        "speedCmSec": 170
+      },
+      "defaults": {
+        "presetId": "fire",
+        "startSec": 0,
+        "durationSec": 3,
+        "positionCm": {
+          "x": 0,
+          "y": 80,
+          "z": 0
+        },
+        "direction": {
+          "x": 0.18,
+          "y": 1,
+          "z": 0.08
+        },
+        "sizeCm": 138,
+        "intensity": 1,
+        "speedCmSec": 170,
+        "density": 76,
+        "color": "#FF9B42"
+      },
+      "parameters": [
+        "shotId",
+        "startSec",
+        "durationSec",
+        "positionCm",
+        "direction",
+        "sizeCm",
+        "intensity",
+        "speedCmSec",
+        "density",
+        "color",
+        "attachment",
+        "attachment"
+      ]
+    },
+    {
+      "id": "smoke",
+      "label": "Asap",
+      "category": "vfx",
+      "thumbnail": "thumbs/smoke.png",
+      "collection": "fantasy",
+      "source": "deterministic-3d-cue",
+      "reference": "smoke",
+      "preset": {
+        "title": "Asap",
+        "kind": "vfx",
+        "color": "#9BA2AE",
+        "density": 64,
+        "speedCmSec": 84
+      },
+      "defaults": {
+        "presetId": "smoke",
+        "startSec": 0,
+        "durationSec": 3,
+        "positionCm": {
+          "x": 0,
+          "y": 80,
+          "z": 0
+        },
+        "direction": {
+          "x": 0.18,
+          "y": 1,
+          "z": 0.08
+        },
+        "sizeCm": 138,
+        "intensity": 1,
+        "speedCmSec": 84,
+        "density": 64,
+        "color": "#9BA2AE"
+      },
+      "parameters": [
+        "shotId",
+        "startSec",
+        "durationSec",
+        "positionCm",
+        "direction",
+        "sizeCm",
+        "intensity",
+        "speedCmSec",
+        "density",
+        "color",
+        "attachment",
+        "attachment"
+      ]
+    },
+    {
+      "id": "dust",
+      "label": "Debu",
+      "category": "vfx",
+      "thumbnail": "thumbs/dust.png",
+      "collection": "fantasy",
+      "source": "deterministic-3d-cue",
+      "reference": "dust",
+      "preset": {
+        "title": "Debu",
+        "kind": "vfx",
+        "color": "#D0AF87",
+        "density": 63,
+        "speedCmSec": 91
+      },
+      "defaults": {
+        "presetId": "dust",
+        "startSec": 0,
+        "durationSec": 3,
+        "positionCm": {
+          "x": 0,
+          "y": 80,
+          "z": 0
+        },
+        "direction": {
+          "x": 0.18,
+          "y": 1,
+          "z": 0.08
+        },
+        "sizeCm": 138,
+        "intensity": 1,
+        "speedCmSec": 91,
+        "density": 63,
+        "color": "#D0AF87"
+      },
+      "parameters": [
+        "shotId",
+        "startSec",
+        "durationSec",
+        "positionCm",
+        "direction",
+        "sizeCm",
+        "intensity",
+        "speedCmSec",
+        "density",
+        "color",
+        "attachment",
+        "attachment"
+      ]
+    },
+    {
+      "id": "water-splash",
+      "label": "Percikan air",
+      "category": "vfx",
+      "thumbnail": "thumbs/water-splash.png",
+      "collection": "fantasy",
+      "source": "deterministic-3d-cue",
+      "reference": "water-splash",
+      "preset": {
+        "title": "Percikan air",
+        "kind": "vfx",
+        "color": "#92D5EE",
+        "density": 82,
+        "speedCmSec": 218
+      },
+      "defaults": {
+        "presetId": "water-splash",
+        "startSec": 0,
+        "durationSec": 3,
+        "positionCm": {
+          "x": 0,
+          "y": 80,
+          "z": 0
+        },
+        "direction": {
+          "x": 0.18,
+          "y": 1,
+          "z": 0.08
+        },
+        "sizeCm": 138,
+        "intensity": 1,
+        "speedCmSec": 218,
+        "density": 82,
+        "color": "#92D5EE"
+      },
+      "parameters": [
+        "shotId",
+        "startSec",
+        "durationSec",
+        "positionCm",
+        "direction",
+        "sizeCm",
+        "intensity",
+        "speedCmSec",
+        "density",
+        "color",
+        "attachment",
+        "attachment"
+      ]
+    },
+    {
+      "id": "stylized-burst",
+      "label": "Ledakan stylized",
+      "category": "vfx",
+      "thumbnail": "thumbs/stylized-burst.png",
+      "collection": "fantasy",
+      "source": "deterministic-3d-cue",
+      "reference": "stylized-burst",
+      "preset": {
+        "title": "Ledakan stylized",
+        "kind": "vfx",
+        "color": "#FFAC5A",
+        "density": 92,
+        "speedCmSec": 276
+      },
+      "defaults": {
+        "presetId": "stylized-burst",
+        "startSec": 0,
+        "durationSec": 3,
+        "positionCm": {
+          "x": 0,
+          "y": 80,
+          "z": 0
+        },
+        "direction": {
+          "x": 0.18,
+          "y": 1,
+          "z": 0.08
+        },
+        "sizeCm": 138,
+        "intensity": 1,
+        "speedCmSec": 276,
+        "density": 92,
+        "color": "#FFAC5A"
+      },
+      "parameters": [
+        "shotId",
+        "startSec",
+        "durationSec",
+        "positionCm",
+        "direction",
+        "sizeCm",
+        "intensity",
+        "speedCmSec",
+        "density",
+        "color",
+        "attachment",
+        "attachment"
+      ]
+    },
+    {
+      "id": "portal",
+      "label": "Portal",
+      "category": "vfx",
+      "thumbnail": "thumbs/portal.png",
+      "collection": "fantasy",
+      "source": "deterministic-3d-cue",
+      "reference": "portal",
+      "preset": {
+        "title": "Portal",
+        "kind": "vfx",
+        "color": "#A992F8",
+        "density": 72,
+        "speedCmSec": 124
+      },
+      "defaults": {
+        "presetId": "portal",
+        "startSec": 0,
+        "durationSec": 3,
+        "positionCm": {
+          "x": 0,
+          "y": 80,
+          "z": 0
+        },
+        "direction": {
+          "x": 0.18,
+          "y": 1,
+          "z": 0.08
+        },
+        "sizeCm": 138,
+        "intensity": 1,
+        "speedCmSec": 124,
+        "density": 72,
+        "color": "#A992F8"
+      },
+      "parameters": [
+        "shotId",
+        "startSec",
+        "durationSec",
+        "positionCm",
+        "direction",
+        "sizeCm",
+        "intensity",
+        "speedCmSec",
+        "density",
+        "color",
+        "attachment",
+        "attachment"
+      ]
+    },
+    {
+      "id": "teleport",
+      "label": "Teleportasi",
+      "category": "vfx",
+      "thumbnail": "thumbs/teleport.png",
+      "collection": "fantasy",
+      "source": "deterministic-3d-cue",
+      "reference": "teleport",
+      "preset": {
+        "title": "Teleportasi",
+        "kind": "vfx",
+        "color": "#91E2EA",
+        "density": 79,
+        "speedCmSec": 206
+      },
+      "defaults": {
+        "presetId": "teleport",
+        "startSec": 0,
+        "durationSec": 3,
+        "positionCm": {
+          "x": 0,
+          "y": 80,
+          "z": 0
+        },
+        "direction": {
+          "x": 0.18,
+          "y": 1,
+          "z": 0.08
+        },
+        "sizeCm": 138,
+        "intensity": 1,
+        "speedCmSec": 206,
+        "density": 79,
+        "color": "#91E2EA"
+      },
+      "parameters": [
+        "shotId",
+        "startSec",
+        "durationSec",
+        "positionCm",
+        "direction",
+        "sizeCm",
+        "intensity",
+        "speedCmSec",
+        "density",
+        "color",
+        "attachment",
+        "attachment"
+      ]
+    },
+    {
+      "id": "energy-aura",
+      "label": "Aura energi",
+      "category": "vfx",
+      "thumbnail": "thumbs/energy-aura.png",
+      "collection": "fantasy",
+      "source": "deterministic-3d-cue",
+      "reference": "energy-aura",
+      "preset": {
+        "title": "Aura energi",
+        "kind": "vfx",
+        "color": "#80D9AE",
+        "density": 68,
+        "speedCmSec": 103
+      },
+      "defaults": {
+        "presetId": "energy-aura",
+        "startSec": 0,
+        "durationSec": 3,
+        "positionCm": {
+          "x": 0,
+          "y": 80,
+          "z": 0
+        },
+        "direction": {
+          "x": 0.18,
+          "y": 1,
+          "z": 0.08
+        },
+        "sizeCm": 138,
+        "intensity": 1,
+        "speedCmSec": 103,
+        "density": 68,
+        "color": "#80D9AE"
+      },
+      "parameters": [
+        "shotId",
+        "startSec",
+        "durationSec",
+        "positionCm",
+        "direction",
+        "sizeCm",
+        "intensity",
+        "speedCmSec",
+        "density",
+        "color",
+        "attachment",
+        "attachment"
+      ]
+    },
+    {
+      "id": "light-flash",
+      "label": "Kilatan cahaya",
+      "category": "vfx",
+      "thumbnail": "thumbs/light-flash.png",
+      "collection": "fantasy",
+      "source": "deterministic-3d-cue",
+      "reference": "light-flash",
+      "preset": {
+        "title": "Kilatan cahaya",
+        "kind": "vfx",
+        "color": "#FAE6AB",
+        "density": 55,
+        "speedCmSec": 181
+      },
+      "defaults": {
+        "presetId": "light-flash",
+        "startSec": 0,
+        "durationSec": 3,
+        "positionCm": {
+          "x": 0,
+          "y": 80,
+          "z": 0
+        },
+        "direction": {
+          "x": 0.18,
+          "y": 1,
+          "z": 0.08
+        },
+        "sizeCm": 138,
+        "intensity": 1,
+        "speedCmSec": 181,
+        "density": 55,
+        "color": "#FAE6AB"
+      },
+      "parameters": [
+        "shotId",
+        "startSec",
+        "durationSec",
+        "positionCm",
+        "direction",
+        "sizeCm",
+        "intensity",
+        "speedCmSec",
+        "density",
+        "color",
+        "attachment",
+        "attachment"
+      ]
+    },
+    {
+      "id": "magic-particles",
+      "label": "Partikel sihir",
+      "category": "vfx",
+      "thumbnail": "thumbs/magic-particles.png",
+      "collection": "fantasy",
+      "source": "deterministic-3d-cue",
+      "reference": "magic-particles",
+      "preset": {
+        "title": "Partikel sihir",
+        "kind": "vfx",
+        "color": "#DBA9EC",
+        "density": 84,
+        "speedCmSec": 121
+      },
+      "defaults": {
+        "presetId": "magic-particles",
+        "startSec": 0,
+        "durationSec": 3,
+        "positionCm": {
+          "x": 0,
+          "y": 80,
+          "z": 0
+        },
+        "direction": {
+          "x": 0.18,
+          "y": 1,
+          "z": 0.08
+        },
+        "sizeCm": 138,
+        "intensity": 1,
+        "speedCmSec": 121,
+        "density": 84,
+        "color": "#DBA9EC"
+      },
+      "parameters": [
+        "shotId",
+        "startSec",
+        "durationSec",
+        "positionCm",
+        "direction",
+        "sizeCm",
+        "intensity",
+        "speedCmSec",
+        "density",
+        "color",
+        "attachment",
+        "attachment"
+      ]
     }
   ]
 }

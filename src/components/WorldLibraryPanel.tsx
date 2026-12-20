@@ -36,7 +36,7 @@ export function WorldLibraryPanel({onUse,hasLocation}:{onUse:(entry:LibraryEntry
         </fieldset>}
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
         {entries.slice(offset,offset+pageSize).map(item=>{
-          const canUse=hasLocation||item.category==='building'||item.category==='environment';
+          const canUse=hasLocation||item.category==='building'||item.category==='environment'||item.category==='special-environment';
           return <button key={item.id} type="button" disabled={!canUse} onClick={()=>onUse(item,item.id==='skyscraper'?tower:undefined)}
             className="min-w-0 rounded border border-[#323039] bg-[#101015] p-1.5 text-left disabled:opacity-50 hover:border-[#E5B454]">
             <img src={WORLD_LIBRARY_URL+'thumbs/'+item.id+'.png'} width="108" height="80" alt=""

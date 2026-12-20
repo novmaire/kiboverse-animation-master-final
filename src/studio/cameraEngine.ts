@@ -312,6 +312,8 @@ interface ResolvedSubjectBounds {
   missing: boolean;
 }
 
+import {CREATURE_BY_ID} from './creatureCatalog';
+
 function resolveSubjectBounds(
   ref: CameraSubjectRef | null | undefined,
   frame: EvaluatedWorldProductionFrame
@@ -322,6 +324,17 @@ function resolveSubjectBounds(
     const actor: EvaluatedWorldActorFrame | undefined = ref.id
       ? frame.actors.find((a) => a.actorId === ref.id || a.castMemberId === ref.id)
       : frame.actors[0];
+    const creature=frame.world.creatureActors?.find(a=>a.actorId===ref.id||a.castId===ref.id)
+      ?? (!ref.id && !actor?.visible ? frame.world.creatureActors?.[0] : undefined);
+    const spec=creature && CREATURE_BY_ID.get(creature.look.assetId);
+    if (creature && spec) {
+      const [w,h,d]=spec.dimensionsCm.map(n=>n*(creature.look.scale??1));
+      const p=creature.positionCm, half=Math.max(w,d)*.5;
+      return {kind:'actor',label:creature.name,actorId:creature.actorId,missing:false,
+        centerCm:{x:p.x+off.x,y:p.y+h*.55+off.y,z:p.z+off.z},
+        minCm:{x:p.x-half,y:p.y,z:p.z-half},maxCm:{x:p.x+half,y:p.y+h,z:p.z+half},
+        headCm:{x:p.x,y:p.y+h*.8,z:p.z}};
+    }
     if (!actor || !actor.visible) {
       return {
         kind: 'actor',

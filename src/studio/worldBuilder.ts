@@ -1658,7 +1658,10 @@ function buildFittedGlbClone(template: THREE.Group, prop: EvaluatedPropInstance)
 
 // ---------- Live World Scene Graph Synchronizer ----------
 
+import {FantasyStage} from './fantasyStage';
+
 export interface WorldSceneHandle {
+  fantasy: FantasyStage;
   root: THREE.Group;
   locationKey: string | null;
   locationGroup: THREE.Group | null;
@@ -1671,6 +1674,7 @@ export function createWorldSceneHandle(): WorldSceneHandle {
   root.name = 'kiboverse_world_root';
   return {
     root,
+    fantasy: new FantasyStage(root),
     locationKey: null,
     locationGroup: null,
     propNodes: new Map(),
@@ -1710,6 +1714,7 @@ export function syncWorldSceneGraph(
   visual?: EvaluatedVisualState | null
 ): { loadingCount: number } {
   let loadingCount = 0;
+  handle.fantasy.update(evaluated.creatureActors??[],evaluated.fantasyFrames??[]);
 
   if (!evaluated.location) {
     if (handle.locationGroup) {
@@ -1929,6 +1934,7 @@ export function syncWorldSceneGraph(
 }
 
 export function disposeWorldSceneHandle(handle: WorldSceneHandle): void {
+  handle.fantasy.dispose();
   if (handle.locationGroup) {
     handle.root.remove(handle.locationGroup);
     disposeObject3D(handle.locationGroup);

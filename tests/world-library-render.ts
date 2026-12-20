@@ -49,6 +49,8 @@ export async function captureWorldStoryboard(storyboard:unknown,shots:ReadonlyAr
       frames.push({id,time,location:worldFrame.world.location?.name,camera:camera.positionCm,
         cameraAdjusted:camera.collisionAdjusted, warnings:camera.framingWarnings.map(w=>w.code),
         actors:worldFrame.actors.filter(actor=>actor.visible).map(actor=>actor.member.sourceCharacterId),
+        creatures:worldFrame.world.creatureActors?.map(actor=>({id:actor.actorId,assetId:actor.look.assetId,motion:actor.motion,positionCm:actor.positionCm})),
+        effects:worldFrame.world.fantasyFrames?.map(effect=>({id:effect.presetId,ageSec:effect.ageSec,positionCm:effect.positionCm})),
         modules:worldFrame.world.location?.modules?.length, milliseconds:Math.round(performance.now()-started),evidence});
       console.log('captured',id);
     }

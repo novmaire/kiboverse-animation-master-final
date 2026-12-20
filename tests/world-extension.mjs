@@ -14,11 +14,11 @@ import {buildLocationGroup,buildParametricPropGroup,createWorldSceneHandle,syncW
 const catalog=JSON.parse(readFileSync('public/assets/world/p2.5b/catalog.json','utf8'));
 const counts={building:28,environment:10,road:20,sky:10,vegetation:20,vehicle:18,exterior:25,interior:45,
   story:15,'environment-component':10,lighting:14};
-assert.deepEqual(catalog.categoryCounts,counts);
-assert.equal(catalog.total,215);
-assert.equal(WORLD_LIBRARY.length,215);
+assert.deepEqual(Object.fromEntries(Object.keys(counts).map(key=>[key,catalog.categoryCounts[key]])),counts);
+assert.equal(catalog.items.filter(item=>!item.collection).length,215);
+assert.equal(WORLD_LIBRARY.filter(item=>!item.collection).length,215);
 assert.equal(WORLD_EXTENSION_LIBRARY.length,51);
-assert.equal(new Set(WORLD_LIBRARY.map(asset=>asset.id)).size,215);
+assert.equal(new Set(WORLD_LIBRARY.filter(item=>!item.collection).map(asset=>asset.id)).size,215);
 assert.equal(WORLD_EXTENSION_LIBRARY.filter(item=>item.reused).length,1);
 
 const empty=createEmptyEpisodeWorldState();

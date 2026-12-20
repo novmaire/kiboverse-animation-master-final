@@ -1,0 +1,291 @@
+{
+  "size": [
+    480,
+    360
+  ],
+  "assets": 2,
+  "frames": [
+    {
+      "id": "fire",
+      "time": 0.88,
+      "location": "Panggung makhluk",
+      "camera": {
+        "x": 140,
+        "y": 155,
+        "z": 355
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [],
+      "effects": [
+        {
+          "id": "fire",
+          "ageSec": 0.88,
+          "positionCm": {
+            "x": 0,
+            "y": 32,
+            "z": 0
+          }
+        }
+      ],
+      "modules": null,
+      "milliseconds": 5099
+    },
+    {
+      "id": "smoke",
+      "time": 4.48,
+      "location": "Panggung makhluk",
+      "camera": {
+        "x": 140,
+        "y": 155,
+        "z": 355
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [],
+      "effects": [
+        {
+          "id": "smoke",
+          "ageSec": 0.8800000000000003,
+          "positionCm": {
+            "x": 0,
+            "y": 32,
+            "z": 0
+          }
+        }
+      ],
+      "modules": null,
+      "milliseconds": 107
+    },
+    {
+      "id": "dust",
+      "time": 8.08,
+      "location": "Panggung makhluk",
+      "camera": {
+        "x": 140,
+        "y": 155,
+        "z": 355
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [],
+      "effects": [
+        {
+          "id": "dust",
+          "ageSec": 0.8799999999999999,
+          "positionCm": {
+            "x": 0,
+            "y": 32,
+            "z": 0
+          }
+        }
+      ],
+      "modules": null,
+      "milliseconds": 82
+    },
+    {
+      "id": "water-splash",
+      "time": 11.680000000000001,
+      "location": "Panggung makhluk",
+      "camera": {
+        "x": 140,
+        "y": 155,
+        "z": 355
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [],
+      "effects": [
+        {
+          "id": "water-splash",
+          "ageSec": 0.8800000000000008,
+          "positionCm": {
+            "x": 0,
+            "y": 32,
+            "z": 0
+          }
+        }
+      ],
+      "modules": null,
+      "milliseconds": 83
+    },
+    {
+      "id": "stylized-burst",
+      "time": 15.280000000000001,
+      "location": "Panggung makhluk",
+      "camera": {
+        "x": 140,
+        "y": 155,
+        "z": 355
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [],
+      "effects": [
+        {
+          "id": "stylized-burst",
+          "ageSec": 0.8800000000000008,
+          "positionCm": {
+            "x": 0,
+            "y": 32,
+            "z": 0
+          }
+        }
+      ],
+      "modules": null,
+      "milliseconds": 82
+    },
+    {
+      "id": "portal",
+      "time": 18.88,
+      "location": "Panggung makhluk",
+      "camera": {
+        "x": 140,
+        "y": 155,
+        "z": 355
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [],
+      "effects": [
+        {
+          "id": "portal",
+          "ageSec": 0.879999999999999,
+          "positionCm": {
+            "x": 0,
+            "y": 100,
+            "z": 0
+          }
+        }
+      ],
+      "modules": null,
+      "milliseconds": 120
+    },
+    {
+      "id": "teleport",
+      "time": 22.48,
+      "location": "Panggung makhluk",
+      "camera": {
+        "x": 140,
+        "y": 155,
+        "z": 355
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [],
+      "effects": [
+        {
+          "id": "teleport",
+          "ageSec": 0.879999999999999,
+          "positionCm": {
+            "x": 0,
+            "y": 32,
+            "z": 0
+          }
+        }
+      ],
+      "modules": null,
+      "milliseconds": 113
+    },
+    {
+      "id": "energy-aura",
+      "time": 26.08,
+      "location": "Panggung makhluk",
+      "camera": {
+        "x": 140,
+        "y": 155,
+        "z": 355
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [],
+      "effects": [
+        {
+          "id": "energy-aura",
+          "ageSec": 0.879999999999999,
+          "positionCm": {
+            "x": 0,
+            "y": 32,
+            "z": 0
+          }
+        }
+      ],
+      "modules": null,
+      "milliseconds": 112
+    },
+    {
+      "id": "light-flash",
+      "time": 29.68,
+      "location": "Panggung makhluk",
+      "camera": {
+        "x": 140,
+        "y": 155,
+        "z": 355
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [],
+      "effects": [
+        {
+          "id": "light-flash",
+          "ageSec": 0.879999999999999,
+          "positionCm": {
+            "x": 0,
+            "y": 100,
+            "z": 0
+          }
+        }
+      ],
+      "modules": null,
+      "milliseconds": 110
+    },
+    {
+      "id": "magic-particles",
+      "time": 33.28,
+      "location": "Panggung makhluk",
+      "camera": {
+        "x": 140,
+        "y": 155,
+        "z": 355
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [],
+      "effects": [
+        {
+          "id": "magic-particles",
+          "ageSec": 0.8800000000000026,
+          "positionCm": {
+            "x": 0,
+            "y": 32,
+            "z": 0
+          }
+        }
+      ],
+      "modules": null,
+      "milliseconds": 86
+    }
+  ],
+  "labels": {
+    "fire": "Api",
+    "smoke": "Asap",
+    "dust": "Debu",
+    "water-splash": "Percikan air",
+    "stylized-burst": "Ledakan stylized",
+    "portal": "Portal",
+    "teleport": "Teleportasi",
+    "energy-aura": "Aura energi",
+    "light-flash": "Kilatan cahaya",
+    "magic-particles": "Partikel sihir"
+  }
+}

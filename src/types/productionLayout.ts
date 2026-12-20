@@ -178,6 +178,8 @@ export interface ActorContinuitySnapshot {
 }
 
 export interface ShotCastPlacement3D {
+  creatureMotion?: import('../studio/creatureCatalog').CreatureMotion;
+  creatureExpression?: import('../studio/creatureCatalog').CreatureExpression;
   /** Unique actor instance ID within the shot/episode (defaults to castId when omitted) */
   actorId?: string;
   castId: string;
@@ -823,6 +825,7 @@ export interface WorldAssetRef {
 }
 
 export interface EpisodeWorldState {
+  fantasyCues?: import('../studio/fantasyCatalog').FantasyCue[];
   schemaVersion: 1;
   defaultLocationId?: string | null;
   locations: WorldLocationDef[];
@@ -1107,6 +1110,7 @@ export interface CastAssetReferences {
 }
 
 export interface EpisodeCastBaseline {
+  creature?: import('../studio/creatureCatalog').CreatureLook;
   name: string;
   role: string;
   age?: string;
@@ -1137,6 +1141,7 @@ export interface EpisodeCastConflictPayload {
 }
 
 export interface EpisodeCastMember {
+  creature?: import('../studio/creatureCatalog').CreatureLook;
   episodeId: string;
   draftId: string;
   castId: string;

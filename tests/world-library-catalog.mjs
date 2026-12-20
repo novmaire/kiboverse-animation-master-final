@@ -1,3 +1,6 @@
+import {CREATURE_BY_ID,CREATURE_EXPRESSIONS,CREATURE_MOTIONS} from '../src/studio/creatureCatalog.ts';
+import {FANTASY_CUE_BY_ID,sanitizeFantasyCue} from '../src/studio/fantasyCatalog.ts';
+import {addSpecialEnvironment} from '../src/studio/specialEnvironment.ts';
 import {writeFileSync} from 'node:fs';
 import {WORLD_LIBRARY,WORLD_LIBRARY_CATEGORIES,addLibraryEnvironment,applyLibrarySky,LIGHT_LIBRARY,addCatalogBuilding} from '../src/studio/worldLibrary.ts';
 import {EXTENSION_BUILDINGS} from '../src/studio/worldExtensionBuildings.ts';
@@ -8,9 +11,20 @@ const items=[];
 const thumbs=[];
 for(const asset of WORLD_LIBRARY){
   const {id,label,category,propId}=asset;
-  const metadata={id,label,category,thumbnail:'thumbs/'+id+'.png',...(asset.extension?{extension:true}:{})};
+  const metadata={id,label,category,thumbnail:'thumbs/'+id+'.png',...(asset.extension?{extension:true}:{}),...(asset.collection?{collection:asset.collection}:{})};
   let parts=[];
-  if(propId){
+  if(category==='animal'||category==='monster'){
+    const creature=CREATURE_BY_ID.get(id);
+    const [x,y,z]=creature.dimensionsCm;
+    Object.assign(metadata,{source:'anatomical-3d-rig',reference:id,dimensionsCm:{x,y,z},
+      family:creature.family,anatomy:creature.anatomy,materials:creature.colors,pivot:'ground-center',
+      defaultMotion:creature.naturalMotion,motions:CREATURE_MOTIONS,expressions:CREATURE_EXPRESSIONS});
+  }else if(category==='weather'||category==='vfx'){
+    const {id:_id,...preset}=FANTASY_CUE_BY_ID.get(id);
+    const {id:_cueId,locationId,...defaults}=sanitizeFantasyCue({id,locationId:'example',presetId:id});
+    Object.assign(metadata,{source:'deterministic-3d-cue',reference:id,preset,defaults,
+      parameters:Object.keys(defaults).filter(key=>key!=='presetId').concat('attachment')});
+  }else if(propId){
     const def=WORLD_PROP_REGISTRY_BY_ID.get(propId);
     if(!def)throw Error('Undefined prop '+propId);
     Object.assign(metadata,{source:'procedural-3d',reference:propId,dimensionsCm:def.dimensionsCm,pivot:def.pivot,collider:def.collider,
@@ -22,10 +36,10 @@ for(const asset of WORLD_LIBRARY){
     parts=def.parts?.map(p=>({kind:p.shape,c:p.positionCm,d:p.sizeCm,color:p.colorHex}))??[
       {kind:def.category==='tree'?'ellipsoid':'box',c:{x:0,y:def.dimensionsCm.y/2,z:0},d:def.dimensionsCm,color:def.colorHex},
     ];
-  }else if(category==='building'||category==='environment'||category==='sky'){
+  }else if(category==='building'||category==='environment'||category==='special-environment'||category==='sky'){
     const empty=createEmptyEpisodeWorldState();
     const loc=category==='building'?addCatalogBuilding(empty,id).location:category==='environment'?
-      addLibraryEnvironment(empty,id).location:applyLibrarySky(addLibraryEnvironment(empty,'city-park').location,id);
+      addLibraryEnvironment(empty,id).location:category==='special-environment'?addSpecialEnvironment(empty,id).location:applyLibrarySky(addLibraryEnvironment(empty,'city-park').location,id);
     Object.assign(metadata,{source:category==='sky'?'sky-preset':'modular-world',reference:id,
       dimensionsCm:loc.sizeCm,modules:loc.modules.length,materials:[...new Set(loc.modules.map(module=>module.material))],anchors:loc.cameraAnchors?.map(a=>a.label)??[]});
     if(category==='sky')metadata.palette=loc.palette;

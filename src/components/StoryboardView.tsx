@@ -1,3 +1,4 @@
+import {CREATURE_BY_ID} from '../studio/creatureCatalog';
 import { useMemo, useState } from 'react';
 import {
   AlertCircle,
@@ -36,6 +37,7 @@ import type { ImportedCharacterPackageResult } from '../studio/characterProfileB
 import {
   DUNIA_ANEH_TEST_STORYBOARD,
   parseStructuredStoryboardJson,
+  resolveNpcCastInput,
   type StoryboardResolutionContext,
   type StructuredStoryboardInput,
 } from '../studio/episodeCastIntegration';
@@ -2096,7 +2098,24 @@ export function StoryboardView({
                           scene={scene}
                           world={draft.world}
                           worldIssues={worldValidation.issues}
-                          npcCastIds={npcCast.map(member=>member.castId)}
+                          npcCastIds={npcCast.filter(member=>!member.creature).map(member=>member.castId)}
+                          cast={draft.cast}
+                          onCreatureLook={(castId,look)=>onChangeDraft({...draft,cast:draft.cast.map(member=>
+                            member.castId===castId ? {...member,creature:look,baselineSnapshot:{...member.baselineSnapshot,creature:look}} : member)})}
+                          onAddCreature={(id,shotId,positionCm)=>{
+                            const spec=CREATURE_BY_ID.get(id);
+                            if(!spec)return;
+                            const castId='creature_'+id+'_'+crypto.randomUUID();
+                            const creature=resolveNpcCastInput({castId,name:spec.name,kind:'npc',creature:{assetId:id}},
+                              episodeId,draft.draftId,resolutionCtx);
+                            onChangeDraft(updateSceneInStoryboard({...draft,cast:[...draft.cast,creature]},scene.id,{
+                              castIds:[...(scene.castIds??[]),castId],
+                              shots:scene.shots.map(shot=>shot.id===shotId ? {...shot,
+                                castRefs:[...(shot.castRefs??[]),castId],
+                                castPlacements:[...(shot.castPlacements??[]),{castId,actorId:castId,positionCm,
+                                  creatureMotion:spec.naturalMotion,visible:true}]} : shot),
+                            }));
+                          }}
                           onChangeWorld={(nextWorld, locationId) => {
                             const next = {...draft,world:nextWorld};
                             onChangeDraft(locationId ? updateSceneInStoryboard(next,scene.id,{locationId}) : next);

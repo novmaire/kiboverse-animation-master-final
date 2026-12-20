@@ -1,0 +1,137 @@
+{
+  "size": [
+    480,
+    360
+  ],
+  "assets": 2,
+  "frames": [
+    {
+      "id": "desert",
+      "time": 0.88,
+      "location": "Gurun",
+      "camera": {
+        "x": 1230,
+        "y": 610,
+        "z": 2350
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [
+        "char-1797480322252-b4imh",
+        "builtin-lumi-standar-utama"
+      ],
+      "creatures": [],
+      "effects": [],
+      "modules": 17,
+      "milliseconds": 7137
+    },
+    {
+      "id": "snow-country",
+      "time": 4.48,
+      "location": "Kawasan bersalju",
+      "camera": {
+        "x": 1230,
+        "y": 610,
+        "z": 2350
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [
+        "char-1797480322252-b4imh",
+        "builtin-lumi-standar-utama"
+      ],
+      "creatures": [],
+      "effects": [],
+      "modules": 34,
+      "milliseconds": 2759
+    },
+    {
+      "id": "cave",
+      "time": 8.08,
+      "location": "Gua kristal",
+      "camera": {
+        "x": 1230,
+        "y": 320,
+        "z": 2350
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [
+        "char-1797480322252-b4imh",
+        "builtin-lumi-standar-utama"
+      ],
+      "creatures": [],
+      "effects": [],
+      "modules": 70,
+      "milliseconds": 2814
+    },
+    {
+      "id": "underworld",
+      "time": 11.680000000000001,
+      "location": "Dunia bawah tanah",
+      "camera": {
+        "x": 1230,
+        "y": 320,
+        "z": 2350
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [
+        "char-1797480322252-b4imh",
+        "builtin-lumi-standar-utama"
+      ],
+      "creatures": [],
+      "effects": [],
+      "modules": 85,
+      "milliseconds": 2064
+    },
+    {
+      "id": "outer-space",
+      "time": 15.280000000000001,
+      "location": "Luar angkasa",
+      "camera": {
+        "x": 1230,
+        "y": 790,
+        "z": 2350
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [
+        "char-1797480322252-b4imh",
+        "builtin-lumi-standar-utama"
+      ],
+      "creatures": [],
+      "effects": [],
+      "modules": 69,
+      "milliseconds": 1914
+    },
+    {
+      "id": "anomaly-world",
+      "time": 18.88,
+      "location": "Dunia anomali",
+      "camera": {
+        "x": 1230,
+        "y": 691,
+        "z": 2350
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [
+        "char-1797480322252-b4imh",
+        "builtin-lumi-standar-utama"
+      ],
+      "creatures": [],
+      "effects": [],
+      "modules": 162,
+      "milliseconds": 2018
+    }
+  ],
+  "labels": {
+    "desert": "Gurun",
+    "snow-country": "Kawasan bersalju",
+    "cave": "Gua kristal",
+    "underworld": "Dunia bawah tanah",
+    "outer-space": "Luar angkasa",
+    "anomaly-world": "Dunia anomali"
+  }
+}

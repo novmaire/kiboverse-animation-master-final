@@ -1,4 +1,6 @@
 import * as THREE from 'three';
+import {CREATURE_BY_ID} from './creatureCatalog';
+import {evaluateFantasyCues, type CreatureStageActor} from './fantasyCatalog';
 import type {
   EpisodeCastMember,
   KiboverseEpisodeRecord,
@@ -878,7 +880,11 @@ export function evaluateWorldProductionFrame(
         if (pl.pathWaypointsCm && pl.pathWaypointsCm.length > 0) {
           const sampled = sampleWaypointPath(startPos, startYaw, pl.pathWaypointsCm, fs.startSec, fs.endSec, fs.endSec);
           const member = episode.cast.find((c) => c.castId === pl.castId);
-          const metrics = member ? measureActorRigMetrics(member) : { capsuleRadiusCm: 25, heightCm: 168 };
+          const creature=member?.creature;
+          const dimensions=creature && CREATURE_BY_ID.get(creature.assetId)?.dimensionsCm;
+          const scale=creature?.scale??1;
+          const metrics = dimensions ? {capsuleRadiusCm:Math.min(dimensions[0],dimensions[2])*.42*scale,heightCm:dimensions[1]*scale}
+            : member ? measureActorRigMetrics(member) : { capsuleRadiusCm: 25, heightCm: 168 };
           const swept = sweepWaypointPath(startPos, sampled, metrics.capsuleRadiusCm, metrics.heightCm, fsWorld.colliders, new Set());
           nextMap.set(actorId, { posCm: swept.posCm, yawDeg: sampled.yawDeg });
         } else {
@@ -911,7 +917,33 @@ export function evaluateWorldProductionFrame(
     actorCues: NormalizedMotionCue[];
   }> = [];
 
+  const creatures:CreatureStageActor[]=[];
   for (const af of baseFrame.actors) {
+    if (af.member.creature) {
+      const look=af.member.creature;
+      const spec=CREATURE_BY_ID.get(look.assetId);
+      if (!spec || !af.visible) continue;
+      const pl=findPlacementInShot(activeShot,af.actorId);
+      const prev=isContiguousActive ? prevEndTransform.get(af.actorId) : undefined;
+      const start=pl?.positionCm ? {...pl.positionCm,y:pl.positionCm.y??0} : prev?.posCm ?? af.positionCm;
+      let yawDeg=pl?.yawDeg??pl?.facingDeg??prev?.yawDeg??af.yawDeg;
+      const motion=pl?.creatureMotion??spec.naturalMotion;
+      const airborne=['fly','swim','hover'].includes(motion);
+      let positionCm={...start};
+      const dims=spec.dimensionsCm.map(n=>n*(look.scale??1));
+      if (pl?.pathWaypointsCm?.length) {
+        const sampled=sampleWaypointPath(start,yawDeg,pl.pathWaypointsCm,
+          activeShot.startSec,activeShot.endSec,baseFrame.timeSec);
+        positionCm=airborne?sampled.posCm:sweepWaypointPath(start,sampled,Math.min(dims[0],dims[2])*.42,
+          dims[1],world.colliders,new Set()).posCm;
+        yawDeg=sampled.yawDeg;
+      }
+      if (world.location && !airborne) positionCm.y=sampleEvaluatedGroundCm(
+        world.location,floorSupports,positionCm.x,positionCm.z,positionCm.y);
+      creatures.push({actorId:af.actorId,castId:af.member.castId,name:af.name,look,motion,
+        expression:pl?.creatureExpression??'neutral',positionCm,yawDeg,timeSec:baseFrame.timeSec});
+      continue;
+    }
     const metrics = measureActorRigMetrics(af.member);
     const pl = findPlacementInShot(activeShot, af.actorId);
     const actorCues = allMotionCues.filter((c) => c.actorId === af.actorId);
@@ -1312,6 +1344,17 @@ export function evaluateWorldProductionFrame(
       z: prop.positionCm.z + hz,
     };
   }
+
+  world.creatureActors=creatures;
+  world.fantasyFrames=evaluateFantasyCues(episode.world?.fantasyCues,world.location?.locationId,
+    activeShot.shot.id,activeShot.startSec,baseFrame.timeSec,(kind,id)=>{
+      if(kind==='prop') {
+        const prop=world.propsById[id];
+        return prop?.visible ? {positionCm:prop.positionCm,yawDeg:prop.rotationDeg.y} : undefined;
+      }
+      return [...creatures,...finalActors.filter(a=>a.visible)].find(a=>a.actorId===id ||
+        ('castId' in a ? a.castId===id : a.castMemberId===id));
+    });
 
   return {
     ...baseFrame,

@@ -1,0 +1,1836 @@
+{
+  "size": [
+    480,
+    360
+  ],
+  "assets": 2,
+  "frames": [
+    {
+      "id": "demo-0",
+      "time": 0.12,
+      "location": "Hutan",
+      "camera": {
+        "x": 230,
+        "y": 212,
+        "z": 550
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [
+        {
+          "id": "cat-tabby",
+          "assetId": "cat-tabby",
+          "motion": "walk",
+          "positionCm": {
+            "x": -133.25,
+            "y": 0,
+            "z": 69
+          }
+        },
+        {
+          "id": "slime",
+          "assetId": "slime",
+          "motion": "hop",
+          "positionCm": {
+            "x": 108,
+            "y": 0,
+            "z": -74
+          }
+        },
+        {
+          "id": "bird-parrot",
+          "assetId": "bird-parrot",
+          "motion": "fly",
+          "positionCm": {
+            "x": -15.833846153846155,
+            "y": 165.84923076923076,
+            "z": 12.452307692307693
+          }
+        }
+      ],
+      "effects": [
+        {
+          "id": "rain",
+          "ageSec": 0.12,
+          "positionCm": {
+            "x": 0,
+            "y": 195,
+            "z": 90
+          }
+        },
+        {
+          "id": "magic-particles",
+          "ageSec": 0.12,
+          "positionCm": {
+            "x": -133.25,
+            "y": 69,
+            "z": 69
+          }
+        },
+        {
+          "id": "portal",
+          "ageSec": 0.12,
+          "positionCm": {
+            "x": -167,
+            "y": 80,
+            "z": -200
+          }
+        }
+      ],
+      "modules": 30,
+      "milliseconds": 3012
+    },
+    {
+      "id": "demo-1",
+      "time": 0.26,
+      "location": "Hutan",
+      "camera": {
+        "x": 230,
+        "y": 212,
+        "z": 550
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [
+        {
+          "id": "cat-tabby",
+          "assetId": "cat-tabby",
+          "motion": "walk",
+          "positionCm": {
+            "x": -123.04,
+            "y": 0,
+            "z": 70.16
+          }
+        },
+        {
+          "id": "slime",
+          "assetId": "slime",
+          "motion": "hop",
+          "positionCm": {
+            "x": 108,
+            "y": 0,
+            "z": -74
+          }
+        },
+        {
+          "id": "bird-parrot",
+          "assetId": "bird-parrot",
+          "motion": "fly",
+          "positionCm": {
+            "x": -8.64,
+            "y": 166.84,
+            "z": 9.48
+          }
+        }
+      ],
+      "effects": [
+        {
+          "id": "rain",
+          "ageSec": 0.26,
+          "positionCm": {
+            "x": 0,
+            "y": 195,
+            "z": 90
+          }
+        },
+        {
+          "id": "magic-particles",
+          "ageSec": 0.26,
+          "positionCm": {
+            "x": -123.04,
+            "y": 69,
+            "z": 70.16
+          }
+        },
+        {
+          "id": "portal",
+          "ageSec": 0.26,
+          "positionCm": {
+            "x": -167,
+            "y": 80,
+            "z": -200
+          }
+        }
+      ],
+      "modules": 30,
+      "milliseconds": 726
+    },
+    {
+      "id": "demo-2",
+      "time": 0.4,
+      "location": "Hutan",
+      "camera": {
+        "x": 230,
+        "y": 212,
+        "z": 550
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [
+        {
+          "id": "cat-tabby",
+          "assetId": "cat-tabby",
+          "motion": "walk",
+          "positionCm": {
+            "x": -112.83,
+            "y": 0,
+            "z": 71.32
+          }
+        },
+        {
+          "id": "slime",
+          "assetId": "slime",
+          "motion": "hop",
+          "positionCm": {
+            "x": 108,
+            "y": 0,
+            "z": -74
+          }
+        },
+        {
+          "id": "bird-parrot",
+          "assetId": "bird-parrot",
+          "motion": "fly",
+          "positionCm": {
+            "x": -1.4461538461538446,
+            "y": 167.83076923076922,
+            "z": 6.507692307692308
+          }
+        }
+      ],
+      "effects": [
+        {
+          "id": "rain",
+          "ageSec": 0.4,
+          "positionCm": {
+            "x": 0,
+            "y": 195,
+            "z": 90
+          }
+        },
+        {
+          "id": "magic-particles",
+          "ageSec": 0.4,
+          "positionCm": {
+            "x": -112.83,
+            "y": 69,
+            "z": 71.32
+          }
+        },
+        {
+          "id": "portal",
+          "ageSec": 0.4,
+          "positionCm": {
+            "x": -167,
+            "y": 80,
+            "z": -200
+          }
+        }
+      ],
+      "modules": 30,
+      "milliseconds": 530
+    },
+    {
+      "id": "demo-3",
+      "time": 0.54,
+      "location": "Hutan",
+      "camera": {
+        "x": 230,
+        "y": 212,
+        "z": 550
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [
+        {
+          "id": "cat-tabby",
+          "assetId": "cat-tabby",
+          "motion": "walk",
+          "positionCm": {
+            "x": -102.62,
+            "y": 0,
+            "z": 72.49
+          }
+        },
+        {
+          "id": "slime",
+          "assetId": "slime",
+          "motion": "hop",
+          "positionCm": {
+            "x": 108,
+            "y": 0,
+            "z": -74
+          }
+        },
+        {
+          "id": "bird-parrot",
+          "assetId": "bird-parrot",
+          "motion": "fly",
+          "positionCm": {
+            "x": 5.747692307692308,
+            "y": 168.82153846153847,
+            "z": 3.535384615384615
+          }
+        }
+      ],
+      "effects": [
+        {
+          "id": "rain",
+          "ageSec": 0.54,
+          "positionCm": {
+            "x": 0,
+            "y": 195,
+            "z": 90
+          }
+        },
+        {
+          "id": "magic-particles",
+          "ageSec": 0.54,
+          "positionCm": {
+            "x": -102.62,
+            "y": 69,
+            "z": 72.49
+          }
+        },
+        {
+          "id": "portal",
+          "ageSec": 0.54,
+          "positionCm": {
+            "x": -167,
+            "y": 80,
+            "z": -200
+          }
+        }
+      ],
+      "modules": 30,
+      "milliseconds": 491
+    },
+    {
+      "id": "demo-4",
+      "time": 0.68,
+      "location": "Hutan",
+      "camera": {
+        "x": 230,
+        "y": 212,
+        "z": 550
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [
+        {
+          "id": "cat-tabby",
+          "assetId": "cat-tabby",
+          "motion": "walk",
+          "positionCm": {
+            "x": -92.41,
+            "y": 0,
+            "z": 73.65
+          }
+        },
+        {
+          "id": "slime",
+          "assetId": "slime",
+          "motion": "hop",
+          "positionCm": {
+            "x": 108,
+            "y": 0,
+            "z": -74
+          }
+        },
+        {
+          "id": "bird-parrot",
+          "assetId": "bird-parrot",
+          "motion": "fly",
+          "positionCm": {
+            "x": 12.941538461538464,
+            "y": 169.81230769230768,
+            "z": 0.5630769230769221
+          }
+        }
+      ],
+      "effects": [
+        {
+          "id": "rain",
+          "ageSec": 0.68,
+          "positionCm": {
+            "x": 0,
+            "y": 195,
+            "z": 90
+          }
+        },
+        {
+          "id": "magic-particles",
+          "ageSec": 0.68,
+          "positionCm": {
+            "x": -92.41,
+            "y": 69,
+            "z": 73.65
+          }
+        },
+        {
+          "id": "portal",
+          "ageSec": 0.68,
+          "positionCm": {
+            "x": -167,
+            "y": 80,
+            "z": -200
+          }
+        }
+      ],
+      "modules": 30,
+      "milliseconds": 531
+    },
+    {
+      "id": "demo-5",
+      "time": 0.8200000000000001,
+      "location": "Hutan",
+      "camera": {
+        "x": 230,
+        "y": 212,
+        "z": 550
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [
+        {
+          "id": "cat-tabby",
+          "assetId": "cat-tabby",
+          "motion": "walk",
+          "positionCm": {
+            "x": -82.2,
+            "y": 3,
+            "z": 74.81
+          }
+        },
+        {
+          "id": "slime",
+          "assetId": "slime",
+          "motion": "hop",
+          "positionCm": {
+            "x": 108,
+            "y": 0,
+            "z": -74
+          }
+        },
+        {
+          "id": "bird-parrot",
+          "assetId": "bird-parrot",
+          "motion": "fly",
+          "positionCm": {
+            "x": 20.135384615384623,
+            "y": 170.80307692307693,
+            "z": -2.4092307692307706
+          }
+        }
+      ],
+      "effects": [
+        {
+          "id": "rain",
+          "ageSec": 0.8200000000000001,
+          "positionCm": {
+            "x": 0,
+            "y": 195,
+            "z": 90
+          }
+        },
+        {
+          "id": "magic-particles",
+          "ageSec": 0.8200000000000001,
+          "positionCm": {
+            "x": -82.2,
+            "y": 72,
+            "z": 74.81
+          }
+        },
+        {
+          "id": "portal",
+          "ageSec": 0.8200000000000001,
+          "positionCm": {
+            "x": -167,
+            "y": 80,
+            "z": -200
+          }
+        }
+      ],
+      "modules": 30,
+      "milliseconds": 448
+    },
+    {
+      "id": "demo-6",
+      "time": 0.9600000000000001,
+      "location": "Hutan",
+      "camera": {
+        "x": 230,
+        "y": 212,
+        "z": 550
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [
+        {
+          "id": "cat-tabby",
+          "assetId": "cat-tabby",
+          "motion": "walk",
+          "positionCm": {
+            "x": -71.99,
+            "y": 3,
+            "z": 75.98
+          }
+        },
+        {
+          "id": "slime",
+          "assetId": "slime",
+          "motion": "hop",
+          "positionCm": {
+            "x": 108,
+            "y": 0,
+            "z": -74
+          }
+        },
+        {
+          "id": "bird-parrot",
+          "assetId": "bird-parrot",
+          "motion": "fly",
+          "positionCm": {
+            "x": 27.329230769230776,
+            "y": 171.79384615384615,
+            "z": -5.381538461538465
+          }
+        }
+      ],
+      "effects": [
+        {
+          "id": "rain",
+          "ageSec": 0.9600000000000001,
+          "positionCm": {
+            "x": 0,
+            "y": 195,
+            "z": 90
+          }
+        },
+        {
+          "id": "magic-particles",
+          "ageSec": 0.9600000000000001,
+          "positionCm": {
+            "x": -71.99,
+            "y": 72,
+            "z": 75.98
+          }
+        },
+        {
+          "id": "portal",
+          "ageSec": 0.9600000000000001,
+          "positionCm": {
+            "x": -167,
+            "y": 80,
+            "z": -200
+          }
+        }
+      ],
+      "modules": 30,
+      "milliseconds": 474
+    },
+    {
+      "id": "demo-7",
+      "time": 1.1,
+      "location": "Hutan",
+      "camera": {
+        "x": 230,
+        "y": 212,
+        "z": 550
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [
+        {
+          "id": "cat-tabby",
+          "assetId": "cat-tabby",
+          "motion": "walk",
+          "positionCm": {
+            "x": -61.78,
+            "y": 3,
+            "z": 77.14
+          }
+        },
+        {
+          "id": "slime",
+          "assetId": "slime",
+          "motion": "hop",
+          "positionCm": {
+            "x": 108,
+            "y": 0,
+            "z": -74
+          }
+        },
+        {
+          "id": "bird-parrot",
+          "assetId": "bird-parrot",
+          "motion": "fly",
+          "positionCm": {
+            "x": 34.52307692307693,
+            "y": 172.7846153846154,
+            "z": -8.353846153846156
+          }
+        }
+      ],
+      "effects": [
+        {
+          "id": "rain",
+          "ageSec": 1.1,
+          "positionCm": {
+            "x": 0,
+            "y": 195,
+            "z": 90
+          }
+        },
+        {
+          "id": "magic-particles",
+          "ageSec": 1.1,
+          "positionCm": {
+            "x": -61.78,
+            "y": 72,
+            "z": 77.14
+          }
+        },
+        {
+          "id": "portal",
+          "ageSec": 1.1,
+          "positionCm": {
+            "x": -167,
+            "y": 80,
+            "z": -200
+          }
+        }
+      ],
+      "modules": 30,
+      "milliseconds": 473
+    },
+    {
+      "id": "demo-8",
+      "time": 1.2400000000000002,
+      "location": "Hutan",
+      "camera": {
+        "x": 230,
+        "y": 212,
+        "z": 550
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [
+        {
+          "id": "cat-tabby",
+          "assetId": "cat-tabby",
+          "motion": "walk",
+          "positionCm": {
+            "x": -51.58,
+            "y": 3,
+            "z": 78.3
+          }
+        },
+        {
+          "id": "slime",
+          "assetId": "slime",
+          "motion": "hop",
+          "positionCm": {
+            "x": 108,
+            "y": 0,
+            "z": -74
+          }
+        },
+        {
+          "id": "bird-parrot",
+          "assetId": "bird-parrot",
+          "motion": "fly",
+          "positionCm": {
+            "x": 41.71692307692309,
+            "y": 173.7753846153846,
+            "z": -11.32615384615385
+          }
+        }
+      ],
+      "effects": [
+        {
+          "id": "rain",
+          "ageSec": 1.2400000000000002,
+          "positionCm": {
+            "x": 0,
+            "y": 195,
+            "z": 90
+          }
+        },
+        {
+          "id": "magic-particles",
+          "ageSec": 1.2400000000000002,
+          "positionCm": {
+            "x": -51.58,
+            "y": 72,
+            "z": 78.3
+          }
+        },
+        {
+          "id": "portal",
+          "ageSec": 1.2400000000000002,
+          "positionCm": {
+            "x": -167,
+            "y": 80,
+            "z": -200
+          }
+        }
+      ],
+      "modules": 30,
+      "milliseconds": 454
+    },
+    {
+      "id": "demo-9",
+      "time": 1.3800000000000003,
+      "location": "Hutan",
+      "camera": {
+        "x": 230,
+        "y": 212,
+        "z": 550
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [
+        {
+          "id": "cat-tabby",
+          "assetId": "cat-tabby",
+          "motion": "walk",
+          "positionCm": {
+            "x": -41.37,
+            "y": 3,
+            "z": 79.46
+          }
+        },
+        {
+          "id": "slime",
+          "assetId": "slime",
+          "motion": "hop",
+          "positionCm": {
+            "x": 108,
+            "y": 0,
+            "z": -74
+          }
+        },
+        {
+          "id": "bird-parrot",
+          "assetId": "bird-parrot",
+          "motion": "fly",
+          "positionCm": {
+            "x": 48.91076923076925,
+            "y": 174.76615384615386,
+            "z": -14.298461538461545
+          }
+        }
+      ],
+      "effects": [
+        {
+          "id": "rain",
+          "ageSec": 1.3800000000000003,
+          "positionCm": {
+            "x": 0,
+            "y": 195,
+            "z": 90
+          }
+        },
+        {
+          "id": "magic-particles",
+          "ageSec": 1.3800000000000003,
+          "positionCm": {
+            "x": -41.37,
+            "y": 72,
+            "z": 79.46
+          }
+        },
+        {
+          "id": "portal",
+          "ageSec": 1.3800000000000003,
+          "positionCm": {
+            "x": -167,
+            "y": 80,
+            "z": -200
+          }
+        }
+      ],
+      "modules": 30,
+      "milliseconds": 473
+    },
+    {
+      "id": "demo-10",
+      "time": 1.52,
+      "location": "Hutan",
+      "camera": {
+        "x": 230,
+        "y": 212,
+        "z": 550
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [
+        {
+          "id": "cat-tabby",
+          "assetId": "cat-tabby",
+          "motion": "walk",
+          "positionCm": {
+            "x": -31.16,
+            "y": 3,
+            "z": 80.63
+          }
+        },
+        {
+          "id": "slime",
+          "assetId": "slime",
+          "motion": "hop",
+          "positionCm": {
+            "x": 108,
+            "y": 0,
+            "z": -74
+          }
+        },
+        {
+          "id": "bird-parrot",
+          "assetId": "bird-parrot",
+          "motion": "fly",
+          "positionCm": {
+            "x": 56.104615384615386,
+            "y": 175.75692307692307,
+            "z": -17.270769230769233
+          }
+        }
+      ],
+      "effects": [
+        {
+          "id": "rain",
+          "ageSec": 1.52,
+          "positionCm": {
+            "x": 0,
+            "y": 195,
+            "z": 90
+          }
+        },
+        {
+          "id": "magic-particles",
+          "ageSec": 1.52,
+          "positionCm": {
+            "x": -31.16,
+            "y": 72,
+            "z": 80.63
+          }
+        },
+        {
+          "id": "portal",
+          "ageSec": 1.52,
+          "positionCm": {
+            "x": -167,
+            "y": 80,
+            "z": -200
+          }
+        }
+      ],
+      "modules": 30,
+      "milliseconds": 465
+    },
+    {
+      "id": "demo-11",
+      "time": 1.6600000000000001,
+      "location": "Hutan",
+      "camera": {
+        "x": 230,
+        "y": 212,
+        "z": 550
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [
+        {
+          "id": "cat-tabby",
+          "assetId": "cat-tabby",
+          "motion": "walk",
+          "positionCm": {
+            "x": -20.95,
+            "y": 3,
+            "z": 81.79
+          }
+        },
+        {
+          "id": "slime",
+          "assetId": "slime",
+          "motion": "hop",
+          "positionCm": {
+            "x": 108,
+            "y": 0,
+            "z": -74
+          }
+        },
+        {
+          "id": "bird-parrot",
+          "assetId": "bird-parrot",
+          "motion": "fly",
+          "positionCm": {
+            "x": 63.29846153846155,
+            "y": 176.74769230769232,
+            "z": -20.243076923076927
+          }
+        }
+      ],
+      "effects": [
+        {
+          "id": "rain",
+          "ageSec": 1.6600000000000001,
+          "positionCm": {
+            "x": 0,
+            "y": 195,
+            "z": 90
+          }
+        },
+        {
+          "id": "magic-particles",
+          "ageSec": 1.6600000000000001,
+          "positionCm": {
+            "x": -20.95,
+            "y": 72,
+            "z": 81.79
+          }
+        },
+        {
+          "id": "portal",
+          "ageSec": 1.6600000000000001,
+          "positionCm": {
+            "x": -167,
+            "y": 80,
+            "z": -200
+          }
+        }
+      ],
+      "modules": 30,
+      "milliseconds": 468
+    },
+    {
+      "id": "demo-12",
+      "time": 1.8000000000000003,
+      "location": "Hutan",
+      "camera": {
+        "x": 230,
+        "y": 212,
+        "z": 550
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [
+        {
+          "id": "cat-tabby",
+          "assetId": "cat-tabby",
+          "motion": "walk",
+          "positionCm": {
+            "x": -10.74,
+            "y": 3,
+            "z": 82.95
+          }
+        },
+        {
+          "id": "slime",
+          "assetId": "slime",
+          "motion": "hop",
+          "positionCm": {
+            "x": 108,
+            "y": 0,
+            "z": -74
+          }
+        },
+        {
+          "id": "bird-parrot",
+          "assetId": "bird-parrot",
+          "motion": "fly",
+          "positionCm": {
+            "x": 70.49230769230769,
+            "y": 177.73846153846154,
+            "z": -23.215384615384615
+          }
+        }
+      ],
+      "effects": [
+        {
+          "id": "rain",
+          "ageSec": 1.8000000000000003,
+          "positionCm": {
+            "x": 0,
+            "y": 195,
+            "z": 90
+          }
+        },
+        {
+          "id": "magic-particles",
+          "ageSec": 1.8000000000000003,
+          "positionCm": {
+            "x": -10.74,
+            "y": 72,
+            "z": 82.95
+          }
+        },
+        {
+          "id": "portal",
+          "ageSec": 1.8000000000000003,
+          "positionCm": {
+            "x": -167,
+            "y": 80,
+            "z": -200
+          }
+        }
+      ],
+      "modules": 30,
+      "milliseconds": 461
+    },
+    {
+      "id": "demo-13",
+      "time": 1.9400000000000004,
+      "location": "Hutan",
+      "camera": {
+        "x": 230,
+        "y": 212,
+        "z": 550
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [
+        {
+          "id": "cat-tabby",
+          "assetId": "cat-tabby",
+          "motion": "walk",
+          "positionCm": {
+            "x": -0.53,
+            "y": 3,
+            "z": 84.12
+          }
+        },
+        {
+          "id": "slime",
+          "assetId": "slime",
+          "motion": "hop",
+          "positionCm": {
+            "x": 108,
+            "y": 0,
+            "z": -74
+          }
+        },
+        {
+          "id": "bird-parrot",
+          "assetId": "bird-parrot",
+          "motion": "fly",
+          "positionCm": {
+            "x": 77.68615384615386,
+            "y": 178.72923076923078,
+            "z": -26.187692307692316
+          }
+        }
+      ],
+      "effects": [
+        {
+          "id": "rain",
+          "ageSec": 1.9400000000000004,
+          "positionCm": {
+            "x": 0,
+            "y": 195,
+            "z": 90
+          }
+        },
+        {
+          "id": "magic-particles",
+          "ageSec": 1.9400000000000004,
+          "positionCm": {
+            "x": -0.53,
+            "y": 72,
+            "z": 84.12
+          }
+        },
+        {
+          "id": "portal",
+          "ageSec": 1.9400000000000004,
+          "positionCm": {
+            "x": -167,
+            "y": 80,
+            "z": -200
+          }
+        }
+      ],
+      "modules": 30,
+      "milliseconds": 480
+    },
+    {
+      "id": "demo-14",
+      "time": 2.08,
+      "location": "Hutan",
+      "camera": {
+        "x": 230,
+        "y": 212,
+        "z": 550
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [
+        {
+          "id": "cat-tabby",
+          "assetId": "cat-tabby",
+          "motion": "walk",
+          "positionCm": {
+            "x": 9.68,
+            "y": 3,
+            "z": 85.28
+          }
+        },
+        {
+          "id": "slime",
+          "assetId": "slime",
+          "motion": "hop",
+          "positionCm": {
+            "x": 108,
+            "y": 0,
+            "z": -74
+          }
+        },
+        {
+          "id": "bird-parrot",
+          "assetId": "bird-parrot",
+          "motion": "fly",
+          "positionCm": {
+            "x": 84.88,
+            "y": 179.72,
+            "z": -29.160000000000004
+          }
+        }
+      ],
+      "effects": [
+        {
+          "id": "rain",
+          "ageSec": 2.08,
+          "positionCm": {
+            "x": 0,
+            "y": 195,
+            "z": 90
+          }
+        },
+        {
+          "id": "magic-particles",
+          "ageSec": 2.08,
+          "positionCm": {
+            "x": 9.68,
+            "y": 72,
+            "z": 85.28
+          }
+        },
+        {
+          "id": "portal",
+          "ageSec": 2.08,
+          "positionCm": {
+            "x": -167,
+            "y": 80,
+            "z": -200
+          }
+        }
+      ],
+      "modules": 30,
+      "milliseconds": 481
+    },
+    {
+      "id": "demo-15",
+      "time": 2.22,
+      "location": "Hutan",
+      "camera": {
+        "x": 230,
+        "y": 212,
+        "z": 550
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [
+        {
+          "id": "cat-tabby",
+          "assetId": "cat-tabby",
+          "motion": "walk",
+          "positionCm": {
+            "x": 19.89,
+            "y": 3,
+            "z": 86.44
+          }
+        },
+        {
+          "id": "slime",
+          "assetId": "slime",
+          "motion": "hop",
+          "positionCm": {
+            "x": 108,
+            "y": 0,
+            "z": -74
+          }
+        },
+        {
+          "id": "bird-parrot",
+          "assetId": "bird-parrot",
+          "motion": "fly",
+          "positionCm": {
+            "x": 92.07384615384616,
+            "y": 180.71076923076924,
+            "z": -32.1323076923077
+          }
+        }
+      ],
+      "effects": [
+        {
+          "id": "rain",
+          "ageSec": 2.22,
+          "positionCm": {
+            "x": 0,
+            "y": 195,
+            "z": 90
+          }
+        },
+        {
+          "id": "magic-particles",
+          "ageSec": 2.22,
+          "positionCm": {
+            "x": 19.89,
+            "y": 72,
+            "z": 86.44
+          }
+        },
+        {
+          "id": "portal",
+          "ageSec": 2.22,
+          "positionCm": {
+            "x": -167,
+            "y": 80,
+            "z": -200
+          }
+        }
+      ],
+      "modules": 30,
+      "milliseconds": 446
+    },
+    {
+      "id": "demo-16",
+      "time": 2.3600000000000003,
+      "location": "Hutan",
+      "camera": {
+        "x": 230,
+        "y": 212,
+        "z": 550
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [
+        {
+          "id": "cat-tabby",
+          "assetId": "cat-tabby",
+          "motion": "walk",
+          "positionCm": {
+            "x": 30.1,
+            "y": 3,
+            "z": 87.61
+          }
+        },
+        {
+          "id": "slime",
+          "assetId": "slime",
+          "motion": "hop",
+          "positionCm": {
+            "x": 108,
+            "y": 0,
+            "z": -74
+          }
+        },
+        {
+          "id": "bird-parrot",
+          "assetId": "bird-parrot",
+          "motion": "fly",
+          "positionCm": {
+            "x": 99.26769230769233,
+            "y": 181.70153846153846,
+            "z": -35.10461538461539
+          }
+        }
+      ],
+      "effects": [
+        {
+          "id": "rain",
+          "ageSec": 2.3600000000000003,
+          "positionCm": {
+            "x": 0,
+            "y": 195,
+            "z": 90
+          }
+        },
+        {
+          "id": "magic-particles",
+          "ageSec": 2.3600000000000003,
+          "positionCm": {
+            "x": 30.1,
+            "y": 72,
+            "z": 87.61
+          }
+        },
+        {
+          "id": "portal",
+          "ageSec": 2.3600000000000003,
+          "positionCm": {
+            "x": -167,
+            "y": 80,
+            "z": -200
+          }
+        }
+      ],
+      "modules": 30,
+      "milliseconds": 489
+    },
+    {
+      "id": "demo-17",
+      "time": 2.5000000000000004,
+      "location": "Hutan",
+      "camera": {
+        "x": 230,
+        "y": 212,
+        "z": 550
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [
+        {
+          "id": "cat-tabby",
+          "assetId": "cat-tabby",
+          "motion": "walk",
+          "positionCm": {
+            "x": 40.31,
+            "y": 3,
+            "z": 88.77
+          }
+        },
+        {
+          "id": "slime",
+          "assetId": "slime",
+          "motion": "hop",
+          "positionCm": {
+            "x": 108,
+            "y": 0,
+            "z": -74
+          }
+        },
+        {
+          "id": "bird-parrot",
+          "assetId": "bird-parrot",
+          "motion": "fly",
+          "positionCm": {
+            "x": 106.46153846153848,
+            "y": 182.6923076923077,
+            "z": -38.07692307692309
+          }
+        }
+      ],
+      "effects": [
+        {
+          "id": "rain",
+          "ageSec": 2.5000000000000004,
+          "positionCm": {
+            "x": 0,
+            "y": 195,
+            "z": 90
+          }
+        },
+        {
+          "id": "magic-particles",
+          "ageSec": 2.5000000000000004,
+          "positionCm": {
+            "x": 40.31,
+            "y": 72,
+            "z": 88.77
+          }
+        },
+        {
+          "id": "portal",
+          "ageSec": 2.5000000000000004,
+          "positionCm": {
+            "x": -167,
+            "y": 80,
+            "z": -200
+          }
+        }
+      ],
+      "modules": 30,
+      "milliseconds": 483
+    },
+    {
+      "id": "demo-18",
+      "time": 2.6400000000000006,
+      "location": "Hutan",
+      "camera": {
+        "x": 230,
+        "y": 212,
+        "z": 550
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [
+        {
+          "id": "cat-tabby",
+          "assetId": "cat-tabby",
+          "motion": "walk",
+          "positionCm": {
+            "x": 50.52,
+            "y": 3,
+            "z": 89.93
+          }
+        },
+        {
+          "id": "slime",
+          "assetId": "slime",
+          "motion": "hop",
+          "positionCm": {
+            "x": 108,
+            "y": 0,
+            "z": -74
+          }
+        },
+        {
+          "id": "bird-parrot",
+          "assetId": "bird-parrot",
+          "motion": "fly",
+          "positionCm": {
+            "x": 113.65538461538466,
+            "y": 183.68307692307692,
+            "z": -41.04923076923078
+          }
+        }
+      ],
+      "effects": [
+        {
+          "id": "rain",
+          "ageSec": 2.6400000000000006,
+          "positionCm": {
+            "x": 0,
+            "y": 195,
+            "z": 90
+          }
+        },
+        {
+          "id": "magic-particles",
+          "ageSec": 2.6400000000000006,
+          "positionCm": {
+            "x": 50.52,
+            "y": 72,
+            "z": 89.93
+          }
+        },
+        {
+          "id": "portal",
+          "ageSec": 2.6400000000000006,
+          "positionCm": {
+            "x": -167,
+            "y": 80,
+            "z": -200
+          }
+        }
+      ],
+      "modules": 30,
+      "milliseconds": 489
+    },
+    {
+      "id": "demo-19",
+      "time": 2.7800000000000002,
+      "location": "Hutan",
+      "camera": {
+        "x": 230,
+        "y": 212,
+        "z": 550
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [
+        {
+          "id": "cat-tabby",
+          "assetId": "cat-tabby",
+          "motion": "walk",
+          "positionCm": {
+            "x": 60.73,
+            "y": 3,
+            "z": 91.1
+          }
+        },
+        {
+          "id": "slime",
+          "assetId": "slime",
+          "motion": "hop",
+          "positionCm": {
+            "x": 108,
+            "y": 0,
+            "z": -74
+          }
+        },
+        {
+          "id": "bird-parrot",
+          "assetId": "bird-parrot",
+          "motion": "fly",
+          "positionCm": {
+            "x": 120.84923076923079,
+            "y": 184.67384615384614,
+            "z": -44.02153846153846
+          }
+        }
+      ],
+      "effects": [
+        {
+          "id": "rain",
+          "ageSec": 2.7800000000000002,
+          "positionCm": {
+            "x": 0,
+            "y": 195,
+            "z": 90
+          }
+        },
+        {
+          "id": "magic-particles",
+          "ageSec": 2.7800000000000002,
+          "positionCm": {
+            "x": 60.73,
+            "y": 72,
+            "z": 91.1
+          }
+        },
+        {
+          "id": "portal",
+          "ageSec": 2.7800000000000002,
+          "positionCm": {
+            "x": -167,
+            "y": 80,
+            "z": -200
+          }
+        }
+      ],
+      "modules": 30,
+      "milliseconds": 470
+    },
+    {
+      "id": "demo-20",
+      "time": 2.9200000000000004,
+      "location": "Hutan",
+      "camera": {
+        "x": 230,
+        "y": 212,
+        "z": 550
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [
+        {
+          "id": "cat-tabby",
+          "assetId": "cat-tabby",
+          "motion": "walk",
+          "positionCm": {
+            "x": 70.94,
+            "y": 3,
+            "z": 92.26
+          }
+        },
+        {
+          "id": "slime",
+          "assetId": "slime",
+          "motion": "hop",
+          "positionCm": {
+            "x": 108,
+            "y": 0,
+            "z": -74
+          }
+        },
+        {
+          "id": "bird-parrot",
+          "assetId": "bird-parrot",
+          "motion": "fly",
+          "positionCm": {
+            "x": 128.04307692307694,
+            "y": 185.6646153846154,
+            "z": -46.99384615384616
+          }
+        }
+      ],
+      "effects": [
+        {
+          "id": "rain",
+          "ageSec": 2.9200000000000004,
+          "positionCm": {
+            "x": 0,
+            "y": 195,
+            "z": 90
+          }
+        },
+        {
+          "id": "magic-particles",
+          "ageSec": 2.9200000000000004,
+          "positionCm": {
+            "x": 70.94,
+            "y": 72,
+            "z": 92.26
+          }
+        },
+        {
+          "id": "portal",
+          "ageSec": 2.9200000000000004,
+          "positionCm": {
+            "x": -167,
+            "y": 80,
+            "z": -200
+          }
+        }
+      ],
+      "modules": 30,
+      "milliseconds": 449
+    },
+    {
+      "id": "demo-21",
+      "time": 3.0600000000000005,
+      "location": "Hutan",
+      "camera": {
+        "x": 230,
+        "y": 212,
+        "z": 550
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [
+        {
+          "id": "cat-tabby",
+          "assetId": "cat-tabby",
+          "motion": "walk",
+          "positionCm": {
+            "x": 81.14,
+            "y": 3,
+            "z": 93.42
+          }
+        },
+        {
+          "id": "slime",
+          "assetId": "slime",
+          "motion": "hop",
+          "positionCm": {
+            "x": 108,
+            "y": 0,
+            "z": -74
+          }
+        },
+        {
+          "id": "bird-parrot",
+          "assetId": "bird-parrot",
+          "motion": "fly",
+          "positionCm": {
+            "x": 135.2369230769231,
+            "y": 186.6553846153846,
+            "z": -49.96615384615386
+          }
+        }
+      ],
+      "effects": [
+        {
+          "id": "rain",
+          "ageSec": 3.0600000000000005,
+          "positionCm": {
+            "x": 0,
+            "y": 195,
+            "z": 90
+          }
+        },
+        {
+          "id": "magic-particles",
+          "ageSec": 3.0600000000000005,
+          "positionCm": {
+            "x": 81.14,
+            "y": 72,
+            "z": 93.42
+          }
+        },
+        {
+          "id": "portal",
+          "ageSec": 3.0600000000000005,
+          "positionCm": {
+            "x": -167,
+            "y": 80,
+            "z": -200
+          }
+        }
+      ],
+      "modules": 30,
+      "milliseconds": 477
+    },
+    {
+      "id": "demo-22",
+      "time": 3.2,
+      "location": "Hutan",
+      "camera": {
+        "x": 230,
+        "y": 212,
+        "z": 550
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [
+        {
+          "id": "cat-tabby",
+          "assetId": "cat-tabby",
+          "motion": "walk",
+          "positionCm": {
+            "x": 91.35,
+            "y": 3,
+            "z": 94.58
+          }
+        },
+        {
+          "id": "slime",
+          "assetId": "slime",
+          "motion": "hop",
+          "positionCm": {
+            "x": 108,
+            "y": 0,
+            "z": -74
+          }
+        },
+        {
+          "id": "bird-parrot",
+          "assetId": "bird-parrot",
+          "motion": "fly",
+          "positionCm": {
+            "x": 142.43076923076924,
+            "y": 187.64615384615385,
+            "z": -52.93846153846154
+          }
+        }
+      ],
+      "effects": [
+        {
+          "id": "rain",
+          "ageSec": 3.2,
+          "positionCm": {
+            "x": 0,
+            "y": 195,
+            "z": 90
+          }
+        },
+        {
+          "id": "magic-particles",
+          "ageSec": 3.2,
+          "positionCm": {
+            "x": 91.35,
+            "y": 72,
+            "z": 94.58
+          }
+        },
+        {
+          "id": "portal",
+          "ageSec": 3.2,
+          "positionCm": {
+            "x": -167,
+            "y": 80,
+            "z": -200
+          }
+        }
+      ],
+      "modules": 30,
+      "milliseconds": 508
+    },
+    {
+      "id": "demo-23",
+      "time": 3.3400000000000003,
+      "location": "Hutan",
+      "camera": {
+        "x": 230,
+        "y": 212,
+        "z": 550
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [
+        {
+          "id": "cat-tabby",
+          "assetId": "cat-tabby",
+          "motion": "walk",
+          "positionCm": {
+            "x": 95,
+            "y": 0,
+            "z": 95
+          }
+        },
+        {
+          "id": "slime",
+          "assetId": "slime",
+          "motion": "hop",
+          "positionCm": {
+            "x": 108,
+            "y": 0,
+            "z": -74
+          }
+        },
+        {
+          "id": "bird-parrot",
+          "assetId": "bird-parrot",
+          "motion": "fly",
+          "positionCm": {
+            "x": 145,
+            "y": 188,
+            "z": -54
+          }
+        }
+      ],
+      "effects": [
+        {
+          "id": "rain",
+          "ageSec": 3.3400000000000003,
+          "positionCm": {
+            "x": 0,
+            "y": 195,
+            "z": 90
+          }
+        },
+        {
+          "id": "magic-particles",
+          "ageSec": 3.3400000000000003,
+          "positionCm": {
+            "x": 95,
+            "y": 69,
+            "z": 95
+          }
+        },
+        {
+          "id": "portal",
+          "ageSec": 3.3400000000000003,
+          "positionCm": {
+            "x": -167,
+            "y": 80,
+            "z": -200
+          }
+        }
+      ],
+      "modules": 30,
+      "milliseconds": 576
+    }
+  ],
+  "labels": {
+    "demo": "Gerakan makhluk, hujan dan VFX"
+  }
+}
