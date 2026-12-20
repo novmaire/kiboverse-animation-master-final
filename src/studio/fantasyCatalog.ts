@@ -66,7 +66,6 @@ export function sanitizeFantasyCue(value:unknown):FantasyCue|undefined{
       ? {kind:attachment.kind,id:attachment.id.trim()}:undefined};
 }
 
-import type {CreatureExpression,CreatureLook,CreatureMotion} from './creatureCatalog';
 export interface CreatureStageActor {
   actorId:string;
   castId:string;
