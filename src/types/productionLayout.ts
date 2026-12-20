@@ -535,6 +535,28 @@ export interface WorldLocationPalette {
   fogHex?: string;
 }
 
+export interface WorldModule {
+  id: string;
+  kind: 'box' | 'wedge' | 'rock' | 'cloud' | 'cylinder';
+  role: 'foundation' | 'floor' | 'wall' | 'door' | 'window' | 'roof' | 'balcony' | 'pillar' | 'facade' | 'terrain' | 'detail';
+  /** World-space center in centimeters. Solid modules use yaw-oriented box colliders. */
+  centerCm: Vec3Cm;
+  sizeCm: Vec3Cm;
+  rotationDeg?: Vec3Cm;
+  material: 'wood' | 'concrete' | 'glass' | 'metal' | 'plastic' | 'fabric' | 'soil' | 'grass' | 'stone' | 'water' | 'cloud' | 'asphalt' | 'plaster';
+  colorHex: string;
+  solid?: boolean;
+}
+
+export interface WorldEnvironmentRules {
+  theme: 'urban' | 'rural' | 'indoor' | 'mountain' | 'forest' | 'water' | 'sky' | 'underground' | 'underwater' | 'fantasy';
+  /** Grounded characters stand this far above the support surface in this environment. */
+  hoverCm?: number;
+  finiteGround?: boolean;
+  hideBaseFloor?: boolean;
+  fogRangeCm?: [number, number];
+}
+
 export interface WorldLocationDef {
   locationId: string;
   name: string;
@@ -557,6 +579,8 @@ export interface WorldLocationDef {
   cameraAnchors?: WorldAnchorPoint[];
   lightAnchors?: WorldAnchorPoint[];
   connectedLocationId?: string | null;
+  modules?: WorldModule[];
+  environment?: WorldEnvironmentRules;
   floorTextureKind?: 'none' | 'wood' | 'plaster' | 'concrete' | 'asphalt' | 'grass' | 'tile';
   /** P2.5 optional default mood profile & lighting baseline for this location */
   defaultLightingProfileId?: LightingMoodProfileId;

@@ -413,6 +413,8 @@ export function createProductionVisualRig(
       visual.lampDistanceCm.toFixed(0),
       visual.skyHex,
       visual.fogHex,
+      visual.fogNearCm,
+      visual.fogFarCm,
       visual.useFog ? '1' : '0',
       visual.shadowRadius.toFixed(2),
       visual.shadowHalfExtentCm.toFixed(0),

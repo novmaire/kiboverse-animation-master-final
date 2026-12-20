@@ -1278,10 +1278,10 @@ export function resolveEffectiveVisualState(params: {
           : '#DCE2EB',
         sat
       )
-    : scaleHexChroma(profile.skyHex, sat);
-  const fogHex = isStudioFallback ? skyHex : scaleHexChroma(profile.fogHex, sat);
+    : scaleHexChroma(location?.environment ? location.palette?.skyHex ?? profile.skyHex : profile.skyHex, sat);
+  const fogHex = isStudioFallback ? skyHex : scaleHexChroma(location?.environment ? location.palette?.fogHex ?? profile.fogHex : profile.fogHex, sat);
   const windowSkyHex = scaleHexChroma(profile.windowSkyHex, sat);
-  const useFog = isStudioFallback || !isInterior;
+  const useFog = Boolean(location?.environment?.fogRangeCm) || isStudioFallback || !isInterior;
 
   const contactShadowOpacity = raw.contactShadow
     ? clampNum(profile.contactShadowOpacity * (0.6 + aoIntensity * 0.7), 0.08, 0.56)
@@ -1339,8 +1339,8 @@ export function resolveEffectiveVisualState(params: {
     motionBlurEnabled: false,
     skyHex,
     fogHex,
-    fogNearCm: isStudioFallback ? 1200 : profile.fogNearCm,
-    fogFarCm: isStudioFallback ? 3600 : profile.fogFarCm,
+    fogNearCm: location?.environment?.fogRangeCm?.[0] ?? (isStudioFallback ? 1200 : profile.fogNearCm),
+    fogFarCm: location?.environment?.fogRangeCm?.[1] ?? (isStudioFallback ? 3600 : profile.fogFarCm),
     useFog,
     windowSkyHex,
     windowGlowIntensity: profile.windowGlowIntensity,

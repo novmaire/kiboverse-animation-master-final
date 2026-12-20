@@ -720,6 +720,7 @@ function makeGlassMat(colorHex = '#C6E2F5', opacity = 0.3): THREE.MeshStandardMa
 
 function disposeObject3D(obj: THREE.Object3D, keepSharedTextures = true): void {
   obj.traverse((child) => {
+    if (child instanceof THREE.InstancedMesh) child.dispose();
     const mesh = child as THREE.Mesh;
     if (mesh.geometry && !mesh.userData?.sharedGeometry && !mesh.geometry.userData?.sharedGeometry) {
       mesh.geometry.dispose();
@@ -740,6 +741,60 @@ function disposeObject3D(obj: THREE.Object3D, keepSharedTextures = true): void {
 
 // ---------- Location Geometry Builder ----------
 
+/** Builds geometry only for the active location. Repeated opaque modules share one draw call. */
+function buildModularGeometry(modules: NonNullable<WorldLocationDef['modules']>): THREE.Group {
+  const group=new THREE.Group();
+  group.name='modular_architecture';
+  const batches=new Map<string,typeof modules>();
+  for(const part of modules){
+    const translucent=part.material==='glass'||part.material==='water';
+    const key=translucent?part.id:JSON.stringify([part.kind,part.material,part.colorHex]);
+    const bucket=batches.get(key)??[];
+    bucket.push(part);batches.set(key,bucket);
+  }
+  const transform=new THREE.Object3D();
+  for(const parts of batches.values()){
+    const part=parts[0];
+    let geometry:THREE.BufferGeometry;
+    if(part.kind==='wedge'){
+      const section=new THREE.Shape();
+      section.moveTo(-.5,-.5);section.lineTo(.5,-.5);section.lineTo(0,.5);section.closePath();
+      geometry=new THREE.ExtrudeGeometry(section,{depth:1,bevelEnabled:false});
+      geometry.translate(0,0,-.5);
+    } else if(part.kind==='cloud'){
+      geometry=new THREE.SphereGeometry(.5,12,8);
+    } else if(part.kind==='rock'){
+      geometry=new THREE.DodecahedronGeometry(.59,0);
+    } else if(part.kind==='cylinder'){
+      geometry=new THREE.CylinderGeometry(.5,.5,1,16);
+    } else {
+      geometry=new THREE.BoxGeometry(1,1,1);
+    }
+    const surface=part.material;
+    const texture=surface==='soil'||surface==='stone'?'concrete':surface==='metal'||surface==='plastic'||surface==='cloud'||surface==='water'?'none':surface;
+    const material=surface==='glass'||surface==='water'
+      ? makeGlassMat(part.colorHex,surface==='water'?.76:.44)
+      : surface==='cloud'
+        ? new THREE.MeshBasicMaterial({color:part.colorHex,fog:true})
+        : makeOpaqueMat(part.colorHex,surface==='metal'?.36:surface==='plastic'?.45:.83,surface==='metal'?.47:.02,texture);
+    const mesh=new THREE.InstancedMesh(geometry,material,parts.length);
+    mesh.name=part.id;
+    mesh.castShadow=surface!=='glass'&&surface!=='water'&&surface!=='cloud';
+    mesh.receiveShadow=surface!=='glass'&&surface!=='cloud';
+    for(const [index,current] of parts.entries()){
+      const c=current.centerCm,r=current.rotationDeg,d=current.sizeCm;
+      transform.position.set(cmToRig(c.x),cmToRig(c.y),cmToRig(c.z));
+      transform.rotation.set(THREE.MathUtils.degToRad(r?.x??0),THREE.MathUtils.degToRad(r?.y??0),THREE.MathUtils.degToRad(r?.z??0));
+      transform.scale.set(cmToRig(d.x),cmToRig(d.y),cmToRig(d.z));
+      transform.updateMatrix();
+      mesh.setMatrixAt(index,transform.matrix);
+    }
+    mesh.computeBoundingSphere();
+    group.add(mesh);
+  }
+  return group;
+}
+
 export function buildLocationGroup(loc: WorldLocationDef): THREE.Group {
   const group = new THREE.Group();
   group.name = `location_${loc.locationId}`;
@@ -757,6 +812,7 @@ export function buildLocationGroup(loc: WorldLocationDef): THREE.Group {
   const t = loc.wallThicknessCm;
 
   // Floor slab (top surface strictly at y0)
+  if (!loc.environment?.hideBaseFloor) {
   const floorThickCm = 10;
   const floorMat = makeOpaqueMat(
     floorHex,
@@ -774,9 +830,10 @@ export function buildLocationGroup(loc: WorldLocationDef): THREE.Group {
   floorMesh.receiveShadow = true;
   floorMesh.name = 'floor_slab';
   group.add(floorMesh);
+  }
 
   // Exterior ground skirt so the horizon never ends in a hard floating void
-  if (loc.kind === 'exterior' || loc.kind === 'hybrid') {
+  if (!loc.environment?.finiteGround && (loc.kind === 'exterior' || loc.kind === 'hybrid')) {
     const skirtMat = makeOpaqueMat(pal.groundHex ?? '#6B7E58', 0.96, 0.0, 'grass', 18, 18);
     const skirt = new THREE.Mesh(
       new THREE.PlaneGeometry(cmToRig(Math.max(18000, W * 4)), cmToRig(Math.max(18000, D * 4))),
@@ -979,6 +1036,7 @@ export function buildLocationGroup(loc: WorldLocationDef): THREE.Group {
     }
   }
 
+  if (loc.modules?.length) group.add(buildModularGeometry(loc.modules));
   return group;
 }
 
@@ -1554,8 +1612,11 @@ export function createWorldSceneHandle(): WorldSceneHandle {
   };
 }
 
+const modularLocationSignatures=new WeakMap<WorldLocationDef,string>();
 function locationSignature(loc: WorldLocationDef): string {
-  return JSON.stringify({
+  const cached=modularLocationSignatures.get(loc);
+  if(cached)return cached;
+  const signature=JSON.stringify({
     id: loc.locationId,
     k: loc.kind,
     o: loc.originCm,
@@ -1567,7 +1628,12 @@ function locationSignature(loc: WorldLocationDef): string {
     op: loc.openings,
     st: loc.stairs,
     ft: loc.floorTextureKind,
+    y: loc.floorLevelCm,
+    modules: loc.modules,
+    environment: loc.environment,
   });
+  if(loc.modules)modularLocationSignatures.set(loc,signature);
+  return signature;
 }
 
 export function syncWorldSceneGraph(

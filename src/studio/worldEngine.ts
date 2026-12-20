@@ -568,6 +568,26 @@ export function validateRawWorldInput(raw: unknown): WorldValidationIssue[] {
           message: `Lokasi "${locId}" memiliki ukuran sizeCm tidak valid (harus positif dan finite).`,
         });
       }
+      if (Array.isArray(loc.modules)) {
+        const ids=new Set<string>();
+        if(loc.modules.length>1600)issues.push({severity:'error',code:'invalid_dimension',locationId:locId,
+          message:`Lokasi "${locId}" melewati batas 1.600 modul.`});
+        for(const [moduleIndex,value] of loc.modules.slice(0,1600).entries()){
+          if(!value||typeof value!=='object')continue;
+          const module=value as Record<string,unknown>;
+          const id=typeof module.id==='string'?module.id.trim():'';
+          const bounds=module.sizeCm as Partial<Vec3Cm>|undefined;
+          const center=module.centerCm as Partial<Vec3Cm>|undefined;
+          if(!bounds||![bounds.x,bounds.y,bounds.z].every(isFinitePositive) ||
+            !center||![center.x,center.y,center.z].every(isFiniteNum)){
+            issues.push({severity:'error',code:'invalid_dimension',locationId:locId,
+              message:`Modul "${id||moduleIndex+1}" harus memiliki posisi finite dan ukuran XYZ positif.`});
+          }
+          if(!id||ids.has(id))issues.push({severity:'error',code:'invalid_ref',locationId:locId,
+            message:`Modul "${id||moduleIndex+1}" memerlukan ID unik dalam ${locId}.`});
+          ids.add(id);
+        }
+      }
       if (loc.wallThicknessCm !== undefined && (!isFiniteNum(loc.wallThicknessCm) || loc.wallThicknessCm < 0)) {
         issues.push({
           severity: 'error',
@@ -720,6 +740,46 @@ function sanitizePropState(raw: unknown): WorldPropState | undefined {
   return out;
 }
 
+const moduleKinds = ['box','wedge','rock','cloud','cylinder'] as const;
+const moduleRoles = ['foundation','floor','wall','door','window','roof','balcony','pillar','facade','terrain','detail'] as const;
+const moduleMaterials = ['wood','concrete','glass','metal','plastic','fabric','soil','grass','stone','water','cloud','asphalt','plaster'] as const;
+const environmentThemes = ['urban','rural','indoor','mountain','forest','water','sky','underground','underwater','fantasy'] as const;
+
+function allowedValue<T extends string>(value:unknown, options:readonly T[], fallback:T): T {
+  return options.find(option=>option===value) ?? fallback;
+}
+
+function sanitizeLocationModules(raw: unknown): WorldLocationDef['modules'] {
+  if (!Array.isArray(raw)) return undefined;
+  const seen=new Set<string>();
+  return raw.slice(0,1600).flatMap((entry,index)=>{
+    if (!entry || typeof entry!=='object') return [];
+    const m=entry as Record<string,unknown>;
+    let id=typeof m.id==='string' && m.id.trim() ? m.id.trim() : 'module_'+index;
+    while(seen.has(id))id+='_'+index;
+    seen.add(id);
+    const kind=allowedValue(m.kind,moduleKinds,'box');
+    const rotationDeg=m.rotationDeg ? sanitizeVec3(m.rotationDeg,{x:0,y:0,z:0}) : undefined;
+    return [{
+      id,kind,role:allowedValue(m.role,moduleRoles,'detail'),material:allowedValue(m.material,moduleMaterials,'concrete'),
+      centerCm:sanitizeVec3(m.centerCm,{x:0,y:0,z:0}),sizeCm:sanitizePositiveVec3(m.sizeCm,{x:40,y:40,z:40}),
+      colorHex:sanitizeHexColor(m.colorHex,'#B4ADA0'),rotationDeg,
+      solid:m.solid===true && kind==='box' && !rotationDeg?.x && !rotationDeg?.z,
+    }];
+  });
+}
+
+function sanitizeEnvironmentRules(raw: unknown): WorldLocationDef['environment'] {
+  if (!raw || typeof raw!=='object') return undefined;
+  const r=raw as Record<string,unknown>;
+  const fog=Array.isArray(r.fogRangeCm)?r.fogRangeCm:null;
+  return {theme:allowedValue(r.theme,environmentThemes,'rural'),
+    hoverCm:isFiniteNum(r.hoverCm) ? clampNum(r.hoverCm,0,150) : undefined,
+    finiteGround:r.finiteGround===true,hideBaseFloor:r.hideBaseFloor===true,
+    fogRangeCm:fog && isFiniteNum(fog[0]) && isFiniteNum(fog[1]) && fog[0]>=0 && fog[1]>fog[0]
+      ? [fog[0],fog[1]] : undefined};
+}
+
 export function sanitizeEpisodeWorldState(raw: unknown): EpisodeWorldState {
   if (!raw || typeof raw !== 'object') return createEmptyEpisodeWorldState();
   const obj = raw as Record<string, unknown>;
@@ -819,6 +879,8 @@ export function sanitizeEpisodeWorldState(raw: unknown): EpisodeWorldState {
             }
           : undefined,
         openings,
+        ...(l.modules ? {modules:sanitizeLocationModules(l.modules)} : {}),
+        ...(l.environment ? {environment:sanitizeEnvironmentRules(l.environment)} : {}),
         zones: Array.isArray(l.zones)
           ? l.zones
               .filter((z): z is Record<string, unknown> => Boolean(z && typeof z === 'object'))
@@ -1711,10 +1773,12 @@ export function buildLocationWallSegments(loc: WorldLocationDef): WallSegmentCm[
 export function sampleWalkableHeightCm(
   loc: WorldLocationDef | null,
   xCm: number,
-  zCm: number
+  zCm: number,
+  referenceYCm?: number
 ): number {
   if (!loc) return 0;
   let bestY = loc.floorLevelCm;
+  const layered=loc.modules?.length && referenceYCm!==undefined;
   for (const st of loc.stairs ?? []) {
     const minX = Math.min(st.minX, st.maxX);
     const maxX = Math.max(st.minX, st.maxX);
@@ -1732,7 +1796,7 @@ export function sampleWalkableHeightCm(
   }
   for (const wa of loc.walkableAreas ?? []) {
     if (xCm >= wa.minX && xCm <= wa.maxX && zCm >= wa.minZ && zCm <= wa.maxZ) {
-      if (wa.yCm > bestY) bestY = wa.yCm;
+      if (wa.yCm > bestY && (!layered || wa.yCm <= referenceYCm! + 55)) bestY = wa.yCm;
     }
   }
   return bestY;
@@ -2073,7 +2137,7 @@ function computeSupportSurfaceY(
   staticSupportBoxes: Array<{ instanceId: string; centerCm: Vec3Cm; halfExtentsCm: Vec3Cm; yawRad: number; topYCm: number }>,
   ignoreInstanceId: string
 ): number {
-  let bestY = sampleWalkableHeightCm(loc, xCm, zCm);
+  let bestY = sampleWalkableHeightCm(loc, xCm, zCm, referenceYCm);
   for (const box of staticSupportBoxes) {
     if (box.instanceId === ignoreInstanceId) continue;
     const c = Math.cos(-box.yawRad);
@@ -2089,6 +2153,25 @@ function computeSupportSurfaceY(
     }
   }
   return bestY;
+}
+
+const modularColliderCache=new WeakMap<WorldLocationDef,WorldColliderBox[]>();
+function getModularColliders(location:WorldLocationDef):WorldColliderBox[]{
+  if(!location.modules?.length)return [];
+  const stored=modularColliderCache.get(location);
+  if(stored)return stored;
+  const colliders:WorldColliderBox[]=[];
+  for(const module of location.modules){
+    if(!module.solid||module.kind!=='box')continue;
+    const {x,y,z}=module.sizeCm;
+    colliders.push({
+      id:module.id,sourceKind:module.role==='floor'||module.role==='balcony'?'floor':'wall',layer:'static',centerCm:module.centerCm,
+      halfExtentsCm:{x:x/2,y:y/2,z:z/2},yawRad:(module.rotationDeg?.y??0)*Math.PI/180,
+      minYCm:module.centerCm.y-y/2,maxYCm:module.centerCm.y+y/2,solid:true,
+    });
+  }
+  modularColliderCache.set(location,colliders);
+  return colliders;
 }
 
 export function evaluateWorldState(
@@ -2200,6 +2283,8 @@ export function evaluateWorldState(
       solid: true,
     });
   }
+
+  colliders.push(...getModularColliders(location));
 
   for (const inst of orderedInstances) {
     const def = getResolvedPropDef(world, inst.propId) ?? null;

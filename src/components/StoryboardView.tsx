@@ -2096,7 +2096,11 @@ export function StoryboardView({
                           scene={scene}
                           world={draft.world}
                           worldIssues={worldValidation.issues}
-                          onChangeWorld={(nextWorld) => onChangeDraft({ ...draft, world: nextWorld })}
+                          onChangeWorld={(nextWorld, locationId) => {
+                            const next = {...draft,world:nextWorld};
+                            onChangeDraft(locationId ? updateSceneInStoryboard(next,scene.id,{locationId}) : next);
+                          }}
+                          onChangeShots={(shots) => onChangeDraft(updateSceneInStoryboard(draft,scene.id,{shots}))}
                           onChangeSceneLocationId={(locationId) =>
                             onChangeDraft(updateSceneInStoryboard(draft, scene.id, { locationId }))
                           }

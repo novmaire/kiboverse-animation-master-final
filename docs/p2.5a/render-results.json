@@ -1,0 +1,117 @@
+{
+  "size": [
+    1080,
+    1920
+  ],
+  "assets": 2,
+  "frames": [
+    {
+      "id": "house-exterior",
+      "time": 1,
+      "location": "Rumah tinggal",
+      "camera": {
+        "x": 840,
+        "y": 618,
+        "z": 1590
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [
+        "char-1797480322252-b4imh",
+        "builtin-lumi-standar-utama"
+      ],
+      "modules": 171,
+      "milliseconds": 24045
+    },
+    {
+      "id": "house-living",
+      "time": 4,
+      "location": "Rumah tinggal",
+      "camera": {
+        "x": -137,
+        "y": 190,
+        "z": 321
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [
+        "char-1797480322252-b4imh",
+        "builtin-lumi-standar-utama"
+      ],
+      "modules": 171,
+      "milliseconds": 35663
+    },
+    {
+      "id": "house-bedroom",
+      "time": 7,
+      "location": "Rumah tinggal",
+      "camera": {
+        "x": 449,
+        "y": 185,
+        "z": 335
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [
+        "char-1797480322252-b4imh",
+        "builtin-lumi-standar-utama"
+      ],
+      "modules": 171,
+      "milliseconds": 36242
+    },
+    {
+      "id": "city-street",
+      "time": 10,
+      "location": "Jalan perkotaan",
+      "camera": {
+        "x": -150.22,
+        "y": 389,
+        "z": 1668.59
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [
+        "char-1797480322252-b4imh",
+        "builtin-lumi-standar-utama"
+      ],
+      "modules": 1415,
+      "milliseconds": 15264
+    },
+    {
+      "id": "sky-establishing",
+      "time": 13,
+      "location": "Pulau di atas awan",
+      "camera": {
+        "x": 1190,
+        "y": 493,
+        "z": 1800
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [
+        "char-1797480322252-b4imh",
+        "builtin-lumi-standar-utama"
+      ],
+      "modules": 134,
+      "milliseconds": 9512
+    },
+    {
+      "id": "sky-characters",
+      "time": 16,
+      "location": "Pulau di atas awan",
+      "camera": {
+        "x": 0,
+        "y": 153,
+        "z": 342
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [
+        "char-1797480322252-b4imh",
+        "builtin-lumi-standar-utama"
+      ],
+      "modules": 134,
+      "milliseconds": 30567
+    }
+  ]
+}

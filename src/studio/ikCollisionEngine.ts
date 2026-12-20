@@ -615,7 +615,7 @@ function sampleWaypointPath(
   shotStartSec: number,
   shotEndSec: number,
   evalTimeSec: number
-): { posCm: Vec3Cm; yawDeg: number } {
+): { posCm: Vec3Cm; yawDeg: number; passed?: Vec3Cm[] } {
   if (waypoints.length === 0) return { posCm: startPos, yawDeg: startYawDeg };
   const pts: Array<{ x: number; y: number; z: number; yawDeg?: number; timeSec?: number }> = [];
   const first = waypoints[0];
@@ -658,6 +658,7 @@ function sampleWaypointPath(
         return {
           posCm: { x: lerpNum(a.x, b.x, u), y: lerpNum(a.y, b.y, u), z: lerpNum(a.z, b.z, u) },
           yawDeg: lerpAngleDeg(yawA, yawB, u),
+          passed:pts.slice(1,i+1),
         };
       }
     }
@@ -694,6 +695,7 @@ function sampleWaypointPath(
       return {
         posCm: { x: lerpNum(a.x, b.x, u), y: lerpNum(a.y, b.y, u), z: lerpNum(a.z, b.z, u) },
         yawDeg: b.yawDeg !== undefined && i === segLens.length - 1 && u > 0.75 ? lerpAngleDeg(yaw, b.yawDeg, (u - 0.75) / 0.25) : yaw,
+        passed:pts.slice(1,i+1),
       };
     }
     acc += l;
@@ -742,6 +744,7 @@ function sweepActorPosition2D(
         if (!box.solid) continue;
         if (box.instanceId && ignoredInstanceIds.has(box.instanceId)) continue;
         if (box.maxYCm <= minY || box.minYCm >= maxY) continue;
+        if (box.sourceKind==='floor' && toPos.y>fromPos.y && box.maxYCm<=stepY+28) continue;
         const hit = resolveCircleVsObb2D(cx, cz, radiusCm, box);
         if (hit) {
           cx += hit.pushX;
@@ -790,6 +793,25 @@ function findPlacementInShot(
   );
 }
 
+function sweepWaypointPath(
+  start:Vec3Cm,sample:ReturnType<typeof sampleWaypointPath>,radius:number,height:number,
+  colliders:EvaluatedWorldState['colliders'],ignored:Set<string>
+) {
+  let current=start;
+  const blockedBy=new Set<string>();
+  let blocked=false;
+  for(const next of [...(sample.passed??[]),sample.posCm]){
+    const step=sweepActorPosition2D(current,next,radius,height,colliders,ignored);
+    current=step.posCm;
+    if(step.blocked){
+      blocked=true;
+      for(const id of step.blockedBy)blockedBy.add(id);
+      if(Math.hypot(current.x-next.x,current.z-next.z)>radius*.5)break;
+    }
+  }
+  return {posCm:current,blocked,blockedBy:[...blockedBy]};
+}
+
 /**
  * Runs the exact PDF p. 4 evaluation pipeline deterministically from episode time:
  * 1. episode time -> 2. location/prop state -> 3. base motion + expression ->
@@ -833,11 +855,13 @@ export function evaluateWorldProductionFrame(
   const prevEndTransform = new Map<string, { posCm: Vec3Cm; yawDeg: number }>();
   if (hasWorld && activeShotIdx > 0) {
     let prevEndSec = 0;
+    let prevLocationId:string|null = null;
     for (let i = 0; i < activeShotIdx; i++) {
       const fs = flatShots[i];
-      const isContiguous = i > 0 && Math.abs(fs.startSec - prevEndSec) <= 0.05;
       const fsLocRef = fs.locationId || fs.world3DRef || null;
       const fsWorld = evaluateWorldState(episode.world, fsLocRef, fs.endSec, shotSpans);
+      const fsLocationId=fsWorld.location?.locationId??null;
+      const isContiguous=i>0 && Math.abs(fs.startSec-prevEndSec)<=.05 && fsLocationId===prevLocationId;
       const nextMap = new Map<string, { posCm: Vec3Cm; yawDeg: number }>();
       for (const pl of fs.shot.castPlacements ?? []) {
         const actorId = (pl.actorId?.trim() || pl.castId).trim();
@@ -852,7 +876,7 @@ export function evaluateWorldProductionFrame(
           const sampled = sampleWaypointPath(startPos, startYaw, pl.pathWaypointsCm, fs.startSec, fs.endSec, fs.endSec);
           const member = episode.cast.find((c) => c.castId === pl.castId);
           const metrics = member ? measureActorRigMetrics(member) : { capsuleRadiusCm: 25, heightCm: 168 };
-          const swept = sweepActorPosition2D(startPos, sampled.posCm, metrics.capsuleRadiusCm, metrics.heightCm, fsWorld.colliders, new Set());
+          const swept = sweepWaypointPath(startPos, sampled, metrics.capsuleRadiusCm, metrics.heightCm, fsWorld.colliders, new Set());
           nextMap.set(actorId, { posCm: swept.posCm, yawDeg: sampled.yawDeg });
         } else {
           nextMap.set(actorId, { posCm: startPos, yawDeg: startYaw });
@@ -861,11 +885,13 @@ export function evaluateWorldProductionFrame(
       prevEndTransform.clear();
       nextMap.forEach((v, k) => prevEndTransform.set(k, v));
       prevEndSec = fs.endSec;
+      prevLocationId=fsLocationId;
     }
   }
 
   const isContiguousActive =
-    activeShotIdx > 0 && Math.abs(activeShot.startSec - flatShots[activeShotIdx - 1].endSec) <= 0.05;
+    activeShotIdx > 0 && Math.abs(activeShot.startSec - flatShots[activeShotIdx - 1].endSec) <= 0.05 &&
+    (activeShot.locationId||activeShot.world3DRef||null)===(flatShots[activeShotIdx-1].locationId||flatShots[activeShotIdx-1].world3DRef||null);
 
   // Step 4: Waypoint pathing & swept collision for each actor
   const workingActors: Array<{
@@ -957,9 +983,9 @@ export function evaluateWorldProductionFrame(
           activeShot.endSec,
           baseFrame.timeSec
         );
-        const swept = sweepActorPosition2D(
+        const swept = sweepWaypointPath(
           startPos,
-          sampled.posCm,
+          sampled,
           metrics.capsuleRadiusCm,
           metrics.heightCm,
           world.colliders,
@@ -990,8 +1016,20 @@ export function evaluateWorldProductionFrame(
 
       // Snap walkable height unless airborne
       if (af.groundingMode !== 'airborne') {
-        const floorY = sampleWalkableHeightCm(world.location, posCm.x, posCm.z);
-        posCm = { ...posCm, y: floorY };
+        const location=world.location;
+        if(location?.environment?.hideBaseFloor && location.walkableAreas?.length){
+          const margin=metrics.capsuleRadiusCm;
+          let nearest=posCm,best=Infinity;
+          for(const area of location.walkableAreas){
+            const x=clampNum(posCm.x,area.minX+margin,Math.max(area.minX+margin,area.maxX-margin));
+            const z=clampNum(posCm.z,area.minZ+margin,Math.max(area.minZ+margin,area.maxZ-margin));
+            const d=Math.hypot(x-posCm.x,z-posCm.z);
+            if(d<best){nearest={x,y:posCm.y,z};best=d;}
+          }
+          if(best>.1){posCm=nearest;blocked=true;blockedBy=[...blockedBy,location.locationId+'_edge'];}
+        }
+        const floorY = sampleWalkableHeightCm(world.location, posCm.x, posCm.z, posCm.y);
+        posCm = { ...posCm, y: floorY + (world.location?.environment?.hoverCm ?? 0) };
       }
     }
 
@@ -1174,10 +1212,10 @@ export function evaluateWorldProductionFrame(
 
     // 5d. Grounding / foot-sole contact guard (skip when airborne or lying down)
     const isLying = wa.base.activeMotionIds.includes('lie_down') || wa.base.activeMotionIds.includes('wake_up');
-    if (wa.base.groundingMode !== 'airborne' && !isLying) {
+    if (wa.base.groundingMode !== 'airborne' && !isLying && !world.location?.environment?.hoverCm) {
       const fkCheck = computeActorRigFK(wa.base.member, wa.posCm, wa.yawDeg, pose);
       const minSoleY = Math.min(fkCheck.soleLCm.y, fkCheck.soleRCm.y);
-      const floorY = hasWorld ? sampleWalkableHeightCm(world.location, wa.posCm.x, wa.posCm.z) : wa.posCm.y;
+      const floorY = hasWorld ? sampleWalkableHeightCm(world.location, wa.posCm.x, wa.posCm.z, wa.posCm.y) : wa.posCm.y;
       if (minSoleY < floorY - 0.35) {
         pose.y = (pose.y ?? 0) + cmToRig(floorY - minSoleY);
       } else if (!wa.seatedPropInstanceId && wa.base.groundingMode !== 'seated' && minSoleY > floorY + 0.8) {

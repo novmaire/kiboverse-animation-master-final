@@ -1,8 +1,11 @@
+import { addSmartWorld, smartWorldLighting, worldCameraFromAnchor, WORLD_LIGHTS, WORLD_MODULE_KIT, WORLD_PRESETS, type SmartWorldLight, type SmartWorldPreset } from '../studio/smartWorldPresets';
+import { findWorldRoute, fitWorldProp } from '../studio/smartWorldPlacement';
 import { useMemo, useRef, useState } from 'react';
 import { AlertTriangle, ChevronDown, ChevronRight, MapPin, Plus, Trash2, Upload } from 'lucide-react';
 import type {
   EpisodeWorldState,
   StoryboardSceneSkeleton,
+  WorldModule,
   WorldLocationDef,
   WorldPropDef,
   WorldPropInstance,
@@ -27,7 +30,8 @@ interface SceneWorldPanelProps {
   scene: StoryboardSceneSkeleton;
   world: EpisodeWorldState | undefined;
   worldIssues: WorldValidationIssue[];
-  onChangeWorld: (next: EpisodeWorldState) => void;
+  onChangeWorld: (next: EpisodeWorldState, locationId?: string) => void;
+  onChangeShots: (shots: StoryboardSceneSkeleton['shots']) => void;
   onChangeSceneLocationId: (locationId: string | undefined) => void;
   onNotice?: (msg: string) => void;
   onError?: (msg: string) => void;
@@ -87,11 +91,23 @@ export function SceneWorldPanel({
   world,
   worldIssues,
   onChangeWorld,
+  onChangeShots,
   onChangeSceneLocationId,
   onNotice,
   onError,
 }: SceneWorldPanelProps) {
   const [open, setOpen] = useState(false);
+  const [preset,setPreset] = useState<SmartWorldPreset>('house');
+  const [lighting,setLighting] = useState<SmartWorldLight>('auto');
+  const [grid,setGrid] = useState(20);
+  const [surface,setSurface] = useState('');
+  const [moduleId,setModuleId] = useState('');
+  const [moduleToolsOpen,setModuleToolsOpen] = useState(false);
+  const [kitIndex,setKitIndex] = useState(0);
+  const [shotId,setShotId] = useState('');
+  const [cameraId,setCameraId] = useState('');
+  const [actorId,setActorId] = useState('');
+  const [routeEnd,setRouteEnd] = useState({x:0,y:0,z:0});
   const [selectedPropId, setSelectedPropId] = useState<string>(WORLD_PROP_REGISTRY[0]?.propId ?? 'prop_generic_box');
   const [uploadingGlb, setUploadingGlb] = useState(false);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -106,6 +122,8 @@ export function SceneWorldPanel({
     if (!activeLocation) return [];
     return safeWorld.propInstances.filter((p) => p.locationId === activeLocation.locationId);
   }, [safeWorld.propInstances, activeLocation]);
+
+  const selectedSurface=locProps.some(p=>p.instanceId===surface)?surface:undefined;
 
   const locPropIdSet = useMemo(() => new Set(locProps.map((p) => p.instanceId)), [locProps]);
 
@@ -155,12 +173,12 @@ export function SceneWorldPanel({
       ? 'Valid'
       : 'Netral';
 
-  const commitWorld = (next: EpisodeWorldState) => {
+  const commitWorld = (next: EpisodeWorldState, locationId?:string) => {
     const withManifest: EpisodeWorldState = {
       ...next,
       assetRefs: buildWorldAssetManifestEntries(next),
     };
-    onChangeWorld(withManifest);
+    onChangeWorld(withManifest,locationId);
   };
 
   const handleCreateLocation = (kind: 'interior' | 'exterior') => {
@@ -195,9 +213,56 @@ export function SceneWorldPanel({
       ...safeWorld,
       defaultLocationId: safeWorld.defaultLocationId ?? locId,
       locations: [...safeWorld.locations, newLoc],
-    });
-    onChangeSceneLocationId(locId);
+    },locId);
     onNotice?.(`Lokasi "${newLoc.name}" (${sx}×${sy}×${sz} cm) ditambahkan.`);
+  };
+
+  const updateLocation=(updater:(loc:WorldLocationDef)=>WorldLocationDef)=>{
+    if(!activeLocation)return;
+    commitWorld({...safeWorld,locations:safeWorld.locations.map(loc=>loc.locationId===activeLocation.locationId?updater(loc):loc)});
+  };
+  const activeModule=activeLocation?.modules?.find(m=>m.id===moduleId);
+  const selectedShot=scene.shots.find(s=>s.id===shotId)??scene.shots[0];
+  const selectedActor=selectedShot?.castPlacements?.find(p=>(p.actorId??p.castId)===actorId)??selectedShot?.castPlacements?.[0];
+  const moduleChange=(fn:(m:WorldModule)=>WorldModule)=>{
+    if(!activeModule)return;
+    updateLocation(loc=>({...loc,modules:loc.modules?.map(m=>m.id===activeModule.id?fn(m):m)}));
+  };
+  const addModule=()=>{
+    const part=WORLD_MODULE_KIT[kitIndex];
+    if(!activeLocation||!part)return;
+    const id=makeUniqueId(activeLocation.locationId+'_manual',(activeLocation.modules??[]).map(m=>m.id));
+    const x=Math.round((activeLocation.originCm.x+activeLocation.sizeCm.x/2)/grid)*grid;
+    const z=Math.round((activeLocation.originCm.z+activeLocation.sizeCm.z/2)/grid)*grid;
+    const footprint:WorldPropDef={propId:id,name:part.role,source:'parametric',dimensionsCm:part.sizeCm};
+    const fitted=fitWorldProp(safeWorld,activeLocation,footprint,{
+      instanceId:id,propId:id,locationId:activeLocation.locationId,positionCm:{x,y:activeLocation.floorLevelCm,z},
+    },{gridCm:grid,relocate:true});
+    if(!fitted.ok){onError?.(fitted.reason);return;}
+    const position=fitted.instance.positionCm;
+    updateLocation(loc=>({...loc,modules:[...(loc.modules??[]),{
+      ...part,id,centerCm:{...position,y:position.y+part.sizeCm.y/2},
+    }]}));
+    setModuleId(id);
+  };
+  const applyCamera=()=>{
+    if(!selectedShot)return;
+    const anchor=activeLocation?.cameraAnchors?.find(a=>a.anchorId===cameraId)??activeLocation?.cameraAnchors?.[0];
+    if(!anchor)return;
+    onChangeShots(scene.shots.map(shot=>shot.id===selectedShot.id ? {...shot,
+      cameraSpec:{...worldCameraFromAnchor(anchor),
+        fallbackWaypointsCm:activeLocation?.cameraAnchors?.filter(a=>a.anchorId!==anchor.anchorId).map(a=>a.positionCm)},
+    }:shot));
+  };
+  const applyRoute=()=>{
+    if(!activeLocation||!selectedShot||!selectedActor?.positionCm)return;
+    const start=selectedActor.positionCm;
+    const route=findWorldRoute(safeWorld,activeLocation,start,routeEnd);
+    if(!route){onError?.('Rute bebas tidak ditemukan. Periksa posisi awal, pintu, dan tujuan.');return;}
+    onChangeShots(scene.shots.map(shot=>shot.id===selectedShot.id?{...shot,
+      castPlacements:shot.castPlacements?.map(placement=>placement===selectedActor?{...placement,pathWaypointsCm:route}:placement),
+    }:shot));
+    onNotice?.(`Rute ${route.length} titik disimpan pada shot.`);
   };
 
   const handleAddProp = () => {
@@ -224,10 +289,9 @@ export function SceneWorldPanel({
       visible: true,
       sceneRefs: [scene.id],
     };
-    commitWorld({
-      ...safeWorld,
-      propInstances: [...safeWorld.propInstances, nextInst],
-    });
+    const fitted=fitWorldProp(safeWorld,activeLocation,def,nextInst,{gridCm:grid,relocate:true,surfaceId:selectedSurface});
+    if(!fitted.ok){onError?.(fitted.reason);return;}
+    commitWorld({...safeWorld,propInstances:[...safeWorld.propInstances,fitted.instance]});
   };
 
   const handleUploadGlb = async (file: File) => {
@@ -245,17 +309,7 @@ export function SceneWorldPanel({
       }
       const sha256 = await computeSha256Hex(buf);
       const mediaId = `wglb_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
-      await saveEpisodeMediaBinary({
-        mediaId,
-        episodeId,
-        role: 'world_glb',
-        fileName: file.name,
-        mimeType: file.name.toLowerCase().endsWith('.gltf') ? 'model/gltf+json' : 'model/gltf-binary',
-        buffer: buf,
-        byteLength: buf.byteLength,
-        sha256,
-        createdAt: Date.now(),
-      });
+
       const baseName = file.name.replace(/\.(glb|gltf)$/i, '').slice(0, 32) || 'Properti GLB';
       const propId = makeUniqueId('prop_glb', allSelectableDefs.map((d) => d.propId));
       const newDef: WorldPropDef = {
@@ -290,10 +344,23 @@ export function SceneWorldPanel({
         visible: true,
         sceneRefs: [scene.id],
       };
+      const fitted=fitWorldProp(safeWorld,activeLocation,newDef,newInst,{gridCm:grid,relocate:true,surfaceId:selectedSurface});
+      if(!fitted.ok){onError?.(fitted.reason);return;}
+      await saveEpisodeMediaBinary({
+        mediaId,
+        episodeId,
+        role: 'world_glb',
+        fileName: file.name,
+        mimeType: file.name.toLowerCase().endsWith('.gltf') ? 'model/gltf+json' : 'model/gltf-binary',
+        buffer: buf,
+        byteLength: buf.byteLength,
+        sha256,
+        createdAt: Date.now(),
+      });
       commitWorld({
         ...safeWorld,
         propDefinitions: [...safeWorld.propDefinitions, newDef],
-        propInstances: [...safeWorld.propInstances, newInst],
+        propInstances: [...safeWorld.propInstances, fitted.instance],
       });
       onNotice?.(`Aset GLB "${file.name}" disimpan ke episode (${Math.round(buf.byteLength / 1024)} KB).`);
     } catch (err) {
@@ -360,6 +427,17 @@ export function SceneWorldPanel({
               height={seg.sizeCm.z}
               fill="#C7BEB0"
             />
+          ))}
+          {(activeLocation.zones??[]).filter(zone=>zone.kind==='route'||zone.kind==='living'||zone.kind==='bedroom').map(zone=>(
+            <rect key={zone.zoneId} x={zone.minCm.x} y={mapZ(zone.maxCm.z)}
+              width={zone.maxCm.x-zone.minCm.x} height={zone.maxCm.z-zone.minCm.z}
+              fill={zone.kind==='route'?'#90AF87':'#76634E'} opacity=".27"><title>{zone.name}</title></rect>
+          ))}
+          {(activeLocation.modules??[]).filter(m=>m.centerCm.y<290 && (m.role==='wall'||m.role==='window'||m.role==='door')).map(m=>(
+            <rect key={m.id} x={m.centerCm.x-m.sizeCm.x/2} y={mapZ(m.centerCm.z+m.sizeCm.z/2)}
+              width={m.sizeCm.x} height={m.sizeCm.z} transform={`rotate(${-(m.rotationDeg?.y??0)} ${m.centerCm.x} ${mapZ(m.centerCm.z)})`}
+              fill={m.id===moduleId?'#E5B454':m.role==='window'?'#60A5FA':'#C7BEB0'} onClick={()=>setModuleId(m.id)}>
+              <title>{m.id}</title></rect>
           ))}
           {(activeLocation.openings ?? []).map((op) => {
             const c = wallOpeningCoords(activeLocation, op.wall, op.rangeCm);
@@ -434,7 +512,7 @@ export function SceneWorldPanel({
         </div>
       </div>
     );
-  }, [activeLocation, wallSegments, locProps, safeWorld, missingInstanceIds]);
+  }, [activeLocation, wallSegments, locProps, safeWorld, missingInstanceIds,moduleId]);
 
   return (
     <div className="rounded-lg border border-[#26262E] bg-[#131318] overflow-hidden text-[11px]">
@@ -493,6 +571,26 @@ export function SceneWorldPanel({
             </div>
           )}
 
+          <section className="space-y-2 rounded border border-[#2C2A2A] bg-[#17171C] p-2">
+            <h3 className="font-semibold text-[#E5B454]">Smart World Builder</h3>
+            <div className="flex flex-wrap gap-2">
+              <select aria-label="Jenis lingkungan" className="min-h-8 rounded bg-[#101015] px-2" value={preset}
+                onChange={e=>setPreset(e.target.value as SmartWorldPreset)}>
+                {WORLD_PRESETS.map(([id,label])=><option key={id} value={id}>{label}</option>)}
+              </select>
+              <select aria-label="Preset pencahayaan dunia" className="min-h-8 rounded bg-[#101015] px-2" value={lighting}
+                onChange={e=>setLighting(e.target.value as SmartWorldLight)}>
+                {WORLD_LIGHTS.map(([id,label])=><option key={id} value={id}>{label}</option>)}
+              </select>
+              <button type="button" className="min-h-8 rounded bg-[#E5B454] px-3 font-semibold text-[#121214]"
+                onClick={()=>{
+                  const result=addSmartWorld(safeWorld,preset,lighting);
+                  commitWorld(result.world,result.location.locationId);setSurface('');setModuleId('');
+                }}>Bangun lokasi</button>
+              {activeLocation&&<button type="button" className="min-h-8 rounded border border-[#464246] px-2"
+                onClick={()=>updateLocation(loc=>({...loc,lightingSpec:smartWorldLighting(lighting)}))}>Terapkan cahaya</button>}
+            </div>
+          </section>
           {/* Location link + quick creation */}
           <div className="space-y-1.5">
             <label className="block text-[10px] font-semibold text-[#E5B454]">Lokasi Adegan</label>
@@ -534,6 +632,72 @@ export function SceneWorldPanel({
 
           {blueprintSvg}
 
+          {activeLocation && <details className="space-y-2 rounded border border-[#26262E] p-2"
+            onToggle={e=>setModuleToolsOpen(e.currentTarget.open)}>
+            <summary className="cursor-pointer text-[#E5B454]">Modul, kamera, dan rute</summary>
+            {moduleToolsOpen&&<>
+            <div className="flex flex-wrap gap-2 pt-1">
+              <label>Grid cm <select className="rounded bg-[#131318] p-1" value={grid} onChange={e=>setGrid(Number(e.target.value))}>
+                {[5,10,20,25,50,100].map(size=><option key={size}>{size}</option>)}
+              </select></label>
+              <label>Komponen <select className="rounded bg-[#131318] p-1" value={kitIndex} onChange={e=>setKitIndex(Number(e.target.value))}>
+                {['Dinding','Lantai','Pilar','Kaca','Atap','Balkon'].map((label,i)=><option key={label} value={i}>{label}</option>)}
+              </select></label>
+              <button type="button" className="rounded border border-[#464246] px-2" onClick={addModule}>Tambah modul</button>
+            </div>
+            {(activeLocation.modules?.length??0)>0&&<select aria-label="Pilih modul" value={moduleId} className="max-w-full rounded bg-[#131318] p-1"
+                onChange={e=>setModuleId(e.target.value)}>
+                <option value="">Pilih modul dari denah</option>
+                {activeLocation.modules?.map(m=><option key={m.id} value={m.id}>{m.role} · {m.id}</option>)}
+            </select>}
+            {activeModule && <div className="flex flex-wrap gap-1">
+              {(['centerCm','sizeCm'] as const).flatMap(field=>(['x','y','z'] as const).map(axis=><label key={field+axis}>
+                {field==='centerCm'?'Posisi':'Ukuran'} {axis.toUpperCase()}
+                <input type="number" className="ml-1 w-16 rounded bg-[#131318] p-1" step={grid} value={activeModule[field][axis]}
+                  onChange={e=>moduleChange(m=>({...m,[field]:{...m[field],[axis]:Math.max(field==='sizeCm'?1:-100000,parseFiniteInput(e.target.value,m[field][axis]))}}))}/>
+              </label>))}
+              <label>Rot Y° <input type="number" className="w-16 rounded bg-[#131318] p-1" value={activeModule.rotationDeg?.y??0}
+                onChange={e=>moduleChange(m=>({...m,rotationDeg:{x:m.rotationDeg?.x??0,y:parseFiniteInput(e.target.value,0),z:m.rotationDeg?.z??0}}))}/></label>
+              <button type="button" className="rounded border border-[#464246] px-2" onClick={()=>{
+                updateLocation(loc=>({...loc,modules:loc.modules?.filter(m=>m.id!==moduleId)}));setModuleId('');
+              }}>Hapus modul</button>
+            </div>}
+            {selectedShot&&<div className="flex flex-wrap gap-2">
+              <select aria-label="Shot untuk kamera atau rute" className="rounded bg-[#131318] p-1" value={selectedShot.id}
+                onChange={e=>setShotId(e.target.value)}>
+                {scene.shots.map(s=><option key={s.id} value={s.id}>{s.title||s.id}</option>)}
+              </select>
+              {Boolean(activeLocation.cameraAnchors?.length)&&<>
+                <select aria-label="Anchor kamera" className="rounded bg-[#131318] p-1"
+                  value={activeLocation.cameraAnchors?.some(a=>a.anchorId===cameraId)?cameraId:activeLocation.cameraAnchors?.[0]?.anchorId}
+                  onChange={e=>setCameraId(e.target.value)}>
+                  {activeLocation.cameraAnchors?.map(a=><option key={a.anchorId} value={a.anchorId}>{a.label}</option>)}
+                </select>
+                <button type="button" className="rounded border border-[#464246] px-2" onClick={applyCamera}>Pakai kamera</button>
+              </>}
+              {selectedActor?.positionCm&&<>
+                <select aria-label="Pemeran untuk rute" className="rounded bg-[#131318] p-1"
+                  value={selectedActor.actorId??selectedActor.castId} onChange={e=>setActorId(e.target.value)}>
+                  {selectedShot.castPlacements?.map(p=><option key={p.actorId??p.castId} value={p.actorId??p.castId}>{p.castId}</option>)}
+                </select>
+                {(['x','y','z'] as const).map(axis=><label key={axis}>Tujuan {axis.toUpperCase()} <input type="number"
+                  className="w-16 rounded bg-[#131318] p-1" value={routeEnd[axis]}
+                  onChange={e=>setRouteEnd({...routeEnd,[axis]:parseFiniteInput(e.target.value,routeEnd[axis])})}/></label>)}
+                <button type="button" className="rounded border border-[#464246] px-2" onClick={applyRoute}>Hitung rute</button>
+              </>}
+            </div>}
+            {activeLocation.environment&&<label className="flex items-center gap-2">
+              Jarak melayang karakter (cm)
+              <input type="number" min="0" max="150" step="5" className="w-16 rounded bg-[#131318] p-1"
+                value={activeLocation.environment.hoverCm??0}
+                onChange={event=>{
+                  const hoverCm=Math.min(150,Math.max(0,Number(event.target.value)||0));
+                  updateLocation(loc=>loc.environment?{...loc,environment:{...loc.environment,hoverCm}}:loc);
+                }}/>
+            </label>}
+            </>}
+          </details>}
+
           {activeLocation && (
             <>
               {/* Add prop / upload GLB */}
@@ -542,6 +706,12 @@ export function SceneWorldPanel({
                   Properti 3D ({locProps.length})
                 </span>
                 <div className="flex items-center gap-1.5 flex-wrap">
+                  <select aria-label="Permukaan properti" className="min-h-8 rounded border border-[#26262E] bg-[#131318] px-1"
+                    value={selectedSurface??''} onChange={e=>setSurface(e.target.value)}>
+                    <option value="">Lantai</option>
+                    {locProps.filter(p=>['desk','nightstand','box'].includes(getResolvedPropDef(safeWorld,p.propId)?.category??''))
+                      .map(p=><option key={p.instanceId} value={p.instanceId}>{p.name??p.instanceId}</option>)}
+                  </select>
                   <select
                     value={selectedPropId}
                     onChange={(e) => setSelectedPropId(e.target.value)}
@@ -616,6 +786,12 @@ export function SceneWorldPanel({
                             <span className={`px-1.5 py-0.5 rounded border text-[9px] font-mono shrink-0 ${badgeCls}`}>
                               {badge.text}
                             </span>
+                            {def&&<button type="button" className="min-h-7 rounded border border-[#464246] px-1"
+                              onClick={()=>{
+                                const result=fitWorldProp(safeWorld,activeLocation,def,inst,{gridCm:grid,surfaceId:selectedSurface});
+                                if(result.ok)handlePatchProp(inst.instanceId,()=>result.instance);
+                                else onError?.(result.reason);
+                              }}>Snap</button>}
                             <button
                               type="button"
                               onClick={() => handleRemoveProp(inst.instanceId)}
@@ -692,6 +868,25 @@ export function SceneWorldPanel({
                               />
                             </label>
                           </div>
+                          {dim&&<details className="text-[10px]">
+                            <summary className="cursor-pointer text-[#C5BCAA]">Ukuran dan rotasi tambahan</summary>
+                            <div className="grid grid-cols-3 gap-1 pt-1">
+                              {(['x','y','z'] as const).map(axis=><label key={axis}>
+                                Ukuran {axis.toUpperCase()} cm
+                                <input type="number" min="1" step="1" value={dim[axis]} className="w-full rounded bg-[#0E0E13] p-1"
+                                  onChange={e=>handlePatchProp(inst.instanceId,p=>({...p,
+                                    dimensionsOverrideCm:{...dim,[axis]:Math.max(1,parseFiniteInput(e.target.value,dim[axis]))},
+                                  }))}/>
+                              </label>)}
+                              {(['x','z'] as const).map(axis=><label key={axis}>
+                                Rot {axis.toUpperCase()}°
+                                <input type="number" step="5" value={inst.rotationDeg?.[axis]??0} className="w-full rounded bg-[#0E0E13] p-1"
+                                  onChange={e=>handlePatchProp(inst.instanceId,p=>({...p,
+                                    rotationDeg:{...p.rotationDeg??{x:0,y:0,z:0},[axis]:parseFiniteInput(e.target.value,0)},
+                                  }))}/>
+                              </label>)}
+                            </div>
+                          </details>}
                         </div>
                       );
                     })}

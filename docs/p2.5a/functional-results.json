@@ -1,0 +1,172 @@
+{
+  "presets": 10,
+  "locationsRestored": 3,
+  "uniqueModules": 2158,
+  "cityInstancedMembers": 1284,
+  "cityModuleDrawGroups": 145,
+  "route": [
+    {
+      "x": 120,
+      "y": 4,
+      "z": 104
+    }
+  ],
+  "around": [
+    {
+      "x": -60,
+      "y": 4,
+      "z": 60
+    },
+    {
+      "x": 60,
+      "y": 4,
+      "z": 60
+    },
+    {
+      "x": 166,
+      "y": 4,
+      "z": -52
+    }
+  ],
+  "upstairs": [
+    {
+      "x": 565,
+      "y": 300,
+      "z": 428
+    }
+  ],
+  "review": [
+    {
+      "time": 1,
+      "location": "sw_house_1",
+      "camera": {
+        "x": 840,
+        "y": 618,
+        "z": 1590
+      },
+      "warnings": [],
+      "actors": [
+        {
+          "x": -178,
+          "y": 0,
+          "z": 731
+        },
+        {
+          "x": -37,
+          "y": 0,
+          "z": 706
+        }
+      ]
+    },
+    {
+      "time": 4,
+      "location": "sw_house_1",
+      "camera": {
+        "x": -137,
+        "y": 190,
+        "z": 321
+      },
+      "warnings": [],
+      "actors": [
+        {
+          "x": -344,
+          "y": 4,
+          "z": 22
+        },
+        {
+          "x": -211,
+          "y": 4,
+          "z": 21
+        }
+      ]
+    },
+    {
+      "time": 7,
+      "location": "sw_house_1",
+      "camera": {
+        "x": 449,
+        "y": 185,
+        "z": 335
+      },
+      "warnings": [],
+      "actors": [
+        {
+          "x": 168,
+          "y": 4,
+          "z": -73
+        },
+        {
+          "x": 299,
+          "y": 4,
+          "z": -22
+        }
+      ]
+    },
+    {
+      "time": 10,
+      "location": "sw_city_1",
+      "camera": {
+        "x": -150.22,
+        "y": 389,
+        "z": 1668.59
+      },
+      "warnings": [],
+      "actors": [
+        {
+          "x": -103,
+          "y": 0,
+          "z": 1090
+        },
+        {
+          "x": 27,
+          "y": 0,
+          "z": 1035
+        }
+      ]
+    },
+    {
+      "time": 13,
+      "location": "sw_sky_1",
+      "camera": {
+        "x": 1190,
+        "y": 493,
+        "z": 1800
+      },
+      "warnings": [],
+      "actors": [
+        {
+          "x": -50,
+          "y": 0,
+          "z": 118
+        },
+        {
+          "x": 48,
+          "y": 0,
+          "z": 87
+        }
+      ]
+    },
+    {
+      "time": 16,
+      "location": "sw_sky_1",
+      "camera": {
+        "x": 0,
+        "y": 153,
+        "z": 342
+      },
+      "warnings": [],
+      "actors": [
+        {
+          "x": -55.11,
+          "y": 0,
+          "z": 1.81
+        },
+        {
+          "x": 52,
+          "y": 0,
+          "z": 28
+        }
+      ]
+    }
+  ]
+}

@@ -3458,7 +3458,7 @@ function loadInitialMainTab(): MainStudioTab {
       }
 
       // Non-destructive migration of non-empty P1.3 draft if P1.4 store is currently empty
-      if (byId.size === 0) {
+      if (byId.size === 0 && episodesRef.current.length === 0) {
         const hasLegacyContent =
           Boolean(legacyDraft.episodeTitle.trim()) ||
           Boolean(legacyDraft.scriptText.trim()) ||
@@ -3471,6 +3471,14 @@ function loadInitialMainTab(): MainStudioTab {
         }
       }
 
+      if (cancelled) return;
+      // A scene can be edited while storage is still opening. Keep that live draft alongside stored episodes.
+      for (const ep of episodesRef.current) {
+        const stored = byId.get(ep.episodeId);
+        if (!tombstones.has(ep.episodeId) && (!stored || ep.timestamps.updatedAt >= stored.timestamps.updatedAt)) {
+          byId.set(ep.episodeId,ep);
+        }
+      }
       const currentPresetIds = new Set(presetsRef.current.map((p) => p.id));
       const mergedList = Array.from(byId.values())
         .map((ep) => {
