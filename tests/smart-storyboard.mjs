@@ -72,6 +72,8 @@ assert.ok(kiboAt(a2).positionCm.z>kiboAt(a1).positionCm.z+950);
 assert.ok(evaluateProductionCamera(evaluateWorldProductionFrame(A.episode,8)).ready);
 const bFrame1=evaluateWorldProductionFrame(B.episode,4.7);
 const bFrame2=evaluateWorldProductionFrame(B.episode,12);
+const accessFrame=evaluateWorldProductionFrame(B.episode,6.82);
+assert.ok(accessFrame.actors.find(actor=>actor.castMemberId==='lumi').positionCm.x < -35);
 assert.equal(bFrame1.world.location.locationId,bFrame2.world.location.locationId);
 assert.deepEqual(bFrame1.world.propsById['ponsel-kibo'].positionCm,bFrame2.world.propsById['ponsel-kibo'].positionCm);
 assert.ok((bFrame2.world.propsById['ponsel-kibo'].state.custom?.openRatio??0)>.4);
@@ -134,4 +136,4 @@ const buildMetrics=[A,B,C].map(({report,episode},i)=>({file:fileIds[i]+'.json',p
   plan:report.assembly.locations,assetResolutions:report.assembly.resolutions.length}));
 console.log(JSON.stringify({fixtures:buildMetrics,deterministic:true,jsonZip:true,pdfEmbeddedJson:true,
   collisionRoute:{groundsCm:levels,kiboMovedCm:Math.round(kiboAt(a2).positionCm.z-kiboAt(a1).positionCm.z)},
-  locks:true,blockLengthCm:BLOCK_LENGTH_CM,giantCm:2000},null,2));
+  doorCrossed:true,locks:true,blockLengthCm:BLOCK_LENGTH_CM,giantCm:2000},null,2));

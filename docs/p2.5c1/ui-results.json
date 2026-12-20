@@ -1,0 +1,12 @@
+{
+  "browser": "Chromium 430×900",
+  "preflight": true,
+  "episodeCommitted": true,
+  "productionPreview": true,
+  "expansionPlanPreview": true,
+  "apply": true,
+  "undo": true,
+  "locationLock": true,
+  "pageErrors": [],
+  "fixture": "test-a-perumahan-kota.json"
+}

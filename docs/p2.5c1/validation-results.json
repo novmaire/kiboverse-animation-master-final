@@ -91,6 +91,7 @@
     ],
     "kiboMovedCm": 1829
   },
+  "doorCrossed": true,
   "locks": true,
   "blockLengthCm": 2650,
   "giantCm": 2000

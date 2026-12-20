@@ -229,8 +229,14 @@ export function compileSmartStoryboard(body:RawStoryboard):{body:RawStoryboard;r
           const expanded=expandWorldLocation(world,id,direction,blocks);
           if(!expanded)continue;
           world=expanded.world;loc=expanded.location;
-          if(expanded.limit)report.issues.push({field:field+'.expansion',code:'assembly_budget',
-            message:'Batas modul atau blok tercapai di '+loc.name+' ('+direction+').'});
+          if(expanded.limit){
+            const options=request.expansion===true?undefined:request.expansion;
+            const explicit=options?.direction??'north';
+            const minimum=Math.max(options?.blocks??0,Math.ceil((options?.extentCm??0)/BLOCK_LENGTH_CM));
+            report.issues.push({field:field+'.expansion',code:'assembly_budget',
+              blocking:direction===explicit&&Number.isFinite(minimum)&&minimum>expanded.tiles,
+              message:'Batas modul atau blok tercapai di '+loc.name+' ('+direction+').'});
+          }
         }
       }
       const placed=new Set(world.propInstances.map(prop=>prop.instanceId));
@@ -322,6 +328,11 @@ export function compileSmartStoryboard(body:RawStoryboard):{body:RawStoryboard;r
           if(placement.routeId&&!route)report.issues.push({field:'shot.'+shot.id+'.routeId',code:'assembly_route',blocking:true,
             message:'Jalur tidak ditemukan: '+placement.routeId});
           const path=placement.pathWaypointsCm??route?.pointsCm;
+          const outside=request.expansion&&[position,...(path??[])].some(point=>
+            point.x<loc!.bounds.minCm.x||point.x>loc!.bounds.maxCm.x||
+            point.z<loc!.bounds.minCm.z||point.z>loc!.bounds.maxCm.z);
+          if(outside)report.issues.push({field:'shot.'+shot.id+'.'+aid,code:'assembly_outside_world',blocking:true,
+            message:'Titik pemeran tersebut berada di luar denah '+loc!.name+'.'});
           const point=path?.at(-1);
           if(point)priorPositions.set(aid,v(point.x,point.y??position.y,point.z));
           else priorPositions.set(aid,position);

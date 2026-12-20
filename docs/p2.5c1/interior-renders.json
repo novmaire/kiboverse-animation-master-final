@@ -7,7 +7,7 @@
   "frames": [
     {
       "id": "interior",
-      "time": 4.75,
+      "time": 5.85,
       "location": "Rumah tinggal",
       "camera": {
         "x": -137,
@@ -24,7 +24,7 @@
       "creatures": [],
       "effects": [],
       "modules": 171,
-      "milliseconds": 18800
+      "milliseconds": 26494
     }
   ]
 }
