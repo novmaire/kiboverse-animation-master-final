@@ -106,6 +106,7 @@ export const EPISODE_DRAFT_STORAGE_KEY = 'kiboverse_episode_draft_p1_3_v1';
 const EPISODE_DRAFT_IDB_RECORD_ID = 'kiboverse_episode_draft_p1_3_v1';
 
 export interface StructuredCastInput {
+  asset?: import('./smartAssemblyTypes').AssetSelector;
   creature?: CreatureLook;
   smartNpc?: boolean;
   profession?: string;
@@ -140,6 +141,7 @@ export interface StructuredCastInput {
 }
 
 export interface StructuredShotInput {
+  cameraAnchorId?: string;
   id?: string;
   title: string;
   framing?: string;

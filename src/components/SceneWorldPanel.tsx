@@ -1,3 +1,4 @@
+import {WorldExpansionPanel} from './WorldExpansionPanel';
 import {CREATURE_BY_ID,type CreatureLook} from '../studio/creatureCatalog';
 import {sanitizeFantasyCue,type SpecialEnvironmentId} from '../studio/fantasyCatalog';
 import {addSpecialEnvironment} from '../studio/specialEnvironment';
@@ -764,6 +765,8 @@ export function SceneWorldPanel({
           </div>
 
           <WorldLibraryPanel hasLocation={Boolean(activeLocation)} onUse={useLibraryAsset} />
+          {activeLocation&&<WorldExpansionPanel key={activeLocation.locationId} world={safeWorld} location={activeLocation}
+            commit={next=>commitWorld(next)}/>}
           {activeLocation && selectedShot && <FantasyShotControls shot={selectedShot} cast={cast}
             cues={(safeWorld.fantasyCues??[]).filter(c=>c.locationId===activeLocation.locationId&&(!c.shotId||c.shotId===selectedShot.id))}
             props={locProps} onLook={onCreatureLook}

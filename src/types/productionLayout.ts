@@ -178,6 +178,8 @@ export interface ActorContinuitySnapshot {
 }
 
 export interface ShotCastPlacement3D {
+  /** Input shorthand resolved to pathWaypointsCm during Smart Storyboard assembly. */
+  routeId?: string;
   creatureMotion?: import('../studio/creatureCatalog').CreatureMotion;
   creatureExpression?: import('../studio/creatureCatalog').CreatureExpression;
   /** Unique actor instance ID within the shot/episode (defaults to castId when omitted) */
@@ -562,6 +564,7 @@ export interface WorldEnvironmentRules {
 }
 
 export interface WorldLocationDef {
+  assembly?: import('../studio/smartAssemblyTypes').LocationAssembly;
   locationId: string;
   name: string;
   kind: WorldLocationKind;
@@ -825,6 +828,8 @@ export interface WorldAssetRef {
 }
 
 export interface EpisodeWorldState {
+  /** Optional input recipe. Materialized episodes retain per-location assembly metadata. */
+  autoBuild?: import('../studio/smartAssemblyTypes').WorldAutoBuild;
   fantasyCues?: import('../studio/fantasyCatalog').FantasyCue[];
   schemaVersion: 1;
   defaultLocationId?: string | null;

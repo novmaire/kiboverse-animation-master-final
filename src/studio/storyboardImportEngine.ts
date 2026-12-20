@@ -1,3 +1,4 @@
+import {compileSmartStoryboard,type AssemblyReport} from './smartStoryboard';
 import {
   PDFArray,
   PDFDict,
@@ -150,6 +151,7 @@ export interface StoryboardPreflightSummary {
 }
 
 export interface StoryboardPreflightReport {
+  assembly?: AssemblyReport;
   sourceKind: 'pdf_embedded_json' | 'json';
   sourceFileName: string;
   embeddedJsonFileName?: string | null;
@@ -536,7 +538,18 @@ export function inspectStoryboardPreflight(
     };
   }
 
-  const parsedRes = parseStructuredStoryboardJson(rawText);
+  const {root}=rawExtract;
+  let compilation:ReturnType<typeof compileSmartStoryboard>;
+  try {
+    compilation=compileSmartStoryboard(rawExtract.body);
+  } catch(error) {
+    const message=error instanceof Error?error.message:String(error);
+    return {ok:false,fatalError:'Smart Storyboard: '+message,
+      issues:[{category:'fatal',code:'smart_assembly_failed',field:'world.autoBuild',message}]};
+  }
+  const body=compilation?.body??rawExtract.body;
+  const normalizedText=compilation?JSON.stringify(root===rawExtract.body?body:{...root,episode:body}):rawText;
+  const parsedRes = parseStructuredStoryboardJson(normalizedText);
   if (!parsedRes.ok) {
     return {
       ok: false,
@@ -552,13 +565,21 @@ export function inspectStoryboardPreflight(
     };
   }
 
-  const { root, body } = rawExtract;
   const input = parsedRes.data;
   const fatalErrors: StoryboardPreflightIssue[] = [];
   const missingAssets: StoryboardPreflightIssue[] = [];
   const unsupportedActions: StoryboardPreflightIssue[] = [];
   const missingAudio: StoryboardPreflightIssue[] = [];
   const warnings: StoryboardPreflightIssue[] = [];
+  for(const issue of compilation?.report.issues??[]){
+    const {code,field,message,blocking}=issue;
+    if(blocking&&code==='assembly_missing_asset'){
+      missingAssets.push({category:'missing_asset',code,field,message});
+    }else if(blocking){
+      fatalErrors.push({category:'fatal',code,field,message});
+    }else warnings.push({category:'warning',code,field,message});
+  }
+
 
   // 1. schemaVersion & schema compatibility
   const rawSchema =
@@ -1496,7 +1517,7 @@ export function inspectStoryboardPreflight(
       c.kind === 'library' ||
       Boolean(canonicalizeRequestedSourceId(c.sourceCharacterId))
   ).length;
-  const npcCastCount = Math.max(0, input.cast.length - permanentCastCount);
+  const npcCastCount = Math.max(0, input.cast.length - permanentCastCount - input.cast.filter(c=>c.creature).length);
 
   return {
     ok: true,
@@ -1504,7 +1525,9 @@ export function inspectStoryboardPreflight(
       sourceKind: sourceMeta.sourceKind,
       sourceFileName: sourceMeta.sourceFileName,
       embeddedJsonFileName: sourceMeta.embeddedJsonFileName ?? null,
-      canCommit: fatalErrors.length === 0,
+      ...(compilation?{assembly:compilation.report}:{}),
+      canCommit: fatalErrors.length === 0 &&
+        !compilation?.report.issues.some(issue=>issue.blocking),
       productionReady:
         fatalErrors.length === 0 &&
         missingAssets.length === 0 &&

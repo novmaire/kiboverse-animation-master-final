@@ -451,6 +451,11 @@ export function StoryboardView({
         )}
 
         <div className="flex items-center flex-wrap gap-x-3 gap-y-1.5 pt-0.5 text-xs">
+          {!member.sourceLocked&&<label className="inline-flex gap-1 items-center">
+            <input type="checkbox" checked={member.localOverride} onChange={e=>onChangeDraft({...draft,
+              cast:draft.cast.map(c=>c.castId===member.castId?{...c,localOverride:e.target.checked}:c)})}/>
+            Kunci pemeran saat impor ulang
+          </label>}
           {creature ? <span className="text-[#8C8B86]">Pratinjau dan pengaturan 3D tersedia pada shot.</span> : <>
           <button
             type="button"

@@ -464,6 +464,18 @@ export function StoryboardImportPanel({
                 <span>· Ekspor PNG/MP4 tetap P3</span>
               </div>
 
+              {preflight.assembly && <details className="rounded border border-[#34323b] p-2 text-xs" open>
+                <summary className="font-semibold text-[#E5B454]">Smart Storyboard · Resolusi dan perluasan</summary>
+                <p className="my-2">{preflight.assembly.animals} hewan · {preflight.assembly.monsters} monster · {preflight.assembly.environmentNpc} NPC latar
+                  {' · '}{preflight.assembly.estimatedPeakModules} modul pada lokasi terpadat</p>
+                <ul>{preflight.assembly.locations.map(l=><li key={l.locationId}>{l.locationId} · {l.beforeModules} → {l.modules} modul
+                  {' · '}{l.tiles} blok · {l.props} properti · {l.routeCount} rute</li>)}</ul>
+                <ul className="mt-2 max-h-56 overflow-auto">{preflight.assembly.resolutions.map((r,index)=><li key={index}>
+                  {r.request} → {r.assetId??'Belum tersedia'} ({r.match})
+                  {r.alternatives.length>0&&<span className="text-[#aca8a0]"> · alternatif {r.alternatives.join(', ')}</span>}
+                </li>)}</ul>
+              </details>}
+
               {/* 1. Fatal Errors (Blocks Commit) */}
               {preflight.fatalErrors.length > 0 && (
                 <div

@@ -1,3 +1,4 @@
+import {sanitizeLocationAssembly} from './smartAssemblyTypes';
 import {sanitizeFantasyCue, type FantasyFrame, type CreatureStageActor} from './fantasyCatalog';
 import { EXTENSION_VEHICLES } from './worldExtensionVehicles';
 import { EXTENSION_INTERIORS, EXTENSION_STORY, EXTENSION_ENVIRONMENT } from './worldExtensionObjects';
@@ -865,7 +866,9 @@ export function sanitizeEpisodeWorldState(raw: unknown): EpisodeWorldState {
         : [];
 
       const pal = l.palette && typeof l.palette === 'object' ? (l.palette as Record<string, unknown>) : undefined;
+      const assembly=sanitizeLocationAssembly(l.assembly);
       locations.push({
+        ...(assembly?{assembly}:{}),
         locationId,
         name,
         kind,
