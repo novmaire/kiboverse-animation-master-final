@@ -1,3 +1,4 @@
+import {sanitizeEpisodeWorldState} from '../studio/worldEngine';
 import {useState} from 'react';
 import type {EpisodeWorldState,WorldLocationDef} from '../types/productionLayout';
 import {POPULATION_KEYS,POPULATION_LEVELS,WORLD_DIRECTIONS,type Population,type PopulationLevel,type WorldDirection} from '../studio/smartAssemblyTypes';
@@ -7,9 +8,28 @@ const label={npc:'NPC',vehicles:'Kendaraan',vegetation:'Vegetasi',buildings:'Ban
 const sides={north:'Utara (+Z)',south:'Selatan (-Z)',east:'Timur (+X)',west:'Barat (-X)'};
 const selectClass='rounded border border-[#383640] bg-[#101015] p-1';
 const button='rounded border border-[#5f5040] px-2 py-1 disabled:opacity-40';
-const locationState=(world:EpisodeWorldState,id:string)=>JSON.stringify([
-  world.locations.find(l=>l.locationId===id),world.propInstances.filter(p=>p.locationId===id),
-]);
+const locationState=(world:EpisodeWorldState,id:string)=>{
+  const normalized=sanitizeEpisodeWorldState({...world,
+    locations:world.locations.filter(l=>l.locationId===id),
+    propInstances:world.propInstances.filter(p=>p.locationId===id),
+  });
+  return JSON.stringify([normalized.locations,normalized.propInstances]);
+};
+function ExpansionMap({location}:{location:WorldLocationDef}){
+  const scaleX=100/Math.max(1,location.sizeCm.x),scaleZ=100/Math.max(1,location.sizeCm.z);
+  const modules=(location.modules??[]).filter(m=>m.material==='asphalt'||m.role==='foundation'||
+    (m.role==='floor'&&m.id.includes('__auto_cell_'))).slice(0,220);
+  return <div role="img" aria-label="Denah pratinjau perluasan" className="relative h-36 w-full overflow-hidden rounded bg-[#202922]">
+    {modules.map(m=>{
+      const turn=Math.round((m.rotationDeg?.y??0)/90)%2;
+      const width=turn?m.sizeCm.z:m.sizeCm.x,depth=turn?m.sizeCm.x:m.sizeCm.z;
+      return <div key={m.id} title={m.material==='asphalt'?'Jalan':m.role==='foundation'?'Bangunan':'Jalur'}
+        className="absolute" style={{left:(m.centerCm.x-location.originCm.x-width*.5)*scaleX+'%',
+          top:(m.centerCm.z-location.originCm.z-depth*.5)*scaleZ+'%',width:width*scaleX+'%',height:depth*scaleZ+'%',
+          background:m.id.includes('__auto_cell_')?'#d5ad62':m.material==='asphalt'?'#6c7582':'#a29b84'}}/>;
+    })}
+  </div>;
+}
 function replaceLocation(world:EpisodeWorldState,source:EpisodeWorldState,id:string){
   return {...world,locations:world.locations.map(l=>l.locationId===id?source.locations.find(s=>s.locationId===id)??l:l),
     propInstances:[...world.propInstances.filter(p=>p.locationId!==id),...source.propInstances.filter(p=>p.locationId===id)]};
@@ -55,7 +75,7 @@ export function WorldExpansionPanel({world,location,commit}:{world:EpisodeWorldS
       </button>
     </div>
     <div className="flex flex-wrap gap-2">
-      <label>Arah <select className={selectClass} value={direction} onChange={e=>setDirection(e.target.value as WorldDirection)}>
+      <label>Arah <select className={selectClass} value={direction} onChange={e=>{setDirection(e.target.value as WorldDirection);setProposal(undefined);}}>
         {WORLD_DIRECTIONS.map(dir=><option key={dir} value={dir}>{sides[dir]}</option>)}
       </select></label>
       <label>Blok tambahan <input className={selectClass+' w-14'} type="number" min="1" max="8" value={extra}
@@ -83,6 +103,7 @@ export function WorldExpansionPanel({world,location,commit}:{world:EpisodeWorldS
       }}>Undo lokasi</button>
     </div>
     {proposal&&<div role="status" className="rounded border border-[#69543b] p-2">
+      <ExpansionMap location={proposal.result.location}/>
       <p>{proposal.result.tiles} blok arah {sides[direction]} · {proposal.result.location.modules?.length??0} modul total
         {' · '}{proposal.result.addedProps} properti dari proses ini{proposal.result.limit?' · batas kapasitas tercapai':''}</p>
       {proposal.before!==current&&<p>Lokasi berubah. Buat ulang pratinjau sebelum menerapkan.</p>}

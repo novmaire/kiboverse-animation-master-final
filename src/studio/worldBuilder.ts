@@ -1,3 +1,4 @@
+import {expansionCell} from './smartAssemblyTypes';
 import {FantasyStage} from './fantasyStage';
 import type { Vec3Cm, WorldPropPart } from '../types/productionLayout';
 import * as THREE from 'three';
@@ -750,14 +751,17 @@ function buildModularGeometry(modules: NonNullable<WorldLocationDef['modules']>)
   const batches=new Map<string,typeof modules>();
   for(const part of modules){
     const translucent=part.material==='glass'||part.material==='water';
-    const key=translucent?part.id:JSON.stringify([part.kind,part.material,part.colorHex]);
+    const key=translucent?part.id:JSON.stringify([part.kind,part.material,part.colorHex,expansionCell(part.id)]);
     const bucket=batches.get(key)??[];
     bucket.push(part);batches.set(key,bucket);
   }
   const transform=new THREE.Object3D();
+  const geometries=new Map<string,THREE.BufferGeometry>();
+  const materials=new Map<string,THREE.Material>();
   for(const parts of batches.values()){
     const part=parts[0];
-    let geometry:THREE.BufferGeometry;
+    let geometry=geometries.get(part.kind);
+    if(!geometry){
     if(part.kind==='wedge'){
       const section=new THREE.Shape();
       section.moveTo(-.5,-.5);section.lineTo(.5,-.5);section.lineTo(0,.5);section.closePath();
@@ -772,13 +776,17 @@ function buildModularGeometry(modules: NonNullable<WorldLocationDef['modules']>)
     } else {
       geometry=new THREE.BoxGeometry(1,1,1);
     }
+    geometries.set(part.kind,geometry);
+    }
     const surface=part.material;
     const texture=surface==='soil'||surface==='stone'?'concrete':surface==='metal'||surface==='plastic'||surface==='cloud'||surface==='water'?'none':surface;
-    const material=surface==='glass'||surface==='water'
+    const materialKey=surface+' '+part.colorHex;
+    const material=materials.get(materialKey)??(surface==='glass'||surface==='water'
       ? makeGlassMat(part.colorHex,surface==='water'?.76:.44)
       : surface==='cloud'
         ? new THREE.MeshBasicMaterial({color:part.colorHex,fog:true})
-        : makeOpaqueMat(part.colorHex,surface==='metal'?.36:surface==='plastic'?.45:.83,surface==='metal'?.47:.02,texture);
+        : makeOpaqueMat(part.colorHex,surface==='metal'?.36:surface==='plastic'?.45:.83,surface==='metal'?.47:.02,texture));
+    materials.set(materialKey,material);
     const mesh=new THREE.InstancedMesh(geometry,material,parts.length);
     mesh.name=part.id;
     mesh.castShadow=surface!=='glass'&&surface!=='water'&&surface!=='cloud';
@@ -1710,7 +1718,8 @@ export function syncWorldSceneGraph(
   rawWorld: EpisodeWorldState | null | undefined,
   evaluated: EvaluatedWorldState,
   onAsyncAssetReady: () => void,
-  visual?: EvaluatedVisualState | null
+  visual?: EvaluatedVisualState | null,
+  previewEyeCm?: Vec3Cm
 ): { loadingCount: number } {
   let loadingCount = 0;
   handle.fantasy.update(evaluated.creatureActors??[],evaluated.fantasyFrames??[]);
@@ -1744,6 +1753,10 @@ export function syncWorldSceneGraph(
 
   const activeIds = new Set<string>();
   for (const prop of evaluated.props) {
+    if(previewEyeCm&&expansionCell(prop.instanceId)){
+      const p=prop.positionCm;
+      if(Math.hypot(p.x-previewEyeCm.x,p.z-previewEyeCm.z)>18000)continue;
+    }
     activeIds.add(prop.instanceId);
     let glbStatus: 'none' | 'loading' | 'ready' | 'failed' = 'none';
     let glbTemplate: THREE.Group | undefined;

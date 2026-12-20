@@ -84,3 +84,5 @@ export function sanitizeLocationAssembly(raw:unknown):LocationAssembly|undefined
   return {seed:a.seed.slice(0,120),assetId:a.assetId.slice(0,120),tiles,seams,population:sanitizePopulation(a.population),
     locked:a.locked===true,lockedIds:Array.isArray(a.lockedIds)?a.lockedIds.filter((id):id is string=>typeof id==='string').slice(0,3000):[]};
 }
+
+export const expansionCell=(id:string)=>id.match(/__auto_cell_(?:north|south|east|west)_\d+__/)?.[0];

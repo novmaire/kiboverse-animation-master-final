@@ -290,7 +290,7 @@ export function StoryboardImportPanel({
             Impor Otomatis Storyboard (PDF / JSON)
           </span>
         </div>
-        <span className="font-mono text-[11px] text-[#E5B454] shrink-0">P2.6 · Skema v2</span>
+        <span className="font-mono text-[11px] text-[#E5B454] shrink-0">P2.5C.1 · Skema v1–v2</span>
       </button>
 
       {panelOpen && (

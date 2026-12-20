@@ -1,0 +1,254 @@
+{
+  "schema": "kiboverse-structured-storyboard-v2",
+  "schemaVersion": 2,
+  "episodeId": "p25c1-c",
+  "episodeTitle": "Sinyal dari dunia anomali",
+  "genre": "Petualangan",
+  "language": "id",
+  "scriptText": "Hujan turun di atas jalur pulau anomali.\nPortal menyala saat penjaga bayangan muncul di hadapan Kibo dan Lumi.",
+  "cast": [
+    {
+      "castId": "kibo",
+      "name": "Kibo"
+    },
+    {
+      "castId": "lumi",
+      "name": "Lumi"
+    },
+    {
+      "castId": "kucing",
+      "name": "Arang",
+      "asset": "kucing",
+      "creature": {
+        "assetId": "cat-tabby",
+        "scale": 1
+      }
+    },
+    {
+      "castId": "bayangan",
+      "name": "Penjaga",
+      "asset": {
+        "id": "shadow-being",
+        "category": "monster"
+      },
+      "creature": {
+        "assetId": "shadow-being",
+        "dimensionsCm": {
+          "x": 420,
+          "y": 2000,
+          "z": 250
+        }
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "wilayah-anomali",
+      "title": "Wilayah Anomali",
+      "locationId": "pulau",
+      "shots": [
+        {
+          "id": "perluasan-anomali",
+          "title": "Perluasan Anomali",
+          "durationSec": 4,
+          "castPlacements": [
+            {
+              "castId": "kibo",
+              "positionCm": {
+                "x": -135,
+                "y": 0,
+                "z": 100
+              }
+            },
+            {
+              "castId": "lumi",
+              "positionCm": {
+                "x": 115,
+                "y": 0,
+                "z": 124
+              }
+            },
+            {
+              "castId": "kucing",
+              "positionCm": {
+                "x": 152,
+                "y": 0,
+                "z": 45
+              },
+              "creatureMotion": "idle"
+            }
+          ],
+          "cameraSpec": {
+            "shotType": "establishing",
+            "positionCm": {
+              "x": -1950,
+              "y": 1870,
+              "z": 4670
+            },
+            "targetCm": {
+              "x": 0,
+              "y": 110,
+              "z": 860
+            },
+            "verticalFovDeg": 53,
+            "aspect": 1.3333333333333333
+          }
+        },
+        {
+          "id": "penjaga",
+          "title": "Penjaga",
+          "durationSec": 5,
+          "castPlacements": [
+            {
+              "castId": "kibo",
+              "positionCm": {
+                "x": -235,
+                "y": 0,
+                "z": 220
+              }
+            },
+            {
+              "castId": "lumi",
+              "positionCm": {
+                "x": 230,
+                "y": 0,
+                "z": 140
+              }
+            },
+            {
+              "castId": "kucing",
+              "positionCm": {
+                "x": 215,
+                "y": 0,
+                "z": 290
+              },
+              "creatureMotion": "idle"
+            },
+            {
+              "castId": "bayangan",
+              "positionCm": {
+                "x": 0,
+                "y": 0,
+                "z": 150
+              },
+              "creatureMotion": "idle",
+              "creatureExpression": "threatening",
+              "lookAtActorId": "kibo"
+            }
+          ],
+          "cameraSpec": {
+            "shotType": "wide",
+            "positionCm": {
+              "x": -810,
+              "y": 1090,
+              "z": 2710
+            },
+            "targetCm": {
+              "x": 0,
+              "y": 970,
+              "z": 150
+            },
+            "subjectRef": {
+              "kind": "actor",
+              "id": "bayangan"
+            },
+            "aspect": 1.3333333333333333,
+            "verticalFovDeg": 57
+          }
+        }
+      ]
+    }
+  ],
+  "world": {
+    "autoBuild": {
+      "locations": [
+        {
+          "locationId": "pulau",
+          "asset": "dunia anomali",
+          "seed": "anomali-utara",
+          "lighting": "sky-island",
+          "expansion": {
+            "blocks": 1,
+            "direction": "north",
+            "population": {
+              "vegetation": "rendah"
+            }
+          },
+          "effects": [
+            {
+              "asset": "hujan",
+              "id": "hujan",
+              "startSec": 0,
+              "durationSec": 9,
+              "density": 54,
+              "positionCm": {
+                "x": 45,
+                "y": 300,
+                "z": 40
+              },
+              "sizeCm": 1700
+            },
+            {
+              "asset": "portal",
+              "id": "portal",
+              "shotId": "penjaga",
+              "startSec": 0,
+              "durationSec": 4,
+              "positionCm": {
+                "x": 340,
+                "y": 132,
+                "z": 180
+              },
+              "sizeCm": 240
+            },
+            {
+              "asset": "sihir",
+              "id": "sihir",
+              "shotId": "penjaga",
+              "startSec": 0,
+              "durationSec": 4,
+              "positionCm": {
+                "x": 0,
+                "y": 6,
+                "z": 0
+              },
+              "attachment": {
+                "kind": "actor",
+                "id": "bayangan",
+                "anchor": "eyes"
+              },
+              "sizeCm": 80
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "targetDurationSec": 9,
+  "cues": [
+    {
+      "id": "narasi-1",
+      "kind": "narration",
+      "speakerId": "narrator",
+      "speakerName": "Narator",
+      "text": "Hujan turun di atas jalur pulau anomali.",
+      "startSec": 0.1,
+      "endSec": 3.5,
+      "shotId": "perluasan-anomali",
+      "voStatus": "waiting_vo",
+      "timingSource": "planned"
+    },
+    {
+      "id": "narasi-2",
+      "kind": "narration",
+      "speakerId": "narrator",
+      "speakerName": "Narator",
+      "text": "Portal menyala saat penjaga bayangan muncul di hadapan Kibo dan Lumi.",
+      "startSec": 4.1,
+      "endSec": 8.4,
+      "shotId": "penjaga",
+      "voStatus": "waiting_vo",
+      "timingSource": "planned"
+    }
+  ]
+}

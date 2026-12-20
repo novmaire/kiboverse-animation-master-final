@@ -1,0 +1,97 @@
+{
+  "fixtures": [
+    {
+      "file": "test-a-perumahan-kota.json",
+      "productionReady": true,
+      "locations": 2,
+      "scenes": 3,
+      "shots": 5,
+      "narrationCues": 2,
+      "cast": 4,
+      "warnings": [],
+      "plan": [
+        {
+          "locationId": "perumahan",
+          "beforeModules": 712,
+          "modules": 1352,
+          "props": 226,
+          "tiles": 2,
+          "routeCount": 5
+        },
+        {
+          "locationId": "pusat-kota",
+          "beforeModules": 1809,
+          "modules": 1809,
+          "props": 147,
+          "tiles": 0,
+          "routeCount": 3
+        }
+      ],
+      "assetResolutions": 5
+    },
+    {
+      "file": "test-b-aktivitas-interior.json",
+      "productionReady": true,
+      "locations": 2,
+      "scenes": 3,
+      "shots": 4,
+      "narrationCues": 2,
+      "cast": 3,
+      "warnings": [],
+      "plan": [
+        {
+          "locationId": "rumah",
+          "beforeModules": 171,
+          "modules": 171,
+          "props": 9,
+          "tiles": 0,
+          "routeCount": 0
+        },
+        {
+          "locationId": "sekolah",
+          "beforeModules": 454,
+          "modules": 454,
+          "props": 47,
+          "tiles": 0,
+          "routeCount": 0
+        }
+      ],
+      "assetResolutions": 6
+    },
+    {
+      "file": "test-c-dunia-anomali.json",
+      "productionReady": true,
+      "locations": 1,
+      "scenes": 1,
+      "shots": 2,
+      "narrationCues": 2,
+      "cast": 4,
+      "warnings": [],
+      "plan": [
+        {
+          "locationId": "pulau",
+          "beforeModules": 162,
+          "modules": 174,
+          "props": 10,
+          "tiles": 4,
+          "routeCount": 5
+        }
+      ],
+      "assetResolutions": 7
+    }
+  ],
+  "deterministic": true,
+  "jsonZip": true,
+  "pdfEmbeddedJson": true,
+  "collisionRoute": {
+    "groundsCm": [
+      0,
+      5,
+      5
+    ],
+    "kiboMovedCm": 1829
+  },
+  "locks": true,
+  "blockLengthCm": 2650,
+  "giantCm": 2000
+}

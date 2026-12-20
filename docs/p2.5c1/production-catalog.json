@@ -1,0 +1,1278 @@
+{
+  "storyboardSchemas": [
+    "kiboverse-structured-storyboard-v1",
+    "kiboverse-structured-storyboard-v2",
+    "kiboverse-episode-json-v2"
+  ],
+  "schemaVersions": [
+    1,
+    2
+  ],
+  "worldUnit": "cm",
+  "axes": {
+    "right": "+X",
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "defaultAspect": 0.5625,
+  "time": {
+    "unit": "second",
+    "display": "MM:SS.mmm",
+    "contactFramesPerSecond": 30
+  },
+  "worldCatalog": "public/assets/world/p2.5b/catalog.json",
+  "worldEntries": 267,
+  "categoryCounts": {
+    "building": 28,
+    "environment": 10,
+    "road": 20,
+    "sky": 10,
+    "vegetation": 20,
+    "vehicle": 18,
+    "exterior": 25,
+    "interior": 45,
+    "story": 15,
+    "environment-component": 10,
+    "lighting": 14,
+    "animal": 20,
+    "monster": 10,
+    "special-environment": 6,
+    "weather": 6,
+    "vfx": 10
+  },
+  "characterManifest": "src/studio/permanentCharacters.json",
+  "permanentLibrary": "src/studio/permanentLibrary.json",
+  "profiles": [
+    {
+      "id": "builtin-lumi-standar-utama",
+      "name": "Lumi - Standar Utama",
+      "characterType": "female_standard",
+      "locked": true
+    },
+    {
+      "id": "char-1797480322252-b4imh",
+      "name": "Kibo",
+      "characterType": "male_standard",
+      "locked": true
+    },
+    {
+      "id": "npc-p24-adult-male",
+      "name": "NPC · Laki-laki dewasa",
+      "characterType": "male_adult",
+      "locked": true
+    },
+    {
+      "id": "npc-p24-adult-female",
+      "name": "NPC · Perempuan dewasa",
+      "characterType": "female_adult",
+      "locked": true
+    },
+    {
+      "id": "npc-p24-boy",
+      "name": "NPC · Anak laki-laki",
+      "characterType": "boy_child",
+      "locked": true
+    },
+    {
+      "id": "npc-p24-girl",
+      "name": "NPC · Anak perempuan",
+      "characterType": "girl_child",
+      "locked": true
+    }
+  ],
+  "permanentLibraryIds": [
+    {
+      "id": "builtin-lumi-standar-utama",
+      "name": "Lumi - Standar Utama",
+      "category": "character"
+    },
+    {
+      "id": "builtin_acc_bonnet",
+      "name": "Bonnet",
+      "category": "accessory"
+    },
+    {
+      "id": "builtin_acc_bows",
+      "name": "Pita",
+      "category": "accessory"
+    },
+    {
+      "id": "builtin_acc_clips",
+      "name": "Jepit Rambut",
+      "category": "accessory"
+    },
+    {
+      "id": "builtin_acc_flowers",
+      "name": "Bunga",
+      "category": "accessory"
+    },
+    {
+      "id": "builtin_acc_hat",
+      "name": "Topi",
+      "category": "accessory"
+    },
+    {
+      "id": "builtin_acc_headband",
+      "name": "Bando",
+      "category": "accessory"
+    },
+    {
+      "id": "builtin_acc_headphones",
+      "name": "Headphone",
+      "category": "accessory"
+    },
+    {
+      "id": "builtin_acc_none",
+      "name": "Tanpa Aksesori",
+      "category": "accessory"
+    },
+    {
+      "id": "builtin_body_boy_child",
+      "name": "Anak Laki-laki",
+      "category": "body"
+    },
+    {
+      "id": "builtin_body_elder_female",
+      "name": "Lansia Perempuan",
+      "category": "body"
+    },
+    {
+      "id": "builtin_body_elder_male",
+      "name": "Lansia Laki-laki",
+      "category": "body"
+    },
+    {
+      "id": "builtin_body_female_adult",
+      "name": "Perempuan Dewasa",
+      "category": "body"
+    },
+    {
+      "id": "builtin_body_female_standard",
+      "name": "Perempuan Standar",
+      "category": "body"
+    },
+    {
+      "id": "builtin_body_girl_child",
+      "name": "Anak Perempuan",
+      "category": "body"
+    },
+    {
+      "id": "builtin_body_male_adult",
+      "name": "Laki-laki Dewasa",
+      "category": "body"
+    },
+    {
+      "id": "builtin_body_male_standard",
+      "name": "Laki-laki Standar",
+      "category": "body"
+    },
+    {
+      "id": "builtin_body_neutral_adult",
+      "name": "Dewasa Netral",
+      "category": "body"
+    },
+    {
+      "id": "builtin_body_profile_lumi_default",
+      "name": "Default Lumi",
+      "category": "body"
+    },
+    {
+      "id": "builtin_body_profile_male_r15_blocky",
+      "name": "Male R15 Blocky Body",
+      "category": "body"
+    },
+    {
+      "id": "builtin_clothing_lumi_pastel_default",
+      "name": "Lumi Pastel Original",
+      "category": "clothing"
+    },
+    {
+      "id": "builtin_clothing_vintage_plaid_streetwear",
+      "name": "Vintage Plaid Streetwear",
+      "category": "clothing"
+    },
+    {
+      "id": "builtin_clothing_black_ny_layered_streetwear",
+      "name": "Black NY Layered Streetwear",
+      "category": "clothing"
+    },
+    {
+      "id": "builtin_clothing_pink_sweater_baggy_denim",
+      "name": "Pink Sweater Baggy Denim",
+      "category": "clothing"
+    },
+    {
+      "id": "builtin_clothing_navy_hoodie_soft_wide_pants",
+      "name": "Navy Hoodie Soft Wide Pants",
+      "category": "clothing"
+    },
+    {
+      "id": "builtin_clothing_yellow_blue_raglan_88",
+      "name": "Yellow Blue Raglan 88",
+      "category": "clothing"
+    },
+    {
+      "id": "builtin_clothing_peanuts_varsity_casual",
+      "name": "Peanuts Varsity Casual",
+      "category": "clothing"
+    },
+    {
+      "id": "builtin_clothing_black_flame_hoodie",
+      "name": "Black Flame Hoodie",
+      "category": "clothing"
+    },
+    {
+      "id": "builtin_face_calm_lavender",
+      "name": "Calm Lavender",
+      "category": "face"
+    },
+    {
+      "id": "builtin_face_doll_eyes",
+      "name": "Doll Eyes",
+      "category": "face"
+    },
+    {
+      "id": "builtin_face_dreamy_eyes",
+      "name": "Dreamy Eyes",
+      "category": "face"
+    },
+    {
+      "id": "builtin_face_editorial_gloss",
+      "name": "Editorial Gaze",
+      "category": "face"
+    },
+    {
+      "id": "builtin_face_fang_smirk",
+      "name": "Fang Smirk",
+      "category": "face"
+    },
+    {
+      "id": "builtin_face_fierce_slit",
+      "name": "Fierce Brow Slit",
+      "category": "face"
+    },
+    {
+      "id": "builtin_face_fox_stoic",
+      "name": "Fox Stoic",
+      "category": "face"
+    },
+    {
+      "id": "builtin_face_intimidating_face",
+      "name": "Intimidating Face",
+      "category": "face"
+    },
+    {
+      "id": "builtin_face_kawaii_eyes",
+      "name": "Kawaii Eyes",
+      "category": "face"
+    },
+    {
+      "id": "builtin_face_lilac_cat",
+      "name": "Lilac Cat Slit",
+      "category": "face"
+    },
+    {
+      "id": "builtin_face_original_lumi",
+      "name": "Original Lumi",
+      "category": "face"
+    },
+    {
+      "id": "builtin_face_stoic_slit",
+      "name": "Stoic Slit",
+      "category": "face"
+    },
+    {
+      "id": "builtin_face_sweet_anime",
+      "name": "Sweet Anime Eyes",
+      "category": "face"
+    },
+    {
+      "id": "builtin_face_uwu_chibi",
+      "name": "Cute UwU",
+      "category": "face"
+    },
+    {
+      "id": "builtin_face_xd_tongue",
+      "name": "Playful XD :D",
+      "category": "face"
+    },
+    {
+      "id": "glb-1797205760610-y9qq4",
+      "name": "ponytail pink",
+      "category": "hair"
+    },
+    {
+      "id": "builtin_head_classic_boxy",
+      "name": "Classic Boxy",
+      "category": "head"
+    },
+    {
+      "id": "builtin_head_classic_rounded",
+      "name": "Classic Rounded",
+      "category": "head"
+    },
+    {
+      "id": "builtin_head_cute_chibi_box",
+      "name": "Cute Chibi Box",
+      "category": "head"
+    },
+    {
+      "id": "builtin_head_rounded_top_boxy",
+      "name": "Rounded Top Boxy",
+      "category": "head"
+    },
+    {
+      "id": "builtin_head_slim_boxy",
+      "name": "Slim Boxy",
+      "category": "head"
+    },
+    {
+      "id": "builtin_head_soft_boxy",
+      "name": "Soft Boxy",
+      "category": "head"
+    },
+    {
+      "id": "builtin_head_soft_oval",
+      "name": "Soft Oval",
+      "category": "head"
+    },
+    {
+      "id": "builtin_head_soft_round",
+      "name": "Soft Round",
+      "category": "head"
+    },
+    {
+      "id": "builtin_head_wide_boxy",
+      "name": "Wide Boxy",
+      "category": "head"
+    },
+    {
+      "id": "glb-1797412896135-izpaf",
+      "name": "Rambut Perak",
+      "category": "hair"
+    },
+    {
+      "id": "char-1797480322252-b4imh",
+      "name": "Kibo",
+      "category": "character"
+    },
+    {
+      "id": "glb-zip-1797480322061-qhja",
+      "name": "Rambut Perak",
+      "category": "hair"
+    }
+  ],
+  "worldTemplates": [
+    {
+      "id": "house",
+      "name": "Rumah tinggal"
+    },
+    {
+      "id": "city",
+      "name": "Jalan perkotaan"
+    },
+    {
+      "id": "sky",
+      "name": "Pulau di atas awan"
+    },
+    {
+      "id": "rural",
+      "name": "Pedesaan"
+    },
+    {
+      "id": "mountain",
+      "name": "Pegunungan"
+    },
+    {
+      "id": "forest",
+      "name": "Hutan"
+    },
+    {
+      "id": "water",
+      "name": "Tepi perairan"
+    },
+    {
+      "id": "underground",
+      "name": "Bawah tanah"
+    },
+    {
+      "id": "underwater",
+      "name": "Bawah laut"
+    },
+    {
+      "id": "fantasy",
+      "name": "Fantasi melayang"
+    }
+  ],
+  "npcRoles": [
+    {
+      "id": "mayor",
+      "label": "Wali Kota"
+    },
+    {
+      "id": "director",
+      "label": "Direktur"
+    },
+    {
+      "id": "office_worker",
+      "label": "Pegawai Kantor"
+    },
+    {
+      "id": "police",
+      "label": "Polisi"
+    },
+    {
+      "id": "doctor",
+      "label": "Dokter"
+    },
+    {
+      "id": "nurse",
+      "label": "Perawat"
+    },
+    {
+      "id": "teacher",
+      "label": "Guru"
+    },
+    {
+      "id": "student",
+      "label": "Siswa"
+    },
+    {
+      "id": "security_guard",
+      "label": "Satpam"
+    },
+    {
+      "id": "chef",
+      "label": "Koki"
+    },
+    {
+      "id": "hotel_staff",
+      "label": "Petugas Hotel"
+    },
+    {
+      "id": "driver",
+      "label": "Sopir"
+    },
+    {
+      "id": "construction_worker",
+      "label": "Pekerja Konstruksi"
+    },
+    {
+      "id": "cleaner",
+      "label": "Petugas Kebersihan"
+    },
+    {
+      "id": "citizen",
+      "label": "Warga Biasa"
+    }
+  ],
+  "npcContexts": [
+    {
+      "id": "formal_event",
+      "label": "Acara Formal"
+    },
+    {
+      "id": "office",
+      "label": "Kantor"
+    },
+    {
+      "id": "workplace",
+      "label": "Tempat Kerja"
+    },
+    {
+      "id": "school",
+      "label": "Sekolah"
+    },
+    {
+      "id": "hospital",
+      "label": "Rumah Sakit"
+    },
+    {
+      "id": "outdoor",
+      "label": "Outdoor"
+    },
+    {
+      "id": "casual",
+      "label": "Kasual"
+    },
+    {
+      "id": "home",
+      "label": "Rumah"
+    },
+    {
+      "id": "sleepwear",
+      "label": "Tidur / Piyama"
+    },
+    {
+      "id": "sports",
+      "label": "Olahraga"
+    }
+  ],
+  "populationLevels": {
+    "sepi": 0,
+    "rendah": 0.35,
+    "normal": 0.65,
+    "ramai": 0.85,
+    "sangat-ramai": 1
+  },
+  "creatures": [
+    {
+      "id": "cat-tabby",
+      "name": "Kucing belang",
+      "category": "animal",
+      "family": "quadruped",
+      "defaultMotion": "walk"
+    },
+    {
+      "id": "cat-siamese",
+      "name": "Kucing siam",
+      "category": "animal",
+      "family": "quadruped",
+      "defaultMotion": "walk"
+    },
+    {
+      "id": "cat-persian",
+      "name": "Kucing persia",
+      "category": "animal",
+      "family": "quadruped",
+      "defaultMotion": "walk"
+    },
+    {
+      "id": "dog-shiba",
+      "name": "Anjing shiba",
+      "category": "animal",
+      "family": "quadruped",
+      "defaultMotion": "run"
+    },
+    {
+      "id": "dog-corgi",
+      "name": "Anjing corgi",
+      "category": "animal",
+      "family": "quadruped",
+      "defaultMotion": "run"
+    },
+    {
+      "id": "dog-retriever",
+      "name": "Anjing retriever",
+      "category": "animal",
+      "family": "quadruped",
+      "defaultMotion": "run"
+    },
+    {
+      "id": "bird-sparrow",
+      "name": "Burung pipit",
+      "category": "animal",
+      "family": "winged",
+      "defaultMotion": "fly"
+    },
+    {
+      "id": "bird-kingfisher",
+      "name": "Burung raja udang",
+      "category": "animal",
+      "family": "winged",
+      "defaultMotion": "fly"
+    },
+    {
+      "id": "bird-parrot",
+      "name": "Burung nuri",
+      "category": "animal",
+      "family": "winged",
+      "defaultMotion": "fly"
+    },
+    {
+      "id": "chicken",
+      "name": "Ayam",
+      "category": "animal",
+      "family": "biped",
+      "defaultMotion": "walk"
+    },
+    {
+      "id": "duck",
+      "name": "Bebek",
+      "category": "animal",
+      "family": "biped",
+      "defaultMotion": "walk"
+    },
+    {
+      "id": "rabbit",
+      "name": "Kelinci",
+      "category": "animal",
+      "family": "quadruped",
+      "defaultMotion": "hop"
+    },
+    {
+      "id": "mouse",
+      "name": "Tikus",
+      "category": "animal",
+      "family": "quadruped",
+      "defaultMotion": "run"
+    },
+    {
+      "id": "cow",
+      "name": "Sapi",
+      "category": "animal",
+      "family": "quadruped",
+      "defaultMotion": "walk"
+    },
+    {
+      "id": "goat",
+      "name": "Kambing",
+      "category": "animal",
+      "family": "quadruped",
+      "defaultMotion": "walk"
+    },
+    {
+      "id": "horse",
+      "name": "Kuda",
+      "category": "animal",
+      "family": "quadruped",
+      "defaultMotion": "run"
+    },
+    {
+      "id": "butterfly",
+      "name": "Kupu-kupu",
+      "category": "animal",
+      "family": "winged",
+      "defaultMotion": "fly"
+    },
+    {
+      "id": "frog",
+      "name": "Katak",
+      "category": "animal",
+      "family": "quadruped",
+      "defaultMotion": "hop"
+    },
+    {
+      "id": "fish-koi",
+      "name": "Ikan koi",
+      "category": "animal",
+      "family": "swimmer",
+      "defaultMotion": "swim"
+    },
+    {
+      "id": "fish-angelfish",
+      "name": "Ikan manfish",
+      "category": "animal",
+      "family": "swimmer",
+      "defaultMotion": "swim"
+    },
+    {
+      "id": "slime",
+      "name": "Slime",
+      "category": "monster",
+      "family": "amorphous",
+      "defaultMotion": "hop"
+    },
+    {
+      "id": "shadow-being",
+      "name": "Makhluk bayangan",
+      "category": "monster",
+      "family": "amorphous",
+      "defaultMotion": "hover"
+    },
+    {
+      "id": "cyclops",
+      "name": "Monster mata satu",
+      "category": "monster",
+      "family": "biped",
+      "defaultMotion": "walk"
+    },
+    {
+      "id": "floating-ghost",
+      "name": "Hantu melayang",
+      "category": "monster",
+      "family": "amorphous",
+      "defaultMotion": "hover"
+    },
+    {
+      "id": "mimic",
+      "name": "Peti mimic",
+      "category": "monster",
+      "family": "amorphous",
+      "defaultMotion": "react"
+    },
+    {
+      "id": "alien",
+      "name": "Alien antena",
+      "category": "monster",
+      "family": "biped",
+      "defaultMotion": "walk"
+    },
+    {
+      "id": "golem",
+      "name": "Monster batu",
+      "category": "monster",
+      "family": "biped",
+      "defaultMotion": "walk"
+    },
+    {
+      "id": "giant-spider",
+      "name": "Laba-laba raksasa",
+      "category": "monster",
+      "family": "arachnid",
+      "defaultMotion": "prowl"
+    },
+    {
+      "id": "living-plant",
+      "name": "Tanaman hidup",
+      "category": "monster",
+      "family": "plant",
+      "defaultMotion": "bloom"
+    },
+    {
+      "id": "floating-eye",
+      "name": "Mata melayang",
+      "category": "monster",
+      "family": "amorphous",
+      "defaultMotion": "hover"
+    }
+  ],
+  "creatureMotions": [
+    "idle",
+    "walk",
+    "run",
+    "hop",
+    "fly",
+    "swim",
+    "hover",
+    "prowl",
+    "bloom",
+    "react"
+  ],
+  "animalExpressions": [
+    "neutral",
+    "happy",
+    "alert",
+    "sleepy"
+  ],
+  "monsterExpressions": [
+    "neutral",
+    "alert",
+    "angry",
+    "threatening",
+    "startled",
+    "reactive"
+  ],
+  "weatherAndEffects": [
+    {
+      "id": "rain",
+      "title": "Hujan",
+      "kind": "weather",
+      "color": "#B2DBED",
+      "density": 92,
+      "speedCmSec": 490
+    },
+    {
+      "id": "snowfall",
+      "title": "Salju",
+      "kind": "weather",
+      "color": "#E5EFFB",
+      "density": 90,
+      "speedCmSec": 83
+    },
+    {
+      "id": "lightning",
+      "title": "Petir",
+      "kind": "weather",
+      "color": "#EFF2F9",
+      "density": 20,
+      "speedCmSec": 245
+    },
+    {
+      "id": "wind",
+      "title": "Angin",
+      "kind": "weather",
+      "color": "#C4CAB1",
+      "density": 55,
+      "speedCmSec": 196
+    },
+    {
+      "id": "fog",
+      "title": "Kabut",
+      "kind": "weather",
+      "color": "#BEC9CF",
+      "density": 65,
+      "speedCmSec": 41
+    },
+    {
+      "id": "thunderstorm",
+      "title": "Badai",
+      "kind": "weather",
+      "color": "#A6BFCE",
+      "density": 122,
+      "speedCmSec": 640
+    },
+    {
+      "id": "fire",
+      "title": "Api",
+      "kind": "vfx",
+      "color": "#FF9B42",
+      "density": 76,
+      "speedCmSec": 170
+    },
+    {
+      "id": "smoke",
+      "title": "Asap",
+      "kind": "vfx",
+      "color": "#9BA2AE",
+      "density": 64,
+      "speedCmSec": 84
+    },
+    {
+      "id": "dust",
+      "title": "Debu",
+      "kind": "vfx",
+      "color": "#D0AF87",
+      "density": 63,
+      "speedCmSec": 91
+    },
+    {
+      "id": "water-splash",
+      "title": "Percikan air",
+      "kind": "vfx",
+      "color": "#92D5EE",
+      "density": 82,
+      "speedCmSec": 218
+    },
+    {
+      "id": "stylized-burst",
+      "title": "Ledakan stylized",
+      "kind": "vfx",
+      "color": "#FFAC5A",
+      "density": 92,
+      "speedCmSec": 276
+    },
+    {
+      "id": "portal",
+      "title": "Portal",
+      "kind": "vfx",
+      "color": "#A992F8",
+      "density": 72,
+      "speedCmSec": 124
+    },
+    {
+      "id": "teleport",
+      "title": "Teleportasi",
+      "kind": "vfx",
+      "color": "#91E2EA",
+      "density": 79,
+      "speedCmSec": 206
+    },
+    {
+      "id": "energy-aura",
+      "title": "Aura energi",
+      "kind": "vfx",
+      "color": "#80D9AE",
+      "density": 68,
+      "speedCmSec": 103
+    },
+    {
+      "id": "light-flash",
+      "title": "Kilatan cahaya",
+      "kind": "vfx",
+      "color": "#FAE6AB",
+      "density": 55,
+      "speedCmSec": 181
+    },
+    {
+      "id": "magic-particles",
+      "title": "Partikel sihir",
+      "kind": "vfx",
+      "color": "#DBA9EC",
+      "density": 84,
+      "speedCmSec": 121
+    }
+  ],
+  "shots": [
+    "establishing",
+    "extreme_wide",
+    "wide",
+    "full_body",
+    "medium_wide",
+    "medium",
+    "two_shot",
+    "ots",
+    "pov",
+    "insert",
+    "close_up",
+    "reaction",
+    "high_angle",
+    "low_angle",
+    "reveal"
+  ],
+  "cameraMoves": [
+    "static",
+    "pan",
+    "tilt",
+    "dolly_in",
+    "dolly_out",
+    "truck",
+    "pedestal",
+    "orbit",
+    "follow",
+    "reveal",
+    "zoom"
+  ],
+  "humanMotions": [
+    {
+      "id": "idle",
+      "name": "Diam",
+      "category": "dasar",
+      "defaultDurationSec": 3.14,
+      "defaultLoop": true,
+      "defaultRootMode": "in_place",
+      "layer": "base"
+    },
+    {
+      "id": "look_turn",
+      "name": "Menoleh",
+      "category": "dasar",
+      "defaultDurationSec": 3,
+      "defaultLoop": true,
+      "defaultRootMode": "in_place",
+      "layer": "base"
+    },
+    {
+      "id": "walk",
+      "name": "Jalan",
+      "category": "dasar",
+      "defaultDurationSec": 1.16,
+      "defaultLoop": true,
+      "defaultRootMode": "in_place",
+      "layer": "base"
+    },
+    {
+      "id": "walk_slow",
+      "name": "Jalan pelan",
+      "category": "dasar",
+      "defaultDurationSec": 1.75,
+      "defaultLoop": true,
+      "defaultRootMode": "in_place",
+      "layer": "base"
+    },
+    {
+      "id": "run",
+      "name": "Lari",
+      "category": "dasar",
+      "defaultDurationSec": 0.68,
+      "defaultLoop": true,
+      "defaultRootMode": "in_place",
+      "layer": "base"
+    },
+    {
+      "id": "sprint",
+      "name": "Sprint",
+      "category": "dasar",
+      "defaultDurationSec": 1.4,
+      "defaultLoop": true,
+      "defaultRootMode": "in_place",
+      "layer": "base"
+    },
+    {
+      "id": "jump",
+      "name": "Lompat",
+      "category": "dasar",
+      "defaultDurationSec": 0.74,
+      "defaultLoop": false,
+      "defaultRootMode": "in_place",
+      "layer": "base"
+    },
+    {
+      "id": "sit",
+      "name": "Duduk",
+      "category": "dasar",
+      "defaultDurationSec": 1.5,
+      "defaultLoop": false,
+      "defaultRootMode": "in_place",
+      "layer": "base"
+    },
+    {
+      "id": "stand_up",
+      "name": "Bangun",
+      "category": "dasar",
+      "defaultDurationSec": 1.35,
+      "defaultLoop": false,
+      "defaultRootMode": "in_place",
+      "layer": "base"
+    },
+    {
+      "id": "crouch",
+      "name": "Jongkok",
+      "category": "dasar",
+      "defaultDurationSec": 1.4,
+      "defaultLoop": false,
+      "defaultRootMode": "in_place",
+      "layer": "base"
+    },
+    {
+      "id": "bend",
+      "name": "Membungkuk",
+      "category": "dasar",
+      "defaultDurationSec": 1.5,
+      "defaultLoop": false,
+      "defaultRootMode": "in_place",
+      "layer": "base"
+    },
+    {
+      "id": "lie_down",
+      "name": "Berbaring",
+      "category": "dasar",
+      "defaultDurationSec": 2.1,
+      "defaultLoop": false,
+      "defaultRootMode": "in_place",
+      "layer": "base"
+    },
+    {
+      "id": "wake_up",
+      "name": "Bangun tidur",
+      "category": "dasar",
+      "defaultDurationSec": 2.2,
+      "defaultLoop": false,
+      "defaultRootMode": "in_place",
+      "layer": "base"
+    },
+    {
+      "id": "wave",
+      "name": "Melambaikan tangan",
+      "category": "interaktif",
+      "defaultDurationSec": 1.8,
+      "defaultLoop": true,
+      "defaultRootMode": "in_place",
+      "layer": "upper_body"
+    },
+    {
+      "id": "point",
+      "name": "Menunjuk",
+      "category": "interaktif",
+      "defaultDurationSec": 1.6,
+      "defaultLoop": false,
+      "defaultRootMode": "in_place",
+      "layer": "upper_body"
+    },
+    {
+      "id": "nod",
+      "name": "Mengangguk",
+      "category": "interaktif",
+      "defaultDurationSec": 1.15,
+      "defaultLoop": false,
+      "defaultRootMode": "in_place",
+      "layer": "head_only"
+    },
+    {
+      "id": "shake_head",
+      "name": "Menggeleng",
+      "category": "interaktif",
+      "defaultDurationSec": 1.25,
+      "defaultLoop": false,
+      "defaultRootMode": "in_place",
+      "layer": "head_only"
+    },
+    {
+      "id": "talk",
+      "name": "Berbicara",
+      "category": "interaktif",
+      "defaultDurationSec": 2.4,
+      "defaultLoop": true,
+      "defaultRootMode": "in_place",
+      "layer": "upper_body"
+    },
+    {
+      "id": "shrug",
+      "name": "Mengangkat bahu",
+      "category": "interaktif",
+      "defaultDurationSec": 1.45,
+      "defaultLoop": false,
+      "defaultRootMode": "in_place",
+      "layer": "upper_body"
+    },
+    {
+      "id": "cross_arms",
+      "name": "Melipat tangan",
+      "category": "interaktif",
+      "defaultDurationSec": 2,
+      "defaultLoop": false,
+      "defaultRootMode": "in_place",
+      "layer": "upper_body"
+    },
+    {
+      "id": "hold_phone",
+      "name": "Memegang HP",
+      "category": "interaktif",
+      "defaultDurationSec": 2.4,
+      "defaultLoop": true,
+      "defaultRootMode": "in_place",
+      "layer": "upper_body"
+    },
+    {
+      "id": "type_phone",
+      "name": "Mengetik HP",
+      "category": "interaktif",
+      "defaultDurationSec": 1.8,
+      "defaultLoop": true,
+      "defaultRootMode": "in_place",
+      "layer": "upper_body"
+    },
+    {
+      "id": "reach",
+      "name": "Meraih",
+      "category": "interaktif",
+      "defaultDurationSec": 1.6,
+      "defaultLoop": false,
+      "defaultRootMode": "in_place",
+      "layer": "upper_body"
+    },
+    {
+      "id": "carry",
+      "name": "Membawa",
+      "category": "interaktif",
+      "defaultDurationSec": 2.2,
+      "defaultLoop": true,
+      "defaultRootMode": "in_place",
+      "layer": "upper_body"
+    },
+    {
+      "id": "eat",
+      "name": "Makan",
+      "category": "interaktif",
+      "defaultDurationSec": 1.85,
+      "defaultLoop": true,
+      "defaultRootMode": "in_place",
+      "layer": "upper_body"
+    },
+    {
+      "id": "drink",
+      "name": "Minum",
+      "category": "interaktif",
+      "defaultDurationSec": 2,
+      "defaultLoop": false,
+      "defaultRootMode": "in_place",
+      "layer": "upper_body"
+    },
+    {
+      "id": "knock",
+      "name": "Mengetuk pintu",
+      "category": "interaktif",
+      "defaultDurationSec": 1.65,
+      "defaultLoop": false,
+      "defaultRootMode": "in_place",
+      "layer": "upper_body"
+    },
+    {
+      "id": "clap",
+      "name": "Bertepuk tangan",
+      "category": "interaktif",
+      "defaultDurationSec": 1.6,
+      "defaultLoop": true,
+      "defaultRootMode": "in_place",
+      "layer": "upper_body"
+    },
+    {
+      "id": "cry",
+      "name": "Menangis",
+      "category": "emosional",
+      "defaultDurationSec": 2.2,
+      "defaultLoop": true,
+      "defaultRootMode": "in_place",
+      "layer": "base"
+    },
+    {
+      "id": "laugh",
+      "name": "Tertawa",
+      "category": "emosional",
+      "defaultDurationSec": 1.9,
+      "defaultLoop": true,
+      "defaultRootMode": "in_place",
+      "layer": "base"
+    },
+    {
+      "id": "angry",
+      "name": "Marah",
+      "category": "emosional",
+      "defaultDurationSec": 1.8,
+      "defaultLoop": true,
+      "defaultRootMode": "in_place",
+      "layer": "base"
+    },
+    {
+      "id": "surprised",
+      "name": "Terkejut",
+      "category": "emosional",
+      "defaultDurationSec": 1.15,
+      "defaultLoop": false,
+      "defaultRootMode": "in_place",
+      "layer": "base"
+    },
+    {
+      "id": "afraid",
+      "name": "Ketakutan",
+      "category": "emosional",
+      "defaultDurationSec": 1.85,
+      "defaultLoop": true,
+      "defaultRootMode": "in_place",
+      "layer": "base"
+    },
+    {
+      "id": "shy",
+      "name": "Malu",
+      "category": "emosional",
+      "defaultDurationSec": 2.2,
+      "defaultLoop": true,
+      "defaultRootMode": "in_place",
+      "layer": "base"
+    },
+    {
+      "id": "panic",
+      "name": "Panik",
+      "category": "emosional",
+      "defaultDurationSec": 1.5,
+      "defaultLoop": true,
+      "defaultRootMode": "in_place",
+      "layer": "base"
+    },
+    {
+      "id": "sad",
+      "name": "Sedih",
+      "category": "emosional",
+      "defaultDurationSec": 2.6,
+      "defaultLoop": true,
+      "defaultRootMode": "in_place",
+      "layer": "base"
+    },
+    {
+      "id": "confused",
+      "name": "Bingung",
+      "category": "emosional",
+      "defaultDurationSec": 2,
+      "defaultLoop": false,
+      "defaultRootMode": "in_place",
+      "layer": "upper_body"
+    },
+    {
+      "id": "happy",
+      "name": "Senang",
+      "category": "emosional",
+      "defaultDurationSec": 1.7,
+      "defaultLoop": true,
+      "defaultRootMode": "in_place",
+      "layer": "base"
+    },
+    {
+      "id": "relieved",
+      "name": "Lega",
+      "category": "emosional",
+      "defaultDurationSec": 2.1,
+      "defaultLoop": false,
+      "defaultRootMode": "in_place",
+      "layer": "base"
+    },
+    {
+      "id": "suspicious",
+      "name": "Curiga",
+      "category": "emosional",
+      "defaultDurationSec": 2.4,
+      "defaultLoop": true,
+      "defaultRootMode": "in_place",
+      "layer": "base"
+    }
+  ]
+}

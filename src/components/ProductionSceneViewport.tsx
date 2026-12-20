@@ -1,3 +1,4 @@
+import {rigToCm} from '../studio/motionEngine';
 import {applyFantasyAtmosphere} from '../studio/fantasyStage';
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
@@ -538,10 +539,9 @@ export function ProductionSceneViewport({
         worldHandle,
         ep?.world,
         frame.world,
-        () => {
-          syncScene(false);
-        },
-        visual
+        () => syncScene(false),
+        visual,
+        isPlayingRef.current?{x:rigToCm(camera.position.x),y:rigToCm(camera.position.y),z:rigToCm(camera.position.z)}:undefined
       );
 
       const activeActorById = new Map(frame.actors.map((a) => [a.actorId, a]));

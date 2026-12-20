@@ -1,0 +1,78 @@
+{
+  "size": [
+    680,
+    510
+  ],
+  "assets": 2,
+  "frames": [
+    {
+      "id": "anomaly",
+      "time": 6.2,
+      "location": "Dunia anomali",
+      "camera": {
+        "x": -810,
+        "y": 1090,
+        "z": 2710
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [
+        "char-1797480322252-b4imh",
+        "builtin-lumi-standar-utama"
+      ],
+      "creatures": [
+        {
+          "id": "kucing",
+          "assetId": "cat-tabby",
+          "motion": "idle",
+          "positionCm": {
+            "x": 215,
+            "y": 0,
+            "z": 290
+          }
+        },
+        {
+          "id": "bayangan",
+          "assetId": "shadow-being",
+          "motion": "idle",
+          "positionCm": {
+            "x": 0,
+            "y": 0,
+            "z": 90.13
+          }
+        }
+      ],
+      "effects": [
+        {
+          "id": "rain",
+          "ageSec": 6.2,
+          "positionCm": {
+            "x": 45,
+            "y": 300,
+            "z": 40
+          }
+        },
+        {
+          "id": "portal",
+          "ageSec": 2.2,
+          "positionCm": {
+            "x": 340,
+            "y": 132,
+            "z": 180
+          }
+        },
+        {
+          "id": "magic-particles",
+          "ageSec": 2.2,
+          "positionCm": {
+            "x": -26.972861385969566,
+            "y": 1850.2459020751899,
+            "z": 222.8117241544023
+          }
+        }
+      ],
+      "modules": 174,
+      "milliseconds": 15580
+    }
+  ]
+}

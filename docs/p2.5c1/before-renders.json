@@ -1,0 +1,28 @@
+{
+  "size": [
+    680,
+    510
+  ],
+  "assets": 2,
+  "frames": [
+    {
+      "id": "housing-before",
+      "time": 0.9,
+      "location": "Perumahan",
+      "camera": {
+        "x": -4300,
+        "y": 4300,
+        "z": 10200
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [
+        "char-1797480322252-b4imh"
+      ],
+      "creatures": [],
+      "effects": [],
+      "modules": 722,
+      "milliseconds": 15815
+    }
+  ]
+}

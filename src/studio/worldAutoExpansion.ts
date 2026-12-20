@@ -12,7 +12,6 @@ const numberHash=(value:string)=>{
   return hash>>>0;
 };
 const blockId=(id:string,dir:WorldDirection,index:number)=>id+'__auto_cell_'+dir+'_'+index+'__';
-export const expansionCell=(id:string)=>id.match(/__auto_cell_(?:north|south|east|west)_\d+__/)?.[0];
 const angles={north:0,south:180,east:90,west:-90};
 const homes=['simple-house','modern-house','two-storey-house','cafe','minimarket'];
 const urban=['office','apartment','clinic','hotel','bank','cafe'];
@@ -70,7 +69,13 @@ export function expandWorldLocation(world:EpisodeWorldState,locationId:string,di
   const wanted=Math.max(existing,Math.floor(Number.isFinite(count)?count:existing));
   const goal=Math.min(Math.max(0,MAX_EXPANSION_TILES-usedElsewhere),wanted);
   if(!regenerate&&goal===existing)return {...unchanged,limit:goal<wanted};
-  const locked=new Set(prior.lockedIds);
+  const locked=new Set([
+    ...prior.lockedIds,
+    ...world.propCues.map(c=>c.targetInstanceId),
+    ...(world.secondaryCues??[]).flatMap(c=>c.targetInstanceId?[c.targetInstanceId]:[]),
+    ...(world.fantasyCues??[]).flatMap(c=>c.attachment?.kind==='prop'?[c.attachment.id]:[]),
+    ...world.propInstances.flatMap(p=>p.parentId?[p.parentId]:[]),
+  ]);
   const seam=prior.seams[direction]??getSeam(current,direction);
   const state:LocationAssembly={...prior,population:{...prior.population,...population},
     tiles:{...prior.tiles},seams:{...prior.seams,[direction]:seam}};
@@ -93,9 +98,11 @@ export function expandWorldLocation(world:EpisodeWorldState,locationId:string,di
     const a=worldPoint(x-w/2,0,z-d/2),b=worldPoint(x+w/2,0,z+d/2);
     return {minX:Math.min(a.x,b.x),maxX:Math.max(a.x,b.x),minZ:Math.min(a.z,b.z),maxZ:Math.max(a.z,b.z)};
   };
-  const isUrban=['housing','urban','downtown','countryside'].includes(prior.assetId)||loc.environment?.theme==='urban';
+  const hasRoad=loc.modules?.some(module=>module.material==='asphalt'&&module.role==='floor');
+  const residential=prior.assetId==='housing'||prior.assetId==='countryside'||(hasRoad&&loc.environment?.theme==='rural');
+  const isUrban=residential||prior.assetId==='urban'||prior.assetId==='downtown'||loc.environment?.theme==='urban'||hasRoad;
   const floating=Boolean(loc.environment?.hideBaseFloor);
-  const roadWidth=prior.assetId==='housing'?520:prior.assetId==='countryside'?472:780;
+  const roadWidth=prior.assetId==='countryside'?472:residential?520:780;
   const pathWidth=isUrban?roadWidth:floating?590:440;
   const offset=isUrban?roadWidth/2+90:0;
   let built=regenerate?0:existing,addedModules=0,addedProps=0,limit=goal<wanted;
@@ -111,7 +118,7 @@ export function expandWorldLocation(world:EpisodeWorldState,locationId:string,di
     const id=blockId(locationId,direction,i),start=i*BLOCK_LENGTH_CM,rand=numberHash(prior.seed+direction+i);
     const builds=isUrban?Math.min(2,Math.round(density(state.population,'buildings')*2.8)):0;
     const buildingIds=Array.from({length:builds},(_,index)=>{
-      const list=prior.assetId==='housing'||prior.assetId==='countryside'?homes:urban;
+      const list=residential?homes:urban;
       return list[(rand+i+index*2)%list.length];
     });
     if(loc.modules!.length+32+buildingIds.reduce((n,key)=>n+(building(key).location.modules?.length??0),0)>MAX_MODULES){limit=true;break;}

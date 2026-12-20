@@ -1622,7 +1622,9 @@ export function remapEpisodeWorldIdentifiers(
   const cloned = sanitizeEpisodeWorldState(JSON.parse(JSON.stringify(world)));
 
   cloned.propInstances.forEach((inst, idx) => {
-    instanceIdMap.set(inst.instanceId, makeRemappedId('pi', idx, uniqueSuffix));
+    // Generated IDs are location-scoped and stable so a cloned location can regenerate its own blocks.
+    const generated=inst.instanceId.startsWith(inst.locationId+'__auto_cell_');
+    instanceIdMap.set(inst.instanceId, generated?inst.instanceId:makeRemappedId('pi', idx, uniqueSuffix));
   });
   cloned.propCues.forEach((cue, idx) => {
     cueIdMap.set(cue.cueId, makeRemappedId('pc', idx, uniqueSuffix));
@@ -1663,6 +1665,7 @@ export function remapEpisodeWorldIdentifiers(
   // Remap linkedPropInstanceId in location openings
   cloned.locations = cloned.locations.map((loc) => ({
     ...loc,
+    assembly:loc.assembly?{...loc.assembly,lockedIds:loc.assembly.lockedIds.map(id=>instanceIdMap.get(id)??id)}:undefined,
     trafficDensityByScene: loc.trafficDensityByScene ? Object.fromEntries(Object.entries(loc.trafficDensityByScene)
       .map(([sceneId,count])=>[sceneIdMap.get(sceneId)??sceneId,count])) : undefined,
     openings: (loc.openings ?? []).map((op) => ({

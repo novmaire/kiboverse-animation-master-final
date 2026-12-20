@@ -1,3 +1,4 @@
+import type {EpisodeWorldState,WorldPropInstance} from '../types/productionLayout';
 import {compileSmartStoryboard,type AssemblyReport} from './smartStoryboard';
 import {
   PDFArray,
@@ -607,7 +608,7 @@ export function inspectStoryboardPreflight(
       code: 'incompatible_schema_version',
       field: 'schemaVersion',
       sourceRef: String(rawSchemaVersion),
-      message: `Versi skema (${String(rawSchemaVersion)}) tidak kompatibel. Aplikasi P2.6 mendukung schemaVersion 1 atau 2 (gunakan "Unduh Format Storyboard").`,
+      message: `Versi skema (${String(rawSchemaVersion)}) tidak kompatibel. Aplikasi mendukung schemaVersion 1 atau 2 (gunakan "Unduh Format Storyboard").`,
     });
   }
   const allowedSchemas = new Set([
@@ -1780,6 +1781,31 @@ function buildCoverFromInput(
   });
 }
 
+function mergeLockedAssemblyWorld(next:EpisodeWorldState|undefined,previous:EpisodeWorldState|undefined){
+  if(!next||!previous)return next;
+  const previousById=new Map(previous.locations.map(location=>[location.locationId,location]));
+  const lockedProps=new Map<string,WorldPropInstance>();
+  const lockedLocationIds=new Set<string>();
+  const locations=next.locations.map(location=>{
+    const old=previousById.get(location.locationId),rules=old?.assembly;
+    if(!old||!rules)return location;
+    if(rules.locked){lockedLocationIds.add(old.locationId);return old;}
+    const locked=new Set(rules.lockedIds);
+    for(const prop of previous.propInstances)
+      if(prop.locationId===old.locationId&&locked.has(prop.instanceId))lockedProps.set(prop.instanceId,prop);
+    const modules=(location.modules??[]).filter(module=>!locked.has(module.id));
+    modules.push(...(old.modules??[]).filter(module=>locked.has(module.id)));
+    return {...location,modules,assembly:location.assembly?{...location.assembly,lockedIds:rules.lockedIds}:rules};
+  });
+  for(const loc of previous.locations){
+    if(!loc.assembly?.locked||locations.some(current=>current.locationId===loc.locationId))continue;
+    lockedLocationIds.add(loc.locationId);locations.push(loc);
+  }
+  const preserved=previous.propInstances.filter(p=>lockedLocationIds.has(p.locationId));
+  const props=[...next.propInstances.filter(p=>!lockedLocationIds.has(p.locationId)&&!lockedProps.has(p.instanceId)),
+    ...lockedProps.values(),...preserved];
+  return {...next,locations,propInstances:props};
+}
 function mergeWithLocalOverrides(
   built: KiboverseEpisodeRecord,
   existing: KiboverseEpisodeRecord
@@ -1836,6 +1862,7 @@ function mergeWithLocalOverrides(
     draftId: existing.draftId,
     cast: mergedCast,
     scenes: mergedScenes,
+    world:mergeLockedAssemblyWorld(built.world,existing.world),
     visualSpec: mergedVisual,
     resetBaselineSnapshot: built.resetBaselineSnapshot,
     timestamps: {

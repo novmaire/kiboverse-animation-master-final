@@ -1,0 +1,30 @@
+{
+  "size": [
+    680,
+    510
+  ],
+  "assets": 3,
+  "frames": [
+    {
+      "id": "interior",
+      "time": 4.75,
+      "location": "Rumah tinggal",
+      "camera": {
+        "x": -137,
+        "y": 190,
+        "z": 321
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [
+        "builtin-lumi-standar-utama",
+        "char-1797480322252-b4imh",
+        null
+      ],
+      "creatures": [],
+      "effects": [],
+      "modules": 171,
+      "milliseconds": 18800
+    }
+  ]
+}

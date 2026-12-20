@@ -76,7 +76,8 @@ function materializeLocation(world:EpisodeWorldState,request:AutoLocationInput,a
 
 function requiredExpansion(loc:WorldLocationDef,scenes:ExtScene[],members:ExtCast[],request:AutoLocationInput){
   const option=request.expansion===true?{}:request.expansion;
-  const points:Vec3Cm[]=[];
+  const points:Vec3Cm[]=(Array.isArray(request.props)?request.props:[])
+    .flatMap(p=>validPoint(p?.positionCm)?[p.positionCm]:[]);
   let coverageRadius=0;
   for(const scene of scenes){
     for(const shot of scene.shots??[]){
@@ -86,7 +87,11 @@ function requiredExpansion(loc:WorldLocationDef,scenes:ExtScene[],members:ExtCas
         if(!p)continue;
         const scale=castRadius(members,p.castId,p.actorId);
         coverageRadius=Math.max(coverageRadius,scale.radius,scale.height*.55);
-        for(const point of [p.positionCm,...(p.pathWaypointsCm??[])])if(validPoint(point))points.push(point);
+        for(const point of [p.positionCm,...(p.pathWaypointsCm??[])]){
+          if(!point)continue;
+          const normalized=v(point.x,point.y??loc.floorLevelCm,point.z);
+          if(validPoint(normalized))points.push(normalized);
+        }
       }
       const target=camera?.targetCm;
       if(validPoint(target))points.push(target);
@@ -243,7 +248,12 @@ export function compileSmartStoryboard(body:RawStoryboard):{body:RawStoryboard;r
         const entry=plan(field+'.props.'+prop.instanceId,prop.asset,propsCategories);
         const propId=entry&&'reference' in entry?entry.reference:undefined;
         const def=propId&&getResolvedPropDef(world,propId);
-        if(!def||!propId)continue;
+        if(!entry)continue;
+        if(!def||!propId){
+          report.issues.push({field:field+'.props.'+prop.instanceId,code:'assembly_catalog_integrity',
+            blocking:true,message:'Definisi properti permanen tidak ditemukan untuk '+entry.id+'.'});
+          continue;
+        }
         const instance:WorldPropInstance={propId,instanceId:prop.instanceId,locationId:id,
           positionCm:validPoint(prop.positionCm)?prop.positionCm:initialPoint(loc),
           rotationDeg:validPoint(prop.rotationDeg)?prop.rotationDeg:undefined,name:entry?.label};
@@ -270,18 +280,22 @@ export function compileSmartStoryboard(body:RawStoryboard):{body:RawStoryboard;r
     for(let n=0;n<npcCount;n++){
       const castId=id+'__background_'+(n+1);
       const functionId=loc.assembly?.assetId??'';
-      const profiles=/school|university/.test(functionId)?['siswa','guru']:/hospital|clinic/.test(functionId)?['staf rumah sakit','pasien']:
-        /market|retail/.test(functionId)?['pedagang','pengunjung']:['warga','pengunjung'];
+      const functionProfile=/school|university/.test(functionId)?{context:'school',roles:[['Siswa','student'],['Guru','teacher']]}:
+        /hospital|clinic/.test(functionId)?{context:'hospital',roles:[['Perawat','nurse'],['Pasien','citizen']]}:
+        /market|retail/.test(functionId)?{context:'casual',roles:[['Pedagang','citizen'],['Pengunjung','citizen']]}:
+        {context:'outdoor',roles:[['Warga','citizen'],['Pengunjung','citizen']]};
+      const [label,profession]=functionProfile.roles[n%2];
       if(cast.filter(c=>c?.smartNpc).length>=44)break;
-      const member:ExtCast={castId,name:loc.name+' · '+profiles[n%2]+' '+(n+1),role:'Pemeran latar',
-        profession:profiles[n%2],environment:loc.name,age:profiles[n%2]==='siswa'?'17':'32',gender:n%2?'perempuan':'laki-laki',kind:'npc',smartNpc:true};
+      const member:ExtCast={castId,name:loc.name+' · '+label+' '+(n+1),role:'Pemeran latar',
+        profession,environment:functionProfile.context,age:profession==='student'?'17':'32',
+        gender:n%2?'perempuan':'laki-laki',kind:'npc',smartNpc:true};
       if(!cast.some(c=>c?.castId===castId))cast.push(member);
       background.push(member);report.environmentNpc++;
     }
+    const priorPositions=new Map<string,Vec3Cm>();
     for(const scene of related){
       scene.locationId=id;
       scene.shots=Array.isArray(scene.shots)?scene.shots:[];
-      const priorPositions=new Map<string,Vec3Cm>();
       for(const [index,shot] of scene.shots.entries()){
         if(!shot)continue;
         const manual=Array.isArray(shot.castPlacements)?shot.castPlacements.filter(Boolean):[];

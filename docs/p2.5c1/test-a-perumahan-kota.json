@@ -1,0 +1,332 @@
+{
+  "schema": "kiboverse-structured-storyboard-v2",
+  "schemaVersion": 2,
+  "episodeId": "p25c1-a",
+  "episodeTitle": "Dari rumah menuju kota",
+  "genre": "Petualangan",
+  "language": "id",
+  "scriptText": "Kibo meninggalkan perumahan Arunika.\nSetelah melewati simpang, ia tiba di pusat kota.",
+  "cast": [
+    {
+      "castId": "kibo",
+      "name": "Kibo"
+    },
+    {
+      "castId": "lumi",
+      "name": "Lumi"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "berangkat",
+      "title": "Berangkat",
+      "locationId": "perumahan",
+      "shots": [
+        {
+          "id": "establishing-perumahan",
+          "title": "Establishing Perumahan",
+          "durationSec": 3,
+          "castPlacements": [
+            {
+              "castId": "kibo",
+              "positionCm": {
+                "x": 349,
+                "y": 5,
+                "z": 2170
+              }
+            },
+            {
+              "castId": "lumi",
+              "positionCm": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "visible": false
+            }
+          ],
+          "cameraSpec": {
+            "shotType": "establishing",
+            "positionCm": {
+              "x": -4300,
+              "y": 4300,
+              "z": 10200
+            },
+            "targetCm": {
+              "x": 0,
+              "y": 120,
+              "z": 3600
+            },
+            "verticalFovDeg": 53,
+            "aspect": 1.3333333333333333,
+            "farCm": 34000
+          }
+        },
+        {
+          "id": "wide-jalan",
+          "title": "Wide Jalan",
+          "durationSec": 3,
+          "castPlacements": [
+            {
+              "castId": "kibo",
+              "positionCm": {
+                "x": 349,
+                "y": 5,
+                "z": 2510
+              },
+              "motionId": "walk",
+              "pathWaypointsCm": [
+                {
+                  "x": 349,
+                  "y": 5,
+                  "z": 2510
+                },
+                {
+                  "x": 350,
+                  "y": 5,
+                  "z": 4340
+                }
+              ]
+            },
+            {
+              "castId": "lumi",
+              "positionCm": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "visible": false
+            }
+          ],
+          "cameraSpec": {
+            "shotType": "wide",
+            "positionCm": {
+              "x": 1200,
+              "y": 320,
+              "z": 5050
+            },
+            "targetCm": {
+              "x": 345,
+              "y": 106,
+              "z": 4090
+            },
+            "verticalFovDeg": 53,
+            "aspect": 1.3333333333333333
+          }
+        },
+        {
+          "id": "tracking-blok",
+          "title": "Tracking Blok",
+          "durationSec": 4,
+          "castPlacements": [
+            {
+              "castId": "kibo",
+              "positionCm": {
+                "x": 350,
+                "y": 5,
+                "z": 4340
+              },
+              "motionId": "walk",
+              "pathWaypointsCm": [
+                {
+                  "x": 350,
+                  "y": 5,
+                  "z": 4340
+                },
+                {
+                  "x": 350,
+                  "y": 5,
+                  "z": 6410
+                }
+              ]
+            },
+            {
+              "castId": "lumi",
+              "positionCm": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "visible": false
+            }
+          ],
+          "cameraSpec": {
+            "shotType": "wide",
+            "positionCm": {
+              "x": 800,
+              "y": 280,
+              "z": 4770
+            },
+            "targetCm": {
+              "x": 350,
+              "y": 100,
+              "z": 4320
+            },
+            "verticalFovDeg": 53,
+            "moveType": "follow",
+            "followOffsetCm": {
+              "x": 465,
+              "y": 195,
+              "z": 390
+            },
+            "subjectRef": {
+              "kind": "actor",
+              "id": "kibo"
+            },
+            "aspect": 1.3333333333333333
+          }
+        }
+      ]
+    },
+    {
+      "id": "tiba-di-kota",
+      "title": "Tiba Di Kota",
+      "locationId": "pusat-kota",
+      "shots": [
+        {
+          "id": "wide-kota",
+          "title": "Wide Kota",
+          "durationSec": 4,
+          "castPlacements": [
+            {
+              "castId": "kibo",
+              "positionCm": {
+                "x": -505,
+                "y": 5,
+                "z": 2250
+              }
+            },
+            {
+              "castId": "lumi",
+              "positionCm": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "visible": false
+            }
+          ],
+          "cameraSpec": {
+            "shotType": "establishing",
+            "positionCm": {
+              "x": -4460,
+              "y": 2920,
+              "z": 6800
+            },
+            "targetCm": {
+              "x": 0,
+              "y": 110,
+              "z": 350
+            },
+            "verticalFovDeg": 53,
+            "aspect": 1.3333333333333333
+          }
+        }
+      ]
+    },
+    {
+      "id": "kembali-ke-lokasi-sama",
+      "title": "Kembali Ke Lokasi Sama",
+      "locationId": "perumahan",
+      "shots": [
+        {
+          "id": "kembali-perumahan",
+          "title": "Kembali Perumahan",
+          "durationSec": 3,
+          "castPlacements": [
+            {
+              "castId": "kibo",
+              "positionCm": {
+                "x": 350,
+                "y": 5,
+                "z": 4950
+              }
+            },
+            {
+              "castId": "lumi",
+              "positionCm": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "visible": false
+            }
+          ],
+          "cameraSpec": {
+            "shotType": "wide",
+            "positionCm": {
+              "x": -840,
+              "y": 480,
+              "z": 6490
+            },
+            "targetCm": {
+              "x": 0,
+              "y": 180,
+              "z": 5110
+            },
+            "verticalFovDeg": 53,
+            "aspect": 1.3333333333333333
+          }
+        }
+      ]
+    }
+  ],
+  "world": {
+    "autoBuild": {
+      "locations": [
+        {
+          "locationId": "perumahan",
+          "asset": {
+            "id": "housing"
+          },
+          "seed": "kawasan-arunika",
+          "sky": "clear",
+          "lighting": "day-balanced",
+          "expansion": {
+            "blocks": 2,
+            "direction": "north",
+            "population": {
+              "npc": "rendah",
+              "vehicles": "rendah",
+              "vegetation": "ramai",
+              "buildings": "normal",
+              "props": "normal"
+            }
+          }
+        },
+        {
+          "locationId": "pusat-kota",
+          "asset": "Pusat kota",
+          "lighting": "morning-warm"
+        }
+      ]
+    }
+  },
+  "targetDurationSec": 17,
+  "cues": [
+    {
+      "id": "narasi-1",
+      "kind": "narration",
+      "speakerId": "narrator",
+      "speakerName": "Narator",
+      "text": "Kibo meninggalkan perumahan Arunika.",
+      "startSec": 0.1,
+      "endSec": 2.7,
+      "shotId": "establishing-perumahan",
+      "voStatus": "waiting_vo",
+      "timingSource": "planned"
+    },
+    {
+      "id": "narasi-2",
+      "kind": "narration",
+      "speakerId": "narrator",
+      "speakerName": "Narator",
+      "text": "Setelah melewati simpang, ia tiba di pusat kota.",
+      "startSec": 10.2,
+      "endSec": 13.25,
+      "shotId": "wide-kota",
+      "voStatus": "waiting_vo",
+      "timingSource": "planned"
+    }
+  ]
+}

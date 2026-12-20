@@ -9,7 +9,7 @@ import {evaluateProductionCamera} from '../src/studio/cameraEngine';
 
 const ctx={presets:profiles.slice(0,2) as unknown as CharacterPreset[],modularItems:[],storedHairs:[],bundledHairs:[],
   storedAccessories:[],modularBinaries:new Map()};
-export async function captureWorldStoryboard(storyboard:unknown,shots:ReadonlyArray<readonly [string,number]>,selected:string[]=[],stillPreviewSize?:{width:number;height:number}){
+export async function captureWorldStoryboard(storyboard:unknown,shots:ReadonlyArray<readonly [string,number]>,selected:string[]=[],stillPreviewSize?:{width:number;height:number},expectedActors=2){
   const preflight=inspectStoryboardPreflight(JSON.stringify(storyboard),{sourceKind:'json',sourceFileName:'storyboard-review.json'},ctx,[]);
   if(!preflight.ok)throw Error(preflight.fatalError);
   if(!preflight.report.canCommit)throw Error(JSON.stringify(preflight.report.fatalErrors));
@@ -36,7 +36,7 @@ export async function captureWorldStoryboard(storyboard:unknown,shots:ReadonlyAr
   },{allowSoftwareFallback:!stillPreviewSize,stillPreviewSize});
   try{
     const preload=await stage.preloadAllAssets(120000);
-    if(preload.missingActorAssets.length||preload.actorCount!==2)throw Error(JSON.stringify(preload));
+    if(preload.missingActorAssets.length||preload.actorCount!==expectedActors)throw Error(JSON.stringify(preload));
     const frames=[];
     for(const [id,time] of shots){
       if(selected.length && !selected.includes(id))continue;

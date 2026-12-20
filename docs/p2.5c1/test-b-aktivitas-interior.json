@@ -1,0 +1,282 @@
+{
+  "schema": "kiboverse-structured-storyboard-v1",
+  "schemaVersion": 1,
+  "episodeId": "p25c1-b",
+  "episodeTitle": "Pagi di rumah",
+  "genre": "Petualangan",
+  "language": "id",
+  "scriptText": "Lumi bersiap di kamar.\nDi ruang tamu, Nara menghampiri Kibo dan Lumi sebelum mereka pergi ke sekolah.",
+  "cast": [
+    {
+      "castId": "kibo",
+      "name": "Kibo"
+    },
+    {
+      "castId": "lumi",
+      "name": "Lumi"
+    },
+    {
+      "castId": "nara",
+      "name": "Nara",
+      "age": "17",
+      "gender": "perempuan",
+      "profession": "siswa",
+      "environment": "rumah",
+      "smartNpc": true
+    }
+  ],
+  "scenes": [
+    {
+      "id": "kamar-tidur",
+      "title": "Kamar Tidur",
+      "locationId": "rumah",
+      "shots": [
+        {
+          "id": "kamar-lumi",
+          "title": "Kamar Lumi",
+          "durationSec": 3,
+          "castPlacements": [
+            {
+              "castId": "lumi",
+              "positionCm": {
+                "x": 225,
+                "y": 4,
+                "z": 11
+              },
+              "expression": "senyum"
+            },
+            {
+              "castId": "kibo",
+              "positionCm": {
+                "x": 135,
+                "y": 4,
+                "z": 48
+              }
+            }
+          ],
+          "cameraAnchorId": "Kamar tidur"
+        },
+        {
+          "id": "ke-ruang-tamu",
+          "title": "Ke Ruang Tamu",
+          "durationSec": 4,
+          "castPlacements": [
+            {
+              "castId": "lumi",
+              "positionCm": {
+                "x": 135,
+                "y": 4,
+                "z": 80
+              },
+              "motionId": "walk",
+              "pathWaypointsCm": [
+                {
+                  "x": 135,
+                  "y": 4,
+                  "z": 80
+                },
+                {
+                  "x": -94,
+                  "y": 4,
+                  "z": 80
+                },
+                {
+                  "x": -182,
+                  "y": 4,
+                  "z": 100
+                }
+              ]
+            },
+            {
+              "castId": "kibo",
+              "positionCm": {
+                "x": -275,
+                "y": 4,
+                "z": 52
+              }
+            },
+            {
+              "castId": "nara",
+              "positionCm": {
+                "x": -112,
+                "y": 4,
+                "z": -90
+              }
+            }
+          ],
+          "cameraAnchorId": "Ruang tamu · wide",
+          "cameraSpec": {
+            "shotType": "medium_wide",
+            "verticalFovDeg": 64,
+            "aspect": 1.3333333333333333
+          }
+        }
+      ]
+    },
+    {
+      "id": "depan-sekolah",
+      "title": "Depan Sekolah",
+      "locationId": "sekolah",
+      "shots": [
+        {
+          "id": "wide-sekolah",
+          "title": "Wide Sekolah",
+          "durationSec": 3,
+          "castPlacements": [
+            {
+              "castId": "nara",
+              "positionCm": {
+                "x": 0,
+                "y": 0,
+                "z": 850
+              }
+            },
+            {
+              "castId": "kibo",
+              "positionCm": {
+                "x": -165,
+                "y": 0,
+                "z": 910
+              }
+            },
+            {
+              "castId": "lumi",
+              "positionCm": {
+                "x": 155,
+                "y": 0,
+                "z": 920
+              }
+            }
+          ],
+          "cameraSpec": {
+            "shotType": "wide",
+            "positionCm": {
+              "x": 1120,
+              "y": 350,
+              "z": 2130
+            },
+            "targetCm": {
+              "x": 0,
+              "y": 135,
+              "z": 750
+            },
+            "verticalFovDeg": 53
+          }
+        }
+      ]
+    },
+    {
+      "id": "pulang",
+      "title": "Pulang",
+      "locationId": "rumah",
+      "shots": [
+        {
+          "id": "ponsel-tetap",
+          "title": "Ponsel Tetap",
+          "durationSec": 3,
+          "castPlacements": [
+            {
+              "castId": "kibo",
+              "positionCm": {
+                "x": -175,
+                "y": 4,
+                "z": 102
+              }
+            },
+            {
+              "castId": "lumi",
+              "positionCm": {
+                "x": -320,
+                "y": 4,
+                "z": 110
+              }
+            }
+          ],
+          "cameraAnchorId": "Ruang tamu · wide"
+        }
+      ]
+    }
+  ],
+  "world": {
+    "autoBuild": {
+      "locations": [
+        {
+          "locationId": "rumah",
+          "asset": {
+            "id": "house"
+          },
+          "lighting": "warm-residential",
+          "props": [
+            {
+              "instanceId": "ponsel-kibo",
+              "asset": "ponsel",
+              "positionCm": {
+                "x": -95,
+                "y": 4,
+                "z": -160
+              }
+            },
+            {
+              "instanceId": "tas-nara",
+              "asset": "school-backpack",
+              "positionCm": {
+                "x": 175,
+                "y": 4,
+                "z": -225
+              }
+            }
+          ]
+        },
+        {
+          "locationId": "sekolah",
+          "asset": {
+            "id": "school"
+          },
+          "lighting": "classroom"
+        }
+      ]
+    },
+    "propCues": [
+      {
+        "cueId": "buka-penyangga-ponsel",
+        "targetInstanceId": "ponsel-kibo",
+        "shotId": "ponsel-tetap",
+        "timeBase": "shot",
+        "startSec": 0.2,
+        "endSec": 1.4,
+        "operation": "mechanical",
+        "mechanicalControl": "openRatio",
+        "to": 0.85,
+        "ikEnabled": false,
+        "from": 0
+      }
+    ]
+  },
+  "targetDurationSec": 13,
+  "cues": [
+    {
+      "id": "narasi-1",
+      "kind": "narration",
+      "speakerId": "narrator",
+      "speakerName": "Narator",
+      "text": "Lumi bersiap di kamar.",
+      "startSec": 0.1,
+      "endSec": 2.6,
+      "shotId": "kamar-lumi",
+      "voStatus": "waiting_vo",
+      "timingSource": "planned"
+    },
+    {
+      "id": "narasi-2",
+      "kind": "narration",
+      "speakerId": "narrator",
+      "speakerName": "Narator",
+      "text": "Di ruang tamu, Nara menghampiri Kibo dan Lumi sebelum mereka pergi ke sekolah.",
+      "startSec": 3.1,
+      "endSec": 6.5,
+      "shotId": "ke-ruang-tamu",
+      "voStatus": "waiting_vo",
+      "timingSource": "planned"
+    }
+  ]
+}
