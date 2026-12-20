@@ -1,3 +1,4 @@
+import { WORLD_LIBRARY_PROPS } from './worldLibraryProps';
 import {
   type CameraEasing,
   type EpisodeCastMember,
@@ -465,7 +466,10 @@ export const WORLD_PROP_REGISTRY: readonly WorldPropDef[] = [
 ];
 
 export const WORLD_PROP_REGISTRY_BY_ID = new Map<string, WorldPropDef>(
-  WORLD_PROP_REGISTRY.map((p) => [p.propId, p])
+  [
+    ...WORLD_PROP_REGISTRY.map((p) => [p.propId,p] as const),
+    ...WORLD_LIBRARY_PROPS.flatMap(p=>p.definition?[[p.propId,p.definition] as const]:[]),
+  ]
 );
 
 export function createEmptyEpisodeWorldState(): EpisodeWorldState {
@@ -764,6 +768,7 @@ function sanitizeLocationModules(raw: unknown): WorldLocationDef['modules'] {
       id,kind,role:allowedValue(m.role,moduleRoles,'detail'),material:allowedValue(m.material,moduleMaterials,'concrete'),
       centerCm:sanitizeVec3(m.centerCm,{x:0,y:0,z:0}),sizeCm:sanitizePositiveVec3(m.sizeCm,{x:40,y:40,z:40}),
       colorHex:sanitizeHexColor(m.colorHex,'#B4ADA0'),rotationDeg,
+      label:typeof m.label==='string'?m.label.trim().slice(0,48)||undefined:undefined,
       solid:m.solid===true && kind==='box' && !rotationDeg?.x && !rotationDeg?.z,
     }];
   });
@@ -1287,7 +1292,7 @@ export function validateEpisodeWorld(
 
   const locById = new Map(world.locations.map((l) => [l.locationId, l]));
   const defById = new Map<string, WorldPropDef>();
-  for (const r of WORLD_PROP_REGISTRY) defById.set(r.propId, r);
+  for (const r of WORLD_PROP_REGISTRY_BY_ID.values()) defById.set(r.propId, r);
   for (const d of world.propDefinitions) defById.set(d.propId, d);
   const instById = new Map(world.propInstances.map((i) => [i.instanceId, i]));
 

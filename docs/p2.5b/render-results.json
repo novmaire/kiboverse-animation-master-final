@@ -1,0 +1,117 @@
+{
+  "size": [
+    1080,
+    1920
+  ],
+  "assets": 2,
+  "frames": [
+    {
+      "id": "modern-house",
+      "time": 1,
+      "location": "Rumah modern",
+      "camera": {
+        "x": 578.1,
+        "y": 409.7,
+        "z": 1674.2
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [
+        "char-1797480322252-b4imh",
+        "builtin-lumi-standar-utama"
+      ],
+      "modules": 135,
+      "milliseconds": 34670
+    },
+    {
+      "id": "school",
+      "time": 4,
+      "location": "Sekolah",
+      "camera": {
+        "x": 1316,
+        "y": 574.4,
+        "z": 3667
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [
+        "char-1797480322252-b4imh",
+        "builtin-lumi-standar-utama"
+      ],
+      "modules": 417,
+      "milliseconds": 11781
+    },
+    {
+      "id": "hospital",
+      "time": 7,
+      "location": "Rumah sakit",
+      "camera": {
+        "x": 1410,
+        "y": 739.1,
+        "z": 4045
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [
+        "char-1797480322252-b4imh",
+        "builtin-lumi-standar-utama"
+      ],
+      "modules": 722,
+      "milliseconds": 13128
+    },
+    {
+      "id": "patient-room",
+      "time": 10,
+      "location": "Rumah sakit",
+      "camera": {
+        "x": 760,
+        "y": 170,
+        "z": -175
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [
+        "char-1797480322252-b4imh",
+        "builtin-lumi-standar-utama"
+      ],
+      "modules": 722,
+      "milliseconds": 29213
+    },
+    {
+      "id": "city",
+      "time": 13,
+      "location": "Perkotaan",
+      "camera": {
+        "x": -59.15,
+        "y": 323,
+        "z": 1799.63
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [
+        "char-1797480322252-b4imh",
+        "builtin-lumi-standar-utama"
+      ],
+      "modules": 1425,
+      "milliseconds": 15913
+    },
+    {
+      "id": "woodland",
+      "time": 16,
+      "location": "Hutan",
+      "camera": {
+        "x": 37,
+        "y": 213,
+        "z": 676
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [
+        "char-1797480322252-b4imh",
+        "builtin-lumi-standar-utama"
+      ],
+      "modules": 48,
+      "milliseconds": 15543
+    }
+  ]
+}

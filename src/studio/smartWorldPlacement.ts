@@ -57,7 +57,7 @@ export function fitWorldProp(
   const bounds={minX:loc.originCm.x,maxX:loc.originCm.x+loc.sizeCm.x,minZ:loc.originCm.z,maxZ:loc.originCm.z+loc.sizeCm.z};
   const blockers=evaluated.colliders.filter(c=>c.solid&&c.instanceId!==instance.instanceId&&c.instanceId!==surface?.instanceId);
   const furniture=['bed','nightstand','desk','chair'].includes(def.category??'');
-  const restricted=(loc.zones??[]).filter(z=>z.kind==='route'||z.kind==='no_placement').map(routeBox);
+  const restricted=(loc.zones??[]).filter(z=>(z.kind==='route'&&def.category!=='road'&&def.category!=='sidewalk')||z.kind==='no_placement').map(routeBox);
   const rooms=(loc.zones??[]).filter(z=>(def.category==='bed'||def.category==='nightstand')?z.kind==='bedroom':
     furniture?z.kind==='living':z.kind==='sidewalk');
   const preferred=rooms[0];

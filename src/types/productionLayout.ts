@@ -546,6 +546,7 @@ export interface WorldModule {
   material: 'wood' | 'concrete' | 'glass' | 'metal' | 'plastic' | 'fabric' | 'soil' | 'grass' | 'stone' | 'water' | 'cloud' | 'asphalt' | 'plaster';
   colorHex: string;
   solid?: boolean;
+  label?: string;
 }
 
 export interface WorldEnvironmentRules {
@@ -641,7 +642,7 @@ export interface WorldPropCollider {
 
 export interface WorldPropPart {
   name: string;
-  shape: 'box' | 'cylinder' | 'sphere' | 'cone' | 'torus';
+  shape: 'box' | 'cylinder' | 'sphere' | 'ellipsoid' | 'cone' | 'torus';
   positionCm: Vec3Cm;
   sizeCm: Vec3Cm;
   rotationDeg?: Vec3Cm;

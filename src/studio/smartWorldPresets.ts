@@ -28,12 +28,12 @@ export function smartWorldLighting(light:SmartWorldLight): ShotLightingSpec3D | 
 const vec=(x:number,y:number,z:number):Vec3Cm=>({x,y,z});
 const wood='#9A6849', stone='#A8A39A', white='#E8DED0', trim='#334353', glass='#9BC1CF';
 type ModuleInput=Omit<WorldModule,'id'>;
-type BoxWriter=(role:WorldModule['role'],material:WorldModule['material'],colorHex:string,centerCm:Vec3Cm,sizeCm:Vec3Cm,solid?:boolean,rotationDeg?:Vec3Cm)=>void;
+export type BoxWriter=(role:WorldModule['role'],material:WorldModule['material'],colorHex:string,centerCm:Vec3Cm,sizeCm:Vec3Cm,solid?:boolean,rotationDeg?:Vec3Cm)=>void;
 type Opening={at:number;width:number;sill:number;head:number;kind:'door'|'window'};
-const entry=(at:number,width=104):Opening=>({at,width,sill:0,head:214,kind:'door'});
-const windowAt=(at:number,width=134,sill=90,head=215):Opening=>({at,width,sill,head,kind:'window'});
+export const entry=(at:number,width=104):Opening=>({at,width,sill:0,head:214,kind:'door'});
+export const windowAt=(at:number,width=134,sill=90,head=215):Opening=>({at,width,sill,head,kind:'window'});
 
-function wall(box:BoxWriter, axis:'x'|'z', from:number,to:number,edge:number,bottom:number,height:number,openings:Opening[],color=white) {
+export function wall(box:BoxWriter, axis:'x'|'z', from:number,to:number,edge:number,bottom:number,height:number,openings:Opening[],color=white) {
   const segment=(role:WorldModule['role'],lo:number,hi:number,base:number,top:number,material:WorldModule['material'],hex:string,depth:number,solid=false)=>{
     if(hi-lo<.5||top-base<.5)return;
     const u=(lo+hi)/2,y=bottom+(base+top)/2;

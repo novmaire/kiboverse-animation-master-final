@@ -1,3 +1,6 @@
+import { WorldLibraryPanel } from './WorldLibraryPanel';
+import { addLibraryBuilding, type BuildingKey } from '../studio/worldLibraryBuildings';
+import { addLibraryEnvironment, applyLibrarySky, LIGHT_LIBRARY, type EnvironmentKey, type LibraryEntry } from '../studio/worldLibrary';
 import { addSmartWorld, smartWorldLighting, worldCameraFromAnchor, WORLD_LIGHTS, WORLD_MODULE_KIT, WORLD_PRESETS, type SmartWorldLight, type SmartWorldPreset } from '../studio/smartWorldPresets';
 import { findWorldRoute, fitWorldProp } from '../studio/smartWorldPlacement';
 import { useMemo, useRef, useState } from 'react';
@@ -265,9 +268,30 @@ export function SceneWorldPanel({
     onNotice?.(`Rute ${route.length} titik disimpan pada shot.`);
   };
 
-  const handleAddProp = () => {
+  const useLibraryAsset=(item:LibraryEntry)=>{
+    if(item.category==='building'||item.category==='environment'){
+      const result=item.category==='building'
+        ? addLibraryBuilding(safeWorld,item.id as BuildingKey)
+        : addLibraryEnvironment(safeWorld,item.id as EnvironmentKey);
+      commitWorld(result.world,result.location.locationId);setSurface('');setModuleId('');
+      return;
+    }
+    if(!activeLocation)return;
+    if(item.category==='sky'){
+      updateLocation(loc=>applyLibrarySky(loc,item.id));
+      return;
+    }
+    if(item.category==='lighting'){
+      const light=LIGHT_LIBRARY.find(preset=>preset[0]===item.id);
+      if(light)updateLocation(loc=>({...loc,lightingSpec:{...light[2]}}));
+      return;
+    }
+    if(item.propId)handleAddProp(item.propId);
+  };
+
+  const handleAddProp = (selectedId=selectedPropId, copy?:WorldPropInstance) => {
     if (!activeLocation) return;
-    const def = allSelectableDefs.find((d) => d.propId === selectedPropId) ?? WORLD_PROP_REGISTRY[0];
+    const def = getResolvedPropDef(safeWorld,selectedId);
     if (!def) return;
     const instanceId = makeUniqueId(
       def.propId.replace(/^prop_/, 'inst_'),
@@ -275,17 +299,18 @@ export function SceneWorldPanel({
     );
     const offset = (locProps.length % 5) * 35;
     const nextInst: WorldPropInstance = {
+      ...copy,
       instanceId,
       propId: def.propId,
       locationId: activeLocation.locationId,
       name: def.name,
       positionCm: {
-        x: Math.round(activeLocation.originCm.x + activeLocation.sizeCm.x * 0.5 + offset - 70),
-        y: activeLocation.floorLevelCm,
-        z: Math.round(activeLocation.originCm.z + activeLocation.sizeCm.z * 0.5),
+        x: (copy?.positionCm.x??Math.round(activeLocation.originCm.x + activeLocation.sizeCm.x * 0.5 + offset - 70)),
+        y: copy?.positionCm.y??activeLocation.floorLevelCm,
+        z: copy?.positionCm.z??Math.round(activeLocation.originCm.z + activeLocation.sizeCm.z * 0.5),
       },
-      rotationDeg: { x: 0, y: 0, z: 0 },
-      scale: { x: 1, y: 1, z: 1 },
+      rotationDeg: copy?.rotationDeg??{ x: 0, y: 0, z: 0 },
+      scale: copy?.scale??{ x: 1, y: 1, z: 1 },
       visible: true,
       sceneRefs: [scene.id],
     };
@@ -630,6 +655,8 @@ export function SceneWorldPanel({
             </div>
           </div>
 
+          <WorldLibraryPanel hasLocation={Boolean(activeLocation)} onUse={useLibraryAsset} />
+
           {blueprintSvg}
 
           {activeLocation && <details className="space-y-2 rounded border border-[#26262E] p-2"
@@ -726,7 +753,7 @@ export function SceneWorldPanel({
                   </select>
                   <button
                     type="button"
-                    onClick={handleAddProp}
+                    onClick={()=>handleAddProp()}
                     className="min-h-[32px] px-2 rounded border border-[#E5B454]/60 bg-[#E5B454] text-[#0B0B0D] font-semibold inline-flex items-center gap-1 text-[10px] cursor-pointer shrink-0"
                   >
                     <Plus className="w-3 h-3" />
@@ -792,6 +819,8 @@ export function SceneWorldPanel({
                                 if(result.ok)handlePatchProp(inst.instanceId,()=>result.instance);
                                 else onError?.(result.reason);
                               }}>Snap</button>}
+                            {def&&<button type="button" className="min-h-7 rounded border border-[#464246] px-1"
+                              onClick={()=>handleAddProp(inst.propId,inst)}>Duplikat</button>}
                             <button
                               type="button"
                               onClick={() => handleRemoveProp(inst.instanceId)}

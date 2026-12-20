@@ -1,0 +1,3924 @@
+{
+  "schemaVersion": 1,
+  "unit": "cm",
+  "categoryCounts": {
+    "building": 20,
+    "environment": 10,
+    "road": 20,
+    "sky": 10,
+    "vegetation": 20,
+    "vehicle": 10,
+    "exterior": 25,
+    "interior": 35,
+    "lighting": 14
+  },
+  "total": 164,
+  "items": [
+    {
+      "id": "simple-house",
+      "label": "Rumah sederhana",
+      "category": "building",
+      "thumbnail": "thumbs/simple-house.png",
+      "source": "modular-world",
+      "reference": "simple-house",
+      "dimensionsCm": {
+        "x": 2290,
+        "y": 645,
+        "z": 2120
+      },
+      "modules": 106,
+      "materials": [
+        "concrete",
+        "wood",
+        "plaster",
+        "metal",
+        "glass"
+      ],
+      "anchors": [
+        "Fasad · establishing",
+        "Lobi · interior"
+      ]
+    },
+    {
+      "id": "modern-house",
+      "label": "Rumah modern",
+      "category": "building",
+      "thumbnail": "thumbs/modern-house.png",
+      "source": "modular-world",
+      "reference": "modern-house",
+      "dimensionsCm": {
+        "x": 2620,
+        "y": 645,
+        "z": 2260
+      },
+      "modules": 125,
+      "materials": [
+        "concrete",
+        "wood",
+        "plaster",
+        "metal",
+        "glass"
+      ],
+      "anchors": [
+        "Fasad · establishing",
+        "Lobi · interior"
+      ]
+    },
+    {
+      "id": "two-storey-house",
+      "label": "Rumah dua lantai",
+      "category": "building",
+      "thumbnail": "thumbs/two-storey-house.png",
+      "source": "modular-world",
+      "reference": "two-storey-house",
+      "dimensionsCm": {
+        "x": 2510,
+        "y": 950,
+        "z": 2290
+      },
+      "modules": 251,
+      "materials": [
+        "concrete",
+        "wood",
+        "plaster",
+        "metal",
+        "glass"
+      ],
+      "anchors": [
+        "Fasad · establishing",
+        "Lobi · interior"
+      ]
+    },
+    {
+      "id": "apartment",
+      "label": "Apartemen",
+      "category": "building",
+      "thumbnail": "thumbs/apartment.png",
+      "source": "modular-world",
+      "reference": "apartment",
+      "dimensionsCm": {
+        "x": 3290,
+        "y": 1560,
+        "z": 2720
+      },
+      "modules": 592,
+      "materials": [
+        "concrete",
+        "plaster",
+        "metal",
+        "glass",
+        "wood"
+      ],
+      "anchors": [
+        "Fasad · establishing",
+        "Lobi · interior"
+      ]
+    },
+    {
+      "id": "school",
+      "label": "Sekolah",
+      "category": "building",
+      "thumbnail": "thumbs/school.png",
+      "source": "modular-world",
+      "reference": "school",
+      "dimensionsCm": {
+        "x": 4190,
+        "y": 950,
+        "z": 2980
+      },
+      "modules": 407,
+      "materials": [
+        "concrete",
+        "plaster",
+        "metal",
+        "glass",
+        "wood"
+      ],
+      "anchors": [
+        "Fasad · establishing",
+        "Lobi · interior"
+      ]
+    },
+    {
+      "id": "university",
+      "label": "Universitas",
+      "category": "building",
+      "thumbnail": "thumbs/university.png",
+      "source": "modular-world",
+      "reference": "university",
+      "dimensionsCm": {
+        "x": 4490,
+        "y": 1255,
+        "z": 3350
+      },
+      "modules": 707,
+      "materials": [
+        "concrete",
+        "plaster",
+        "metal",
+        "glass",
+        "wood"
+      ],
+      "anchors": [
+        "Fasad · establishing",
+        "Lobi · interior"
+      ]
+    },
+    {
+      "id": "hospital",
+      "label": "Rumah sakit",
+      "category": "building",
+      "thumbnail": "thumbs/hospital.png",
+      "source": "modular-world",
+      "reference": "hospital",
+      "dimensionsCm": {
+        "x": 4390,
+        "y": 1255,
+        "z": 3320
+      },
+      "modules": 712,
+      "materials": [
+        "concrete",
+        "plaster",
+        "metal",
+        "glass",
+        "wood",
+        "plastic"
+      ],
+      "anchors": [
+        "Fasad · establishing",
+        "Lobi · interior"
+      ]
+    },
+    {
+      "id": "clinic",
+      "label": "Klinik",
+      "category": "building",
+      "thumbnail": "thumbs/clinic.png",
+      "source": "modular-world",
+      "reference": "clinic",
+      "dimensionsCm": {
+        "x": 2450,
+        "y": 645,
+        "z": 2205
+      },
+      "modules": 122,
+      "materials": [
+        "concrete",
+        "plaster",
+        "metal",
+        "glass",
+        "wood",
+        "plastic"
+      ],
+      "anchors": [
+        "Fasad · establishing",
+        "Lobi · interior"
+      ]
+    },
+    {
+      "id": "office",
+      "label": "Kantor",
+      "category": "building",
+      "thumbnail": "thumbs/office.png",
+      "source": "modular-world",
+      "reference": "office",
+      "dimensionsCm": {
+        "x": 3340,
+        "y": 1255,
+        "z": 2870
+      },
+      "modules": 500,
+      "materials": [
+        "concrete",
+        "plaster",
+        "metal",
+        "glass",
+        "wood"
+      ],
+      "anchors": [
+        "Fasad · establishing",
+        "Lobi · interior"
+      ]
+    },
+    {
+      "id": "government",
+      "label": "Gedung pemerintahan",
+      "category": "building",
+      "thumbnail": "thumbs/government.png",
+      "source": "modular-world",
+      "reference": "government",
+      "dimensionsCm": {
+        "x": 4050,
+        "y": 950,
+        "z": 2840
+      },
+      "modules": 409,
+      "materials": [
+        "concrete",
+        "plaster",
+        "metal",
+        "glass",
+        "wood"
+      ],
+      "anchors": [
+        "Fasad · establishing",
+        "Lobi · interior"
+      ]
+    },
+    {
+      "id": "police",
+      "label": "Kantor polisi",
+      "category": "building",
+      "thumbnail": "thumbs/police.png",
+      "source": "modular-world",
+      "reference": "police",
+      "dimensionsCm": {
+        "x": 2960,
+        "y": 950,
+        "z": 2620
+      },
+      "modules": 256,
+      "materials": [
+        "concrete",
+        "plaster",
+        "metal",
+        "glass",
+        "wood"
+      ],
+      "anchors": [
+        "Fasad · establishing",
+        "Lobi · interior"
+      ]
+    },
+    {
+      "id": "minimarket",
+      "label": "Minimarket",
+      "category": "building",
+      "thumbnail": "thumbs/minimarket.png",
+      "source": "modular-world",
+      "reference": "minimarket",
+      "dimensionsCm": {
+        "x": 2730,
+        "y": 645,
+        "z": 2420
+      },
+      "modules": 132,
+      "materials": [
+        "concrete",
+        "plaster",
+        "metal",
+        "glass",
+        "fabric",
+        "wood"
+      ],
+      "anchors": [
+        "Fasad · establishing",
+        "Lobi · interior"
+      ]
+    },
+    {
+      "id": "supermarket",
+      "label": "Supermarket",
+      "category": "building",
+      "thumbnail": "thumbs/supermarket.png",
+      "source": "modular-world",
+      "reference": "supermarket",
+      "dimensionsCm": {
+        "x": 3950,
+        "y": 645,
+        "z": 2950
+      },
+      "modules": 195,
+      "materials": [
+        "concrete",
+        "plaster",
+        "metal",
+        "glass",
+        "fabric",
+        "wood"
+      ],
+      "anchors": [
+        "Fasad · establishing",
+        "Lobi · interior"
+      ]
+    },
+    {
+      "id": "mall",
+      "label": "Mal",
+      "category": "building",
+      "thumbnail": "thumbs/mall.png",
+      "source": "modular-world",
+      "reference": "mall",
+      "dimensionsCm": {
+        "x": 4870,
+        "y": 1255,
+        "z": 3490
+      },
+      "modules": 758,
+      "materials": [
+        "concrete",
+        "plaster",
+        "metal",
+        "glass",
+        "fabric",
+        "wood"
+      ],
+      "anchors": [
+        "Fasad · establishing",
+        "Lobi · interior"
+      ]
+    },
+    {
+      "id": "restaurant",
+      "label": "Restoran",
+      "category": "building",
+      "thumbnail": "thumbs/restaurant.png",
+      "source": "modular-world",
+      "reference": "restaurant",
+      "dimensionsCm": {
+        "x": 2960,
+        "y": 645,
+        "z": 2460
+      },
+      "modules": 132,
+      "materials": [
+        "concrete",
+        "wood",
+        "plaster",
+        "metal",
+        "glass",
+        "fabric"
+      ],
+      "anchors": [
+        "Fasad · establishing",
+        "Lobi · interior"
+      ]
+    },
+    {
+      "id": "cafe",
+      "label": "Kafe",
+      "category": "building",
+      "thumbnail": "thumbs/cafe.png",
+      "source": "modular-world",
+      "reference": "cafe",
+      "dimensionsCm": {
+        "x": 2350,
+        "y": 645,
+        "z": 2170
+      },
+      "modules": 114,
+      "materials": [
+        "concrete",
+        "wood",
+        "plaster",
+        "metal",
+        "glass",
+        "fabric"
+      ],
+      "anchors": [
+        "Fasad · establishing",
+        "Lobi · interior"
+      ]
+    },
+    {
+      "id": "hotel",
+      "label": "Hotel",
+      "category": "building",
+      "thumbnail": "thumbs/hotel.png",
+      "source": "modular-world",
+      "reference": "hotel",
+      "dimensionsCm": {
+        "x": 3710,
+        "y": 1560,
+        "z": 2870
+      },
+      "modules": 727,
+      "materials": [
+        "concrete",
+        "plaster",
+        "metal",
+        "glass",
+        "wood"
+      ],
+      "anchors": [
+        "Fasad · establishing",
+        "Lobi · interior"
+      ]
+    },
+    {
+      "id": "bank",
+      "label": "Bank",
+      "category": "building",
+      "thumbnail": "thumbs/bank.png",
+      "source": "modular-world",
+      "reference": "bank",
+      "dimensionsCm": {
+        "x": 3080,
+        "y": 950,
+        "z": 2590
+      },
+      "modules": 301,
+      "materials": [
+        "concrete",
+        "plaster",
+        "metal",
+        "glass",
+        "wood"
+      ],
+      "anchors": [
+        "Fasad · establishing",
+        "Lobi · interior"
+      ]
+    },
+    {
+      "id": "warehouse",
+      "label": "Gudang",
+      "category": "building",
+      "thumbnail": "thumbs/warehouse.png",
+      "source": "modular-world",
+      "reference": "warehouse",
+      "dimensionsCm": {
+        "x": 3390,
+        "y": 725,
+        "z": 2870
+      },
+      "modules": 122,
+      "materials": [
+        "concrete",
+        "plaster",
+        "metal",
+        "glass",
+        "wood"
+      ],
+      "anchors": [
+        "Fasad · establishing",
+        "Lobi · interior"
+      ]
+    },
+    {
+      "id": "factory",
+      "label": "Pabrik",
+      "category": "building",
+      "thumbnail": "thumbs/factory.png",
+      "source": "modular-world",
+      "reference": "factory",
+      "dimensionsCm": {
+        "x": 4260,
+        "y": 1110,
+        "z": 3280
+      },
+      "modules": 327,
+      "materials": [
+        "concrete",
+        "plaster",
+        "metal",
+        "glass",
+        "wood"
+      ],
+      "anchors": [
+        "Fasad · establishing",
+        "Lobi · interior"
+      ]
+    },
+    {
+      "id": "housing",
+      "label": "Perumahan",
+      "category": "environment",
+      "thumbnail": "thumbs/housing.png",
+      "source": "modular-world",
+      "reference": "housing",
+      "dimensionsCm": {
+        "x": 3200,
+        "y": 1700,
+        "z": 3200
+      },
+      "modules": 343,
+      "materials": [
+        "concrete",
+        "soil",
+        "wood",
+        "plaster",
+        "metal",
+        "glass",
+        "asphalt"
+      ],
+      "anchors": [
+        "Lingkungan · establishing"
+      ]
+    },
+    {
+      "id": "urban",
+      "label": "Perkotaan",
+      "category": "environment",
+      "thumbnail": "thumbs/urban.png",
+      "source": "modular-world",
+      "reference": "urban",
+      "dimensionsCm": {
+        "x": 3400,
+        "y": 1500,
+        "z": 4100
+      },
+      "modules": 1415,
+      "materials": [
+        "asphalt",
+        "concrete",
+        "plaster",
+        "metal",
+        "glass",
+        "wood"
+      ],
+      "anchors": [
+        "Jalan · establishing",
+        "Trotoar · medium"
+      ]
+    },
+    {
+      "id": "downtown",
+      "label": "Pusat kota",
+      "category": "environment",
+      "thumbnail": "thumbs/downtown.png",
+      "source": "modular-world",
+      "reference": "downtown",
+      "dimensionsCm": {
+        "x": 3400,
+        "y": 1500,
+        "z": 4100
+      },
+      "modules": 1563,
+      "materials": [
+        "asphalt",
+        "concrete",
+        "plaster",
+        "metal",
+        "glass",
+        "wood"
+      ],
+      "anchors": [
+        "Jalan · establishing",
+        "Trotoar · medium"
+      ]
+    },
+    {
+      "id": "countryside",
+      "label": "Pedesaan",
+      "category": "environment",
+      "thumbnail": "thumbs/countryside.png",
+      "source": "modular-world",
+      "reference": "countryside",
+      "dimensionsCm": {
+        "x": 3200,
+        "y": 1700,
+        "z": 3200
+      },
+      "modules": 25,
+      "materials": [
+        "concrete",
+        "soil"
+      ],
+      "anchors": [
+        "Lingkungan · establishing"
+      ]
+    },
+    {
+      "id": "woodland",
+      "label": "Hutan",
+      "category": "environment",
+      "thumbnail": "thumbs/woodland.png",
+      "source": "modular-world",
+      "reference": "woodland",
+      "dimensionsCm": {
+        "x": 3200,
+        "y": 1700,
+        "z": 3200
+      },
+      "modules": 18,
+      "materials": [
+        "grass"
+      ],
+      "anchors": [
+        "Lingkungan · establishing"
+      ]
+    },
+    {
+      "id": "highland",
+      "label": "Pegunungan",
+      "category": "environment",
+      "thumbnail": "thumbs/highland.png",
+      "source": "modular-world",
+      "reference": "highland",
+      "dimensionsCm": {
+        "x": 3200,
+        "y": 1700,
+        "z": 3200
+      },
+      "modules": 8,
+      "materials": [
+        "stone"
+      ],
+      "anchors": [
+        "Lingkungan · establishing"
+      ]
+    },
+    {
+      "id": "beach",
+      "label": "Pantai",
+      "category": "environment",
+      "thumbnail": "thumbs/beach.png",
+      "source": "modular-world",
+      "reference": "beach",
+      "dimensionsCm": {
+        "x": 3200,
+        "y": 1700,
+        "z": 3200
+      },
+      "modules": 2,
+      "materials": [
+        "water",
+        "concrete"
+      ],
+      "anchors": [
+        "Lingkungan · establishing"
+      ]
+    },
+    {
+      "id": "city-park",
+      "label": "Taman kota",
+      "category": "environment",
+      "thumbnail": "thumbs/city-park.png",
+      "source": "modular-world",
+      "reference": "city-park",
+      "dimensionsCm": {
+        "x": 3200,
+        "y": 1700,
+        "z": 3200
+      },
+      "modules": 2,
+      "materials": [
+        "concrete"
+      ],
+      "anchors": [
+        "Lingkungan · establishing"
+      ]
+    },
+    {
+      "id": "cloud-world",
+      "label": "Dunia di atas awan",
+      "category": "environment",
+      "thumbnail": "thumbs/cloud-world.png",
+      "source": "modular-world",
+      "reference": "cloud-world",
+      "dimensionsCm": {
+        "x": 3200,
+        "y": 1700,
+        "z": 3200
+      },
+      "modules": 134,
+      "materials": [
+        "stone",
+        "soil",
+        "grass",
+        "cloud",
+        "concrete"
+      ],
+      "anchors": [
+        "Pulau · establishing",
+        "Gerbang · medium"
+      ]
+    },
+    {
+      "id": "ocean-world",
+      "label": "Dunia bawah laut",
+      "category": "environment",
+      "thumbnail": "thumbs/ocean-world.png",
+      "source": "modular-world",
+      "reference": "ocean-world",
+      "dimensionsCm": {
+        "x": 3200,
+        "y": 1700,
+        "z": 3200
+      },
+      "modules": 40,
+      "materials": [
+        "stone",
+        "plastic"
+      ],
+      "anchors": [
+        "Lingkungan · establishing"
+      ]
+    },
+    {
+      "id": "road-straight",
+      "label": "Jalan aspal lurus",
+      "category": "road",
+      "thumbnail": "thumbs/road-straight.png",
+      "source": "procedural-3d",
+      "reference": "prop_road_segment",
+      "dimensionsCm": {
+        "x": 2400,
+        "y": 4,
+        "z": 600
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": false,
+        "shape": "none",
+        "layer": "static"
+      },
+      "materials": [
+        "asphalt"
+      ],
+      "reused": true
+    },
+    {
+      "id": "walk-concrete",
+      "label": "Trotoar beton",
+      "category": "road",
+      "thumbnail": "thumbs/walk-concrete.png",
+      "source": "procedural-3d",
+      "reference": "prop_sidewalk_segment",
+      "dimensionsCm": {
+        "x": 2400,
+        "y": 12,
+        "z": 220
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": false,
+        "shape": "none",
+        "layer": "static"
+      },
+      "materials": [
+        "concrete"
+      ],
+      "reused": true
+    },
+    {
+      "id": "road-two-lane",
+      "label": "Jalan dua lajur",
+      "category": "road",
+      "thumbnail": "thumbs/road-two-lane.png",
+      "source": "procedural-3d",
+      "reference": "p25b_road-two-lane",
+      "dimensionsCm": {
+        "x": 680,
+        "y": 18,
+        "z": 960
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": false,
+        "shape": "none",
+        "layer": "static"
+      },
+      "materials": [
+        "asphalt",
+        "none"
+      ],
+      "reused": false
+    },
+    {
+      "id": "road-four-lane",
+      "label": "Jalan empat lajur",
+      "category": "road",
+      "thumbnail": "thumbs/road-four-lane.png",
+      "source": "procedural-3d",
+      "reference": "p25b_road-four-lane",
+      "dimensionsCm": {
+        "x": 1360,
+        "y": 18,
+        "z": 960
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": false,
+        "shape": "none",
+        "layer": "static"
+      },
+      "materials": [
+        "asphalt",
+        "none"
+      ],
+      "reused": false
+    },
+    {
+      "id": "road-dirt",
+      "label": "Jalan tanah pedesaan",
+      "category": "road",
+      "thumbnail": "thumbs/road-dirt.png",
+      "source": "procedural-3d",
+      "reference": "p25b_road-dirt",
+      "dimensionsCm": {
+        "x": 440,
+        "y": 18,
+        "z": 920
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": false,
+        "shape": "none",
+        "layer": "static"
+      },
+      "materials": [
+        "concrete"
+      ],
+      "reused": false
+    },
+    {
+      "id": "road-alley",
+      "label": "Gang paving",
+      "category": "road",
+      "thumbnail": "thumbs/road-alley.png",
+      "source": "procedural-3d",
+      "reference": "p25b_road-alley",
+      "dimensionsCm": {
+        "x": 340,
+        "y": 18,
+        "z": 760
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": false,
+        "shape": "none",
+        "layer": "static"
+      },
+      "materials": [
+        "brick",
+        "concrete"
+      ],
+      "reused": false
+    },
+    {
+      "id": "road-t",
+      "label": "Persimpangan T",
+      "category": "road",
+      "thumbnail": "thumbs/road-t.png",
+      "source": "procedural-3d",
+      "reference": "p25b_road-t",
+      "dimensionsCm": {
+        "x": 940,
+        "y": 18,
+        "z": 940
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": false,
+        "shape": "none",
+        "layer": "static"
+      },
+      "materials": [
+        "asphalt",
+        "none"
+      ],
+      "reused": false
+    },
+    {
+      "id": "road-cross",
+      "label": "Persimpangan silang",
+      "category": "road",
+      "thumbnail": "thumbs/road-cross.png",
+      "source": "procedural-3d",
+      "reference": "p25b_road-cross",
+      "dimensionsCm": {
+        "x": 1000,
+        "y": 18,
+        "z": 1000
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": false,
+        "shape": "none",
+        "layer": "static"
+      },
+      "materials": [
+        "asphalt",
+        "none"
+      ],
+      "reused": false
+    },
+    {
+      "id": "road-curve",
+      "label": "Tikungan 90°",
+      "category": "road",
+      "thumbnail": "thumbs/road-curve.png",
+      "source": "procedural-3d",
+      "reference": "p25b_road-curve",
+      "dimensionsCm": {
+        "x": 940,
+        "y": 18,
+        "z": 940
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": false,
+        "shape": "none",
+        "layer": "static"
+      },
+      "materials": [
+        "asphalt"
+      ],
+      "reused": false
+    },
+    {
+      "id": "road-roundabout",
+      "label": "Bundaran",
+      "category": "road",
+      "thumbnail": "thumbs/road-roundabout.png",
+      "source": "procedural-3d",
+      "reference": "p25b_road-roundabout",
+      "dimensionsCm": {
+        "x": 1110,
+        "y": 38,
+        "z": 1110
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": false,
+        "shape": "none",
+        "layer": "static"
+      },
+      "materials": [
+        "asphalt",
+        "concrete",
+        "grass"
+      ],
+      "reused": false
+    },
+    {
+      "id": "road-zebra",
+      "label": "Penyeberangan zebra",
+      "category": "road",
+      "thumbnail": "thumbs/road-zebra.png",
+      "source": "procedural-3d",
+      "reference": "p25b_road-zebra",
+      "dimensionsCm": {
+        "x": 670,
+        "y": 2,
+        "z": 176
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": false,
+        "shape": "none",
+        "layer": "static"
+      },
+      "materials": [
+        "none"
+      ],
+      "reused": false
+    },
+    {
+      "id": "walk-bike",
+      "label": "Jalur sepeda",
+      "category": "road",
+      "thumbnail": "thumbs/walk-bike.png",
+      "source": "procedural-3d",
+      "reference": "p25b_walk-bike",
+      "dimensionsCm": {
+        "x": 165,
+        "y": 18,
+        "z": 710
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": false,
+        "shape": "none",
+        "layer": "static"
+      },
+      "materials": [
+        "concrete",
+        "none"
+      ],
+      "reused": false
+    },
+    {
+      "id": "walk-ramp",
+      "label": "Ramp trotoar",
+      "category": "road",
+      "thumbnail": "thumbs/walk-ramp.png",
+      "source": "procedural-3d",
+      "reference": "p25b_walk-ramp",
+      "dimensionsCm": {
+        "x": 170,
+        "y": 18,
+        "z": 157
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": false,
+        "shape": "none",
+        "layer": "static"
+      },
+      "materials": [
+        "concrete"
+      ],
+      "reused": false
+    },
+    {
+      "id": "walk-tactile",
+      "label": "Paving taktil",
+      "category": "road",
+      "thumbnail": "thumbs/walk-tactile.png",
+      "source": "procedural-3d",
+      "reference": "p25b_walk-tactile",
+      "dimensionsCm": {
+        "x": 54,
+        "y": 8,
+        "z": 245
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": false,
+        "shape": "none",
+        "layer": "static"
+      },
+      "materials": [
+        "concrete",
+        "none"
+      ],
+      "reused": false
+    },
+    {
+      "id": "road-parking",
+      "label": "Modul petak parkir",
+      "category": "road",
+      "thumbnail": "thumbs/road-parking.png",
+      "source": "procedural-3d",
+      "reference": "p25b_road-parking",
+      "dimensionsCm": {
+        "x": 900,
+        "y": 18,
+        "z": 510
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": false,
+        "shape": "none",
+        "layer": "static"
+      },
+      "materials": [
+        "asphalt",
+        "none"
+      ],
+      "reused": false
+    },
+    {
+      "id": "road-bus-bay",
+      "label": "Teluk halte",
+      "category": "road",
+      "thumbnail": "thumbs/road-bus-bay.png",
+      "source": "procedural-3d",
+      "reference": "p25b_road-bus-bay",
+      "dimensionsCm": {
+        "x": 330,
+        "y": 18,
+        "z": 1280
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": false,
+        "shape": "none",
+        "layer": "static"
+      },
+      "materials": [
+        "asphalt",
+        "none"
+      ],
+      "reused": false
+    },
+    {
+      "id": "road-median",
+      "label": "Median jalan hijau",
+      "category": "road",
+      "thumbnail": "thumbs/road-median.png",
+      "source": "procedural-3d",
+      "reference": "p25b_road-median",
+      "dimensionsCm": {
+        "x": 126,
+        "y": 24,
+        "z": 750
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": false,
+        "shape": "none",
+        "layer": "static"
+      },
+      "materials": [
+        "concrete",
+        "grass"
+      ],
+      "reused": false
+    },
+    {
+      "id": "road-drain",
+      "label": "Saluran drainase",
+      "category": "road",
+      "thumbnail": "thumbs/road-drain.png",
+      "source": "procedural-3d",
+      "reference": "p25b_road-drain",
+      "dimensionsCm": {
+        "x": 56,
+        "y": 12,
+        "z": 260
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": false,
+        "shape": "none",
+        "layer": "static"
+      },
+      "materials": [
+        "concrete",
+        "none"
+      ],
+      "reused": false
+    },
+    {
+      "id": "road-bridge",
+      "label": "Segmen jembatan modular",
+      "category": "road",
+      "thumbnail": "thumbs/road-bridge.png",
+      "source": "procedural-3d",
+      "reference": "p25b_road-bridge",
+      "dimensionsCm": {
+        "x": 540,
+        "y": 63,
+        "z": 940
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": false,
+        "shape": "none",
+        "layer": "static"
+      },
+      "materials": [
+        "concrete",
+        "none"
+      ],
+      "reused": false
+    },
+    {
+      "id": "road-bump",
+      "label": "Polisi tidur",
+      "category": "road",
+      "thumbnail": "thumbs/road-bump.png",
+      "source": "procedural-3d",
+      "reference": "p25b_road-bump",
+      "dimensionsCm": {
+        "x": 368,
+        "y": 12,
+        "z": 79
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": false,
+        "shape": "none",
+        "layer": "static"
+      },
+      "materials": [
+        "none"
+      ],
+      "reused": false
+    },
+    {
+      "id": "tree-stylized",
+      "label": "Pohon stylized",
+      "category": "vegetation",
+      "thumbnail": "thumbs/tree-stylized.png",
+      "source": "procedural-3d",
+      "reference": "prop_tree_stylized",
+      "dimensionsCm": {
+        "x": 190,
+        "y": 380,
+        "z": 190
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "sizeCm": {
+          "x": 46,
+          "y": 160,
+          "z": 46
+        },
+        "offsetCm": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "layer": "static"
+      },
+      "materials": [],
+      "reused": true
+    },
+    {
+      "id": "oak",
+      "label": "Ek bertajuk lebar",
+      "category": "vegetation",
+      "thumbnail": "thumbs/oak.png",
+      "source": "procedural-3d",
+      "reference": "p25b_oak",
+      "dimensionsCm": {
+        "x": 295,
+        "y": 440,
+        "z": 295
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "sizeCm": {
+          "x": 47.2,
+          "y": 286,
+          "z": 47.2
+        },
+        "layer": "static"
+      },
+      "materials": [
+        "wood",
+        "grass"
+      ],
+      "reused": false
+    },
+    {
+      "id": "maple",
+      "label": "Mapel musim semi",
+      "category": "vegetation",
+      "thumbnail": "thumbs/maple.png",
+      "source": "procedural-3d",
+      "reference": "p25b_maple",
+      "dimensionsCm": {
+        "x": 235,
+        "y": 375,
+        "z": 235
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "sizeCm": {
+          "x": 37.6,
+          "y": 243.75,
+          "z": 37.6
+        },
+        "layer": "static"
+      },
+      "materials": [
+        "wood",
+        "grass"
+      ],
+      "reused": false
+    },
+    {
+      "id": "autumn",
+      "label": "Mapel musim gugur",
+      "category": "vegetation",
+      "thumbnail": "thumbs/autumn.png",
+      "source": "procedural-3d",
+      "reference": "p25b_autumn",
+      "dimensionsCm": {
+        "x": 278,
+        "y": 383,
+        "z": 278
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "sizeCm": {
+          "x": 44.480000000000004,
+          "y": 248.95000000000002,
+          "z": 44.480000000000004
+        },
+        "layer": "static"
+      },
+      "materials": [
+        "wood",
+        "grass"
+      ],
+      "reused": false
+    },
+    {
+      "id": "pine",
+      "label": "Pinus tinggi",
+      "category": "vegetation",
+      "thumbnail": "thumbs/pine.png",
+      "source": "procedural-3d",
+      "reference": "p25b_pine",
+      "dimensionsCm": {
+        "x": 228,
+        "y": 510,
+        "z": 228
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "sizeCm": {
+          "x": 36.480000000000004,
+          "y": 331.5,
+          "z": 36.480000000000004
+        },
+        "layer": "static"
+      },
+      "materials": [
+        "wood",
+        "none"
+      ],
+      "reused": false
+    },
+    {
+      "id": "spruce",
+      "label": "Cemara alpine",
+      "category": "vegetation",
+      "thumbnail": "thumbs/spruce.png",
+      "source": "procedural-3d",
+      "reference": "p25b_spruce",
+      "dimensionsCm": {
+        "x": 230,
+        "y": 344,
+        "z": 230
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "sizeCm": {
+          "x": 36.800000000000004,
+          "y": 223.6,
+          "z": 36.800000000000004
+        },
+        "layer": "static"
+      },
+      "materials": [
+        "wood",
+        "none"
+      ],
+      "reused": false
+    },
+    {
+      "id": "cypress",
+      "label": "Cypress ramping",
+      "category": "vegetation",
+      "thumbnail": "thumbs/cypress.png",
+      "source": "procedural-3d",
+      "reference": "p25b_cypress",
+      "dimensionsCm": {
+        "x": 125,
+        "y": 450,
+        "z": 125
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "sizeCm": {
+          "x": 20,
+          "y": 292.5,
+          "z": 20
+        },
+        "layer": "static"
+      },
+      "materials": [
+        "wood",
+        "grass"
+      ],
+      "reused": false
+    },
+    {
+      "id": "palm",
+      "label": "Palem kelapa",
+      "category": "vegetation",
+      "thumbnail": "thumbs/palm.png",
+      "source": "procedural-3d",
+      "reference": "p25b_palm",
+      "dimensionsCm": {
+        "x": 248,
+        "y": 495,
+        "z": 248
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "sizeCm": {
+          "x": 39.68,
+          "y": 321.75,
+          "z": 39.68
+        },
+        "layer": "static"
+      },
+      "materials": [
+        "wood",
+        "grass"
+      ],
+      "reused": false
+    },
+    {
+      "id": "date-palm",
+      "label": "Palem kurma",
+      "category": "vegetation",
+      "thumbnail": "thumbs/date-palm.png",
+      "source": "procedural-3d",
+      "reference": "p25b_date-palm",
+      "dimensionsCm": {
+        "x": 310,
+        "y": 380,
+        "z": 310
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "sizeCm": {
+          "x": 49.6,
+          "y": 247,
+          "z": 49.6
+        },
+        "layer": "static"
+      },
+      "materials": [
+        "wood",
+        "grass"
+      ],
+      "reused": false
+    },
+    {
+      "id": "bamboo",
+      "label": "Rumpun bambu",
+      "category": "vegetation",
+      "thumbnail": "thumbs/bamboo.png",
+      "source": "procedural-3d",
+      "reference": "p25b_bamboo",
+      "dimensionsCm": {
+        "x": 106,
+        "y": 392,
+        "z": 106
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "sizeCm": {
+          "x": 16.96,
+          "y": 254.8,
+          "z": 16.96
+        },
+        "layer": "static"
+      },
+      "materials": [
+        "none",
+        "grass"
+      ],
+      "reused": false
+    },
+    {
+      "id": "birch",
+      "label": "Birch muda",
+      "category": "vegetation",
+      "thumbnail": "thumbs/birch.png",
+      "source": "procedural-3d",
+      "reference": "p25b_birch",
+      "dimensionsCm": {
+        "x": 178,
+        "y": 385,
+        "z": 178
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "sizeCm": {
+          "x": 28.48,
+          "y": 250.25,
+          "z": 28.48
+        },
+        "layer": "static"
+      },
+      "materials": [
+        "wood",
+        "grass"
+      ],
+      "reused": false
+    },
+    {
+      "id": "shrub",
+      "label": "Semak taman",
+      "category": "vegetation",
+      "thumbnail": "thumbs/shrub.png",
+      "source": "procedural-3d",
+      "reference": "p25b_shrub",
+      "dimensionsCm": {
+        "x": 163,
+        "y": 105,
+        "z": 163
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": false,
+        "shape": "obb",
+        "sizeCm": {
+          "x": 26.080000000000002,
+          "y": 68.25,
+          "z": 26.080000000000002
+        },
+        "layer": "static"
+      },
+      "materials": [
+        "grass"
+      ],
+      "reused": false
+    },
+    {
+      "id": "hedge",
+      "label": "Pagar hidup",
+      "category": "vegetation",
+      "thumbnail": "thumbs/hedge.png",
+      "source": "procedural-3d",
+      "reference": "p25b_hedge",
+      "dimensionsCm": {
+        "x": 245,
+        "y": 108,
+        "z": 134.75
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "sizeCm": {
+          "x": 220.5,
+          "y": 70.2,
+          "z": 105.35
+        },
+        "layer": "static"
+      },
+      "materials": [
+        "grass"
+      ],
+      "reused": false
+    },
+    {
+      "id": "fern",
+      "label": "Pakis lantai hutan",
+      "category": "vegetation",
+      "thumbnail": "thumbs/fern.png",
+      "source": "procedural-3d",
+      "reference": "p25b_fern",
+      "dimensionsCm": {
+        "x": 103,
+        "y": 69,
+        "z": 103
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": false,
+        "shape": "obb",
+        "sizeCm": {
+          "x": 16.48,
+          "y": 44.85,
+          "z": 16.48
+        },
+        "layer": "static"
+      },
+      "materials": [
+        "grass"
+      ],
+      "reused": false
+    },
+    {
+      "id": "tall-grass",
+      "label": "Rumput liar tinggi",
+      "category": "vegetation",
+      "thumbnail": "thumbs/tall-grass.png",
+      "source": "procedural-3d",
+      "reference": "p25b_tall-grass",
+      "dimensionsCm": {
+        "x": 89,
+        "y": 54,
+        "z": 89
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": false,
+        "shape": "obb",
+        "sizeCm": {
+          "x": 14.24,
+          "y": 35.1,
+          "z": 14.24
+        },
+        "layer": "static"
+      },
+      "materials": [
+        "grass"
+      ],
+      "reused": false
+    },
+    {
+      "id": "dune-grass",
+      "label": "Rumput gumuk",
+      "category": "vegetation",
+      "thumbnail": "thumbs/dune-grass.png",
+      "source": "procedural-3d",
+      "reference": "p25b_dune-grass",
+      "dimensionsCm": {
+        "x": 75,
+        "y": 45,
+        "z": 75
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": false,
+        "shape": "obb",
+        "sizeCm": {
+          "x": 12,
+          "y": 29.25,
+          "z": 12
+        },
+        "layer": "static"
+      },
+      "materials": [
+        "grass"
+      ],
+      "reused": false
+    },
+    {
+      "id": "wildflowers",
+      "label": "Bunga padang",
+      "category": "vegetation",
+      "thumbnail": "thumbs/wildflowers.png",
+      "source": "procedural-3d",
+      "reference": "p25b_wildflowers",
+      "dimensionsCm": {
+        "x": 84,
+        "y": 49,
+        "z": 84
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": false,
+        "shape": "obb",
+        "sizeCm": {
+          "x": 13.44,
+          "y": 31.85,
+          "z": 13.44
+        },
+        "layer": "static"
+      },
+      "materials": [
+        "none"
+      ],
+      "reused": false
+    },
+    {
+      "id": "lavender",
+      "label": "Rumpun lavender",
+      "category": "vegetation",
+      "thumbnail": "thumbs/lavender.png",
+      "source": "procedural-3d",
+      "reference": "p25b_lavender",
+      "dimensionsCm": {
+        "x": 102,
+        "y": 71,
+        "z": 102
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": false,
+        "shape": "obb",
+        "sizeCm": {
+          "x": 16.32,
+          "y": 46.15,
+          "z": 16.32
+        },
+        "layer": "static"
+      },
+      "materials": [
+        "none"
+      ],
+      "reused": false
+    },
+    {
+      "id": "reeds",
+      "label": "Gelagah tepi air",
+      "category": "vegetation",
+      "thumbnail": "thumbs/reeds.png",
+      "source": "procedural-3d",
+      "reference": "p25b_reeds",
+      "dimensionsCm": {
+        "x": 97,
+        "y": 113,
+        "z": 97
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": false,
+        "shape": "obb",
+        "sizeCm": {
+          "x": 15.52,
+          "y": 73.45,
+          "z": 15.52
+        },
+        "layer": "static"
+      },
+      "materials": [
+        "none"
+      ],
+      "reused": false
+    },
+    {
+      "id": "cactus",
+      "label": "Kaktus bercabang",
+      "category": "vegetation",
+      "thumbnail": "thumbs/cactus.png",
+      "source": "procedural-3d",
+      "reference": "p25b_cactus",
+      "dimensionsCm": {
+        "x": 95,
+        "y": 153,
+        "z": 95
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": false,
+        "shape": "obb",
+        "sizeCm": {
+          "x": 15.200000000000001,
+          "y": 99.45,
+          "z": 15.200000000000001
+        },
+        "layer": "static"
+      },
+      "materials": [
+        "none"
+      ],
+      "reused": false
+    },
+    {
+      "id": "compact",
+      "label": "Mobil kompak",
+      "category": "vehicle",
+      "thumbnail": "thumbs/compact.png",
+      "source": "procedural-3d",
+      "reference": "prop_vehicle_compact",
+      "dimensionsCm": {
+        "x": 180,
+        "y": 145,
+        "z": 380
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "static"
+      },
+      "materials": [],
+      "reused": true
+    },
+    {
+      "id": "sedan",
+      "label": "Sedan",
+      "category": "vehicle",
+      "thumbnail": "thumbs/sedan.png",
+      "source": "procedural-3d",
+      "reference": "p25b_sedan",
+      "dimensionsCm": {
+        "x": 183,
+        "y": 149,
+        "z": 457
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "static"
+      },
+      "materials": [
+        "none",
+        "glass"
+      ],
+      "reused": false
+    },
+    {
+      "id": "taxi",
+      "label": "Taksi",
+      "category": "vehicle",
+      "thumbnail": "thumbs/taxi.png",
+      "source": "procedural-3d",
+      "reference": "p25b_taxi",
+      "dimensionsCm": {
+        "x": 180,
+        "y": 152,
+        "z": 439
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "static"
+      },
+      "materials": [
+        "none",
+        "glass"
+      ],
+      "reused": false
+    },
+    {
+      "id": "suv",
+      "label": "SUV",
+      "category": "vehicle",
+      "thumbnail": "thumbs/suv.png",
+      "source": "procedural-3d",
+      "reference": "p25b_suv",
+      "dimensionsCm": {
+        "x": 197,
+        "y": 185,
+        "z": 488
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "static"
+      },
+      "materials": [
+        "none",
+        "glass"
+      ],
+      "reused": false
+    },
+    {
+      "id": "van",
+      "label": "Van pengiriman",
+      "category": "vehicle",
+      "thumbnail": "thumbs/van.png",
+      "source": "procedural-3d",
+      "reference": "p25b_van",
+      "dimensionsCm": {
+        "x": 205,
+        "y": 228,
+        "z": 505
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "static"
+      },
+      "materials": [
+        "none",
+        "glass"
+      ],
+      "reused": false
+    },
+    {
+      "id": "bus",
+      "label": "Bus kota",
+      "category": "vehicle",
+      "thumbnail": "thumbs/bus.png",
+      "source": "procedural-3d",
+      "reference": "p25b_bus",
+      "dimensionsCm": {
+        "x": 249,
+        "y": 299,
+        "z": 935
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "static"
+      },
+      "materials": [
+        "none",
+        "glass"
+      ],
+      "reused": false
+    },
+    {
+      "id": "truck",
+      "label": "Truk boks",
+      "category": "vehicle",
+      "thumbnail": "thumbs/truck.png",
+      "source": "procedural-3d",
+      "reference": "p25b_truck",
+      "dimensionsCm": {
+        "x": 248,
+        "y": 330,
+        "z": 732
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "static"
+      },
+      "materials": [
+        "none",
+        "glass"
+      ],
+      "reused": false
+    },
+    {
+      "id": "ambulance",
+      "label": "Ambulans",
+      "category": "vehicle",
+      "thumbnail": "thumbs/ambulance.png",
+      "source": "procedural-3d",
+      "reference": "p25b_ambulance",
+      "dimensionsCm": {
+        "x": 222,
+        "y": 266,
+        "z": 540
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "static"
+      },
+      "materials": [
+        "none",
+        "glass"
+      ],
+      "reused": false
+    },
+    {
+      "id": "patrol",
+      "label": "Mobil patroli",
+      "category": "vehicle",
+      "thumbnail": "thumbs/patrol.png",
+      "source": "procedural-3d",
+      "reference": "p25b_patrol",
+      "dimensionsCm": {
+        "x": 188,
+        "y": 153,
+        "z": 467
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "static"
+      },
+      "materials": [
+        "none",
+        "glass"
+      ],
+      "reused": false
+    },
+    {
+      "id": "fire-truck",
+      "label": "Mobil pemadam",
+      "category": "vehicle",
+      "thumbnail": "thumbs/fire-truck.png",
+      "source": "procedural-3d",
+      "reference": "p25b_fire-truck",
+      "dimensionsCm": {
+        "x": 246,
+        "y": 306,
+        "z": 689
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "static"
+      },
+      "materials": [
+        "none",
+        "glass"
+      ],
+      "reused": false
+    },
+    {
+      "id": "lamp-street",
+      "label": "Lampu jalan",
+      "category": "exterior",
+      "thumbnail": "thumbs/lamp-street.png",
+      "source": "procedural-3d",
+      "reference": "prop_street_lamp",
+      "dimensionsCm": {
+        "x": 60,
+        "y": 360,
+        "z": 60
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "aabb",
+        "sizeCm": {
+          "x": 24,
+          "y": 320,
+          "z": 24
+        },
+        "layer": "static"
+      },
+      "materials": [],
+      "reused": true
+    },
+    {
+      "id": "fence",
+      "label": "Pagar modul lama",
+      "category": "exterior",
+      "thumbnail": "thumbs/fence.png",
+      "source": "procedural-3d",
+      "reference": "prop_fence_segment",
+      "dimensionsCm": {
+        "x": 200,
+        "y": 110,
+        "z": 12
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "static"
+      },
+      "materials": [
+        "wood"
+      ],
+      "reused": true
+    },
+    {
+      "id": "bench",
+      "label": "Bangku taman",
+      "category": "exterior",
+      "thumbnail": "thumbs/bench.png",
+      "source": "procedural-3d",
+      "reference": "p25b_bench",
+      "dimensionsCm": {
+        "x": 155,
+        "y": 91,
+        "z": 57
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "static"
+      },
+      "materials": [
+        "wood"
+      ],
+      "reused": false
+    },
+    {
+      "id": "bollard",
+      "label": "Bollard trotoar",
+      "category": "exterior",
+      "thumbnail": "thumbs/bollard.png",
+      "source": "procedural-3d",
+      "reference": "p25b_bollard",
+      "dimensionsCm": {
+        "x": 34,
+        "y": 87,
+        "z": 34
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "static"
+      },
+      "materials": [
+        "none"
+      ],
+      "reused": false
+    },
+    {
+      "id": "trash-outdoor",
+      "label": "Tempat sampah kota",
+      "category": "exterior",
+      "thumbnail": "thumbs/trash-outdoor.png",
+      "source": "procedural-3d",
+      "reference": "p25b_trash-outdoor",
+      "dimensionsCm": {
+        "x": 51,
+        "y": 104,
+        "z": 51
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "static"
+      },
+      "materials": [
+        "none"
+      ],
+      "reused": false
+    },
+    {
+      "id": "slow-sign",
+      "label": "Rambu jalan",
+      "category": "exterior",
+      "thumbnail": "thumbs/slow-sign.png",
+      "source": "procedural-3d",
+      "reference": "p25b_slow-sign",
+      "dimensionsCm": {
+        "x": 62,
+        "y": 232,
+        "z": 42
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "static"
+      },
+      "materials": [
+        "none"
+      ],
+      "reused": false
+    },
+    {
+      "id": "traffic-light",
+      "label": "Lampu lalu lintas",
+      "category": "exterior",
+      "thumbnail": "thumbs/traffic-light.png",
+      "source": "procedural-3d",
+      "reference": "p25b_traffic-light",
+      "dimensionsCm": {
+        "x": 54,
+        "y": 338,
+        "z": 45
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "static"
+      },
+      "materials": [
+        "none"
+      ],
+      "reused": false
+    },
+    {
+      "id": "bus-shelter",
+      "label": "Shelter halte",
+      "category": "exterior",
+      "thumbnail": "thumbs/bus-shelter.png",
+      "source": "procedural-3d",
+      "reference": "p25b_bus-shelter",
+      "dimensionsCm": {
+        "x": 330,
+        "y": 270,
+        "z": 135
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "static"
+      },
+      "materials": [
+        "none",
+        "glass",
+        "wood"
+      ],
+      "reused": false
+    },
+    {
+      "id": "hydrant",
+      "label": "Hidran",
+      "category": "exterior",
+      "thumbnail": "thumbs/hydrant.png",
+      "source": "procedural-3d",
+      "reference": "p25b_hydrant",
+      "dimensionsCm": {
+        "x": 48,
+        "y": 88,
+        "z": 48
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "static"
+      },
+      "materials": [
+        "none"
+      ],
+      "reused": false
+    },
+    {
+      "id": "mailbox",
+      "label": "Kotak surat luar",
+      "category": "exterior",
+      "thumbnail": "thumbs/mailbox.png",
+      "source": "procedural-3d",
+      "reference": "p25b_mailbox",
+      "dimensionsCm": {
+        "x": 51,
+        "y": 123,
+        "z": 49
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "static"
+      },
+      "materials": [
+        "none"
+      ],
+      "reused": false
+    },
+    {
+      "id": "planter",
+      "label": "Pot persegi",
+      "category": "exterior",
+      "thumbnail": "thumbs/planter.png",
+      "source": "procedural-3d",
+      "reference": "p25b_planter",
+      "dimensionsCm": {
+        "x": 110,
+        "y": 69,
+        "z": 48
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "static"
+      },
+      "materials": [
+        "concrete",
+        "grass"
+      ],
+      "reused": false
+    },
+    {
+      "id": "flowerpot",
+      "label": "Pot bunga bulat",
+      "category": "exterior",
+      "thumbnail": "thumbs/flowerpot.png",
+      "source": "procedural-3d",
+      "reference": "p25b_flowerpot",
+      "dimensionsCm": {
+        "x": 58,
+        "y": 82,
+        "z": 58
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "static"
+      },
+      "materials": [
+        "none"
+      ],
+      "reused": false
+    },
+    {
+      "id": "bike-rack",
+      "label": "Rak sepeda",
+      "category": "exterior",
+      "thumbnail": "thumbs/bike-rack.png",
+      "source": "procedural-3d",
+      "reference": "p25b_bike-rack",
+      "dimensionsCm": {
+        "x": 158,
+        "y": 63,
+        "z": 45
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "static"
+      },
+      "materials": [
+        "none"
+      ],
+      "reused": false
+    },
+    {
+      "id": "swing",
+      "label": "Ayunan",
+      "category": "exterior",
+      "thumbnail": "thumbs/swing.png",
+      "source": "procedural-3d",
+      "reference": "p25b_swing",
+      "dimensionsCm": {
+        "x": 260,
+        "y": 247,
+        "z": 157
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "static"
+      },
+      "materials": [
+        "wood",
+        "none"
+      ],
+      "reused": false
+    },
+    {
+      "id": "slide",
+      "label": "Perosotan",
+      "category": "exterior",
+      "thumbnail": "thumbs/slide.png",
+      "source": "procedural-3d",
+      "reference": "p25b_slide",
+      "dimensionsCm": {
+        "x": 134,
+        "y": 166,
+        "z": 264
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "static"
+      },
+      "materials": [
+        "none"
+      ],
+      "reused": false
+    },
+    {
+      "id": "fountain",
+      "label": "Air mancur taman",
+      "category": "exterior",
+      "thumbnail": "thumbs/fountain.png",
+      "source": "procedural-3d",
+      "reference": "p25b_fountain",
+      "dimensionsCm": {
+        "x": 290,
+        "y": 185,
+        "z": 290
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "static"
+      },
+      "materials": [
+        "concrete",
+        "glass",
+        "none"
+      ],
+      "reused": false
+    },
+    {
+      "id": "barrier",
+      "label": "Pembatas beton",
+      "category": "exterior",
+      "thumbnail": "thumbs/barrier.png",
+      "source": "procedural-3d",
+      "reference": "p25b_barrier",
+      "dimensionsCm": {
+        "x": 202,
+        "y": 82,
+        "z": 57
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "static"
+      },
+      "materials": [
+        "concrete"
+      ],
+      "reused": false
+    },
+    {
+      "id": "cone",
+      "label": "Kerucut lalu lintas",
+      "category": "exterior",
+      "thumbnail": "thumbs/cone.png",
+      "source": "procedural-3d",
+      "reference": "p25b_cone",
+      "dimensionsCm": {
+        "x": 42,
+        "y": 68,
+        "z": 42
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "static"
+      },
+      "materials": [
+        "none"
+      ],
+      "reused": false
+    },
+    {
+      "id": "parcel-bin",
+      "label": "Kotak paket",
+      "category": "exterior",
+      "thumbnail": "thumbs/parcel-bin.png",
+      "source": "procedural-3d",
+      "reference": "p25b_parcel-bin",
+      "dimensionsCm": {
+        "x": 63,
+        "y": 151,
+        "z": 56
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "static"
+      },
+      "materials": [
+        "none"
+      ],
+      "reused": false
+    },
+    {
+      "id": "kiosk",
+      "label": "Kios kecil",
+      "category": "exterior",
+      "thumbnail": "thumbs/kiosk.png",
+      "source": "procedural-3d",
+      "reference": "p25b_kiosk",
+      "dimensionsCm": {
+        "x": 245,
+        "y": 255,
+        "z": 169
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "static"
+      },
+      "materials": [
+        "concrete",
+        "wood",
+        "fabric"
+      ],
+      "reused": false
+    },
+    {
+      "id": "umbrella",
+      "label": "Payung teras",
+      "category": "exterior",
+      "thumbnail": "thumbs/umbrella.png",
+      "source": "procedural-3d",
+      "reference": "p25b_umbrella",
+      "dimensionsCm": {
+        "x": 220,
+        "y": 223,
+        "z": 220
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "static"
+      },
+      "materials": [
+        "none",
+        "fabric"
+      ],
+      "reused": false
+    },
+    {
+      "id": "signboard",
+      "label": "Papan informasi taman",
+      "category": "exterior",
+      "thumbnail": "thumbs/signboard.png",
+      "source": "procedural-3d",
+      "reference": "p25b_signboard",
+      "dimensionsCm": {
+        "x": 147,
+        "y": 174,
+        "z": 38
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "static"
+      },
+      "materials": [
+        "none",
+        "wood"
+      ],
+      "reused": false
+    },
+    {
+      "id": "gate",
+      "label": "Gerbang pagar",
+      "category": "exterior",
+      "thumbnail": "thumbs/gate.png",
+      "source": "procedural-3d",
+      "reference": "p25b_gate",
+      "dimensionsCm": {
+        "x": 249,
+        "y": 176,
+        "z": 28
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "static"
+      },
+      "materials": [
+        "none"
+      ],
+      "reused": false
+    },
+    {
+      "id": "market-crate",
+      "label": "Peti pasar",
+      "category": "exterior",
+      "thumbnail": "thumbs/market-crate.png",
+      "source": "procedural-3d",
+      "reference": "p25b_market-crate",
+      "dimensionsCm": {
+        "x": 82,
+        "y": 59,
+        "z": 58
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "static"
+      },
+      "materials": [
+        "wood",
+        "none"
+      ],
+      "reused": false
+    },
+    {
+      "id": "garden-lantern",
+      "label": "Lampion taman",
+      "category": "exterior",
+      "thumbnail": "thumbs/garden-lantern.png",
+      "source": "procedural-3d",
+      "reference": "p25b_garden-lantern",
+      "dimensionsCm": {
+        "x": 45,
+        "y": 130,
+        "z": 45
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "static"
+      },
+      "materials": [
+        "none"
+      ],
+      "reused": false
+    },
+    {
+      "id": "bed-single",
+      "label": "Tempat tidur single",
+      "category": "interior",
+      "thumbnail": "thumbs/bed-single.png",
+      "source": "procedural-3d",
+      "reference": "prop_bed_single",
+      "dimensionsCm": {
+        "x": 100,
+        "y": 55,
+        "z": 200
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "furniture"
+      },
+      "materials": [
+        "fabric"
+      ],
+      "reused": true
+    },
+    {
+      "id": "nightstand",
+      "label": "Meja nakas",
+      "category": "interior",
+      "thumbnail": "thumbs/nightstand.png",
+      "source": "procedural-3d",
+      "reference": "prop_nightstand_wood",
+      "dimensionsCm": {
+        "x": 45,
+        "y": 50,
+        "z": 45
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "furniture"
+      },
+      "materials": [
+        "wood"
+      ],
+      "reused": true
+    },
+    {
+      "id": "desk",
+      "label": "Meja tulis",
+      "category": "interior",
+      "thumbnail": "thumbs/desk.png",
+      "source": "procedural-3d",
+      "reference": "prop_desk_wood",
+      "dimensionsCm": {
+        "x": 110,
+        "y": 75,
+        "z": 55
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "furniture"
+      },
+      "materials": [
+        "wood"
+      ],
+      "reused": true
+    },
+    {
+      "id": "chair",
+      "label": "Kursi kayu",
+      "category": "interior",
+      "thumbnail": "thumbs/chair.png",
+      "source": "procedural-3d",
+      "reference": "prop_chair_wood",
+      "dimensionsCm": {
+        "x": 45,
+        "y": 90,
+        "z": 45
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "furniture"
+      },
+      "materials": [
+        "wood"
+      ],
+      "reused": true
+    },
+    {
+      "id": "cup",
+      "label": "Cangkir keramik",
+      "category": "interior",
+      "thumbnail": "thumbs/cup.png",
+      "source": "procedural-3d",
+      "reference": "prop_cup_ceramic",
+      "dimensionsCm": {
+        "x": 10,
+        "y": 11,
+        "z": 10
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "aabb",
+        "layer": "pickup"
+      },
+      "materials": [],
+      "reused": true
+    },
+    {
+      "id": "book",
+      "label": "Buku hardcover",
+      "category": "interior",
+      "thumbnail": "thumbs/book.png",
+      "source": "procedural-3d",
+      "reference": "prop_book_hardcover",
+      "dimensionsCm": {
+        "x": 18,
+        "y": 4,
+        "z": 24
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "aabb",
+        "layer": "pickup"
+      },
+      "materials": [],
+      "reused": true
+    },
+    {
+      "id": "alarm",
+      "label": "Jam weker",
+      "category": "interior",
+      "thumbnail": "thumbs/alarm.png",
+      "source": "procedural-3d",
+      "reference": "prop_alarm_clock_round",
+      "dimensionsCm": {
+        "x": 14,
+        "y": 14,
+        "z": 7
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "aabb",
+        "layer": "furniture"
+      },
+      "materials": [
+        "alarm_dial"
+      ],
+      "reused": true
+    },
+    {
+      "id": "sofa",
+      "label": "Sofa tiga dudukan",
+      "category": "interior",
+      "thumbnail": "thumbs/sofa.png",
+      "source": "procedural-3d",
+      "reference": "p25b_sofa",
+      "dimensionsCm": {
+        "x": 220,
+        "y": 96,
+        "z": 92
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "furniture"
+      },
+      "materials": [
+        "none",
+        "fabric"
+      ],
+      "reused": false
+    },
+    {
+      "id": "armchair",
+      "label": "Kursi santai",
+      "category": "interior",
+      "thumbnail": "thumbs/armchair.png",
+      "source": "procedural-3d",
+      "reference": "p25b_armchair",
+      "dimensionsCm": {
+        "x": 87,
+        "y": 91,
+        "z": 88
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "furniture"
+      },
+      "materials": [
+        "none",
+        "fabric"
+      ],
+      "reused": false
+    },
+    {
+      "id": "office-chair",
+      "label": "Kursi kantor",
+      "category": "interior",
+      "thumbnail": "thumbs/office-chair.png",
+      "source": "procedural-3d",
+      "reference": "p25b_office-chair",
+      "dimensionsCm": {
+        "x": 65,
+        "y": 114,
+        "z": 63
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "furniture"
+      },
+      "materials": [
+        "fabric",
+        "none"
+      ],
+      "reused": false
+    },
+    {
+      "id": "stool",
+      "label": "Bangku bar",
+      "category": "interior",
+      "thumbnail": "thumbs/stool.png",
+      "source": "procedural-3d",
+      "reference": "p25b_stool",
+      "dimensionsCm": {
+        "x": 45,
+        "y": 81,
+        "z": 45
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "furniture"
+      },
+      "materials": [
+        "none"
+      ],
+      "reused": false
+    },
+    {
+      "id": "dining-table",
+      "label": "Meja makan",
+      "category": "interior",
+      "thumbnail": "thumbs/dining-table.png",
+      "source": "procedural-3d",
+      "reference": "p25b_dining-table",
+      "dimensionsCm": {
+        "x": 156,
+        "y": 77,
+        "z": 84
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "furniture"
+      },
+      "materials": [
+        "none",
+        "wood"
+      ],
+      "reused": false
+    },
+    {
+      "id": "coffee-table",
+      "label": "Meja kopi oval",
+      "category": "interior",
+      "thumbnail": "thumbs/coffee-table.png",
+      "source": "procedural-3d",
+      "reference": "p25b_coffee-table",
+      "dimensionsCm": {
+        "x": 110,
+        "y": 47,
+        "z": 68
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "furniture"
+      },
+      "materials": [
+        "none",
+        "wood"
+      ],
+      "reused": false
+    },
+    {
+      "id": "teacher-desk",
+      "label": "Meja guru",
+      "category": "interior",
+      "thumbnail": "thumbs/teacher-desk.png",
+      "source": "procedural-3d",
+      "reference": "p25b_teacher-desk",
+      "dimensionsCm": {
+        "x": 147,
+        "y": 81,
+        "z": 67
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "furniture"
+      },
+      "materials": [
+        "none",
+        "wood"
+      ],
+      "reused": false
+    },
+    {
+      "id": "reception",
+      "label": "Meja resepsionis",
+      "category": "interior",
+      "thumbnail": "thumbs/reception.png",
+      "source": "procedural-3d",
+      "reference": "p25b_reception",
+      "dimensionsCm": {
+        "x": 219,
+        "y": 111,
+        "z": 89
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "furniture"
+      },
+      "materials": [
+        "wood",
+        "concrete",
+        "none"
+      ],
+      "reused": false
+    },
+    {
+      "id": "bookshelf",
+      "label": "Rak buku isi",
+      "category": "interior",
+      "thumbnail": "thumbs/bookshelf.png",
+      "source": "procedural-3d",
+      "reference": "p25b_bookshelf",
+      "dimensionsCm": {
+        "x": 118,
+        "y": 198,
+        "z": 35
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "furniture"
+      },
+      "materials": [
+        "wood",
+        "none"
+      ],
+      "reused": false
+    },
+    {
+      "id": "wardrobe",
+      "label": "Lemari pakaian",
+      "category": "interior",
+      "thumbnail": "thumbs/wardrobe.png",
+      "source": "procedural-3d",
+      "reference": "p25b_wardrobe",
+      "dimensionsCm": {
+        "x": 142,
+        "y": 211,
+        "z": 61
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "furniture"
+      },
+      "materials": [
+        "wood",
+        "none"
+      ],
+      "reused": false
+    },
+    {
+      "id": "filing",
+      "label": "Lemari arsip",
+      "category": "interior",
+      "thumbnail": "thumbs/filing.png",
+      "source": "procedural-3d",
+      "reference": "p25b_filing",
+      "dimensionsCm": {
+        "x": 59,
+        "y": 139,
+        "z": 61
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "furniture"
+      },
+      "materials": [
+        "wood",
+        "none"
+      ],
+      "reused": false
+    },
+    {
+      "id": "kitchen",
+      "label": "Kabinet dapur",
+      "category": "interior",
+      "thumbnail": "thumbs/kitchen.png",
+      "source": "procedural-3d",
+      "reference": "p25b_kitchen",
+      "dimensionsCm": {
+        "x": 180,
+        "y": 92,
+        "z": 65
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "furniture"
+      },
+      "materials": [
+        "wood",
+        "concrete",
+        "none"
+      ],
+      "reused": false
+    },
+    {
+      "id": "sink",
+      "label": "Bak cuci dan keran",
+      "category": "interior",
+      "thumbnail": "thumbs/sink.png",
+      "source": "procedural-3d",
+      "reference": "p25b_sink",
+      "dimensionsCm": {
+        "x": 102,
+        "y": 94,
+        "z": 62
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "furniture"
+      },
+      "materials": [
+        "wood",
+        "concrete",
+        "none"
+      ],
+      "reused": false
+    },
+    {
+      "id": "fridge",
+      "label": "Lemari es",
+      "category": "interior",
+      "thumbnail": "thumbs/fridge.png",
+      "source": "procedural-3d",
+      "reference": "p25b_fridge",
+      "dimensionsCm": {
+        "x": 79,
+        "y": 178,
+        "z": 75
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "furniture"
+      },
+      "materials": [
+        "none"
+      ],
+      "reused": false
+    },
+    {
+      "id": "stove",
+      "label": "Kompor dan oven",
+      "category": "interior",
+      "thumbnail": "thumbs/stove.png",
+      "source": "procedural-3d",
+      "reference": "p25b_stove",
+      "dimensionsCm": {
+        "x": 72,
+        "y": 92,
+        "z": 67
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "furniture"
+      },
+      "materials": [
+        "wood",
+        "concrete",
+        "none",
+        "glass"
+      ],
+      "reused": false
+    },
+    {
+      "id": "television",
+      "label": "Televisi layar datar",
+      "category": "interior",
+      "thumbnail": "thumbs/television.png",
+      "source": "procedural-3d",
+      "reference": "p25b_television",
+      "dimensionsCm": {
+        "x": 127,
+        "y": 94,
+        "z": 27
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "furniture"
+      },
+      "materials": [
+        "none",
+        "glass"
+      ],
+      "reused": false
+    },
+    {
+      "id": "computer",
+      "label": "Komputer meja",
+      "category": "interior",
+      "thumbnail": "thumbs/computer.png",
+      "source": "procedural-3d",
+      "reference": "p25b_computer",
+      "dimensionsCm": {
+        "x": 60,
+        "y": 47,
+        "z": 51
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "furniture"
+      },
+      "materials": [
+        "none",
+        "glass"
+      ],
+      "reused": false
+    },
+    {
+      "id": "lamp-floor",
+      "label": "Lampu lantai",
+      "category": "interior",
+      "thumbnail": "thumbs/lamp-floor.png",
+      "source": "procedural-3d",
+      "reference": "p25b_lamp-floor",
+      "dimensionsCm": {
+        "x": 46,
+        "y": 168,
+        "z": 46
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "furniture"
+      },
+      "materials": [
+        "none"
+      ],
+      "reused": false
+    },
+    {
+      "id": "lamp-desk",
+      "label": "Lampu meja",
+      "category": "interior",
+      "thumbnail": "thumbs/lamp-desk.png",
+      "source": "procedural-3d",
+      "reference": "p25b_lamp-desk",
+      "dimensionsCm": {
+        "x": 36,
+        "y": 53,
+        "z": 38
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "furniture"
+      },
+      "materials": [
+        "none"
+      ],
+      "reused": false
+    },
+    {
+      "id": "hospital-bed",
+      "label": "Ranjang pasien",
+      "category": "interior",
+      "thumbnail": "thumbs/hospital-bed.png",
+      "source": "procedural-3d",
+      "reference": "p25b_hospital-bed",
+      "dimensionsCm": {
+        "x": 105,
+        "y": 119,
+        "z": 230
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "furniture"
+      },
+      "materials": [
+        "none",
+        "fabric"
+      ],
+      "reused": false
+    },
+    {
+      "id": "iv-stand",
+      "label": "Tiang infus",
+      "category": "interior",
+      "thumbnail": "thumbs/iv-stand.png",
+      "source": "procedural-3d",
+      "reference": "p25b_iv-stand",
+      "dimensionsCm": {
+        "x": 55,
+        "y": 172,
+        "z": 55
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "furniture"
+      },
+      "materials": [
+        "none",
+        "glass"
+      ],
+      "reused": false
+    },
+    {
+      "id": "hospital-cart",
+      "label": "Troli medis",
+      "category": "interior",
+      "thumbnail": "thumbs/hospital-cart.png",
+      "source": "procedural-3d",
+      "reference": "p25b_hospital-cart",
+      "dimensionsCm": {
+        "x": 82,
+        "y": 100,
+        "z": 51
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "furniture"
+      },
+      "materials": [
+        "none"
+      ],
+      "reused": false
+    },
+    {
+      "id": "locker",
+      "label": "Loker sekolah",
+      "category": "interior",
+      "thumbnail": "thumbs/locker.png",
+      "source": "procedural-3d",
+      "reference": "p25b_locker",
+      "dimensionsCm": {
+        "x": 120,
+        "y": 182,
+        "z": 48
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "furniture"
+      },
+      "materials": [
+        "wood",
+        "none"
+      ],
+      "reused": false
+    },
+    {
+      "id": "whiteboard",
+      "label": "Papan tulis",
+      "category": "interior",
+      "thumbnail": "thumbs/whiteboard.png",
+      "source": "procedural-3d",
+      "reference": "p25b_whiteboard",
+      "dimensionsCm": {
+        "x": 222,
+        "y": 153,
+        "z": 43
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "furniture"
+      },
+      "materials": [
+        "none"
+      ],
+      "reused": false
+    },
+    {
+      "id": "rug",
+      "label": "Karpet berpola",
+      "category": "interior",
+      "thumbnail": "thumbs/rug.png",
+      "source": "procedural-3d",
+      "reference": "p25b_rug",
+      "dimensionsCm": {
+        "x": 220,
+        "y": 3,
+        "z": 150
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "furniture"
+      },
+      "materials": [
+        "fabric"
+      ],
+      "reused": false
+    },
+    {
+      "id": "curtain",
+      "label": "Tirai lipat",
+      "category": "interior",
+      "thumbnail": "thumbs/curtain.png",
+      "source": "procedural-3d",
+      "reference": "p25b_curtain",
+      "dimensionsCm": {
+        "x": 176,
+        "y": 210,
+        "z": 26
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "furniture"
+      },
+      "materials": [
+        "none",
+        "fabric"
+      ],
+      "reused": false
+    },
+    {
+      "id": "wall-clock",
+      "label": "Jam ruang",
+      "category": "interior",
+      "thumbnail": "thumbs/wall-clock.png",
+      "source": "procedural-3d",
+      "reference": "p25b_wall-clock",
+      "dimensionsCm": {
+        "x": 53,
+        "y": 51,
+        "z": 12
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "furniture"
+      },
+      "materials": [
+        "wood",
+        "none"
+      ],
+      "reused": false
+    },
+    {
+      "id": "display-shelf",
+      "label": "Rak display toko",
+      "category": "interior",
+      "thumbnail": "thumbs/display-shelf.png",
+      "source": "procedural-3d",
+      "reference": "p25b_display-shelf",
+      "dimensionsCm": {
+        "x": 117,
+        "y": 167,
+        "z": 49
+      },
+      "pivot": "bottom_center",
+      "collider": {
+        "enabled": true,
+        "shape": "obb",
+        "layer": "furniture"
+      },
+      "materials": [
+        "wood",
+        "none"
+      ],
+      "reused": false
+    },
+    {
+      "id": "clear",
+      "label": "Biru jernih",
+      "category": "sky",
+      "thumbnail": "thumbs/clear.png",
+      "source": "sky-preset",
+      "reference": "clear",
+      "dimensionsCm": {
+        "x": 3200,
+        "y": 1700,
+        "z": 3200
+      },
+      "modules": 12,
+      "materials": [
+        "concrete",
+        "cloud"
+      ],
+      "anchors": [
+        "Lingkungan · establishing"
+      ],
+      "palette": {
+        "floorHex": "#769258",
+        "groundHex": "#809762",
+        "skyHex": "#91C4ED",
+        "fogHex": "#C7E0EC"
+      }
+    },
+    {
+      "id": "dawn",
+      "label": "Fajar merah muda",
+      "category": "sky",
+      "thumbnail": "thumbs/dawn.png",
+      "source": "sky-preset",
+      "reference": "dawn",
+      "dimensionsCm": {
+        "x": 3200,
+        "y": 1700,
+        "z": 3200
+      },
+      "modules": 21,
+      "materials": [
+        "concrete",
+        "cloud"
+      ],
+      "anchors": [
+        "Lingkungan · establishing"
+      ],
+      "palette": {
+        "floorHex": "#769258",
+        "groundHex": "#809762",
+        "skyHex": "#C1A8BB",
+        "fogHex": "#E1BEAD"
+      }
+    },
+    {
+      "id": "golden",
+      "label": "Sore keemasan",
+      "category": "sky",
+      "thumbnail": "thumbs/golden.png",
+      "source": "sky-preset",
+      "reference": "golden",
+      "dimensionsCm": {
+        "x": 3200,
+        "y": 1700,
+        "z": 3200
+      },
+      "modules": 27,
+      "materials": [
+        "concrete",
+        "cloud"
+      ],
+      "anchors": [
+        "Lingkungan · establishing"
+      ],
+      "palette": {
+        "floorHex": "#769258",
+        "groundHex": "#809762",
+        "skyHex": "#B9B8C3",
+        "fogHex": "#E4BF9C"
+      }
+    },
+    {
+      "id": "overcast",
+      "label": "Mendung lembut",
+      "category": "sky",
+      "thumbnail": "thumbs/overcast.png",
+      "source": "sky-preset",
+      "reference": "overcast",
+      "dimensionsCm": {
+        "x": 3200,
+        "y": 1700,
+        "z": 3200
+      },
+      "modules": 47,
+      "materials": [
+        "concrete",
+        "cloud"
+      ],
+      "anchors": [
+        "Lingkungan · establishing"
+      ],
+      "palette": {
+        "floorHex": "#769258",
+        "groundHex": "#809762",
+        "skyHex": "#A5B1BC",
+        "fogHex": "#CED4D9"
+      }
+    },
+    {
+      "id": "storm",
+      "label": "Awan badai",
+      "category": "sky",
+      "thumbnail": "thumbs/storm.png",
+      "source": "sky-preset",
+      "reference": "storm",
+      "dimensionsCm": {
+        "x": 3200,
+        "y": 1700,
+        "z": 3200
+      },
+      "modules": 56,
+      "materials": [
+        "concrete",
+        "cloud"
+      ],
+      "anchors": [
+        "Lingkungan · establishing"
+      ],
+      "palette": {
+        "floorHex": "#769258",
+        "groundHex": "#809762",
+        "skyHex": "#626D81",
+        "fogHex": "#8794A9"
+      }
+    },
+    {
+      "id": "night",
+      "label": "Malam berbintang",
+      "category": "sky",
+      "thumbnail": "thumbs/night.png",
+      "source": "sky-preset",
+      "reference": "night",
+      "dimensionsCm": {
+        "x": 3200,
+        "y": 1700,
+        "z": 3200
+      },
+      "modules": 39,
+      "materials": [
+        "concrete",
+        "cloud"
+      ],
+      "anchors": [
+        "Lingkungan · establishing"
+      ],
+      "palette": {
+        "floorHex": "#769258",
+        "groundHex": "#809762",
+        "skyHex": "#263653",
+        "fogHex": "#465874"
+      }
+    },
+    {
+      "id": "moonrise",
+      "label": "Bulan terbit",
+      "category": "sky",
+      "thumbnail": "thumbs/moonrise.png",
+      "source": "sky-preset",
+      "reference": "moonrise",
+      "dimensionsCm": {
+        "x": 3200,
+        "y": 1700,
+        "z": 3200
+      },
+      "modules": 18,
+      "materials": [
+        "concrete",
+        "cloud"
+      ],
+      "anchors": [
+        "Lingkungan · establishing"
+      ],
+      "palette": {
+        "floorHex": "#769258",
+        "groundHex": "#809762",
+        "skyHex": "#56617A",
+        "fogHex": "#8994AD"
+      }
+    },
+    {
+      "id": "mist",
+      "label": "Kabut pagi",
+      "category": "sky",
+      "thumbnail": "thumbs/mist.png",
+      "source": "sky-preset",
+      "reference": "mist",
+      "dimensionsCm": {
+        "x": 3200,
+        "y": 1700,
+        "z": 3200
+      },
+      "modules": 32,
+      "materials": [
+        "concrete",
+        "cloud"
+      ],
+      "anchors": [
+        "Lingkungan · establishing"
+      ],
+      "palette": {
+        "floorHex": "#769258",
+        "groundHex": "#809762",
+        "skyHex": "#B2C7C9",
+        "fogHex": "#D1E0D9"
+      }
+    },
+    {
+      "id": "above",
+      "label": "Samudra awan",
+      "category": "sky",
+      "thumbnail": "thumbs/above.png",
+      "source": "sky-preset",
+      "reference": "above",
+      "dimensionsCm": {
+        "x": 3200,
+        "y": 1700,
+        "z": 3200
+      },
+      "modules": 66,
+      "materials": [
+        "concrete",
+        "cloud"
+      ],
+      "anchors": [
+        "Lingkungan · establishing"
+      ],
+      "palette": {
+        "floorHex": "#769258",
+        "groundHex": "#809762",
+        "skyHex": "#90B9DF",
+        "fogHex": "#C2DBEC"
+      }
+    },
+    {
+      "id": "aurora",
+      "label": "Senja fantasi",
+      "category": "sky",
+      "thumbnail": "thumbs/aurora.png",
+      "source": "sky-preset",
+      "reference": "aurora",
+      "dimensionsCm": {
+        "x": 3200,
+        "y": 1700,
+        "z": 3200
+      },
+      "modules": 36,
+      "materials": [
+        "concrete",
+        "cloud"
+      ],
+      "anchors": [
+        "Lingkungan · establishing"
+      ],
+      "palette": {
+        "floorHex": "#769258",
+        "groundHex": "#809762",
+        "skyHex": "#544E7E",
+        "fogHex": "#9281A3"
+      }
+    },
+    {
+      "id": "day-balanced",
+      "label": "Siang natural",
+      "category": "lighting",
+      "thumbnail": "thumbs/day-balanced.png",
+      "source": "lighting-preset",
+      "reference": "day-balanced",
+      "lighting": {
+        "profileId": "siang_outdoor",
+        "keyElevationDeg": 52,
+        "exposure": 0.93
+      }
+    },
+    {
+      "id": "morning-warm",
+      "label": "Pagi hangat",
+      "category": "lighting",
+      "thumbnail": "thumbs/morning-warm.png",
+      "source": "lighting-preset",
+      "reference": "morning-warm",
+      "lighting": {
+        "profileId": "pagi_sore",
+        "keyAzimuthDeg": 82,
+        "keyElevationDeg": 22,
+        "keyColorHex": "#FFDDB5",
+        "exposure": 0.92
+      }
+    },
+    {
+      "id": "early-dawn",
+      "label": "Fajar lembut",
+      "category": "lighting",
+      "thumbnail": "thumbs/early-dawn.png",
+      "source": "lighting-preset",
+      "reference": "early-dawn",
+      "lighting": {
+        "profileId": "pagi_sore",
+        "keyAzimuthDeg": 106,
+        "keyElevationDeg": 13,
+        "keyColorHex": "#FFD3B8",
+        "ambientIntensity": 0.44
+      }
+    },
+    {
+      "id": "late-afternoon",
+      "label": "Sore keemasan",
+      "category": "lighting",
+      "thumbnail": "thumbs/late-afternoon.png",
+      "source": "lighting-preset",
+      "reference": "late-afternoon",
+      "lighting": {
+        "profileId": "pagi_sore",
+        "keyAzimuthDeg": 238,
+        "keyElevationDeg": 25,
+        "keyColorHex": "#F6CCA6",
+        "exposure": 0.95
+      }
+    },
+    {
+      "id": "cool-overcast",
+      "label": "Mendung sejuk",
+      "category": "lighting",
+      "thumbnail": "thumbs/cool-overcast.png",
+      "source": "lighting-preset",
+      "reference": "cool-overcast",
+      "lighting": {
+        "profileId": "mendung",
+        "keyIntensity": 1.2,
+        "fillIntensity": 1.14,
+        "shadowRadius": 4
+      }
+    },
+    {
+      "id": "window-white",
+      "label": "Interior cahaya jendela",
+      "category": "lighting",
+      "thumbnail": "thumbs/window-white.png",
+      "source": "lighting-preset",
+      "reference": "window-white",
+      "lighting": {
+        "profileId": "interior_siang",
+        "ambientIntensity": 0.64,
+        "fillIntensity": 0.91,
+        "exposure": 1.03
+      }
+    },
+    {
+      "id": "warm-residential",
+      "label": "Interior rumah hangat",
+      "category": "lighting",
+      "thumbnail": "thumbs/warm-residential.png",
+      "source": "lighting-preset",
+      "reference": "warm-residential",
+      "lighting": {
+        "profileId": "interior_siang",
+        "ambientIntensity": 0.61,
+        "fillIntensity": 0.97,
+        "keyColorHex": "#FFDDBE",
+        "exposure": 1.06
+      }
+    },
+    {
+      "id": "classroom",
+      "label": "Ruang kelas natural",
+      "category": "lighting",
+      "thumbnail": "thumbs/classroom.png",
+      "source": "lighting-preset",
+      "reference": "classroom",
+      "lighting": {
+        "profileId": "interior_siang",
+        "ambientIntensity": 0.66,
+        "hemiSkyColorHex": "#E2F0F4",
+        "fillIntensity": 0.89
+      }
+    },
+    {
+      "id": "clinical",
+      "label": "Klinis terang seimbang",
+      "category": "lighting",
+      "thumbnail": "thumbs/clinical.png",
+      "source": "lighting-preset",
+      "reference": "clinical",
+      "lighting": {
+        "profileId": "interior_siang",
+        "keyColorHex": "#F3F7FD",
+        "ambientIntensity": 0.68,
+        "exposure": 0.98
+      }
+    },
+    {
+      "id": "retail",
+      "label": "Ruang ritel",
+      "category": "lighting",
+      "thumbnail": "thumbs/retail.png",
+      "source": "lighting-preset",
+      "reference": "retail",
+      "lighting": {
+        "profileId": "indoor_lampu",
+        "ambientIntensity": 0.69,
+        "lampEnabled": true,
+        "lampIntensity": 1.45,
+        "exposure": 1.04
+      }
+    },
+    {
+      "id": "night-blue",
+      "label": "Malam kebiruan",
+      "category": "lighting",
+      "thumbnail": "thumbs/night-blue.png",
+      "source": "lighting-preset",
+      "reference": "night-blue",
+      "lighting": {
+        "profileId": "malam_misteri",
+        "keyElevationDeg": 47,
+        "keyColorHex": "#C3D8FA",
+        "exposure": 1.05
+      }
+    },
+    {
+      "id": "street-night",
+      "label": "Lampu kota malam",
+      "category": "lighting",
+      "thumbnail": "thumbs/street-night.png",
+      "source": "lighting-preset",
+      "reference": "street-night",
+      "lighting": {
+        "profileId": "malam_misteri",
+        "lampEnabled": true,
+        "lampColorHex": "#F3BD82",
+        "lampIntensity": 1.8,
+        "fillIntensity": 0.56
+      }
+    },
+    {
+      "id": "sky-island",
+      "label": "Fantasi di atas awan",
+      "category": "lighting",
+      "thumbnail": "thumbs/sky-island.png",
+      "source": "lighting-preset",
+      "reference": "sky-island",
+      "lighting": {
+        "profileId": "pagi_sore",
+        "keyElevationDeg": 43,
+        "hemiSkyColorHex": "#D8E6FC",
+        "keyColorHex": "#FDEBD5",
+        "exposure": 0.96
+      }
+    },
+    {
+      "id": "deep-blue",
+      "label": "Bawah laut",
+      "category": "lighting",
+      "thumbnail": "thumbs/deep-blue.png",
+      "source": "lighting-preset",
+      "reference": "deep-blue",
+      "lighting": {
+        "profileId": "mendung",
+        "keyColorHex": "#9DC8D3",
+        "ambientColorHex": "#88AFC9",
+        "hemiSkyColorHex": "#99D7D8",
+        "exposure": 0.86
+      }
+    }
+  ]
+}

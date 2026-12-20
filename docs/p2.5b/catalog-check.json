@@ -1,0 +1,131 @@
+{
+  "total": 164,
+  "byCategory": {
+    "building": 20,
+    "environment": 10,
+    "road": 20,
+    "sky": 10,
+    "vegetation": 20,
+    "vehicle": 10,
+    "exterior": 25,
+    "interior": 35,
+    "lighting": 14
+  },
+  "propsWithMeshes": 110,
+  "reusedProps": 13,
+  "doorRoutes": [
+    "modern-house",
+    "school",
+    "hospital"
+  ],
+  "framing": [
+    {
+      "time": 1,
+      "position": {
+        "x": 578.1,
+        "y": 409.7,
+        "z": 1674.2
+      },
+      "target": {
+        "x": 0,
+        "y": 134.2,
+        "z": 395
+      },
+      "margins": [
+        0.446,
+        0.666
+      ],
+      "cameraAdjusted": false
+    },
+    {
+      "time": 4,
+      "position": {
+        "x": 1316,
+        "y": 574.4,
+        "z": 3667
+      },
+      "target": {
+        "x": 0,
+        "y": 268.4,
+        "z": 755
+      },
+      "margins": [
+        0.774,
+        0.794
+      ],
+      "cameraAdjusted": false
+    },
+    {
+      "time": 7,
+      "position": {
+        "x": 1410,
+        "y": 739.1,
+        "z": 4045
+      },
+      "target": {
+        "x": 0,
+        "y": 402.6,
+        "z": 925
+      },
+      "margins": [
+        0.739,
+        0.723
+      ],
+      "cameraAdjusted": false
+    },
+    {
+      "time": 10,
+      "position": {
+        "x": 760,
+        "y": 170,
+        "z": -175
+      },
+      "target": {
+        "x": 786,
+        "y": 105,
+        "z": -570
+      },
+      "margins": [
+        0.215,
+        0.655
+      ],
+      "cameraAdjusted": false
+    },
+    {
+      "time": 13,
+      "position": {
+        "x": -59.15,
+        "y": 323,
+        "z": 1799.63
+      },
+      "target": {
+        "x": -24,
+        "y": 94,
+        "z": -860
+      },
+      "margins": [
+        0.295,
+        0.342
+      ],
+      "cameraAdjusted": false
+    },
+    {
+      "time": 16,
+      "position": {
+        "x": 37,
+        "y": 213,
+        "z": 676
+      },
+      "target": {
+        "x": 0,
+        "y": 111,
+        "z": -90
+      },
+      "margins": [
+        0.195,
+        0.333
+      ],
+      "cameraAdjusted": false
+    }
+  ]
+}

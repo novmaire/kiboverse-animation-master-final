@@ -792,6 +792,20 @@ function buildModularGeometry(modules: NonNullable<WorldLocationDef['modules']>)
     mesh.computeBoundingSphere();
     group.add(mesh);
   }
+  for(const part of modules){
+    if(!part.label)continue;
+    const canvas=makeCanvas(512,96);
+    const ctx=canvas?.getContext('2d');
+    if(!canvas||!ctx)continue;
+    ctx.fillStyle=part.colorHex;ctx.fillRect(0,0,512,96);
+    ctx.fillStyle='#fff1d3';ctx.font='bold 53px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText(part.label,256,50,488);
+    const map=new THREE.CanvasTexture(canvas);map.colorSpace=THREE.SRGBColorSpace;
+    const plaque=new THREE.Mesh(new THREE.PlaneGeometry(cmToRig(part.sizeCm.x*.95),cmToRig(part.sizeCm.y*.91)),
+      new THREE.MeshStandardMaterial({map,roughness:.82}));
+    plaque.position.set(cmToRig(part.centerCm.x),cmToRig(part.centerCm.y),cmToRig(part.centerCm.z+part.sizeCm.z*.5+.8));
+    group.add(plaque);
+  }
   return group;
 }
 
@@ -1102,12 +1116,15 @@ export function buildParametricPropGroup(prop: EvaluatedPropInstance): THREE.Gro
 
   // Custom explicit parts list from JSON
   if (def?.parts && def.parts.length > 0) {
+    const libraryDefinition=def.propId.startsWith('p25b_');
+    const sizeRatios=libraryDefinition ? [W/def.dimensionsCm.x,H/def.dimensionsCm.y,D/def.dimensionsCm.z] : [1,1,1];
     for (const part of def.parts) {
       const pw = cmToRig(part.sizeCm.x);
       const ph = cmToRig(part.sizeCm.y);
       const pd = cmToRig(part.sizeCm.z);
       let geo: THREE.BufferGeometry;
       if (part.shape === 'cylinder') geo = new THREE.CylinderGeometry(pw * 0.5, pw * 0.5, ph, 18);
+      else if (part.shape === 'ellipsoid') geo = new THREE.SphereGeometry(.5, 12, 8).scale(pw,ph,pd);
       else if (part.shape === 'sphere') geo = new THREE.SphereGeometry(Math.max(pw, ph, pd) * 0.5, 16, 12);
       else if (part.shape === 'cone') geo = new THREE.ConeGeometry(pw * 0.5, ph, 16);
       else if (part.shape === 'torus') geo = new THREE.TorusGeometry(pw * 0.42, Math.max(0.01, ph * 0.2), 10, 20);
@@ -1132,6 +1149,12 @@ export function buildParametricPropGroup(prop: EvaluatedPropInstance): THREE.Gro
       if (part.partRole === 'button') root.userData.alarmButton = mesh;
       if (part.partRole === 'drawer') root.userData.drawer = mesh;
       if (part.partRole === 'foliage') root.userData.foliagePivot = mesh;
+    }
+    if(libraryDefinition){
+      const local=new THREE.Group();
+      local.add(...root.children);
+      local.scale.set(sizeRatios[0],sizeRatios[1],sizeRatios[2]);
+      root.add(local);
     }
     return root;
   }
