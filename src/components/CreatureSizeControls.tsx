@@ -1,3 +1,4 @@
+import {CreatureScalePreview} from './CreatureScalePreview';
 import {useEffect,useState} from 'react';
 import {CREATURE_AXIS,CREATURE_SCALE_PRESETS,creatureSizeForActor,sanitizeCreatureSize,type CreatureLook,type CreatureSize} from '../studio/creatureCatalog';
 import {CREATURE_MAX_CM,CREATURE_MIN_CM,creatureOriginalDimensions,resolveCreatureSize} from '../studio/creatureScale';
@@ -26,6 +27,7 @@ function NumericSize({label,value,min,max,onValue}:{label:string;value:number;mi
 export function CreatureSizeControls({look,actorId,castId,onLook}:{
   look:CreatureLook;actorId:string;castId:string;onLook:(look:CreatureLook)=>void;
 }){
+  const [preview,setPreview]=useState(false);
   const size=creatureSizeForActor(look,actorId);
   const bounds=resolveCreatureSize(look,actorId);
   const original=creatureOriginalDimensions(look.assetId);
@@ -54,10 +56,12 @@ export function CreatureSizeControls({look,actorId,castId,onLook}:{
       <button type="button" className="rounded border border-[#67504B] px-2 py-1" onClick={()=>update({scale:1,proportionsLocked:true})}>
         Reset ukuran asli
       </button>
+      <button type="button" className="rounded border border-[#67504B] px-2 py-1" aria-expanded={preview}
+        onClick={()=>setPreview(open=>!open)}>{preview?'Tutup pratinjau ukuran':'Pratinjau ukuran'}</button>
       <label><input type="checkbox" checked={locked} onChange={e=>setLock(e.target.checked)}/> Kunci proporsi</label>
     </div>
     <div className="flex flex-wrap gap-2 mt-2">
-      <NumericSize label="Skala" value={bounds.scaleXYZ.y} min={.01} max={2500} onValue={uniform}/>
+      <NumericSize label="Skala" value={bounds.scaleXYZ.y} min={.00001} max={2500} onValue={uniform}/>
       {CREATURE_AXIS.map(axis=><NumericSize key={'cm'+axis} label={labels[axis]+' (cm)'}
         value={bounds.dimensions[axis]} min={CREATURE_MIN_CM} max={CREATURE_MAX_CM}
         onValue={n=>changeAxis(axis,n/original[axis])}/>)}
@@ -65,5 +69,6 @@ export function CreatureSizeControls({look,actorId,castId,onLook}:{
         value={bounds.scaleXYZ[axis]} min={CREATURE_MIN_CM/original[axis]} max={CREATURE_MAX_CM/original[axis]}
         onValue={n=>changeAxis(axis,n)}/>)}
     </div>
+    {preview&&<CreatureScalePreview look={look} actorId={actorId}/>}
   </fieldset>;
 }

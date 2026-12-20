@@ -1,0 +1,259 @@
+{
+  "size": [
+    600,
+    450
+  ],
+  "assets": 2,
+  "frames": [
+    {
+      "id": "cat-tabby-mini",
+      "time": 0.83,
+      "location": "Panggung pembandingan",
+      "camera": {
+        "x": 70.54,
+        "y": 182.57,
+        "z": 377.49
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [
+        "char-1797480322252-b4imh"
+      ],
+      "creatures": [
+        {
+          "id": "cat-tabby-mini",
+          "assetId": "cat-tabby",
+          "motion": "idle",
+          "positionCm": {
+            "x": 16.32,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "effects": [],
+      "modules": null,
+      "milliseconds": 5875
+    },
+    {
+      "id": "cat-tabby-normal",
+      "time": 3.83,
+      "location": "Panggung pembandingan",
+      "camera": {
+        "x": 70.54,
+        "y": 182.57,
+        "z": 377.49
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [
+        "char-1797480322252-b4imh"
+      ],
+      "creatures": [
+        {
+          "id": "cat-tabby-normal",
+          "assetId": "cat-tabby",
+          "motion": "idle",
+          "positionCm": {
+            "x": 16.32,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "effects": [],
+      "modules": null,
+      "milliseconds": 1548
+    },
+    {
+      "id": "cat-tabby-besar",
+      "time": 6.83,
+      "location": "Panggung pembandingan",
+      "camera": {
+        "x": 70.54,
+        "y": 182.57,
+        "z": 377.49
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [
+        "char-1797480322252-b4imh"
+      ],
+      "creatures": [
+        {
+          "id": "cat-tabby-besar",
+          "assetId": "cat-tabby",
+          "motion": "idle",
+          "positionCm": {
+            "x": 16.32,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "effects": [],
+      "modules": null,
+      "milliseconds": 1254
+    },
+    {
+      "id": "cat-tabby-raksasa",
+      "time": 9.83,
+      "location": "Panggung pembandingan",
+      "camera": {
+        "x": 199.13,
+        "y": 464.58,
+        "z": 1065.59
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [
+        "char-1797480322252-b4imh"
+      ],
+      "creatures": [
+        {
+          "id": "cat-tabby-raksasa",
+          "assetId": "cat-tabby",
+          "motion": "idle",
+          "positionCm": {
+            "x": 65.20123935711219,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "effects": [],
+      "modules": null,
+      "milliseconds": 937
+    },
+    {
+      "id": "shadow-being-mini",
+      "time": 12.83,
+      "location": "Panggung pembandingan",
+      "camera": {
+        "x": 70.54,
+        "y": 182.57,
+        "z": 377.49
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [
+        "char-1797480322252-b4imh"
+      ],
+      "creatures": [
+        {
+          "id": "shadow-being-mini",
+          "assetId": "shadow-being",
+          "motion": "idle",
+          "positionCm": {
+            "x": 16.32,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "effects": [],
+      "modules": null,
+      "milliseconds": 1207
+    },
+    {
+      "id": "shadow-being-normal",
+      "time": 15.83,
+      "location": "Panggung pembandingan",
+      "camera": {
+        "x": 70.54,
+        "y": 182.57,
+        "z": 377.49
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [
+        "char-1797480322252-b4imh"
+      ],
+      "creatures": [
+        {
+          "id": "shadow-being-normal",
+          "assetId": "shadow-being",
+          "motion": "idle",
+          "positionCm": {
+            "x": 16.827344263330534,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "effects": [],
+      "modules": null,
+      "milliseconds": 1465
+    },
+    {
+      "id": "shadow-being-besar",
+      "time": 18.83,
+      "location": "Panggung pembandingan",
+      "camera": {
+        "x": 137.25,
+        "y": 355.23,
+        "z": 734.47
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [
+        "char-1797480322252-b4imh"
+      ],
+      "creatures": [
+        {
+          "id": "shadow-being-besar",
+          "assetId": "shadow-being",
+          "motion": "idle",
+          "positionCm": {
+            "x": 42.068360658326334,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "effects": [],
+      "modules": null,
+      "milliseconds": 980
+    },
+    {
+      "id": "shadow-being-raksasa",
+      "time": 21.83,
+      "location": "Panggung pembandingan",
+      "camera": {
+        "x": 658.79,
+        "y": 1705.09,
+        "z": 3525.44
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [
+        "char-1797480322252-b4imh"
+      ],
+      "creatures": [
+        {
+          "id": "shadow-being-raksasa",
+          "assetId": "shadow-being",
+          "motion": "idle",
+          "positionCm": {
+            "x": 201.9281311599664,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "effects": [],
+      "modules": null,
+      "milliseconds": 1003
+    }
+  ],
+  "labels": {
+    "cat-tabby-mini": "Mini · Kucing belang · 10 cm",
+    "cat-tabby-normal": "Normal · Kucing belang · 40 cm",
+    "cat-tabby-besar": "Besar · Kucing belang · 99 cm",
+    "cat-tabby-raksasa": "Raksasa · Kucing belang · 477 cm",
+    "shadow-being-mini": "Mini · Makhluk bayangan · 40 cm",
+    "shadow-being-normal": "Normal · Makhluk bayangan · 160 cm",
+    "shadow-being-besar": "Besar · Makhluk bayangan · 399 cm",
+    "shadow-being-raksasa": "Raksasa · Makhluk bayangan · 1915 cm"
+  }
+}

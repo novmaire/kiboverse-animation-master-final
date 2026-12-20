@@ -1,3 +1,4 @@
+import type {CreatureJointPose} from './creatureScale';
 import type {CreatureExpression,CreatureLook,CreatureMotion} from './creatureCatalog';
 import type {Vec3Cm} from '../types/productionLayout';
 
@@ -82,6 +83,7 @@ export interface CreatureStageActor {
   anchorsCm:Record<string,Vec3Cm>;
   verticalOffsetCm:number;
   feetCm:Vec3Cm[];
+  jointPose:CreatureJointPose;
   blocked:boolean;
 }
 export interface FantasyFrame extends FantasyCue { ageSec:number }

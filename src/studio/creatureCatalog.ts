@@ -13,9 +13,11 @@ export interface CreatureDefinition {
   naturalMotion:CreatureMotion;
 }
 export const CREATURE_MOTIONS=['idle','walk','run','hop','fly','swim','hover','prowl','bloom','react'] as const;
-export const CREATURE_EXPRESSIONS=['neutral','happy','alert','sleepy','angry','threatening','startled','reactive'] as const;
+export const ANIMAL_EXPRESSIONS=['neutral','happy','alert','sleepy'] as const;
+export const MONSTER_EXPRESSIONS=['neutral','alert','angry','threatening','startled','reactive'] as const;
+export const CREATURE_EXPRESSIONS=[...ANIMAL_EXPRESSIONS,'angry','threatening','startled','reactive'] as const;
 export type CreatureExpression=typeof CREATURE_EXPRESSIONS[number];
-export const CREATURE_MIN_SCALE=.01;
+export const CREATURE_MIN_SCALE=.00001;
 export const CREATURE_MAX_SCALE=2500;
 export const CREATURE_SCALE_PRESETS={Mini:.25,Normal:1,Besar:2.5,Raksasa:12} as const;
 export const CREATURE_AXIS=['x','y','z'] as const;

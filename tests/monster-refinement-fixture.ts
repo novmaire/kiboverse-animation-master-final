@@ -29,8 +29,8 @@ export function monsterRefinementFixture(category:string){
   const cast=[...heroes,...entries.map(({spec,id,name,scale})=>({castId:id,name,kind:'npc',creature:{assetId:spec.id,scale}}))];
   const scenes=entries.map(({spec,id,name,scale},i)=>{
     const size=resolveCreatureSize({assetId:spec.id,scale}).dimensions;
-    const apparentHeight=Math.max(scaled?205:0,size.y);
-    const r=Math.max(size.x*.76,size.z*.72,apparentHeight*.93);
+    const apparentHeight=id==='mimic'?size.y*1.55:Math.max(scaled?205:0,size.y);
+    const r=Math.max(size.x*.76,size.z*.72,apparentHeight*.93)*(id==='mimic'?1.12:1);
     const offset=scaled?Math.max(48,size.x*.62):0;
     const altitude=!scaled&&spec.naturalMotion==='hover'?size.y*.09:0;
     const target=v(-offset*.32,apparentHeight*.50+altitude,0);

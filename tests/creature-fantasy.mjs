@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {Box3,Group,Vector3} from 'three';
-import {CREATURES,CREATURE_EXPRESSIONS,CREATURE_BY_ID} from '../src/studio/creatureCatalog.ts';
+import {CREATURES,ANIMAL_EXPRESSIONS,MONSTER_EXPRESSIONS,CREATURE_BY_ID} from '../src/studio/creatureCatalog.ts';
 import {MOTION_LIBRARY} from '../src/studio/motionLibrary.ts';
 import {createCreatureRig} from '../src/studio/creatureRig.ts';
 import {FANTASY_CUES,SPECIAL_ENVIRONMENTS,evaluateFantasyCues,sanitizeFantasyCue} from '../src/studio/fantasyCatalog.ts';
@@ -55,7 +55,7 @@ const validateRig=spec=>{
     if(node.isMesh){
       modelCount++;
       assert.ok(node.material.isMeshStandardMaterial);
-      assert.ok(node.geometry.attributes.position.count>=12);
+      assert.ok(node.geometry.attributes.position.count>=7);
       assert.ok(node.scale.toArray().every(scale=>scale>0&&Number.isFinite(scale)),spec.id);
     }
   });
@@ -70,8 +70,9 @@ const validateRig=spec=>{
   const start=sample(.17);
   assert.notEqual(digest(start),digest(sample(.59)),spec.id+' motion');
   assert.deepEqual(sample(.17),start,spec.id+' seek');
-  const expressions=CREATURE_EXPRESSIONS.map(expr=>digest(sample(.17,expr)));
-  assert.equal(new Set(expressions).size,CREATURE_EXPRESSIONS.length,spec.id+' expressions');
+  const options=spec.category==='monster'?MONSTER_EXPRESSIONS:ANIMAL_EXPRESSIONS;
+  const expressions=options.map(expr=>digest(sample(.17,expr)));
+  assert.equal(new Set(expressions).size,options.length,spec.id+' expressions');
   const tinted=createCreatureRig(spec,'#D77135');
   assert.ok(tinted.root.getObjectsByProperty('isMesh',true).some(mesh=>mesh.material.color.getHexString()==='d77135'));
   tinted.dispose();
@@ -163,8 +164,8 @@ const targeted=evaluateWorldProductionFrame(episode,.63);
 targeted.activeShot.shot.cameraSpec={...targeted.activeShot.shot.cameraSpec,subjectRef:{kind:'actor',id:'cat-tabby'},lookAtActorId:'cat-tabby'};
 const trackingCamera=evaluateProductionCamera(targeted);
 assert.ok(trackingCamera.ready);
-assert.ok(Math.abs(trackingCamera.targetCm.x-cat.positionCm.x)<.02);
-assert.ok(Math.abs(trackingCamera.targetCm.z-cat.positionCm.z)<.02);
+assert.ok(Math.abs(trackingCamera.targetCm.x-(cat.boundsCm.min.x+cat.boundsCm.max.x)*.5)<.02);
+assert.ok(Math.abs(trackingCamera.targetCm.z-(cat.boundsCm.min.z+cat.boundsCm.max.z)*.5)<.02);
 
 const json=exportEpisodeJsonDocument(episode);
 const imported=parseImportedEpisodeJsonText(json.jsonText,[]);

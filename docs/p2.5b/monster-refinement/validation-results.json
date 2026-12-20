@@ -1,0 +1,227 @@
+{
+  "monsterResults": [
+    {
+      "id": "slime",
+      "meshes": 42,
+      "joints": 10,
+      "viewAnglesDeg": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        150,
+        180,
+        210,
+        240,
+        270,
+        300,
+        330
+      ],
+      "distinctPoseBounds": 6
+    },
+    {
+      "id": "shadow-being",
+      "meshes": 57,
+      "joints": 25,
+      "viewAnglesDeg": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        150,
+        180,
+        210,
+        240,
+        270,
+        300,
+        330
+      ],
+      "distinctPoseBounds": 6
+    },
+    {
+      "id": "cyclops",
+      "meshes": 39,
+      "joints": 13,
+      "viewAnglesDeg": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        150,
+        180,
+        210,
+        240,
+        270,
+        300,
+        330
+      ],
+      "distinctPoseBounds": 6
+    },
+    {
+      "id": "floating-ghost",
+      "meshes": 49,
+      "joints": 16,
+      "viewAnglesDeg": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        150,
+        180,
+        210,
+        240,
+        270,
+        300,
+        330
+      ],
+      "distinctPoseBounds": 6
+    },
+    {
+      "id": "mimic",
+      "meshes": 94,
+      "joints": 6,
+      "viewAnglesDeg": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        150,
+        180,
+        210,
+        240,
+        270,
+        300,
+        330
+      ],
+      "distinctPoseBounds": 6
+    },
+    {
+      "id": "alien",
+      "meshes": 44,
+      "joints": 13,
+      "viewAnglesDeg": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        150,
+        180,
+        210,
+        240,
+        270,
+        300,
+        330
+      ],
+      "distinctPoseBounds": 6
+    },
+    {
+      "id": "golem",
+      "meshes": 43,
+      "joints": 13,
+      "viewAnglesDeg": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        150,
+        180,
+        210,
+        240,
+        270,
+        300,
+        330
+      ],
+      "distinctPoseBounds": 6
+    },
+    {
+      "id": "giant-spider",
+      "meshes": 82,
+      "joints": 19,
+      "viewAnglesDeg": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        150,
+        180,
+        210,
+        240,
+        270,
+        300,
+        330
+      ],
+      "distinctPoseBounds": 6
+    },
+    {
+      "id": "living-plant",
+      "meshes": 77,
+      "joints": 10,
+      "viewAnglesDeg": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        150,
+        180,
+        210,
+        240,
+        270,
+        300,
+        330
+      ],
+      "distinctPoseBounds": 6
+    },
+    {
+      "id": "floating-eye",
+      "meshes": 81,
+      "joints": 10,
+      "viewAnglesDeg": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        150,
+        180,
+        210,
+        240,
+        270,
+        300,
+        330
+      ],
+      "distinctPoseBounds": 6
+    }
+  ],
+  "scaledSpecies": 30,
+  "rigOrientationSamples": 120,
+  "sizes": [
+    0.5,
+    30,
+    2000,
+    20000
+  ],
+  "groundIk": {
+    "before": 0,
+    "after": 1.3507484102474479
+  },
+  "blockedAtCm": 89.47,
+  "rootMotionCm": 21.25,
+  "independentActors": 2,
+  "continuity": true,
+  "cameraTracking": true,
+  "roundTrips": [
+    "Storyboard JSON",
+    "Episode JSON",
+    "ZIP"
+  ],
+  "renderFrames": 28
+}

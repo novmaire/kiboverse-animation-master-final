@@ -1,0 +1,10 @@
+{
+  "browser": "Chromium 430\u00d7900",
+  "catHeightCm": 39.757,
+  "shadowHeightCm": 2000,
+  "shadowWidthCm": 160,
+  "independentSize": true,
+  "previewFrameChanged": true,
+  "player": true,
+  "pageErrors": []
+}

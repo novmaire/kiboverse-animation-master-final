@@ -1,6 +1,6 @@
 import {CreatureSizeControls} from './CreatureSizeControls';
 import type {EpisodeCastMember,ShotCastPlacement3D,StoryboardShotSkeleton,WorldPropInstance} from '../types/productionLayout';
-import {CREATURE_BY_ID,CREATURE_EXPRESSIONS,CREATURE_MOTIONS,type CreatureLook} from '../studio/creatureCatalog';
+import {CREATURE_BY_ID,ANIMAL_EXPRESSIONS,MONSTER_EXPRESSIONS,CREATURE_MOTIONS,type CreatureLook} from '../studio/creatureCatalog';
 import {FANTASY_CUE_BY_ID,type FantasyCue} from '../studio/fantasyCatalog';
 
 interface Props {
@@ -34,9 +34,13 @@ export function FantasyShotControls({shot,cast,cues,props,onLook,onPlacement,onC
         onChange={e=>onPlacement({...p,creatureMotion:e.target.value as typeof p.creatureMotion})}>
         {CREATURE_MOTIONS.map(m=><option key={m}>{m}</option>)}
       </select></label>
+      <label>Pergerakan posisi <select className={field} value={p.rootMode??'in_place'}
+        onChange={e=>onPlacement({...p,rootMode:e.target.value as typeof p.rootMode})}>
+        <option value="in_place">Di tempat</option><option value="root_motion">Root motion</option>
+      </select></label>
       <label>Ekspresi <select className={field} value={p.creatureExpression??'neutral'}
         onChange={e=>onPlacement({...p,creatureExpression:e.target.value as typeof p.creatureExpression})}>
-        {CREATURE_EXPRESSIONS.filter((_,i)=>spec.category==='monster'||i<4).map(m=><option key={m} value={m}>{expressionLabels[m]}</option>)}
+        {(spec.category==='monster'?MONSTER_EXPRESSIONS:ANIMAL_EXPRESSIONS).map(m=><option key={m} value={m}>{expressionLabels[m]}</option>)}
       </select></label>
       <label>Warna <input type="color" value={look.color??spec.colors[0]} onChange={e=>onLook(member.castId,{...look,color:e.target.value})}/></label>
       <CreatureSizeControls look={look} castId={member.castId} actorId={p.actorId??p.castId}

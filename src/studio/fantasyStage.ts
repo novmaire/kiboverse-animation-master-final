@@ -1,3 +1,4 @@
+import {applyCreatureJointPose,resetCreatureLegPose} from './creatureScale';
 import * as THREE from 'three';
 import {CREATURE_BY_ID} from './creatureCatalog';
 import {createCreatureRig,type CreatureRig} from './creatureRig';
@@ -168,7 +169,9 @@ export class FantasyStage {
       entry.rig.root.position.set(cmToRig(x),cmToRig(y+actor.verticalOffsetCm),cmToRig(z));
       entry.rig.root.rotation.y=THREE.MathUtils.degToRad(actor.yawDeg);
       entry.rig.root.scale.set(cmToRig(actor.scaleXYZ.x),cmToRig(actor.scaleXYZ.y),cmToRig(actor.scaleXYZ.z));
+      resetCreatureLegPose(entry.rig);
       entry.rig.animate(actor.timeSec,actor.motion,actor.expression,actor.targetYawRad);
+      applyCreatureJointPose(entry.rig,actor.jointPose);
     }
     const active=frames.slice(0,12);
     const effectIds=new Set(active.map(f=>f.id));

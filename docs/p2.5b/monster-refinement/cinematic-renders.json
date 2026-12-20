@@ -1,0 +1,301 @@
+{
+  "size": [
+    600,
+    450
+  ],
+  "assets": 2,
+  "frames": [
+    {
+      "id": "slime",
+      "time": 0.83,
+      "location": "Panggung pembandingan",
+      "camera": {
+        "x": -100.98,
+        "y": 93.96,
+        "z": 185.32
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [
+        {
+          "id": "slime",
+          "assetId": "slime",
+          "motion": "hop",
+          "positionCm": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "effects": [],
+      "modules": null,
+      "milliseconds": 5752
+    },
+    {
+      "id": "shadow-being",
+      "time": 3.83,
+      "location": "Panggung pembandingan",
+      "camera": {
+        "x": -135.02,
+        "y": 156.45,
+        "z": 247.79
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [
+        {
+          "id": "shadow-being",
+          "assetId": "shadow-being",
+          "motion": "hover",
+          "positionCm": {
+            "x": 0,
+            "y": 14.359057472837415,
+            "z": 0
+          }
+        }
+      ],
+      "effects": [],
+      "modules": null,
+      "milliseconds": 636
+    },
+    {
+      "id": "cyclops",
+      "time": 6.83,
+      "location": "Panggung pembandingan",
+      "camera": {
+        "x": -144.07,
+        "y": 151.61,
+        "z": 264.39
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [
+        {
+          "id": "cyclops",
+          "assetId": "cyclops",
+          "motion": "walk",
+          "positionCm": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "effects": [],
+      "modules": null,
+      "milliseconds": 532
+    },
+    {
+      "id": "floating-ghost",
+      "time": 9.83,
+      "location": "Panggung pembandingan",
+      "camera": {
+        "x": -117.84,
+        "y": 136.53,
+        "z": 216.25
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [
+        {
+          "id": "floating-ghost",
+          "assetId": "floating-ghost",
+          "motion": "hover",
+          "positionCm": {
+            "x": 0,
+            "y": 12.53121624448867,
+            "z": 0
+          }
+        }
+      ],
+      "effects": [],
+      "modules": null,
+      "milliseconds": 807
+    },
+    {
+      "id": "mimic",
+      "time": 12.83,
+      "location": "Panggung pembandingan",
+      "camera": {
+        "x": -102.55,
+        "y": 101.43,
+        "z": 188.19
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [
+        {
+          "id": "mimic",
+          "assetId": "mimic",
+          "motion": "react",
+          "positionCm": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "effects": [],
+      "modules": null,
+      "milliseconds": 726
+    },
+    {
+      "id": "alien",
+      "time": 15.83,
+      "location": "Panggung pembandingan",
+      "camera": {
+        "x": -124.65,
+        "y": 131.17,
+        "z": 228.75
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [
+        {
+          "id": "alien",
+          "assetId": "alien",
+          "motion": "walk",
+          "positionCm": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "effects": [],
+      "modules": null,
+      "milliseconds": 420
+    },
+    {
+      "id": "golem",
+      "time": 18.83,
+      "location": "Panggung pembandingan",
+      "camera": {
+        "x": -163.06,
+        "y": 171.6,
+        "z": 299.24
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [
+        {
+          "id": "golem",
+          "assetId": "golem",
+          "motion": "walk",
+          "positionCm": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "effects": [],
+      "modules": null,
+      "milliseconds": 563
+    },
+    {
+      "id": "giant-spider",
+      "time": 21.83,
+      "location": "Panggung pembandingan",
+      "camera": {
+        "x": -146.95,
+        "y": 116.04,
+        "z": 269.68
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [
+        {
+          "id": "giant-spider",
+          "assetId": "giant-spider",
+          "motion": "prowl",
+          "positionCm": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "effects": [],
+      "modules": null,
+      "milliseconds": 708
+    },
+    {
+      "id": "living-plant",
+      "time": 24.83,
+      "location": "Panggung pembandingan",
+      "camera": {
+        "x": -153.33,
+        "y": 161.35,
+        "z": 281.38
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [
+        {
+          "id": "living-plant",
+          "assetId": "living-plant",
+          "motion": "bloom",
+          "positionCm": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "effects": [],
+      "modules": null,
+      "milliseconds": 459
+    },
+    {
+      "id": "floating-eye",
+      "time": 27.83,
+      "location": "Panggung pembandingan",
+      "camera": {
+        "x": -108.8,
+        "y": 102.25,
+        "z": 199.67
+      },
+      "cameraAdjusted": false,
+      "warnings": [],
+      "actors": [],
+      "creatures": [
+        {
+          "id": "floating-eye",
+          "assetId": "floating-eye",
+          "motion": "hover",
+          "positionCm": {
+            "x": 0,
+            "y": 7.937051805784807,
+            "z": 0
+          }
+        }
+      ],
+      "effects": [],
+      "modules": null,
+      "milliseconds": 494
+    }
+  ],
+  "labels": {
+    "slime": "Slime",
+    "shadow-being": "Makhluk bayangan",
+    "cyclops": "Monster mata satu",
+    "floating-ghost": "Hantu melayang",
+    "mimic": "Peti mimic",
+    "alien": "Alien antena",
+    "golem": "Monster batu",
+    "giant-spider": "Laba-laba raksasa",
+    "living-plant": "Tanaman hidup",
+    "floating-eye": "Mata melayang"
+  }
+}

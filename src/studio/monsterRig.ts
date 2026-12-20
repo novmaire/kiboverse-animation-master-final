@@ -110,11 +110,11 @@ export function createMonsterRig(spec:CreatureDefinition, tint?:string):Creature
       mesh(head,'orb',gel,[0,-h*.08,-d*.14],[w*.46,h*.49,d*.45],.12,0,.16);
       mesh(head,'orb',wet,[-w*.23,-h*.25,d*.08],[w*.27,h*.32,d*.27],.32,0,-.34);
       mesh(head,'orb',gel,[w*.26,h*.10,-d*.13],[w*.24,h*.33,d*.28],0,0,-.44);
-      mesh(head,'orb',dark,[0,-h*.11,d*.31],[w*.40,h*.22,d*.19],0,0,-.10);
-      jaw.position.set(0,-h*.28,d*.34);
+      mesh(head,'orb',dark,[0,-h*.11,d*.325],[w*.40,h*.20,d*.094],0,0,-.10);
+      jaw.position.set(0,-h*.28,d*.408);
       mesh(jaw,'orb',wet,[0,-4,0],[w*.39,h*.14,d*.13]);
-      teeth(head,w*.66,-h*.01,d*.43,10,h*.13);
-      teeth(jaw,w*.63,3,d*.1,9,h*.14,true);
+      teeth(head,w*.66,-h*.015,d*.474,10,h*.145);
+      teeth(jaw,w*.63,3,d*.065,9,h*.14,true);
       eyes(head,w*.17,h*.17,d*.29,w*.083,h*.045,'#d8ee66');
       for(let i=0;i<7;i++){
         const a=i*2.4;const t=joint('gel_tendril_'+i,torso,[Math.sin(a)*w*.35,h*.17,Math.cos(a)*d*.34]);
@@ -160,7 +160,7 @@ export function createMonsterRig(spec:CreatureDefinition, tint?:string):Creature
       }
       if(ghost){
         for(let i=0;i<7;i++){
-          const edge=skin(i%2?'#65697c':'#434650',{transparent:true,opacity:.52+i%3*.10,side:T.DoubleSide,depthWrite:false});
+          const edge=skin(i%2?'#65697c':'#434650',{transparent:true,opacity:.52+i%3*.10,side:T.DoubleSide,depthWrite:false,vertexColors:true});
           const x=(i-3)*w*.079;
           const shred=joint('torn_cloth_'+i,torso,[x,h*.61,Math.sin(i*2)*d*.13]);
           const fabric=new T.BufferGeometry();
@@ -169,6 +169,8 @@ export function createMonsterRig(spec:CreatureDefinition, tint?:string):Creature
             0,-h*.37,-d*.12,-w*.075,-h*(.55-i%3*.044),-d*.23,-w*.125,-h*.27,d*.01,
           ],3));
           fabric.setIndex([0,1,2,0,2,6,6,2,4,2,3,4,6,4,5]);fabric.computeVertexNormals();
+          fabric.setAttribute('color',new T.Float32BufferAttribute(
+            [1,1,.63,.04,.28,.03,.71].flatMap(alpha=>[1,1,1,alpha]),4));
           const cloth=new T.Mesh(fabric,edge);shred.add(cloth);tendrils.push(shred);
         }
       }else if(shadow){
@@ -361,19 +363,19 @@ export function createMonsterRig(spec:CreatureDefinition, tint?:string):Creature
     const moving=motion==='walk'||motion==='run'||motion==='prowl';
     const hovering=motion==='hover'||motion==='fly'||motion==='swim';
     const threat=expression==='threatening'||expression==='angry';
-    const amount=threat?1:expression==='startled'?.84:expression==='alert'?.55:expression==='reactive'?.74:.20;
+    const amount=expression==='angry'?.86:threat?1:expression==='startled'?.84:expression==='alert'?.55:expression==='reactive'?.74:.20;
     const stride=motion==='run'?1.9:spec.id==='golem'?.66:spec.id==='giant-spider'?1.35:.94;
     const hop=motion==='hop'?Math.max(0,Math.sin(phase*.92)):0;
     torso.position.y=hovering?h*(.066+.028*Math.sin(phase*.63)):hop*h*.16;
     torso.rotation.x=hovering?.08*Math.sin(phase*.64):threat?.12:0;
     head.rotation.y=heading??Math.sin(phase*(spec.id==='floating-eye'?.63:.29))*(.12+amount*.23);
     head.rotation.x=expression==='startled'?-.23:threat?.19:Math.sin(phase*.42)*.06;
-    jaw.rotation.x=threat?.22+Math.sin(phase)*.13:amount*.09;
+    jaw.rotation.x=expression==='angry'?.13+Math.sin(phase*1.35)*.085:threat?.22+Math.sin(phase)*.13:amount*.09;
     for(const eye of eyeParts)eye.scale.y=eye.userData.baseY??=eye.scale.y;
     for(const eye of eyeParts)eye.scale.y*=threat?.69:expression==='startled'?1.22:expression==='sleepy'?.43:1;
     arms.forEach((arm,i)=>{
       const side=i===0?-1:1;
-      arm.rotation.x=(moving?Math.sin(phase*stride+i*Math.PI)*.39:Math.sin(phase*.61+i)*.10)+(threat?-.54:0);
+      arm.rotation.x=(moving?Math.sin(phase*stride+i*Math.PI)*.39:Math.sin(phase*.61+i)*.10)+(expression==='angry'?-.34:threat?-.54:0);
       arm.rotation.z=side*(.09+(threat?.21:0));
     });
     for(const {hip,knee,side,index} of legs){

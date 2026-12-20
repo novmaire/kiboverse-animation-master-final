@@ -713,18 +713,43 @@ function lerpAngleDeg(a: number, b: number, t: number): number {
   return a + diff * clamp01Num(t);
 }
 
+interface CreatureFootprint {widthCm:number;depthCm:number;yawDeg:number}
+function resolveCreatureFootprint(x:number,z:number,footprint:CreatureFootprint,box:WorldColliderBox){
+  const angle=THREE.MathUtils.degToRad(footprint.yawDeg);
+  const axes=(yaw:number)=>[{x:Math.cos(yaw),z:-Math.sin(yaw)},{x:Math.sin(yaw),z:Math.cos(yaw)}];
+  const a=axes(angle), b=axes(box.yawRad);
+  const dot=(p:{x:number;z:number},q:{x:number;z:number})=>p.x*q.x+p.z*q.z;
+  const delta={x:x-box.centerCm.x,z:z-box.centerCm.z};
+  let depth=Infinity;
+  let pushX=0,pushZ=0;
+  for(const axis of [...a,...b]){
+    const offset=dot(delta,axis);
+    const extentA=footprint.widthCm*.5*Math.abs(dot(a[0],axis))+footprint.depthCm*.5*Math.abs(dot(a[1],axis));
+    const extentB=box.halfExtentsCm.x*Math.abs(dot(b[0],axis))+box.halfExtentsCm.z*Math.abs(dot(b[1],axis));
+    const overlap=extentA+extentB-Math.abs(offset);
+    if(overlap<=.01)return null;
+    if(overlap<depth){
+      depth=overlap;
+      const sign=offset<0?-1:1;
+      pushX=axis.x*sign*(overlap+.025);pushZ=axis.z*sign*(overlap+.025);
+    }
+  }
+  return {pushX,pushZ,penetration:depth};
+}
+
 function sweepActorPosition2D(
   fromPos: Vec3Cm,
   toPos: Vec3Cm,
   radiusCm: number,
   actorHeightCm: number,
   colliders: WorldColliderBox[],
-  ignoredInstanceIds: Set<string>
+  ignoredInstanceIds: Set<string>,
+  footprint?:CreatureFootprint
 ): { posCm: Vec3Cm; blocked: boolean; blockedBy: string[] } {
   const dx = toPos.x - fromPos.x;
   const dz = toPos.z - fromPos.z;
   const totalDist = Math.hypot(dx, dz);
-  const steps = Math.max(1, Math.min(3000,Math.ceil(totalDist / Math.min(7,Math.max(1,radiusCm*.45)))));
+  const steps = Math.max(1, Math.min(3000,Math.ceil(totalDist / Math.min(7,Math.max(1,(footprint?Math.min(footprint.widthCm,footprint.depthCm)*.4:radiusCm)*.45)))));
   let cx = fromPos.x;
   let cz = fromPos.z;
   const blockedSet = new Set<string>();
@@ -749,7 +774,7 @@ function sweepActorPosition2D(
         if (box.instanceId && ignoredInstanceIds.has(box.instanceId)) continue;
         if (box.maxYCm <= minY || box.minYCm >= maxY) continue;
         if (box.sourceKind==='floor' && toPos.y>fromPos.y && box.maxYCm<=stepY+28) continue;
-        const hit = resolveCircleVsObb2D(cx, cz, radiusCm, box);
+        const hit = footprint?resolveCreatureFootprint(cx,cz,footprint,box):resolveCircleVsObb2D(cx, cz, radiusCm, box);
         if (hit) {
           cx += hit.pushX;
           cz += hit.pushZ;
@@ -762,7 +787,7 @@ function sweepActorPosition2D(
   }
 
   const lostDist = Math.hypot(toPos.x - cx, toPos.z - cz);
-  const blocked = lostDist > 8 && blockedSet.size > 0;
+  const blocked = lostDist > (footprint?.widthCm ? Math.min(8,footprint.widthCm*.1) : 8) && blockedSet.size > 0;
   return {
     posCm: { x: Number(cx.toFixed(2)), y: toPos.y, z: Number(cz.toFixed(2)) },
     blocked,
@@ -806,13 +831,13 @@ function creatureRootSample(start:Vec3Cm,yawDeg:number,elapsed:number,motion:key
 }
 function sweepWaypointPath(
   start:Vec3Cm,sample:ReturnType<typeof sampleWaypointPath>,radius:number,height:number,
-  colliders:EvaluatedWorldState['colliders'],ignored:Set<string>
+  colliders:EvaluatedWorldState['colliders'],ignored:Set<string>,footprint?:CreatureFootprint
 ) {
   let current=start;
   const blockedBy=new Set<string>();
   let blocked=false;
   for(const next of [...(sample.passed??[]),sample.posCm]){
-    const step=sweepActorPosition2D(current,next,radius,height,colliders,ignored);
+    const step=sweepActorPosition2D(current,next,radius,height,colliders,ignored,footprint?{...footprint,yawDeg:sample.yawDeg}:undefined);
     current=step.posCm;
     if(step.blocked){
       blocked=true;
@@ -897,7 +922,8 @@ export function evaluateWorldProductionFrame(
           const dimensions=creatureSize?.dimensions;
           const metrics = dimensions ? {capsuleRadiusCm:Math.max(dimensions.x,dimensions.z)*.5,heightCm:dimensions.y}
             : member ? measureActorRigMetrics(member) : { capsuleRadiusCm: 25, heightCm: 168 };
-          const end=sweepWaypointPath(startPos,sampled,metrics.capsuleRadiusCm,metrics.heightCm,fsWorld.colliders,new Set());
+          const footprint=dimensions?{widthCm:dimensions.x,depthCm:dimensions.z,yawDeg:sampled.yawDeg}:undefined;
+          const end=sweepWaypointPath(startPos,sampled,metrics.capsuleRadiusCm,metrics.heightCm,fsWorld.colliders,new Set(),footprint);
           nextMap.set(actorId, {posCm:end.posCm,yawDeg:sampled.yawDeg});
         } else {
           nextMap.set(actorId, { posCm: startPos, yawDeg: startYaw });
@@ -944,30 +970,47 @@ export function evaluateWorldProductionFrame(
       let positionCm={...start};
       let blocked=false;
       const size=resolveCreatureSize(look,af.actorId);
-      const expression=pl?.creatureExpression??look.expression??'neutral';
       const path=pl?.pathWaypointsCm;
       const sampled=path?.length ? sampleWaypointPath(start,yawDeg,path,activeShot.startSec,activeShot.endSec,baseFrame.timeSec)
         : pl?.rootMode==='root_motion' ? creatureRootSample(start,yawDeg,baseFrame.timeSec-activeShot.startSec,motion,size.scaleXYZ) : undefined;
-      if (sampled) {
-        const swept=sweepWaypointPath(start,sampled,Math.max(size.dimensions.x,size.dimensions.z)*.5,
-          size.dimensions.y,world.colliders,new Set());
+      if (sampled||world.colliders.some(box=>box.solid&&!box.walkableSupport)) {
+        const desired=sampled??{posCm:start,yawDeg};
+        const {x:widthCm,y:heightCm,z:depthCm}=size.dimensions;
+        const swept=sweepWaypointPath(start,desired,Math.max(widthCm,depthCm)*.5,
+          heightCm,world.colliders,new Set(),{widthCm,depthCm,yawDeg:desired.yawDeg});
         positionCm=swept.posCm;
         blocked=swept.blocked;
-        yawDeg=sampled.yawDeg;
+        yawDeg=desired.yawDeg;
       }
-      const targetActor=pl?.lookAtActorId?baseFrame.actors.find(candidate=>candidate.actorId===pl.lookAtActorId):undefined;
-      const target=pl?.lookAtTargetCm??targetActor?.positionCm;
-      const targetYawRad=target ? THREE.MathUtils.clamp(
-        Math.atan2(target.x-positionCm.x,target.z-positionCm.z)-THREE.MathUtils.degToRad(yawDeg),-1.24,1.24) : undefined;
-      const pose=measureCreaturePose(look.assetId,size.scaleXYZ,yawDeg,baseFrame.timeSec,motion,expression,targetYawRad);
+      const expression=pl?.creatureExpression??(blocked&&spec.category==='monster'?'reactive':look.expression??'neutral');
+      const targetActor=pl?.lookAtActorId?baseFrame.actors.find(candidate=>candidate.actorId===pl.lookAtActorId
+        ||candidate.member.castId===pl.lookAtActorId):undefined;
+      const targetPlacement=targetActor&&findPlacementInShot(activeShot,targetActor.actorId);
+      const targetWaypoints=targetPlacement?.pathWaypointsCm;
+      const targetOnPath=targetActor&&targetWaypoints?.length?sampleWaypointPath(targetActor.positionCm,targetActor.yawDeg,
+        targetWaypoints,activeShot.startSec,activeShot.endSec,baseFrame.timeSec).posCm:undefined;
+      const target=pl?.lookAtTargetCm??targetOnPath??targetActor?.positionCm;
+      const targetYawRad=target ? THREE.MathUtils.clamp(THREE.MathUtils.euclideanModulo(
+        Math.atan2(target.x-positionCm.x,target.z-positionCm.z)-THREE.MathUtils.degToRad(yawDeg)+Math.PI,Math.PI*2)-Math.PI,
+        -1.24,1.24) : undefined;
+      let pose=measureCreaturePose(look.assetId,size.scaleXYZ,yawDeg,baseFrame.timeSec,motion,expression,targetYawRad);
       let terrainLift=0;
       if (world.location && !airborne) {
         const ground=(x:number,z:number,y:number)=>sampleEvaluatedGroundCm(world.location,floorSupports,x,z,y);
         const contactY=positionCm.y;
         positionCm.y=ground(positionCm.x,positionCm.z,contactY);
+        const feetTargets:Record<string,Vec3Cm>={};
         for(const foot of pose.feet){
-          const lowerSurface=ground(positionCm.x+foot.x,positionCm.z+foot.z,contactY);
-          terrainLift=Math.max(terrainLift,lowerSurface-positionCm.y-foot.y);
+          const support=ground(positionCm.x+foot.x,positionCm.z+foot.z,contactY)-positionCm.y;
+          if(support>foot.y+.1)feetTargets[foot.name]={x:foot.x,y:support-pose.offsetY,z:foot.z};
+        }
+        if(Object.keys(feetTargets).length){
+          pose=measureCreaturePose(look.assetId,size.scaleXYZ,yawDeg,baseFrame.timeSec,motion,
+            expression,targetYawRad,feetTargets,pose.offsetY);
+          for(const foot of pose.feet){
+            const lowerSurface=ground(positionCm.x+foot.x,positionCm.z+foot.z,contactY);
+            terrainLift=Math.max(terrainLift,lowerSurface-positionCm.y-foot.y);
+          }
         }
       }
       const toWorld=(p:Vec3Cm)=>({x:positionCm.x+p.x,y:positionCm.y+p.y+terrainLift,z:positionCm.z+p.z});
@@ -975,7 +1018,7 @@ export function evaluateWorldProductionFrame(
         positionCm,yawDeg,timeSec:baseFrame.timeSec,targetYawRad,scaleXYZ:size.scaleXYZ,
         boundsCm:{min:toWorld(pose.minCm),max:toWorld(pose.maxCm)},blocked,
         anchorsCm:Object.fromEntries(Object.entries(pose.anchors).map(([key,p])=>[key,toWorld(p)])),
-        verticalOffsetCm:pose.offsetY+terrainLift,feetCm:pose.feet.map(toWorld)});
+        verticalOffsetCm:pose.offsetY+terrainLift,feetCm:pose.feet.map(toWorld),jointPose:pose.joints});
       continue;
     }
     const metrics = measureActorRigMetrics(af.member);

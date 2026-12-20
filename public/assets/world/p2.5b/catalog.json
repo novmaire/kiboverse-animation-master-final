@@ -8615,14 +8615,14 @@
       "source": "anatomical-3d-rig",
       "reference": "slime",
       "dimensionsCm": {
-        "x": 110,
-        "y": 82,
-        "z": 102
+        "x": 146.01140592924386,
+        "y": 94.7126312463304,
+        "z": 135.63032858324485
       },
       "family": "amorphous",
       "anatomy": "slime",
       "materials": [
-        "#69A983",
+        "#183332",
         "#B5D39F",
         "#48766E"
       ],
@@ -8642,9 +8642,11 @@
       ],
       "expressions": [
         "neutral",
-        "happy",
         "alert",
-        "sleepy"
+        "angry",
+        "threatening",
+        "startled",
+        "reactive"
       ]
     },
     {
@@ -8656,14 +8658,14 @@
       "source": "anatomical-3d-rig",
       "reference": "shadow-being",
       "dimensionsCm": {
-        "x": 76,
-        "y": 163,
-        "z": 70
+        "x": 79.82611130612207,
+        "y": 159.54508303152684,
+        "z": 41.83771756125911
       },
       "family": "amorphous",
       "anatomy": "shadow-being",
       "materials": [
-        "#453951",
+        "#11101B",
         "#7A6F96",
         "#DBAD87"
       ],
@@ -8683,9 +8685,11 @@
       ],
       "expressions": [
         "neutral",
-        "happy",
         "alert",
-        "sleepy"
+        "angry",
+        "threatening",
+        "startled",
+        "reactive"
       ]
     },
     {
@@ -8697,14 +8701,14 @@
       "source": "anatomical-3d-rig",
       "reference": "cyclops",
       "dimensionsCm": {
-        "x": 88,
-        "y": 176,
-        "z": 70
+        "x": 130.95988805221276,
+        "y": 170.23464533872317,
+        "z": 73.54214904253507
       },
       "family": "biped",
       "anatomy": "cyclops",
       "materials": [
-        "#7F9B66",
+        "#4D5540",
         "#B1BC80",
         "#BF9A74"
       ],
@@ -8724,9 +8728,11 @@
       ],
       "expressions": [
         "neutral",
-        "happy",
         "alert",
-        "sleepy"
+        "angry",
+        "threatening",
+        "startled",
+        "reactive"
       ]
     },
     {
@@ -8738,14 +8744,14 @@
       "source": "anatomical-3d-rig",
       "reference": "floating-ghost",
       "dimensionsCm": {
-        "x": 87,
-        "y": 143,
-        "z": 74
+        "x": 86.9508927588414,
+        "y": 139.2357360498741,
+        "z": 61.11512168861538
       },
       "family": "amorphous",
       "anatomy": "floating-ghost",
       "materials": [
-        "#B0C3D3",
+        "#525461",
         "#DDE8E9",
         "#8675A5"
       ],
@@ -8765,9 +8771,11 @@
       ],
       "expressions": [
         "neutral",
-        "happy",
         "alert",
-        "sleepy"
+        "angry",
+        "threatening",
+        "startled",
+        "reactive"
       ]
     },
     {
@@ -8779,14 +8787,14 @@
       "source": "anatomical-3d-rig",
       "reference": "mimic",
       "dimensionsCm": {
-        "x": 105,
-        "y": 100,
-        "z": 77
+        "x": 106.31,
+        "y": 69.80000000000001,
+        "z": 83.926
       },
       "family": "amorphous",
       "anatomy": "mimic",
       "materials": [
-        "#946C55",
+        "#4A3228",
         "#CBA56C",
         "#8C5563"
       ],
@@ -8806,9 +8814,11 @@
       ],
       "expressions": [
         "neutral",
-        "happy",
         "alert",
-        "sleepy"
+        "angry",
+        "threatening",
+        "startled",
+        "reactive"
       ]
     },
     {
@@ -8820,14 +8830,14 @@
       "source": "anatomical-3d-rig",
       "reference": "alien",
       "dimensionsCm": {
-        "x": 63,
-        "y": 145,
-        "z": 61
+        "x": 67.17912202195893,
+        "y": 147.28799857580444,
+        "z": 40.10090045228938
       },
       "family": "biped",
       "anatomy": "alien",
       "materials": [
-        "#7DAEC1",
+        "#58675E",
         "#A4D6C4",
         "#8680A7"
       ],
@@ -8847,9 +8857,11 @@
       ],
       "expressions": [
         "neutral",
-        "happy",
         "alert",
-        "sleepy"
+        "angry",
+        "threatening",
+        "startled",
+        "reactive"
       ]
     },
     {
@@ -8861,14 +8873,14 @@
       "source": "anatomical-3d-rig",
       "reference": "golem",
       "dimensionsCm": {
-        "x": 123,
-        "y": 200,
-        "z": 108
+        "x": 173.94995890329773,
+        "y": 192.67494235557467,
+        "z": 99.81455379985024
       },
       "family": "biped",
       "anatomy": "golem",
       "materials": [
-        "#838782",
+        "#3D4249",
         "#A6A392",
         "#79B6AC"
       ],
@@ -8888,9 +8900,11 @@
       ],
       "expressions": [
         "neutral",
-        "happy",
         "alert",
-        "sleepy"
+        "angry",
+        "threatening",
+        "startled",
+        "reactive"
       ]
     },
     {
@@ -8902,14 +8916,14 @@
       "source": "anatomical-3d-rig",
       "reference": "giant-spider",
       "dimensionsCm": {
-        "x": 185,
-        "y": 99,
-        "z": 158
+        "x": 212.48142508933498,
+        "y": 96.43688427907088,
+        "z": 182.31734623346455
       },
       "family": "arachnid",
       "anatomy": "giant-spider",
       "materials": [
-        "#625466",
+        "#28262E",
         "#92758C",
         "#D39C7C"
       ],
@@ -8929,9 +8943,11 @@
       ],
       "expressions": [
         "neutral",
-        "happy",
         "alert",
-        "sleepy"
+        "angry",
+        "threatening",
+        "startled",
+        "reactive"
       ]
     },
     {
@@ -8943,14 +8959,14 @@
       "source": "anatomical-3d-rig",
       "reference": "living-plant",
       "dimensionsCm": {
-        "x": 112,
-        "y": 158,
-        "z": 89
+        "x": 154.18733070255223,
+        "y": 181.17295560472576,
+        "z": 130.6415123072503
       },
       "family": "plant",
       "anatomy": "living-plant",
       "materials": [
-        "#6D965B",
+        "#464634",
         "#A7B36F",
         "#BB786D"
       ],
@@ -8970,9 +8986,11 @@
       ],
       "expressions": [
         "neutral",
-        "happy",
         "alert",
-        "sleepy"
+        "angry",
+        "threatening",
+        "startled",
+        "reactive"
       ]
     },
     {
@@ -8984,14 +9002,14 @@
       "source": "anatomical-3d-rig",
       "reference": "floating-eye",
       "dimensionsCm": {
-        "x": 94,
-        "y": 94,
-        "z": 98
+        "x": 96.52571394094463,
+        "y": 88.18946450872008,
+        "z": 166.06173874833664
       },
       "family": "amorphous",
       "anatomy": "floating-eye",
       "materials": [
-        "#D7CFB2",
+        "#AC9B83",
         "#8A718C",
         "#70A9B0"
       ],
@@ -9011,9 +9029,11 @@
       ],
       "expressions": [
         "neutral",
-        "happy",
         "alert",
-        "sleepy"
+        "angry",
+        "threatening",
+        "startled",
+        "reactive"
       ]
     },
     {

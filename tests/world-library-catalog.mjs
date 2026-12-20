@@ -1,4 +1,5 @@
-import {CREATURE_BY_ID,CREATURE_EXPRESSIONS,CREATURE_MOTIONS} from '../src/studio/creatureCatalog.ts';
+import {creatureOriginalDimensions} from '../src/studio/creatureScale.ts';
+import {CREATURE_BY_ID,ANIMAL_EXPRESSIONS,MONSTER_EXPRESSIONS,CREATURE_MOTIONS} from '../src/studio/creatureCatalog.ts';
 import {FANTASY_CUE_BY_ID,sanitizeFantasyCue} from '../src/studio/fantasyCatalog.ts';
 import {addSpecialEnvironment} from '../src/studio/specialEnvironment.ts';
 import {writeFileSync} from 'node:fs';
@@ -16,9 +17,9 @@ for(const asset of WORLD_LIBRARY){
   if(category==='animal'||category==='monster'){
     const creature=CREATURE_BY_ID.get(id);
     const [x,y,z]=creature.dimensionsCm;
-    Object.assign(metadata,{source:'anatomical-3d-rig',reference:id,dimensionsCm:{x,y,z},
+    Object.assign(metadata,{source:'anatomical-3d-rig',reference:id,dimensionsCm:category==='monster'?creatureOriginalDimensions(id):{x,y,z},
       family:creature.family,anatomy:creature.anatomy,materials:creature.colors,pivot:'ground-center',
-      defaultMotion:creature.naturalMotion,motions:CREATURE_MOTIONS,expressions:CREATURE_EXPRESSIONS});
+      defaultMotion:creature.naturalMotion,motions:CREATURE_MOTIONS,expressions:category==='monster'?MONSTER_EXPRESSIONS:ANIMAL_EXPRESSIONS});
   }else if(category==='weather'||category==='vfx'){
     const {id:_id,...preset}=FANTASY_CUE_BY_ID.get(id);
     const {id:_cueId,locationId,...defaults}=sanitizeFantasyCue({id,locationId:'example',presetId:id});
