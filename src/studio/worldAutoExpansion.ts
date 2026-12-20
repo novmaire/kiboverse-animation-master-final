@@ -73,6 +73,7 @@ export function expandWorldLocation(world:EpisodeWorldState,locationId:string,di
     ...prior.lockedIds,
     ...world.propCues.map(c=>c.targetInstanceId),
     ...(world.secondaryCues??[]).flatMap(c=>c.targetInstanceId?[c.targetInstanceId]:[]),
+    ...(world.cinematicCues??[]).flatMap(c=>[...(c.target.kind==='prop'?[c.target.id]:[]),...(c.propInstanceId?[c.propInstanceId]:[])]),
     ...(world.fantasyCues??[]).flatMap(c=>c.attachment?.kind==='prop'?[c.attachment.id]:[]),
     ...world.propInstances.flatMap(p=>p.parentId?[p.parentId]:[]),
   ]);

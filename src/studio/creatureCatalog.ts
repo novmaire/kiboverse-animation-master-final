@@ -1,7 +1,7 @@
 import type {Vec3Cm} from '../types/productionLayout';
 
 export type CreatureFamily='quadruped'|'biped'|'winged'|'swimmer'|'amorphous'|'arachnid'|'plant';
-export type CreatureMotion='idle'|'walk'|'run'|'hop'|'fly'|'swim'|'hover'|'prowl'|'bloom'|'react';
+export type CreatureMotion=typeof CREATURE_MOTIONS[number];
 export interface CreatureDefinition {
   id:string;
   name:string;
@@ -12,7 +12,7 @@ export interface CreatureDefinition {
   colors:readonly [string,string,string];
   naturalMotion:CreatureMotion;
 }
-export const CREATURE_MOTIONS=['idle','walk','run','hop','fly','swim','hover','prowl','bloom','react'] as const;
+export const CREATURE_MOTIONS=['idle','walk','run','hop','fly','swim','hover','prowl','bloom','react','sit','sleep','eat','land','climb','reach','vanish','emerge','disguise'] as const;
 export const ANIMAL_EXPRESSIONS=['neutral','happy','alert','sleepy'] as const;
 export const MONSTER_EXPRESSIONS=['neutral','alert','angry','threatening','startled','reactive'] as const;
 export const CREATURE_EXPRESSIONS=[...ANIMAL_EXPRESSIONS,'angry','threatening','startled','reactive'] as const;

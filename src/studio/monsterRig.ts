@@ -360,14 +360,22 @@ export function createMonsterRig(spec:CreatureDefinition, tint?:string):Creature
   }
   const animate:CreatureRig['animate']=(t,motion,expression,heading)=>{
     const phase=t*Math.PI*2;
-    const moving=motion==='walk'||motion==='run'||motion==='prowl';
-    const hovering=motion==='hover'||motion==='fly'||motion==='swim';
+    const moving=motion==='walk'||motion==='run'||motion==='prowl'||motion==='climb';
+    const hovering=['hover','fly','swim','vanish','emerge'].includes(motion);
     const threat=expression==='threatening'||expression==='angry';
-    const amount=expression==='angry'?.86:threat?1:expression==='startled'?.84:expression==='alert'?.55:expression==='reactive'?.74:.20;
+    const amount=motion==='disguise'?0:motion==='reach'?1:expression==='angry'?.86:threat?1:expression==='startled'?.84:expression==='alert'?.55:expression==='reactive'?.74:.20;
     const stride=motion==='run'?1.9:spec.id==='golem'?.66:spec.id==='giant-spider'?1.35:.94;
     const hop=motion==='hop'?Math.max(0,Math.sin(phase*.92)):0;
     torso.position.y=hovering?h*(.066+.028*Math.sin(phase*.63)):hop*h*.16;
-    torso.rotation.x=hovering?.08*Math.sin(phase*.64):threat?.12:0;
+    const apparition=motion==='vanish'?1-Math.min(1,t%3/2):motion==='emerge'?Math.min(1,t%3/2):1;
+    torso.visible=apparition>.055;
+    for(const material of materials) {
+      const base=material.userData.originalOpacity??=material.opacity;
+      material.opacity=base*apparition;
+      const transparent=(material.userData.originalTransparency??=material.transparent)||apparition<1;
+      if(material.transparent!==transparent){material.transparent=transparent;material.needsUpdate=true;}
+    }
+    torso.rotation.x=motion==='climb'?-.39:hovering?.08*Math.sin(phase*.64):threat?.12:0;
     head.rotation.y=heading??Math.sin(phase*(spec.id==='floating-eye'?.63:.29))*(.12+amount*.23);
     head.rotation.x=expression==='startled'?-.23:threat?.19:Math.sin(phase*.42)*.06;
     jaw.rotation.x=expression==='angry'?.13+Math.sin(phase*1.35)*.085:threat?.22+Math.sin(phase)*.13:amount*.09;
@@ -375,7 +383,7 @@ export function createMonsterRig(spec:CreatureDefinition, tint?:string):Creature
     for(const eye of eyeParts)eye.scale.y*=threat?.69:expression==='startled'?1.22:expression==='sleepy'?.43:1;
     arms.forEach((arm,i)=>{
       const side=i===0?-1:1;
-      arm.rotation.x=(moving?Math.sin(phase*stride+i*Math.PI)*.39:Math.sin(phase*.61+i)*.10)+(expression==='angry'?-.34:threat?-.54:0);
+      arm.rotation.x=(motion==='reach'?-1.17:0)+(moving?Math.sin(phase*stride+i*Math.PI)*.39:Math.sin(phase*.61+i)*.10)+(expression==='angry'?-.34:threat?-.54:0);
       arm.rotation.z=side*(.09+(threat?.21:0));
     });
     for(const {hip,knee,side,index} of legs){
@@ -389,7 +397,7 @@ export function createMonsterRig(spec:CreatureDefinition, tint?:string):Creature
       g.rotation.x=Math.sin(phase*.77+i*.71)*(.15+amount*.18);
       g.rotation.z=Math.sin(phase*.59+i*.53)*(.11+amount*.16);
     });
-    makePose?.(phase,amount,motion==='react'&&expression==='neutral'&&Math.sin(phase*.42)>.37?'reactive':expression);
+    makePose?.(phase,amount,motion==='disguise'?'sleepy':motion==='react'&&expression==='neutral'&&Math.sin(phase*.42)>.37?'reactive':expression);
   };
   animate(0,'idle','neutral');
   return {root,joints,animate,dispose(){

@@ -76,6 +76,7 @@ export interface CreatureStageActor {
   expression:CreatureExpression;
   positionCm:Vec3Cm;
   yawDeg:number;
+  cinematicTiltDeg?:Vec3Cm;
   timeSec:number;
   targetYawRad?:number;
   scaleXYZ:Vec3Cm;

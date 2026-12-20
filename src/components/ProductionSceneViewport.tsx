@@ -600,6 +600,7 @@ export function ProductionSceneViewport({
       const evalCam = evaluateProductionCamera(frame, {
         prevShotEndCamera,
         aspectOverride: camera.aspect || 9 / 16,
+        sampleFrame:ep?time=>evaluateWorldProductionFrame(ep,time,{missingAssetKeys:worldHandle.missingAssetKeys}):undefined,
       });
 
       if (cameraModeRef.current === 'production') {

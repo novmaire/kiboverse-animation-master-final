@@ -180,6 +180,8 @@ export interface ActorContinuitySnapshot {
 export interface ShotCastPlacement3D {
   /** Input shorthand resolved to pathWaypointsCm during Smart Storyboard assembly. */
   routeId?: string;
+  followActorId?: string;
+  followDistanceCm?: number;
   creatureMotion?: import('../studio/creatureCatalog').CreatureMotion;
   creatureExpression?: import('../studio/creatureCatalog').CreatureExpression;
   /** Unique actor instance ID within the shot/episode (defaults to castId when omitted) */
@@ -315,6 +317,7 @@ export interface ShotCameraSpec3D {
   orbitDeg?: number;
   /** Offset (cm) from tracked subject for moveType='follow' / 'pov' / 'ots' */
   followOffsetCm?: Vec3Cm | null;
+  tracking?: { fitSubject?: boolean; dampingSec?: number; leadSec?: number; headroom?: number; thirds?: number };
   keyframes?: CameraKeyframeItem[];
   fallbackWaypointsCm?: Vec3Cm[];
   /** Explicit cut semantics: 'hard' snap by default; 'blend' only when explicitly requested */
@@ -830,6 +833,7 @@ export interface WorldAssetRef {
 export interface EpisodeWorldState {
   /** Optional input recipe. Materialized episodes retain per-location assembly metadata. */
   autoBuild?: import('../studio/smartAssemblyTypes').WorldAutoBuild;
+  cinematicCues?: import('../studio/cinematicTimeline').CinematicCue[];
   fantasyCues?: import('../studio/fantasyCatalog').FantasyCue[];
   schemaVersion: 1;
   defaultLocationId?: string | null;

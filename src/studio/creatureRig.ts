@@ -196,23 +196,26 @@ export function createCreatureRig(spec:CreatureDefinition,overrideColor?:string)
   const animate=(time:number,motion:CreatureMotion,expression:CreatureExpression,targetYawRad?:number)=>{
     const t=Math.max(0,time),phase=t*Math.PI*2;
     const running=motion==='run',walking=motion==='walk'||running||motion==='prowl';
-    const flying=motion==='fly',swimming=motion==='swim',hover=motion==='hover';
+    const landing=motion==='land',resting=motion==='sit'||motion==='sleep',feeding=motion==='eat';
+    const flying=motion==='fly'||landing,swimming=motion==='swim',hover=motion==='hover';
     const hop=motion==='hop'?Math.max(0,Math.sin(phase*1.32)):0;
     const breath=Math.sin(phase*.76);
     torso.position.y=hop*h*.22+(walking?Math.abs(Math.sin(phase*(running?2.1:1.2)))*h*.033:
       flying||hover?h*.14+Math.sin(phase*.94)*h*.055:swimming?Math.sin(phase*.71)*h*.048:breath*h*.009);
     torso.rotation.y=swimming?Math.sin(phase*1.78)*.17:flying?Math.sin(phase*.54)*.10:0;
     torso.scale.set(1-hop*.10,1+hop*.17,1-hop*.06);
+    if(resting)torso.position.y-=h*(motion==='sleep'?.16:.09);
+    if(landing)torso.position.y-=h*.14*Math.min(1,Math.max(0,t%2)/1.5);
     head.rotation.y=targetYawRad??Math.sin(phase*.38)*(expression==='alert'?.13:.08);
-    head.rotation.x=expression==='sleepy'?.20:expression==='alert'?-.10:breath*.027;
+    head.rotation.x=feeding?.38+Math.sin(phase*1.8)*.12:motion==='sleep'?.41:expression==='sleepy'?.20:expression==='alert'?-.10:breath*.027;
     head.scale.setScalar(1);
-    mouth.scale.y=expression==='happy'?1.8:expression==='alert'?1.46:1;
+    mouth.scale.y=feeding?1.2+Math.sin(phase*1.8)*.5:expression==='happy'?1.8:expression==='alert'?1.46:1;
     const blink=Math.max(0,1-Math.abs(t%3.25-3.1)*21);
-    for(const eye of eyes)eye.scale.y=expression==='sleepy'?.33:Math.max(.12,1-blink*.92);
+    for(const eye of eyes)eye.scale.y=(expression==='sleepy'||motion==='sleep')?.20:Math.max(.12,1-blink*.92);
     limbs.forEach(({joint:upper,tip,side,front},i)=>{
       const wave=walking?Math.sin(phase*(running?2.1:1.18)+(side===front?0:Math.PI)):0;
-      upper.rotation.x=wave*(running?.89:.55)-hop*.52+(flying?.26:0);
-      tip.rotation.x=Math.max(0,-wave)*.66+hop*.80;
+      upper.rotation.x=(resting?(front>0?-.61:.81):0)+wave*(running?.89:.55)-hop*.52+(flying?.26:0);
+      tip.rotation.x=Math.max(0,-wave)*.66+hop*.80+(resting?.78:0);
     });
     wings.forEach((wing,i)=>{
       const sign=i%2===0?-1:1;

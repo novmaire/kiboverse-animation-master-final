@@ -1722,7 +1722,7 @@ export function syncWorldSceneGraph(
   previewEyeCm?: Vec3Cm
 ): { loadingCount: number } {
   let loadingCount = 0;
-  handle.fantasy.update(evaluated.creatureActors??[],evaluated.fantasyFrames??[]);
+  handle.fantasy.update(evaluated.creatureActors??[],evaluated.fantasyFrames??[],evaluated.cinematicShadows??[]);
 
   if (!evaluated.location) {
     if (handle.locationGroup) {
@@ -1772,7 +1772,10 @@ export function syncWorldSceneGraph(
       }
     }
 
-    const sig = `${prop.propId}|${prop.dimensionsCm.x.toFixed(1)},${prop.dimensionsCm.y.toFixed(1)},${prop.dimensionsCm.z.toFixed(1)}|${prop.colorHex}|${prop.isMissingAsset ? 'M' : 'O'}|${glbStatus}|${prop.state.custom?.variant??''}`;
+    const animationScale=prop.cinematicScale;
+    const buildProp=animationScale?{...prop,dimensionsCm:{x:prop.dimensionsCm.x/animationScale.x,
+      y:prop.dimensionsCm.y/animationScale.y,z:prop.dimensionsCm.z/animationScale.z}}:prop;
+    const sig = `${prop.propId}|${buildProp.dimensionsCm.x.toFixed(1)},${buildProp.dimensionsCm.y.toFixed(1)},${buildProp.dimensionsCm.z.toFixed(1)}|${prop.colorHex}|${prop.isMissingAsset ? 'M' : 'O'}|${glbStatus}|${prop.state.custom?.variant??''}`;
     let entry = handle.propNodes.get(prop.instanceId);
 
     if (!entry || entry.signature !== sig) {
@@ -1782,22 +1785,22 @@ export function syncWorldSceneGraph(
       }
       let grp: THREE.Group;
       if (prop.isMissingAsset || glbStatus === 'failed') {
-        grp = buildMissingAssetPlaceholder(prop);
+        grp = buildMissingAssetPlaceholder(buildProp);
       } else if (glbStatus === 'ready' && glbTemplate) {
-        grp = buildFittedGlbClone(glbTemplate, prop);
+        grp = buildFittedGlbClone(glbTemplate, buildProp);
       } else if (glbStatus === 'loading') {
         grp = new THREE.Group();
         const wire = new THREE.LineSegments(
-          new THREE.EdgesGeometry(new THREE.BoxGeometry(cmToRig(prop.dimensionsCm.x), cmToRig(prop.dimensionsCm.y), cmToRig(prop.dimensionsCm.z))),
+          new THREE.EdgesGeometry(new THREE.BoxGeometry(cmToRig(buildProp.dimensionsCm.x), cmToRig(buildProp.dimensionsCm.y), cmToRig(buildProp.dimensionsCm.z))),
           new THREE.LineBasicMaterial({ color: 0xf6c453 })
         );
-        wire.position.y = cmToRig(prop.dimensionsCm.y * 0.5);
+        wire.position.y = cmToRig(buildProp.dimensionsCm.y * 0.5);
         grp.add(wire);
       } else {
-        grp = buildParametricPropGroup(prop);
+        grp = buildParametricPropGroup(buildProp);
       }
       if (glbStatus !== 'loading' && !prop.isMissingAsset) {
-        attachPropContactShadow(grp, prop);
+        attachPropContactShadow(grp, buildProp);
       }
       grp.name = `prop_${prop.instanceId}`;
       handle.root.add(grp);
@@ -1808,6 +1811,7 @@ export function syncWorldSceneGraph(
     // Apply live deterministic transforms & animated sub-parts
     const g = entry.group;
     g.visible = prop.visible;
+    g.scale.set(animationScale?.x??1,animationScale?.y??1,animationScale?.z??1);
     g.position.set(
       cmToRig(prop.positionCm.x + prop.secondaryOffsetCm.x),
       cmToRig(prop.positionCm.y + prop.secondaryOffsetCm.y),

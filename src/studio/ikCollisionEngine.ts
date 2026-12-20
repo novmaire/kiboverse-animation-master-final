@@ -1,3 +1,4 @@
+import {blendCm,cinematicEase,sampleCinematicClock,sampleCinematicEffects,scheduleCinematic} from './cinematicTimeline';
 import {measureCreaturePose,resolveCreatureSize} from './creatureScale';
 import * as THREE from 'three';
 import {CREATURE_BY_ID} from './creatureCatalog';
@@ -805,6 +806,7 @@ export interface EvaluatedWorldActorFrame extends EvaluatedActorFrame {
   reachFailed: boolean;
   ikResults: ArmIkSolveResult[];
   seatedPropInstanceId: string | null;
+  cinematicTiltDeg?: Vec3Cm;
 }
 
 export interface EvaluatedWorldProductionFrame extends Omit<EvaluatedProductionFrame, 'actors'> {
@@ -853,6 +855,30 @@ function sweepWaypointPath(
  * 1. episode time -> 2. location/prop state -> 3. base motion + expression ->
  * 4. root/path & swept collision -> 5. IK & contact -> 6. world transforms (FK + attached props).
  */
+function translateCarrierPoint(prop: EvaluatedWorldState['props'][number], point:Vec3Cm):Vec3Cm {
+  const base=prop.def?.dimensionsCm??prop.dimensionsCm;
+  const rad=THREE.MathUtils.degToRad;
+  return new THREE.Vector3(point.x*prop.dimensionsCm.x/base.x,point.y*prop.dimensionsCm.y/base.y,point.z*prop.dimensionsCm.z/base.z)
+    .applyEuler(new THREE.Euler(rad(prop.rotationDeg.x),rad(prop.rotationDeg.y),rad(prop.rotationDeg.z)))
+    .add(new THREE.Vector3(prop.positionCm.x,prop.positionCm.y,prop.positionCm.z));
+}
+
+function orientCinematicPoint(point: Vec3Cm, root: Vec3Cm, yaw: number, tilt?: Vec3Cm): Vec3Cm {
+  if (!tilt||(!tilt.x&&!tilt.z))return point;
+  const rad=THREE.MathUtils.degToRad;
+  const rotation=new THREE.Quaternion().setFromEuler(new THREE.Euler(rad(tilt.x),rad(yaw),rad(tilt.z)))
+    .multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(0,-rad(yaw),0)));
+  return new THREE.Vector3(point.x-root.x,point.y-root.y,point.z-root.z).applyQuaternion(rotation)
+    .add(new THREE.Vector3(root.x,root.y,root.z));
+}
+
+function addCinematicShadow(world:EvaluatedWorldState,id:string,p:Vec3Cm,yawDeg:number,widthCm:number,heightCm:number,offset?:Vec3Cm) {
+  if (!offset) return;
+  const x=p.x+offset.x,z=p.z+offset.z;
+  const y=sampleEvaluatedGroundCm(world.location,world.colliders,x,z,p.y);
+  (world.cinematicShadows??=[]).push({id,yawDeg,widthCm,heightCm,positionCm:{x,y,z}});
+}
+
 export function evaluateWorldProductionFrame(
   episode: KiboverseEpisodeRecord | null,
   rawTimeSec: number,
@@ -888,6 +914,9 @@ export function evaluateWorldProductionFrame(
   const activeShotIdx = flatShots.findIndex((fs) => fs.shot.id === activeShot.shot.id);
   const allMotionCues = collectAllNormalizedMotionCues(episode, flatShots);
   const hasWorld = Boolean(world.location);
+  const cinematic=scheduleCinematic(episode.world?.cinematicCues,shotSpans,world.location?.locationId);
+  const clockFor=(actorId:string)=>Math.min(activeShot.endSec,
+    sampleCinematicClock(cinematic('actor',actorId),baseFrame.timeSec,activeShot.startSec));
 
   // Track resolved end-of-shot positions across contiguous preceding shots (so waypoint travel carries across cuts!)
   const prevEndTransform = new Map<string, { posCm: Vec3Cm; yawDeg: number }>();
@@ -953,10 +982,16 @@ export function evaluateWorldProductionFrame(
     seatedPropInstanceId: string | null;
     ignoredColliders: Set<string>;
     actorCues: NormalizedMotionCue[];
+    effects?: ReturnType<typeof sampleCinematicEffects>;
+    clockSec: number;
   }> = [];
 
   const creatures:CreatureStageActor[]=[];
-  for (const af of baseFrame.actors) {
+  const castPlacementById=new Map(baseFrame.actors.map(actor=>[actor.actorId,actor]));
+  for (let af of baseFrame.actors) {
+    const cues=cinematic('actor',af.actorId);
+    const clockSec=clockFor(af.actorId);
+    const effects=cues.length?sampleCinematicEffects(cues,baseFrame.timeSec):undefined;
     if (af.member.creature) {
       const look=af.member.creature;
       const spec=CREATURE_BY_ID.get(look.assetId);
@@ -966,13 +1001,29 @@ export function evaluateWorldProductionFrame(
       const start=pl?.positionCm ? {...pl.positionCm,y:pl.positionCm.y??0} : prev?.posCm ?? af.positionCm;
       let yawDeg=pl?.yawDeg??pl?.facingDeg??prev?.yawDeg??af.yawDeg;
       const motion=pl?.creatureMotion??spec.naturalMotion;
-      const airborne=['fly','swim','hover'].includes(motion);
+      const airborne=['fly','swim','hover','climb','vanish','emerge'].includes(motion);
       let positionCm={...start};
       let blocked=false;
       const size=resolveCreatureSize(look,af.actorId);
+      if (effects) {
+        const factor=effects.scaleXYZ;
+        size.scaleXYZ={x:size.scaleXYZ.x*factor.x,y:size.scaleXYZ.y*factor.y,z:size.scaleXYZ.z*factor.z};
+        size.dimensions={x:size.dimensions.x*factor.x,y:size.dimensions.y*factor.y,z:size.dimensions.z*factor.z};
+      }
       const path=pl?.pathWaypointsCm;
-      const sampled=path?.length ? sampleWaypointPath(start,yawDeg,path,activeShot.startSec,activeShot.endSec,baseFrame.timeSec)
-        : pl?.rootMode==='root_motion' ? creatureRootSample(start,yawDeg,baseFrame.timeSec-activeShot.startSec,motion,size.scaleXYZ) : undefined;
+      const leader=pl?.followActorId && castPlacementById.get(pl.followActorId);
+      const leaderPlacement=leader?findPlacementInShot(activeShot,leader.actorId):undefined;
+      const leaderPos=leader&&leaderPlacement?.pathWaypointsCm?.length
+        ?sampleWaypointPath(leaderPlacement.positionCm?{...leaderPlacement.positionCm,y:leaderPlacement.positionCm.y??0}:leader.positionCm,
+          leader.yawDeg,leaderPlacement.pathWaypointsCm,activeShot.startSec,activeShot.endSec,clockSec).posCm
+        :leader?leader.positionCm:undefined;
+      const gap=pl?.followDistanceCm??90;
+      const followDistance=leaderPos?Math.hypot(leaderPos.x-start.x,leaderPos.z-start.z):0;
+      const followPos=leaderPos&&followDistance>gap
+        ?blendCm(start,leaderPos,Math.min((followDistance-gap)/followDistance,(clockSec-activeShot.startSec)*110/followDistance))
+        :undefined;
+      const sampled=path?.length ? sampleWaypointPath(start,yawDeg,path,activeShot.startSec,activeShot.endSec,clockSec)
+        : pl?.rootMode==='root_motion' ? creatureRootSample(start,yawDeg,clockSec-activeShot.startSec,motion,size.scaleXYZ) : followPos?{posCm:followPos,yawDeg:Math.atan2(followPos.x-start.x,followPos.z-start.z)*180/Math.PI}:undefined;
       if (sampled||world.colliders.some(box=>box.solid&&!box.walkableSupport)) {
         const desired=sampled??{posCm:start,yawDeg};
         const {x:widthCm,y:heightCm,z:depthCm}=size.dimensions;
@@ -988,12 +1039,12 @@ export function evaluateWorldProductionFrame(
       const targetPlacement=targetActor&&findPlacementInShot(activeShot,targetActor.actorId);
       const targetWaypoints=targetPlacement?.pathWaypointsCm;
       const targetOnPath=targetActor&&targetWaypoints?.length?sampleWaypointPath(targetActor.positionCm,targetActor.yawDeg,
-        targetWaypoints,activeShot.startSec,activeShot.endSec,baseFrame.timeSec).posCm:undefined;
+        targetWaypoints,activeShot.startSec,activeShot.endSec,clockSec).posCm:undefined;
       const target=pl?.lookAtTargetCm??targetOnPath??targetActor?.positionCm;
       const targetYawRad=target ? THREE.MathUtils.clamp(THREE.MathUtils.euclideanModulo(
         Math.atan2(target.x-positionCm.x,target.z-positionCm.z)-THREE.MathUtils.degToRad(yawDeg)+Math.PI,Math.PI*2)-Math.PI,
         -1.24,1.24) : undefined;
-      let pose=measureCreaturePose(look.assetId,size.scaleXYZ,yawDeg,baseFrame.timeSec,motion,expression,targetYawRad);
+      let pose=measureCreaturePose(look.assetId,size.scaleXYZ,yawDeg,clockSec,motion,expression,targetYawRad);
       let terrainLift=0;
       if (world.location && !airborne) {
         const ground=(x:number,z:number,y:number)=>sampleEvaluatedGroundCm(world.location,floorSupports,x,z,y);
@@ -1005,7 +1056,7 @@ export function evaluateWorldProductionFrame(
           if(support>foot.y+.1)feetTargets[foot.name]={x:foot.x,y:support-pose.offsetY,z:foot.z};
         }
         if(Object.keys(feetTargets).length){
-          pose=measureCreaturePose(look.assetId,size.scaleXYZ,yawDeg,baseFrame.timeSec,motion,
+          pose=measureCreaturePose(look.assetId,size.scaleXYZ,yawDeg,clockSec,motion,
             expression,targetYawRad,feetTargets,pose.offsetY);
           for(const foot of pose.feet){
             const lowerSurface=ground(positionCm.x+foot.x,positionCm.z+foot.z,contactY);
@@ -1013,15 +1064,31 @@ export function evaluateWorldProductionFrame(
           }
         }
       }
-      const toWorld=(p:Vec3Cm)=>({x:positionCm.x+p.x,y:positionCm.y+p.y+terrainLift,z:positionCm.z+p.z});
+      if (effects) {
+        positionCm={x:positionCm.x+effects.offset.x,y:positionCm.y+effects.offset.y,z:positionCm.z+effects.offset.z};
+      }
+      const toWorld=(p:Vec3Cm)=>orientCinematicPoint(
+        {x:positionCm.x+p.x,y:positionCm.y+p.y+terrainLift,z:positionCm.z+p.z},positionCm,yawDeg,effects?.tilt);
+      const corners=[pose.minCm.x,pose.maxCm.x].flatMap(x=>[pose.minCm.y,pose.maxCm.y].flatMap(y=>
+        [pose.minCm.z,pose.maxCm.z].map(z=>toWorld({x,y,z}))));
+      addCinematicShadow(world,af.actorId,positionCm,yawDeg,size.dimensions.x,size.dimensions.y,effects?.shadow);
+      const min={x:Math.min(...corners.map(p=>p.x)),y:Math.min(...corners.map(p=>p.y)),z:Math.min(...corners.map(p=>p.z))};
+      const max={x:Math.max(...corners.map(p=>p.x)),y:Math.max(...corners.map(p=>p.y)),z:Math.max(...corners.map(p=>p.z))};
       creatures.push({actorId:af.actorId,castId:af.member.castId,name:af.name,look,motion,expression,
-        positionCm,yawDeg,timeSec:baseFrame.timeSec,targetYawRad,scaleXYZ:size.scaleXYZ,
-        boundsCm:{min:toWorld(pose.minCm),max:toWorld(pose.maxCm)},blocked,
+        positionCm,yawDeg,timeSec:clockSec,targetYawRad,scaleXYZ:size.scaleXYZ,
+        boundsCm:{min,max},blocked,cinematicTiltDeg:effects?.tilt,
         anchorsCm:Object.fromEntries(Object.entries(pose.anchors).map(([key,p])=>[key,toWorld(p)])),
         verticalOffsetCm:pose.offsetY+terrainLift,feetCm:pose.feet.map(toWorld),jointPose:pose.joints});
       continue;
     }
+    if (effects && Object.values(effects.scaleXYZ).some(value=>value!==1)) {
+      const config=af.member.snapshotConfig, base=config.bodyScale, factor=effects.scaleXYZ;
+      af={...af,member:{...af.member,snapshotConfig:{...config,
+        bodyScale:{x:base.x*factor.x,y:base.y*factor.y,z:base.z*factor.z}}}};
+    }
     const metrics = measureActorRigMetrics(af.member);
+    if (effects) metrics.capsuleRadiusCm*=Math.max(effects.scaleXYZ.x,effects.scaleXYZ.z);
+
     const pl = findPlacementInShot(activeShot, af.actorId);
     const actorCues = allMotionCues.filter((c) => c.actorId === af.actorId);
     const prev = isContiguousActive ? prevEndTransform.get(af.actorId) : undefined;
@@ -1037,14 +1104,14 @@ export function evaluateWorldProductionFrame(
     const activeSitCue = actorCues.find(
       (c) =>
         (c.motionId === 'sit' || c.motionId === 'stand_up') &&
-        baseFrame.timeSec >= c.startSec &&
-        baseFrame.timeSec <= c.endSec
+        clockSec >= c.startSec &&
+        clockSec <= c.endSec
     );
     const heldSitCue = [...actorCues]
-      .filter((c) => c.motionId === 'sit' && c.endSec <= baseFrame.timeSec)
+      .filter((c) => c.motionId === 'sit' && c.endSec <= clockSec)
       .sort((a, b) => b.endSec - a.endSec)[0];
     const laterStandCue = [...actorCues]
-      .filter((c) => c.motionId === 'stand_up' && c.endSec <= baseFrame.timeSec)
+      .filter((c) => c.motionId === 'stand_up' && c.endSec <= clockSec)
       .sort((a, b) => b.endSec - a.endSec)[0];
     const isSeated =
       Boolean(activeSitCue) ||
@@ -1073,6 +1140,13 @@ export function evaluateWorldProductionFrame(
       }
     }
 
+    const rideProp=effects?.ride?.propInstanceId;
+    if (rideProp) ignoredColliders.add(rideProp);
+    const layoutTarget=pl?.targetPropInstanceId&&world.propsById[pl.targetPropInstanceId];
+    if (layoutTarget&&layoutTarget.category==='bed'&&af.activeMotionIds.some(id=>id==='lie_down'||id==='wake_up')) {
+      ignoredColliders.add(layoutTarget.instanceId);
+    }
+
     let posCm: Vec3Cm = { ...af.positionCm };
     let yawDeg = af.yawDeg;
     let blocked = false;
@@ -1093,7 +1167,7 @@ export function evaluateWorldProductionFrame(
           pl.pathWaypointsCm,
           activeShot.startSec,
           activeShot.endSec,
-          baseFrame.timeSec
+          clockSec
         );
         const swept = sweepWaypointPath(
           startPos,
@@ -1157,7 +1231,7 @@ export function evaluateWorldProductionFrame(
       blockedBy,
       seatedPropInstanceId,
       ignoredColliders,
-      actorCues,
+      actorCues,effects,clockSec,
     });
   }
 
@@ -1205,27 +1279,68 @@ export function evaluateWorldProductionFrame(
     let reachFailed = false;
     const spec = BODY_PROFILE_SPECS[sanitizeBodyProfile(wa.base.member.snapshotConfig.bodyProfile)];
 
+    const ride=wa.effects?.ride;
+    const carrier=ride?.propInstanceId?world.propsById[ride.propInstanceId]:undefined;
+    let ridingWeight=0;
+    let rideSeat:NonNullable<typeof carrier>['anchorsWorld'][string]|undefined;
+    if (ride&&carrier) {
+      const activeTime=baseFrame.timeSec;
+      const anchor=ride.anchorId?carrier.anchorsWorld[ride.anchorId]:Object.values(carrier.anchorsWorld)
+        .find(a=>a.anchor.type==='seat'||a.anchor.type==='foot'||a.anchor.type==='entry');
+      const exit=ride.exitAnchorId?carrier.anchorsWorld[ride.exitAnchorId]:
+        Object.values(carrier.anchorsWorld).find(a=>a.anchor.type==='exit');
+      if (anchor) {
+        const inWeight=cinematicEase((activeTime-ride.start)/Math.max(.005,ride.enterSec??.35));
+        const outWeight=exit?cinematicEase((activeTime-(ride.end-(ride.exitSec??.35)))/Math.max(.005,ride.exitSec??.35)):0;
+        const dimensions=carrier.def?.dimensionsCm??carrier.dimensionsCm;
+        let support={...anchor.positionCm};
+        if (carrier.propId==='p25bx_elevator') {
+          support.y+=160*carrier.dimensionsCm.y/dimensions.y*Number(carrier.state.custom?.liftRatio??0);
+        } else if (carrier.propId==='p25bx_escalator'&&exit) {
+          support=blendCm(anchor.positionCm,exit.positionCm,clampNum(Number(carrier.state.custom?.stepRatio??0),0,1));
+        }
+        rideSeat=anchor.anchor.type==='seat'?anchor:undefined;
+        const elevation=rideSeat?(carrier.def?.interactionAnchors?.find(a=>a.type==='entry')?.localPositionCm.y??0):0;
+        const mount=rideSeat?{...support,y:carrier.positionCm.y+elevation*carrier.dimensionsCm.y/dimensions.y}:support;
+        let dismount=exit?.positionCm;
+        if(dismount&&carrier.propId==='p25bx_elevator') dismount={...dismount,y:support.y};
+        wa.posCm=blendCm(wa.posCm,mount,inWeight);
+        if(dismount)wa.posCm=blendCm(wa.posCm,dismount,outWeight);
+        const yaw=carrier.rotationDeg.y+(anchor.anchor.localRotationDeg?.y??0);
+        wa.yawDeg+=(((yaw-wa.yawDeg+540)%360)-180)*inWeight;
+        ridingWeight=inWeight*(1-outWeight);
+        if (rideSeat&&ridingWeight>.01) {
+          const pelvisY=cmToRig(support.y-wa.posCm.y+4)/wa.metrics.scaleY-spec.hipsY;
+          pose.y=lerpNum(pose.y??0,pelvisY,ridingWeight);
+          pose.lL=lerpNum(pose.lL??0,-1.34,ridingWeight);
+          pose.lR=lerpNum(pose.lR??0,-1.34,ridingWeight);
+          pose.kL=lerpNum(pose.kL??0,1.42,ridingWeight);
+          pose.kR=lerpNum(pose.kR??0,1.42,ridingWeight);
+        }
+      }
+    }
+
     // 5a. Seat height alignment (pelvis matches chair/bed seat surface, feet stay on floor)
-    if (wa.seatedPropInstanceId && world.propsById[wa.seatedPropInstanceId]) {
+    if (!ride && wa.seatedPropInstanceId && world.propsById[wa.seatedPropInstanceId]) {
       const prop = world.propsById[wa.seatedPropInstanceId];
       const sitCue = wa.actorCues.find(
-        (c) => c.motionId === 'sit' && baseFrame.timeSec >= c.startSec && baseFrame.timeSec <= c.endSec
+        (c) => c.motionId === 'sit' && wa.clockSec >= c.startSec && wa.clockSec <= c.endSec
       );
-      const extensionVehicle=prop.category==='vehicle'&&prop.propId.startsWith('p25bx_');
-      const heldCue=extensionVehicle ? [...wa.actorCues].reverse().find(c=>c.motionId==='sit'&&c.endSec<=baseFrame.timeSec) : undefined;
+      const extensionVehicle=prop.category==='vehicle';
+      const heldCue=extensionVehicle ? [...wa.actorCues].reverse().find(c=>c.motionId==='sit'&&c.endSec<=wa.clockSec) : undefined;
       const requested=extensionVehicle?(sitCue?.targetRef?.anchorId??heldCue?.targetRef?.anchorId??wa.placement?.targetAnchorId):undefined;
       const requestedAnchor=requested?prop.anchorsWorld[requested]:undefined;
       const seatAnchor=requestedAnchor?.anchor.type==='seat'?requestedAnchor:
         Object.values(prop.anchorsWorld).find((a) => a.anchor.type === 'seat') ?? null;
       const seatY = seatAnchor ? seatAnchor.positionCm.y : prop.worldMaxCm.y * 0.5;
       const standCue = wa.actorCues.find(
-        (c) => c.motionId === 'stand_up' && baseFrame.timeSec >= c.startSec && baseFrame.timeSec <= c.endSec
+        (c) => c.motionId === 'stand_up' && wa.clockSec >= c.startSec && wa.clockSec <= c.endSec
       );
       let sitWeight = 1;
       if (sitCue) {
-        sitWeight = applyWorldEasing((baseFrame.timeSec - sitCue.startSec) / Math.max(0.1, sitCue.endSec - sitCue.startSec), 'ease_in_out');
+        sitWeight = applyWorldEasing((wa.clockSec - sitCue.startSec) / Math.max(0.1, sitCue.endSec - sitCue.startSec), 'ease_in_out');
       } else if (standCue) {
-        sitWeight = 1 - applyWorldEasing((baseFrame.timeSec - standCue.startSec) / Math.max(0.1, standCue.endSec - standCue.startSec), 'ease_in_out');
+        sitWeight = 1 - applyWorldEasing((wa.clockSec - standCue.startSec) / Math.max(0.1, standCue.endSec - standCue.startSec), 'ease_in_out');
       }
       if (sitWeight > 0.05) {
         if(extensionVehicle&&seatAnchor){
@@ -1235,7 +1350,7 @@ export function evaluateWorldProductionFrame(
           const delta=((yaw-wa.yawDeg+540)%360)-180;
           wa.yawDeg+=delta*sitWeight;
         }
-        const targetHipsRigY = cmToRig(seatY - wa.posCm.y + 4); // slight thigh cushion thickness
+        const targetHipsRigY = cmToRig(seatY - wa.posCm.y + 4) / wa.metrics.scaleY; // slight thigh cushion thickness
         const desiredOffsetY = targetHipsRigY - spec.hipsY;
         pose.y = lerpNum(pose.y ?? 0, desiredOffsetY, sitWeight);
         // Ensure clean seated thigh/knee bend so feet rest near floor
@@ -1292,13 +1407,27 @@ export function evaluateWorldProductionFrame(
       if (solved.result.reachFailed) reachFailed = true;
     }
 
+    const wheelPart=carrier?.def?.parts?.find(part=>part.partRole==='steering'||part.motion?.channel==='steeringDeg');
+    const wheelAnchor=carrier&&(Object.values(carrier.anchorsWorld).find(anchor=>/steer/.test(anchor.anchor.anchorId))??
+      (wheelPart?{positionCm:translateCarrierPoint(carrier,wheelPart.motion?.pivotCm??wheelPart.positionCm)}:undefined));
+    if (rideSeat?.anchor.anchorId==='driver_seat'&&wheelAnchor&&ridingWeight>.1) {
+      const yaw=THREE.MathUtils.degToRad(wa.yawDeg);
+      for(const [hand,side] of [['left',-1],['right',1]] as const){
+        if(solvedHands.has(hand))continue;
+        const wheel=wheelAnchor.positionCm;
+        const result=solveTwoBoneArmIkOnPose(wa.base.member,wa.posCm,wa.yawDeg,pose,hand,
+          {x:wheel.x+Math.cos(yaw)*13*side,y:wheel.y,z:wheel.z-Math.sin(yaw)*13*side},ridingWeight,'palm',false);
+        pose=result.pose;ikResults.push(result.result);solvedHands.add(hand);
+      }
+    }
+
     // 5c. Two-bone arm IK from motion cues carrying targetRef (propInstanceId or targetCm)
     for (const cue of wa.actorCues) {
       if (
         !cue.targetRef ||
         cue.targetRef.ikEnabled === false ||
-        baseFrame.timeSec < cue.startSec ||
-        baseFrame.timeSec > cue.endSec
+        wa.clockSec < cue.startSec ||
+        wa.clockSec > cue.endSec
       ) {
         continue;
       }
@@ -1320,13 +1449,13 @@ export function evaluateWorldProductionFrame(
       if (!targetCm) continue;
       if (cue.motionId === 'point') {
         // Pointing doesn't need to touch — aim smoothly without triggering reach_failed
-        const w = cueEnvelopeWeight(baseFrame.timeSec, cue.startSec, cue.endSec, cue.blendInSec, cue.blendOutSec);
+        const w = cueEnvelopeWeight(wa.clockSec, cue.startSec, cue.endSec, cue.blendInSec, cue.blendOutSec);
         const solved = solveTwoBoneArmIkOnPose(wa.base.member, wa.posCm, wa.yawDeg, pose, hand, targetCm, w * 0.78, 'tip', false);
         pose = solved.pose;
         solvedHands.add(hand);
         continue;
       }
-      const w = cueEnvelopeWeight(baseFrame.timeSec, cue.startSec, cue.endSec, cue.blendInSec, cue.blendOutSec);
+      const w = cueEnvelopeWeight(wa.clockSec, cue.startSec, cue.endSec, cue.blendInSec, cue.blendOutSec);
       const solved = solveTwoBoneArmIkOnPose(wa.base.member, wa.posCm, wa.yawDeg, pose, hand, targetCm, w, 'tip', true);
       pose = solved.pose;
       ikResults.push(solved.result);
@@ -1336,12 +1465,15 @@ export function evaluateWorldProductionFrame(
 
     // 5d. Grounding / foot-sole contact guard (skip when airborne or lying down)
     const isLying = wa.base.activeMotionIds.includes('lie_down') || wa.base.activeMotionIds.includes('wake_up');
-    if (wa.base.groundingMode !== 'airborne' && !isLying && !world.location?.environment?.hoverCm) {
+    if (ridingWeight<.01 && !ride && wa.base.groundingMode !== 'airborne' && !isLying && !world.location?.environment?.hoverCm) {
       const fkCheck = computeActorRigFK(wa.base.member, wa.posCm, wa.yawDeg, pose);
       const minSoleY = Math.min(fkCheck.soleLCm.y, fkCheck.soleRCm.y);
       const floorY = hasWorld ? sampleEvaluatedGroundCm(world.location,floorSupports,wa.posCm.x,wa.posCm.z,wa.posCm.y) : wa.posCm.y;
-      if (minSoleY < floorY - 0.35) {
-        pose.y = (pose.y ?? 0) + cmToRig(floorY - minSoleY);
+      const supportLift=hasWorld?Math.max(...[fkCheck.soleLCm,fkCheck.soleRCm].map(foot=>
+        sampleEvaluatedGroundCm(world.location,floorSupports,foot.x,foot.z,wa.posCm.y)-foot.y)):0;
+      const boundedLift=Math.min(supportLift,wa.metrics.heightCm*.13);
+      if (minSoleY < floorY - 0.35 || boundedLift>.35) {
+        pose.y = (pose.y ?? 0) + cmToRig(Math.max(floorY-minSoleY,boundedLift)) / wa.metrics.scaleY;
       } else if (!wa.seatedPropInstanceId && wa.base.groundingMode !== 'seated' && minSoleY > floorY + 0.8) {
         // Keep standing/walking feet planted without floating
         const isWalking =
@@ -1350,13 +1482,21 @@ export function evaluateWorldProductionFrame(
           wa.base.activeMotionIds.includes('run') ||
           wa.base.activeMotionIds.includes('sprint');
         if (!isWalking || minSoleY > floorY + 3.5) {
-          pose.y = (pose.y ?? 0) - cmToRig(minSoleY - floorY);
+          pose.y = (pose.y ?? 0) - cmToRig(minSoleY - floorY) / wa.metrics.scaleY;
         }
       }
       pose = clampPoseJointLimits(pose);
     }
 
+    if (wa.effects) {
+      const {offset,shadow}=wa.effects;
+      addCinematicShadow(world,wa.base.actorId,wa.posCm,wa.yawDeg,wa.metrics.torsoWidthCm,wa.metrics.heightCm,shadow);
+      wa.posCm={x:wa.posCm.x+offset.x,y:wa.posCm.y+offset.y,z:wa.posCm.z+offset.z};
+    }
     const fk = computeActorRigFK(wa.base.member, wa.posCm, wa.yawDeg, pose);
+    const tilt=wa.effects?.tilt;
+    if (tilt&&(tilt.x||tilt.z)) for(const point of Object.values(fk))
+      Object.assign(point,orientCinematicPoint(point,wa.posCm,wa.yawDeg,tilt));
     fkByActorId.set(wa.base.actorId, fk);
 
     finalActors.push({
@@ -1376,7 +1516,8 @@ export function evaluateWorldProductionFrame(
       blockedBy: wa.blockedBy,
       reachFailed,
       ikResults,
-      seatedPropInstanceId: wa.seatedPropInstanceId,
+      seatedPropInstanceId: wa.seatedPropInstanceId ?? (rideSeat?carrier?.instanceId??null:null),
+      cinematicTiltDeg: tilt,
     });
   }
 
@@ -1427,7 +1568,7 @@ export function evaluateWorldProductionFrame(
     activeShot.shot.id,activeShot.startSec,baseFrame.timeSec,(kind,id,anchor)=>{
       if(kind==='prop') {
         const prop=world.propsById[id];
-        return prop?.visible ? {positionCm:anchor?prop.anchorsWorld[anchor]?.positionCm??prop.positionCm:prop.positionCm,yawDeg:prop.rotationDeg.y} : undefined;
+        return prop?.visible ? {positionCm:anchor?prop.anchorsWorld[anchor]?.positionCm??prop.positionCm:prop.positionCm,yawDeg:prop.rotationDeg.y,scaleXYZ:prop.cinematicScale} : undefined;
       }
       const creature=creatures.find(a=>a.actorId===id||a.castId===id);
       if(creature) return {...creature,positionCm:anchor?creature.anchorsCm[anchor]??creature.positionCm:creature.positionCm};

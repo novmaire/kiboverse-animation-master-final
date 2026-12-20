@@ -207,6 +207,11 @@ export function normalizeShotCameraSpec(raw: unknown): ShotCameraSpec3D | undefi
     };
   };
 
+  const tracking=r.tracking&&typeof r.tracking==='object'?r.tracking as Record<string,unknown>:undefined;
+  const trackingValue=(key:string,lo:number,hi:number,defaultValue:number)=>{
+    const value=tracking?.[key];
+    return isFiniteNum(value)?clampNum(value,lo,hi):defaultValue;
+  };
   return {
     cameraId: typeof r.cameraId === 'string' ? r.cameraId.trim() || undefined : undefined,
     shotId: typeof r.shotId === 'string' ? r.shotId.trim() || undefined : undefined,
@@ -239,6 +244,9 @@ export function normalizeShotCameraSpec(raw: unknown): ShotCameraSpec3D | undefi
     interpolation: r.interpolation === 'catmull_rom' || r.interpolation === 'step' ? r.interpolation : 'linear',
     orbitDeg: isFiniteNum(r.orbitDeg) ? clampNum(r.orbitDeg, -360, 360) : undefined,
     followOffsetCm: readVec3(r.followOffsetCm) ?? null,
+    tracking:tracking?{fitSubject:tracking.fitSubject!==false,dampingSec:trackingValue('dampingSec',0,1,.14),
+      leadSec:trackingValue('leadSec',0,.75,0),headroom:trackingValue('headroom',-.25,.35,.08),
+      thirds:trackingValue('thirds',-1,1,0)}:undefined,
     keyframes: keyframes && keyframes.length > 0 ? keyframes : undefined,
     fallbackWaypointsCm: Array.isArray(r.fallbackWaypointsCm)
       ? r.fallbackWaypointsCm.map(readVec3).filter((v): v is Vec3Cm => Boolean(v))
@@ -813,6 +821,7 @@ export function evaluateProductionCamera(
   options?: {
     prevShotEndCamera?: Pick<EvaluatedProductionCamera, 'positionCm' | 'targetCm' | 'verticalFovDeg' | 'rollDeg'> | null;
     aspectOverride?: number;
+    sampleFrame?: (timeSec:number) => EvaluatedWorldProductionFrame;
   }
 ): EvaluatedProductionCamera {
   const shot = frame.activeShot;
@@ -862,7 +871,7 @@ export function evaluateProductionCamera(
   const rawSpec = shot.shot.cameraSpec;
   const spec = normalizeShotCameraSpec(rawSpec);
   const hasExplicitCoords = Boolean(
-    spec && (spec.positionCm || (spec.keyframes && spec.keyframes.length > 0) || spec.shotType === 'pov' || spec.shotType === 'ots')
+    spec && (spec.positionCm || (spec.keyframes && spec.keyframes.length > 0) || spec.shotType === 'pov' || spec.shotType === 'ots' || (spec.moveType==='follow'&&spec.followOffsetCm&&spec.subjectRef))
   );
 
   if (!spec || !hasExplicitCoords) {
@@ -1133,6 +1142,43 @@ export function evaluateProductionCamera(
     if (moveType !== 'zoom' && spec.endVerticalFovDeg !== undefined) {
       fovDeg = lerpNum(baseFov, spec.endVerticalFovDeg, u);
     }
+  }
+
+  if (spec.tracking&&primarySubject&&!primarySubject.missing&&shotType!=='pov'&&shotType!=='ots') {
+    const tracking=spec.tracking;
+    const ref=spec.subjectRef??(primarySubject.actorId?{kind:'actor' as const,id:primarySubject.actorId}:
+      {kind:'prop' as const,id:primarySubject.propInstanceId});
+    const center=primarySubject.centerCm;
+    let aim={...center};
+    const lag=tracking.dampingSec??0, lead=tracking.leadSec??0;
+    if (options?.sampleFrame&&(lag||lead)) {
+      const time=clampNum(frame.timeSec+lead-lag,shot.startSec,Math.max(shot.startSec,shot.endSec-.001));
+      if(Math.abs(time-frame.timeSec)>.008){
+        const sample=resolveSubjectBounds(ref,options.sampleFrame(time));
+        if(sample&&!sample.missing)aim=lerpVec3(center,sample.centerCm,.58);
+      }
+    }
+    const bounds=[primarySubject,...(secondarySubject&&!secondarySubject.missing?[secondarySubject]:[])];
+    if(bounds.length>1)aim=lerpVec3(aim,bounds[1].centerCm,.5);
+    const minY=Math.min(...bounds.map(b=>b.minCm.y)),maxY=Math.max(...bounds.map(b=>b.maxCm.y));
+    const height=Math.max(12,maxY-minY);
+    aim.y=(minY+maxY)/2+height*(tracking.headroom??0);
+    const ray=new THREE.Vector3(posCm.x-tgtCm.x,posCm.y-tgtCm.y,posCm.z-tgtCm.z);
+    if(ray.lengthSq()<1)ray.set(0,.16,1);
+    const authoredDistance=ray.length();
+    ray.normalize();
+    const right=new THREE.Vector3(ray.z,0,-ray.x).normalize();
+    const spread=Math.max(...bounds.map(b=>b.maxCm.x))-Math.min(...bounds.map(b=>b.minCm.x));
+    const depth=Math.max(...bounds.map(b=>b.maxCm.z))-Math.min(...bounds.map(b=>b.minCm.z));
+    const width=Math.max(12,Math.abs(right.x)*spread+Math.abs(right.z)*depth);
+    const field=Math.tan(THREE.MathUtils.degToRad(fovDeg*.5));
+    const clearance=(shotType==='establishing'||shotType==='extreme_wide')?1.55:1.13;
+    const distance=tracking.fitSubject!==false&&!spec.allowCrop
+      ?Math.max(authoredDistance,clearance*Math.max(height/2/field,width/2/(field*aspect))+
+        .5*(Math.abs(ray.x)*spread+Math.abs(ray.z)*depth)) : authoredDistance;
+    const lateral=(tracking.thirds??0)*distance*field*aspect*.29;
+    tgtCm={x:aim.x+right.x*lateral,y:aim.y,z:aim.z+right.z*lateral};
+    posCm={x:tgtCm.x+ray.x*distance,y:tgtCm.y+ray.y*distance,z:tgtCm.z+ray.z*distance};
   }
 
   // Apply explicit shot-to-shot blend ONLY when cutMode === 'blend' (never smooth hard cuts automatically!)

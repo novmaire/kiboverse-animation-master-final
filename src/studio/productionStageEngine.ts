@@ -683,7 +683,10 @@ export function applyActorFrameToInstance(
   if (!af.visible) return;
 
   inst.rig.root.position.set(af.rigPosition[0], af.rigPosition[1], af.rigPosition[2]);
-  inst.rig.root.rotation.set(0, af.yawRad, 0);
+  const tilt='cinematicTiltDeg' in af?af.cinematicTiltDeg as {x:number;z:number}|undefined:undefined;
+  inst.rig.root.rotation.set(THREE.MathUtils.degToRad(tilt?.x??0),af.yawRad,THREE.MathUtils.degToRad(tilt?.z??0));
+  const scale=af.member.snapshotConfig.bodyScale;
+  inst.rig.root.scale.set(scale.x,scale.y,scale.z);
   inst.rig.pose(af.pose);
 
   inst.contactDisc.position.set(af.rigPosition[0], af.rigPosition[1] + 0.005, af.rigPosition[2]);
@@ -1138,6 +1141,7 @@ export function resolveDeterministicPrevShotEndCamera(
   );
   const prevCam = evaluateProductionCamera(prevFrame, {
     aspectOverride: aspect || 9 / 16,
+    sampleFrame:time=>evaluateWorldProductionFrame(episode,time,{missingAssetKeys:worldHandle.missingAssetKeys}),
   });
   if (!prevCam.ready) return null;
   return {
@@ -1710,6 +1714,7 @@ export function createMp4ExportStageSession(
     const evalCam = evaluateProductionCamera(frame, {
       prevShotEndCamera,
       aspectOverride: aspect,
+      sampleFrame:time=>evaluateWorldProductionFrame(frozenEpisode,time,{missingAssetKeys:worldHandle.missingAssetKeys}),
     });
 
     if (evalCam.ready) {

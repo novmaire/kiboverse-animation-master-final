@@ -1,3 +1,5 @@
+import { Euler, Quaternion, Vector3 } from 'three';
+import { cueFraction, sampleCinematicClock, sampleCinematicEffects, sampleCinematicPath, sanitizeCinematicCue, scheduleCinematic } from './cinematicTimeline';
 import {sanitizeLocationAssembly} from './smartAssemblyTypes';
 import {sanitizeFantasyCue, type FantasyFrame, type CreatureStageActor} from './fantasyCatalog';
 import { EXTENSION_VEHICLES } from './worldExtensionVehicles';
@@ -561,6 +563,23 @@ export function validateRawWorldInput(raw: unknown): WorldValidationIssue[] {
   const issues: WorldValidationIssue[] = [];
   if (!raw || typeof raw !== 'object') return issues;
   const obj = raw as Record<string, unknown>;
+
+  if (obj.cinematicCues !== undefined) {
+    if (!Array.isArray(obj.cinematicCues) || obj.cinematicCues.length > 512) {
+      issues.push({ severity:'error', code:'invalid_ref', message:'world.cinematicCues harus berupa array dengan paling banyak 512 cue.' });
+    } else {
+      const seen=new Set<string>();
+      for (const rawCue of obj.cinematicCues) {
+        const cue=sanitizeCinematicCue(rawCue);
+        if (!cue || seen.has(cue.id) || !isFiniteNum(rawCue.startSec) || !isFiniteNum(rawCue.endSec) ||
+            rawCue.startSec<0 || rawCue.endSec <= rawCue.startSec || rawCue.endSec>14400 ||
+            (rawCue.scaleXYZ!==undefined && !cue.scaleXYZ)) {
+          issues.push({severity:'error',code:'invalid_ref',cueId:cue?.id,message:'Cue cinematic tidak valid atau ID duplikat.'});
+        }
+        if (cue) seen.add(cue.id);
+      }
+    }
+  }
 
   if (Array.isArray(obj.locations)) {
     obj.locations.forEach((locRaw, idx) => {
@@ -1254,6 +1273,8 @@ export function sanitizeEpisodeWorldState(raw: unknown): EpisodeWorldState {
     propCues,
     secondaryCues,
     assetRefs,
+    ...(Array.isArray(obj.cinematicCues) ? {cinematicCues:[...new Map(obj.cinematicCues.slice(0,512)
+      .flatMap(rawCue=>{const cue=sanitizeCinematicCue(rawCue);return cue?[[cue.id,cue] as const]:[];})).values()]} : {}),
     ...(Array.isArray(obj.fantasyCues) ? {fantasyCues:[...new Map(obj.fantasyCues.slice(0,128)
       .flatMap(rawCue=>{ const cue=sanitizeFantasyCue(rawCue); return cue?[[cue.id,cue] as const]:[]; })).values()]} : {}),
   };
@@ -1336,6 +1357,26 @@ export function validateEpisodeWorld(
   }
 
   const shotIds=new Set((context?.scenes??[]).flatMap(sc=>sc.shots.map(sh=>sh.id)));
+  for (const cue of world.cinematicCues ?? []) {
+    const prop=cue.target.kind==='prop'?instById.get(cue.target.id):undefined;
+    const locationId=cue.locationId??prop?.locationId;
+    const routeValid=world.locations.some(loc=>(!locationId||loc.locationId===locationId)
+      &&loc.productionRoutes?.some(route=>route.id===cue.routeId&&route.pointsCm.length>=2));
+    const support=cue.propInstanceId?instById.get(cue.propInstanceId):undefined;
+    const supportedAnchors=support?defById.get(support.propId)?.interactionAnchors??[]:[];
+    const anchorValid=(id:string|undefined)=>!id||supportedAnchors.some(a=>a.anchorId===id);
+    const validTarget=cue.target.kind==='prop'?Boolean(prop&&(!cue.locationId||prop.locationId===cue.locationId)):
+      !context?.cast||actorIds.has(cue.target.id);
+    if (!validTarget || (locationId&&!locById.has(locationId)) ||
+      (cue.shotId&&context?.scenes&&!shotIds.has(cue.shotId)) ||
+      (cue.kind==='ride'&&(cue.target.kind!=='actor'||!support||!anchorValid(cue.anchorId)||!anchorValid(cue.exitAnchorId))) ||
+      (cue.kind==='travel'&&(cue.target.kind!=='prop'||(!(cue.pointsCm&&cue.pointsCm.length>=2)&&!routeValid))) ||
+      (['fold','modular_shape','animate_object'].includes(cue.kind)&&
+        (cue.target.kind!=='prop'||(!cue.channel&&(cue.kind!=='animate_object'||!cue.offsetCm))))) {
+      issues.push({severity:'error',code:'invalid_ref',cueId:cue.id,locationId,shotId:cue.shotId,
+        message:`Cue cinematic "${cue.id}" memiliki target, jalur, mekanisme atau anchor yang tidak valid.`});
+    }
+  }
   for(const cue of world.fantasyCues??[]){
     const invalidLocation=!locById.has(cue.locationId);
     const invalidShot=Boolean(cue.shotId&&context?.scenes&&!shotIds.has(cue.shotId));
@@ -1629,6 +1670,13 @@ export function remapEpisodeWorldIdentifiers(
   cloned.propCues.forEach((cue, idx) => {
     cueIdMap.set(cue.cueId, makeRemappedId('pc', idx, uniqueSuffix));
   });
+
+  if (cloned.cinematicCues) cloned.cinematicCues=cloned.cinematicCues.map((cue,index)=>({
+    ...cue,id:makeRemappedId('cinema',index,uniqueSuffix),
+    shotId:cue.shotId?shotIdMap.get(cue.shotId)??cue.shotId:undefined,
+    propInstanceId:cue.propInstanceId?instanceIdMap.get(cue.propInstanceId)??cue.propInstanceId:undefined,
+    target:cue.target.kind==='prop'?{kind:'prop',id:instanceIdMap.get(cue.target.id)??cue.target.id}:cue.target,
+  }));
 
   if (cloned.fantasyCues) cloned.fantasyCues = cloned.fantasyCues.map((cue,index)=>({
     ...cue, id:makeRemappedId('fx',index,uniqueSuffix),
@@ -2116,6 +2164,7 @@ export interface EvaluatedPropInstance {
   isMissingAsset: boolean;
   missingReason: string | null;
   dimensionsCm: Vec3Cm;
+  cinematicScale?: Vec3Cm;
   scale: Vec3Cm;
   positionCm: Vec3Cm;
   rotationDeg: Vec3Cm;
@@ -2141,6 +2190,7 @@ export interface EvaluatedPropInstance {
 }
 
 export interface EvaluatedWorldState {
+  cinematicShadows?: Array<{id:string;positionCm:Vec3Cm;yawDeg:number;widthCm:number;heightCm:number}>;
   creatureActors?: CreatureStageActor[];
   fantasyFrames?: FantasyFrame[];
   timeSec: number;
@@ -2275,6 +2325,9 @@ export function evaluateWorldState(
 
   const wallSegments = buildLocationWallSegments(location);
   const shotSpanById = new Map(shotSpans.map((s) => [s.shotId, s]));
+  const cinematic=scheduleCinematic(world.cinematicCues,shotSpans,location.locationId);
+  const cinematicShadows: NonNullable<EvaluatedWorldState['cinematicShadows']>=[];
+  const routes=new Map(location.productionRoutes?.map(route=>[route.id,route.pointsCm]));
   const locInstances = world.propInstances.filter((i) => i.locationId === location.locationId);
   const instById = new Map(locInstances.map((i) => [i.instanceId, i]));
   const trafficCount=options?.sceneId ? location.trafficDensityByScene?.[options.sceneId] : undefined;
@@ -2370,7 +2423,12 @@ export function evaluateWorldState(
     const category: WorldPropCategory = def?.category ?? 'generic';
     const source: WorldPropDef['source'] = def?.source ?? 'primitive';
     const dims = inst.dimensionsOverrideCm ?? def?.dimensionsCm ?? { x: 40, y: 40, z: 40 };
-    const scale = inst.scale ?? { x: 1, y: 1, z: 1 };
+    const cinematicCues=cinematic('prop',inst.instanceId);
+    const skyTime=sampleCinematicClock(cinematicCues,timeSec);
+    const effects=cinematicCues.length ? sampleCinematicEffects(cinematicCues,skyTime) : undefined;
+    const baseScale=inst.scale ?? {x:1,y:1,z:1};
+    const dynamicScale=effects?.scaleXYZ;
+    const scale=dynamicScale?{x:baseScale.x*dynamicScale.x,y:baseScale.y*dynamicScale.y,z:baseScale.z*dynamicScale.z}:baseScale;
     const colorHex = inst.colorOverrideHex ?? def?.colorHex ?? '#C8C2B8';
     const pivot = def?.pivot ?? (category === 'door' ? 'hinge' : 'bottom_center');
     const hingeSide = def?.hingeSide ?? 'maxX';
@@ -2440,9 +2498,9 @@ export function evaluateWorldState(
     for (const { cue, times } of instCues) {
       const { startSec, endSec, contactSec } = times;
       const dur = Math.max(0.0001, endSec - startSec);
-      const isBefore = timeSec < startSec - 1e-5;
-      const isAfter = timeSec >= endSec - 1e-5;
-      const rawU = isBefore ? 0 : isAfter ? 1 : (timeSec - startSec) / dur;
+      const isBefore = skyTime < startSec - 1e-5;
+      const isAfter = skyTime >= endSec - 1e-5;
+      const rawU = isBefore ? 0 : isAfter ? 1 : (skyTime - startSec) / dur;
       const u = applyWorldEasing(rawU, cue.easing ?? 'ease_in_out');
 
       // Record active actor IK interaction window
@@ -2458,27 +2516,27 @@ export function evaluateWorldState(
       ) {
         const preReach = 0.28;
         const postRelease = cue.operation === 'press' ? 0.22 : 0.2;
-        if (timeSec >= startSec - 0.05 && timeSec <= endSec + postRelease) {
+        if (skyTime >= startSec - 0.05 && skyTime <= endSec + postRelease) {
           let ikWeight = 0;
           if (cue.operation === 'press') {
-            if (timeSec <= contactSec) {
+            if (skyTime <= contactSec) {
               const ramp = Math.max(0.12, contactSec - startSec);
-              ikWeight = applyWorldEasing((timeSec - startSec) / ramp, 'ease_out');
+              ikWeight = applyWorldEasing((skyTime - startSec) / ramp, 'ease_out');
             } else {
               const holdEnd = Math.min(endSec, contactSec + 0.16);
-              if (timeSec <= holdEnd) ikWeight = 1;
+              if (skyTime <= holdEnd) ikWeight = 1;
               else {
                 const relDur = Math.max(0.12, endSec + postRelease - holdEnd);
-                ikWeight = 1 - applyWorldEasing((timeSec - holdEnd) / relDur, 'ease_in');
+                ikWeight = 1 - applyWorldEasing((skyTime - holdEnd) / relDur, 'ease_in');
               }
             }
           } else {
             const rampIn = Math.min(preReach, Math.max(0.08, dur * 0.35));
             const rampOut = Math.min(postRelease, Math.max(0.08, dur * 0.35));
-            if (timeSec < startSec + rampIn) {
-              ikWeight = applyWorldEasing((timeSec - startSec) / rampIn, 'ease_out');
-            } else if (timeSec > endSec - rampOut) {
-              ikWeight = 1 - applyWorldEasing((timeSec - (endSec - rampOut)) / (rampOut + postRelease), 'ease_in');
+            if (skyTime < startSec + rampIn) {
+              ikWeight = applyWorldEasing((skyTime - startSec) / rampIn, 'ease_out');
+            } else if (skyTime > endSec - rampOut) {
+              ikWeight = 1 - applyWorldEasing((skyTime - (endSec - rampOut)) / (rampOut + postRelease), 'ease_in');
             } else {
               ikWeight = 1;
             }
@@ -2539,11 +2597,11 @@ export function evaluateWorldState(
           // Button ONLY depresses AT contactSec, never prematurely before hand arrives
           const fromP = cue.from ?? state.pressedRatio ?? 0;
           const toP = cue.to ?? 1;
-          if (timeSec < contactSec - 0.005) {
+          if (skyTime < contactSec - 0.005) {
             state.pressedRatio = fromP;
           } else {
             const pressDur = Math.max(0.06, Math.min(0.14, endSec - contactSec || 0.08));
-            const pu = applyWorldEasing((timeSec - contactSec) / pressDur, 'ease_out');
+            const pu = applyWorldEasing((skyTime - contactSec) / pressDur, 'ease_out');
             state.pressedRatio = lerpNum(fromP, toP, pu);
             if (cue.finalState) {
               if (typeof cue.finalState.active === 'boolean') state.active = cue.finalState.active;
@@ -2584,7 +2642,7 @@ export function evaluateWorldState(
           break;
         }
         case 'attach': {
-          if (timeSec >= contactSec - 0.005) {
+          if (skyTime >= contactSec - 0.005) {
             state.ownerActorId = cue.actorId ?? state.ownerActorId ?? null;
             state.ownerHand = cue.hand ?? 'right';
             if(def?.propId.startsWith('p25bx_'))state.custom={...state.custom,carryAnchorId:cue.anchorId??null};
@@ -2592,7 +2650,7 @@ export function evaluateWorldState(
           break;
         }
         case 'detach': {
-          if (timeSec >= contactSec - 0.005) {
+          if (skyTime >= contactSec - 0.005) {
             state.ownerActorId = null;
             state.ownerHand = null;
             if(state.custom?.carryAnchorId)state.custom={...state.custom,carryAnchorId:null};
@@ -2645,7 +2703,7 @@ export function evaluateWorldState(
           break;
         }
         case 'visibility': {
-          if (timeSec >= contactSec - 0.005) {
+          if (skyTime >= contactSec - 0.005) {
             const v = cue.visibility ?? true;
             state.visible = v;
             visible = v;
@@ -2654,7 +2712,7 @@ export function evaluateWorldState(
         }
         case 'set_state':
         default: {
-          if (cue.finalState && timeSec >= contactSec - 0.005) {
+          if (cue.finalState && skyTime >= contactSec - 0.005) {
             Object.assign(state, cue.finalState);
             if (typeof cue.finalState.visible === 'boolean') visible = cue.finalState.visible;
           }
@@ -2734,6 +2792,40 @@ export function evaluateWorldState(
         secondaryRotDeg.x += nz * deg;
         secondaryOffsetCm.x += nx * wave * Math.min(sc.amplitudeCm, 8) * 0.25;
       }
+    }
+
+    const travel=effects?.travel;
+    if (travel) {
+      const points=travel.pointsCm??(travel.routeId?routes.get(travel.routeId):undefined);
+      const path=points&&sampleCinematicPath(points,cueFraction(travel,skyTime),travel.gapCm);
+      if (path) {
+        worldPos=path.positionCm;
+        worldRot.y=path.yawDeg;
+        const mode=travel.mode??'road';
+        state.custom={...state.custom,
+          wheelSpinDeg:mode==='water'?0:path.distanceCm/((travel.wheelRadiusCm||Math.max(14,dims.y*.17))*Math.PI/180),
+          steeringDeg:path.steeringDeg,
+          rotorDeg:mode==='rotor'?Math.min(skyTime-travel.start,travel.end-travel.start)*1440:0};
+        if (mode==='water') {
+          const wave=Math.sin(skyTime*2.25)*(travel.intensity??1);
+          worldPos={...worldPos,y:worldPos.y+wave*4};
+          worldRot.z+=wave*1.8;
+        }
+        if (mode==='air'||mode==='rotor') worldRot.x-=path.pitchDeg;
+      }
+    }
+    if (effects) {
+      const {offset,tilt,channels,shadow}=effects;
+      worldPos={x:worldPos.x+offset.x,y:worldPos.y+offset.y,z:worldPos.z+offset.z};
+      worldRot={x:worldRot.x+tilt.x,y:worldRot.y+tilt.y,z:worldRot.z+tilt.z};
+      if (Object.keys(channels).length) state.custom={...state.custom,...channels};
+      if (channels.openRatio!==undefined) {
+        state.openRatio=clamp01Num(channels.openRatio);
+        state.openAngleDeg=state.openRatio*90;
+      }
+      if (channels.slideRatio!==undefined) state.slideRatio=clamp01Num(channels.slideRatio);
+      if (shadow&&visible) cinematicShadows.push({id:inst.instanceId,yawDeg:worldRot.y,widthCm:dims.x*scale.x,
+        heightCm:dims.y*scale.y,positionCm:{x:worldPos.x+shadow.x,y:sampleEvaluatedGroundCm(location,colliders,worldPos.x,worldPos.z,worldPos.y),z:worldPos.z+shadow.z}});
     }
 
     // Compute collider & world bounds
@@ -2858,6 +2950,13 @@ export function evaluateWorldState(
       }
     }
 
+    const anchorRotation=effects&&(worldRot.x||worldRot.z)
+      ? new Quaternion().setFromEuler(new Euler(worldRot.x*Math.PI/180,baseYawRad,worldRot.z*Math.PI/180))
+        .multiply(new Quaternion().setFromEuler(new Euler(0,-baseYawRad,0))) : undefined;
+    const rotateAnchor=(p:Vec3Cm)=>anchorRotation
+      ? new Vector3(p.x-worldPos.x,p.y-worldPos.y,p.z-worldPos.z).applyQuaternion(anchorRotation)
+        .add(new Vector3(worldPos.x,worldPos.y,worldPos.z))
+      : p;
     // World-space interaction anchors
     const anchorsWorld: EvaluatedPropInstance['anchorsWorld'] = {};
     for (const anchor of def?.interactionAnchors ?? []) {
@@ -2884,8 +2983,8 @@ export function evaluateWorldState(
       }
       anchorsWorld[anchor.anchorId] = {
         anchor,
-        positionCm: aPos,
-        approachPositionCm: appPos,
+        positionCm: rotateAnchor(aPos),
+        approachPositionCm: appPos?rotateAnchor(appPos):null,
         approachYawDeg: isFiniteNum(anchor.approachYawDeg) ? worldRot.y + anchor.approachYawDeg : null,
       };
     }
@@ -2902,6 +3001,7 @@ export function evaluateWorldState(
       isMissingAsset,
       missingReason,
       dimensionsCm: scaledDims,
+      ...(dynamicScale?{cinematicScale:dynamicScale}:{}),
       scale,
       positionCm: worldPos,
       rotationDeg: worldRot,
@@ -2923,6 +3023,7 @@ export function evaluateWorldState(
   return {
     timeSec,
     location,
+    ...(cinematicShadows.length?{cinematicShadows}:{}),
     wallSegments,
     props,
     propsById,

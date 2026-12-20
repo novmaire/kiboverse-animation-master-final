@@ -1,3 +1,4 @@
+import {sampleCinematicClock,scheduleCinematic} from './cinematicTimeline';
 import * as THREE from 'three';
 import {
   type ActorContinuitySnapshot,
@@ -1043,7 +1044,7 @@ export function computeLocalLookAngles(
 export function evaluateProductionFrame(
   episode: Pick<
     KiboverseEpisodeRecord,
-    'cast' | 'scenes' | 'durationSec' | 'motionCues' | 'expressionCues'
+    'cast' | 'scenes' | 'durationSec' | 'motionCues' | 'expressionCues' | 'world'
   > | null,
   rawTimeSec: number
 ): EvaluatedProductionFrame {
@@ -1168,6 +1169,11 @@ export function evaluateProductionFrame(
 
   const activeShot = flatShots[activeShotIdx];
   const isContiguousActive = activeShotIdx > 0 && Math.abs(activeShot.startSec - prevShotEnd) <= 0.05;
+  const activeCinematic=scheduleCinematic(episode.world?.cinematicCues,flatShots.map(fs=>({
+    shotId:fs.shot.id,startSec:fs.startSec,endSec:fs.endSec,
+  })),activeShot.locationId||activeShot.world3DRef);
+  const clockFor=(actorId:string)=>Math.min(activeShot.endSec,
+    sampleCinematicClock(activeCinematic('actor',actorId),timeSec,activeShot.startSec));
 
   // Pass 1: compute world positions for all actors in the active shot (for lookAtActorId resolution)
   const worldPosByActorId = new Map<string, { posCm: { x: number; y: number; z: number }; eyeYCm: number }>();
@@ -1205,7 +1211,7 @@ export function evaluateProductionFrame(
         });
       }
     }
-    const disp = computeRootDisplacementCm(effectiveRootCues, pl.yawDeg, activeShot.startSec, timeSec);
+    const disp = computeRootDisplacementCm(effectiveRootCues, pl.yawDeg, activeShot.startSec, clockFor(pl.actorId));
     const posCm = {
       x: Number((pl.positionCm.x + disp.dxCm).toFixed(3)),
       y: Number(pl.positionCm.y.toFixed(3)),
@@ -1221,6 +1227,7 @@ export function evaluateProductionFrame(
   const actors: EvaluatedActorFrame[] = [];
 
   for (const { pl, posCm, member } of resolvedPosList) {
+    const timeSec=clockFor(pl.actorId);
     const bodyProfile = sanitizeBodyProfile(member.snapshotConfig.bodyProfile);
     const spec = BODY_PROFILE_SPECS[bodyProfile];
     const actorEyeHeightCm = worldPosByActorId.get(pl.actorId)?.eyeYCm ?? 144;

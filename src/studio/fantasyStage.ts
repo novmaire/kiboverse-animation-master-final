@@ -4,6 +4,7 @@ import {CREATURE_BY_ID} from './creatureCatalog';
 import {createCreatureRig,type CreatureRig} from './creatureRig';
 import {FANTASY_CUE_BY_ID,type CreatureStageActor,type FantasyFrame} from './fantasyCatalog';
 import {cmToRig} from './motionEngine';
+import type {EvaluatedWorldState} from './worldEngine';
 import type {EvaluatedVisualState} from './visualPresetEngine';
 
 const tau=Math.PI*2;
@@ -151,9 +152,12 @@ function makeSprite():THREE.Texture|null{
 export class FantasyStage {
   private readonly creatures=new Map<string,{signature:string;rig:CreatureRig}>();
   private readonly effects=new Map<string,ParticleNode>();
+  private readonly shadows=new Map<string,THREE.Mesh>();
+  private readonly shadowGeometry=new THREE.PlaneGeometry(1,1);
+  private shadowMaterial?:THREE.MeshBasicMaterial;
   private sprite:THREE.Texture|null|undefined;
   constructor(private readonly root:THREE.Group){}
-  update(actors:CreatureStageActor[],frames:FantasyFrame[]){
+  update(actors:CreatureStageActor[],frames:FantasyFrame[],shadows:NonNullable<EvaluatedWorldState['cinematicShadows']>=[]){
     const actorIds=new Set(actors.map(actor=>actor.actorId));
     for(const [id,entry] of this.creatures) if(!actorIds.has(id)){entry.rig.dispose();this.creatures.delete(id);}
     for(const actor of actors){
@@ -167,11 +171,36 @@ export class FantasyStage {
       }
       const {x,y,z}=actor.positionCm;
       entry.rig.root.position.set(cmToRig(x),cmToRig(y+actor.verticalOffsetCm),cmToRig(z));
-      entry.rig.root.rotation.y=THREE.MathUtils.degToRad(actor.yawDeg);
+      const angle=THREE.MathUtils.degToRad;
+      entry.rig.root.rotation.set(angle(actor.cinematicTiltDeg?.x??0),angle(actor.yawDeg),angle(actor.cinematicTiltDeg?.z??0));
       entry.rig.root.scale.set(cmToRig(actor.scaleXYZ.x),cmToRig(actor.scaleXYZ.y),cmToRig(actor.scaleXYZ.z));
       resetCreatureLegPose(entry.rig);
       entry.rig.animate(actor.timeSec,actor.motion,actor.expression,actor.targetYawRad);
       applyCreatureJointPose(entry.rig,actor.jointPose);
+    }
+    const shadowIds=new Set(shadows.map(shadow=>shadow.id));
+    for(const [id,mesh] of this.shadows)if(!shadowIds.has(id)){mesh.removeFromParent();this.shadows.delete(id);}
+    for(const shadow of shadows){
+      let mesh=this.shadows.get(shadow.id);
+      if(!mesh){
+        if(!this.shadowMaterial){
+          const canvas=document.createElement('canvas');canvas.width=64;canvas.height=128;
+          const ctx=canvas.getContext('2d')!;
+          ctx.fillStyle='#110B22';ctx.shadowColor='#10091A';ctx.shadowBlur=4;
+          ctx.beginPath();ctx.ellipse(32,26,12,15,0,0,tau);ctx.fill();
+          ctx.beginPath();ctx.moveTo(16,44);ctx.lineTo(48,44);ctx.lineTo(57,79);ctx.lineTo(47,83);
+          ctx.lineTo(42,62);ctx.lineTo(45,117);ctx.lineTo(35,117);ctx.lineTo(31,90);ctx.lineTo(28,117);
+          ctx.lineTo(18,117);ctx.lineTo(21,60);ctx.lineTo(14,82);ctx.lineTo(7,77);ctx.closePath();ctx.fill();
+          this.shadowMaterial=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(canvas),transparent:true,
+            opacity:.63,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2});
+        }
+        mesh=new THREE.Mesh(this.shadowGeometry,this.shadowMaterial);
+        this.root.add(mesh);this.shadows.set(shadow.id,mesh);
+      }
+      const p=shadow.positionCm;
+      mesh.position.set(cmToRig(p.x),cmToRig(p.y+1),cmToRig(p.z));
+      mesh.rotation.set(-Math.PI/2,0,-THREE.MathUtils.degToRad(shadow.yawDeg));
+      mesh.scale.set(cmToRig(shadow.widthCm*1.18),cmToRig(shadow.heightCm*.95),1);
     }
     const active=frames.slice(0,12);
     const effectIds=new Set(active.map(f=>f.id));
@@ -188,5 +217,8 @@ export class FantasyStage {
   dispose(){
     this.update([],[]);
     this.sprite?.dispose();
+    this.shadowGeometry.dispose();
+    this.shadowMaterial?.map?.dispose();
+    this.shadowMaterial?.dispose();
   }
 }

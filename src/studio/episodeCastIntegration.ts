@@ -1178,6 +1178,9 @@ export function normalizeRawPlacement3D(raw: unknown): ShotCastPlacement3D | nul
     ...(typeof visToRaw === 'number' && Number.isFinite(visToRaw) ? { visibleToSec: Math.max(0, visToRaw) } : {}),
     ...(typeof o.initialPose === 'string' && o.initialPose.trim() ? { initialPose: o.initialPose.trim() } : {}),
     ...(typeof o.pose === 'string' && o.pose.trim() ? { pose: o.pose.trim() } : {}),
+    ...(typeof o.followActorId==='string'&&o.followActorId.trim()?{followActorId:o.followActorId.trim()}:{}),
+    ...(typeof o.followDistanceCm==='number'&&Number.isFinite(o.followDistanceCm)
+      ?{followDistanceCm:Math.min(10000,Math.max(10,o.followDistanceCm))}:{}),
     ...(isCreatureMotion(o.creatureMotion) ? {creatureMotion:o.creatureMotion} : {}),
     ...(CREATURE_EXPRESSIONS.includes(o.creatureExpression as CreatureExpression) ?
       {creatureExpression:o.creatureExpression as CreatureExpression} : {}),

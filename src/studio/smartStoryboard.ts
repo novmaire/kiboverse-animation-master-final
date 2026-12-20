@@ -313,8 +313,17 @@ export function compileSmartStoryboard(body:RawStoryboard):{body:RawStoryboard;r
         const points=(loc.productionRoutes??[]).flatMap(r=>r.kind==='pedestrian'?r.pointsCm:[]);
         for(const [slot,bg] of background.entries()){
           if(present.has(bg.castId!)||!points.length)continue;
-          const p=points[Math.max(0,points.length-1-slot%points.length)];
-          placements.push({castId:bg.castId!,positionCm:v(p.x+(slot%2?56:-56),p.y,p.z+Math.floor(slot/2)*78),motionId:'idle'});
+          const activity=['walk_slow','look_turn','talk','carry','hold_phone','type_phone','nod','eat'][slot%8];
+          const route=loc.productionRoutes?.filter(r=>r.kind==='pedestrian'&&r.pointsCm.length>1);
+          const lane=route?.[slot%route.length]?.pointsCm;
+          const p=lane?.at(-1)??points[Math.max(0,points.length-1-slot%points.length)];
+          const start=priorPositions.get(bg.castId!)??v(p.x+(slot%2?48:-48),p.y,p.z+slot*23);
+          const destination=lane?.at(index%2===0?-2:-1);
+          const distance=destination?Math.hypot(destination.x-start.x,destination.z-start.z):0;
+          const step=Math.min(1,Math.max(1,(shot.durationSec??3)*56)/Math.max(distance,1));
+          const next=destination?v(start.x+(destination.x-start.x)*step,destination.y,start.z+(destination.z-start.z)*step):start;
+          placements.push({castId:bg.castId!,positionCm:start,motionId:activity,
+            ...(activity==='walk_slow'&&distance>10?{pathWaypointsCm:[start,next]}:{})});
           present.add(bg.castId!);
         }
         shot.castPlacements=placements.map((placement,idx)=>{
