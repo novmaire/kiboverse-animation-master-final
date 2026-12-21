@@ -1,0 +1,126 @@
+{
+  "result": {
+    "encoderPath": "server_ffmpeg",
+    "fileName": "verifikasi-jam-produksi-120-detik-1080x1920-30fps.mp4",
+    "fileSizeBytes": 25289604,
+    "mimeType": "video/mp4",
+    "previewUrl": "/api/export-mp4/jobs/mp4_1797819012883_d6ac360e337b/file",
+    "downloadUrl": "/api/export-mp4/jobs/mp4_1797819012883_d6ac360e337b/file?download=1",
+    "blob": null,
+    "serverJobId": "mp4_1797819012883_d6ac360e337b",
+    "containerFormat": "mov,mp4,m4a,3gp,3g2,mj2",
+    "fastStart": true,
+    "videoCodec": "h264 (High)",
+    "audioCodec": "aac (LC)",
+    "width": 1080,
+    "height": 1920,
+    "pixFmt": "yuv420p",
+    "fps": 30,
+    "frameCount": 3600,
+    "durationSec": 120,
+    "durationDeltaMs": 0,
+    "videoBitrateKbps": 1485,
+    "audioBitrateKbps": 192,
+    "audioSampleRate": 48000,
+    "audioChannels": 2,
+    "audioPeakDbfs": -3.55,
+    "audioRmsDbfs": -29.86,
+    "audioClippedSamples": 0,
+    "isSilentConfirmed": false,
+    "frameChecks": [
+      {
+        "label": "start",
+        "timeSec": 0.03,
+        "meanLuma": 159.35,
+        "nonBlack": true
+      },
+      {
+        "label": "middle",
+        "timeSec": 60,
+        "meanLuma": 159.1,
+        "nonBlack": true
+      },
+      {
+        "label": "end",
+        "timeSec": 119.95,
+        "meanLuma": 159.33,
+        "nonBlack": true
+      }
+    ],
+    "layers": {
+      "vo": {
+        "layer": "vo",
+        "status": "verified_active",
+        "scheduledEventCount": 3,
+        "activeSpanSec": 16.026,
+        "peakDbfs": -4.16,
+        "rmsDbfs": -30.95,
+        "note": "3 segmen aktif · peak -4.16 dBFS · RMS -30.95 dBFS"
+      },
+      "bgm": {
+        "layer": "bgm",
+        "status": "verified_active",
+        "scheduledEventCount": 28,
+        "activeSpanSec": 249.1,
+        "peakDbfs": -23.9,
+        "rmsDbfs": -39.86,
+        "note": "28 segmen aktif · peak -23.9 dBFS · RMS -39.86 dBFS"
+      },
+      "sfx": {
+        "layer": "sfx",
+        "status": "verified_active",
+        "scheduledEventCount": 3,
+        "activeSpanSec": 1.26,
+        "peakDbfs": -22.29,
+        "rmsDbfs": -53.66,
+        "note": "3 segmen aktif · peak -22.29 dBFS · RMS -53.66 dBFS"
+      },
+      "decodedLayerEnergy": {
+        "vo": {
+          "intervalCount": 3,
+          "peakDbfs": -3.55,
+          "rmsDbfs": -21.62
+        },
+        "bgm": {
+          "intervalCount": 28,
+          "peakDbfs": -3.55,
+          "rmsDbfs": -29.85
+        },
+        "sfx": {
+          "intervalCount": 3,
+          "peakDbfs": -3.87,
+          "rmsDbfs": -19
+        }
+      }
+    },
+    "warnings": []
+  },
+  "measured": [
+    {
+      "start": 0.52,
+      "end": 5.862,
+      "sourceStart": 0,
+      "text": "Pa",
+      "mouth": []
+    },
+    {
+      "start": 59.57,
+      "end": 64.912,
+      "sourceStart": 0,
+      "text": "Pa",
+      "mouth": []
+    },
+    {
+      "start": 114.57,
+      "end": 119.912,
+      "sourceStart": 0,
+      "text": "Pa",
+      "mouth": []
+    }
+  ],
+  "mediaCounts": {
+    "zipAssets": 4,
+    "audioFiles": 4
+  },
+  "sceneScale": 1
+}

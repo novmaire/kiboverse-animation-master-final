@@ -298,18 +298,18 @@ export function compositeExportFrame2D(
 export function sampleCompositeFrameLuma(
   ctx: CanvasRenderingContext2D
 ): CanvasLumaSampleResult {
-  const stepX = Math.floor(SUBTITLE_CANVAS_WIDTH / 16);
-  const stepY = Math.floor(SUBTITLE_CANVAS_HEIGHT / 16);
+  const {width,height}=ctx.canvas;
+  const stepX=width/16,stepY=height/16;
   let sumLuma = 0;
   let maxLuma = 0;
   let nonBlackCount = 0;
   let total = 0;
 
   for (let gy = 0; gy < 16; gy += 1) {
-    const py = Math.min(SUBTITLE_CANVAS_HEIGHT - 1, Math.floor((gy + 0.5) * stepY));
-    const row = ctx.getImageData(0, py, SUBTITLE_CANVAS_WIDTH, 1).data;
+    const py = Math.min(height-1,Math.floor((gy+.5)*stepY));
+    const row = ctx.getImageData(0,py,width,1).data;
     for (let gx = 0; gx < 16; gx += 1) {
-      const px = Math.min(SUBTITLE_CANVAS_WIDTH - 1, Math.floor((gx + 0.5) * stepX));
+      const px = Math.min(width-1,Math.floor((gx+.5)*stepX));
       const idx = px * 4;
       const luma = 0.2126 * row[idx] + 0.7152 * row[idx + 1] + 0.0722 * row[idx + 2];
       sumLuma += luma;

@@ -4053,7 +4053,7 @@ async function startServer() {
 
       const [stat, frameChecks, audioDecodeStats] = await Promise.all([
         fs.stat(job.outputPath),
-        spotCheckMp4Frames(job.outputPath, actualDurationSec || job.durationSec, 1080, 1920),
+        spotCheckMp4Frames(job.outputPath,actualDurationSec||job.durationSec,job.width,job.height),
         measureDecodedMp4Audio(
           job.outputPath,
           48000,
@@ -4073,12 +4073,20 @@ async function startServer() {
         );
       }
 
+      const observedFrames=Number(vStream.nb_frames);
+      if(!Number.isInteger(observedFrames)||observedFrames!==job.totalFrames||vStream.avg_frame_rate!==`${job.fps}/1`){
+        throw new Error(`Frame atau laju MP4 tidak sesuai target ${job.totalFrames} frame × ${job.fps} FPS.`);
+      }
+      if(frameChecks.some(frame=>!frame.nonBlack))throw new Error('Verifikasi MP4 menemukan frame kosong pada sampel awal, tengah, atau akhir.');
+      if(Math.abs(audioDecodeStats.decodedDurationSec-job.durationSec)>.10){
+        throw new Error('Durasi audio AAC berbeda lebih dari 100 ms dari timeline produksi.');
+      }
       job.status = 'completed';
       job.completedAt = Date.now();
       job.lastActivityAt = Date.now();
       job.fileSizeBytes = stat.size;
 
-      const parsedFrames = Number(vStream.nb_frames ?? job.framesWritten);
+      const parsedFrames = observedFrames;
       res.json({
         ok: true,
         jobId: job.jobId,

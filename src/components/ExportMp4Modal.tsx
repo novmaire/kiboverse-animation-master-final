@@ -1,3 +1,4 @@
+import type {EpisodeMp4Settings} from '../types/productionLayout';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertCircle,
@@ -36,10 +37,11 @@ export interface ExportMp4ModalProps {
   activeEpisode: KiboverseEpisodeRecord | null;
   resolvers: ProductionAssetResolvers;
   onOpenSettings: () => void;
+  onSaveMp4Settings?: (settings:EpisodeMp4Settings)=>void;
   onNavigateToFix?: (tab: 'pemutar' | 'storyboard' | 'karakter' | 'sampul') => void;
 }
 
-const BITRATE_CHOICES = [15, 16, 18, 20] as const;
+const BITRATE_CHOICES = [8, 10, 12, 16, 20] as const;
 
 const RENDER_PIPELINE_STEPS = [
   { id: 'preparing', label: 'Persiapan' },
@@ -56,6 +58,7 @@ export function ExportMp4Modal({
   activeEpisode,
   resolvers,
   onOpenSettings,
+  onSaveMp4Settings,
   onNavigateToFix,
 }: ExportMp4ModalProps) {
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
@@ -67,6 +70,7 @@ export function ExportMp4Modal({
   const [probingCaps, setProbingCaps] = useState(false);
 
   const [encoderPath, setEncoderPath] = useState<Mp4EncoderPath>('server_ffmpeg');
+  const [softwareRasterScale,setSoftwareRasterScale]=useState<1|.5>(1);
   const [resolutionPreset,setResolutionPreset]=useState<'full_hd'|'draft'>('full_hd');
   const [bitrateMbps, setBitrateMbps] = useState<number>(EXPORT_DEFAULT_BITRATE_MBPS);
   const [includeWatermark, setIncludeWatermark] = useState<boolean>(true);
@@ -98,8 +102,11 @@ export function ExportMp4Modal({
   // Probe real capabilities when modal opens
   useEffect(() => {
     if (!open) return;
-    setIncludeWatermark(Boolean(activeEpisode?.coverConfig?.showWatermark ?? true));
-    setIncludeStoryTitleOverlay(false);
+    const saved=activeEpisode?.mp4Settings;
+    setIncludeWatermark(saved?.includeWatermark??Boolean(activeEpisode?.coverConfig?.showWatermark??true));
+    setIncludeStoryTitleOverlay(saved?.includeStoryTitleOverlay??false);
+    setResolutionPreset(saved?.resolutionPreset??'full_hd');
+    setBitrateMbps(saved?.bitrateMbps??EXPORT_DEFAULT_BITRATE_MBPS);
     setConfirmSilentExport(false);
     setConfirmHardwareFallback(false);
     setShareNotice(null);
@@ -222,6 +229,7 @@ export function ExportMp4Modal({
         encoderPath,
         bitrateMbps,
         resolutionPreset,
+        softwareRasterScale,
         overlayOptions: {
           includeWatermark,
           includeStoryTitleOverlay,
@@ -496,6 +504,15 @@ export function ExportMp4Modal({
                     <option value="draft">Draft · 540 × 960</option>
                   </select>
                 </label>
+                {onSaveMp4Settings&&<button type="button" className="text-xs text-[#E5B454]" onClick={()=>{
+                  onSaveMp4Settings({resolutionPreset,bitrateMbps,includeWatermark,includeStoryTitleOverlay});
+                  setShareNotice('Pengaturan ekspor tersimpan di proyek.');
+                }}>Simpan pengaturan ekspor</button>}
+                {confirmHardwareFallback&&resolutionPreset==='full_hd'&&<label className="inline-flex gap-2 items-center text-xs">
+                  <input type="checkbox" checked={softwareRasterScale===.5}
+                    onChange={event=>setSoftwareRasterScale(event.target.checked ? .5 : 1)}/>
+                  Ringankan raster 3D untuk ekspor perangkat lunak (komposit akhir tetap Full HD)
+                </label>}
                 {/* Bitrate & Overlay Toggles */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-1">
                   <div className="flex items-center gap-2">

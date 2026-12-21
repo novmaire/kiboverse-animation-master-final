@@ -1,0 +1,45 @@
+{
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "videoCodec": "h264",
+  "audioCodec": "aac",
+  "sampleRate": 48000,
+  "channels": 2,
+  "pixelFormat": "yuv420p",
+  "frames": 3600,
+  "unplannedBlackFrames": 0,
+  "videoDurationSec": 120.0,
+  "audioDurationSec": 120.0,
+  "fileSizeBytes": 25289604,
+  "alignment": [
+    {
+      "plannedSec": 0.52,
+      "voicePlacementSec": 0.526,
+      "subtitleFirstVisibleFrameSec": 0.53333,
+      "subtitleMinusVoiceMs": 7.33,
+      "voiceCorrelation": 0.986,
+      "latePhraseCorrelation": 0.995,
+      "latePhraseOffsetMs": 6.0
+    },
+    {
+      "plannedSec": 59.57,
+      "voicePlacementSec": 59.576,
+      "subtitleFirstVisibleFrameSec": 59.6,
+      "subtitleMinusVoiceMs": 24.0,
+      "voiceCorrelation": 0.987,
+      "latePhraseCorrelation": 0.994,
+      "latePhraseOffsetMs": 6.0
+    },
+    {
+      "plannedSec": 114.57,
+      "voicePlacementSec": 114.576,
+      "subtitleFirstVisibleFrameSec": 114.6,
+      "subtitleMinusVoiceMs": 24.0,
+      "voiceCorrelation": 0.987,
+      "latePhraseCorrelation": 0.993,
+      "latePhraseOffsetMs": 6.0
+    }
+  ],
+  "endMinusStartDriftMs": 16.67
+}

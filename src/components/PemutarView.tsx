@@ -237,6 +237,11 @@ export function PemutarView({
     setPlayheadSec(Math.max(0, Math.min(totalDurationSec || seekRequest.sec, seekRequest.sec)));
   }, [seekRequest, totalDurationSec]);
 
+  const [previewRange,setPreviewRange]=useState<{start:number;end:number}|null>(null);
+  useEffect(()=>setPreviewRange(null),[activeEpisodeId]);
+  const playbackIn=previewRange?.start??0;
+  const playbackOut=Math.min(totalDurationSec,previewRange?.end??totalDurationSec);
+
   // Single authoritative requestAnimationFrame clock synchronized with hardware AudioContext clock
   useEffect(() => {
     if (!isPlaying || !activeEpisode || totalDurationSec <= 0) {
@@ -265,14 +270,14 @@ export function PemutarView({
             next = audioClockSec;
           }
         }
-        if (next >= totalDurationSec) {
+        if (next >= playbackOut) {
           if (loopEnabled) {
             audioControllerRef.current?.resetTimelinePlayback();
-            return 0;
+            return playbackIn;
           }
           setIsPlaying(false);
           audioControllerRef.current?.resetTimelinePlayback();
-          return totalDurationSec;
+          return playbackOut;
         }
         return next;
       });
@@ -282,7 +287,7 @@ export function PemutarView({
 
     rafId = window.requestAnimationFrame(stepClock);
     return () => window.cancelAnimationFrame(rafId);
-  }, [isPlaying, activeEpisode, totalDurationSec, playbackSpeed, loopEnabled]);
+  }, [isPlaying, activeEpisode, totalDurationSec, playbackSpeed, loopEnabled,playbackIn,playbackOut]);
 
   // Pause cleanly when page becomes hidden so background tabs never leak timers or drift audio
   useEffect(() => {
@@ -320,6 +325,7 @@ export function PemutarView({
     const out: Array<{
       id: string;
       sceneTitle: string;
+      sceneId: string;
       title: string;
       framing?: string;
       action?: string;
@@ -339,6 +345,7 @@ export function PemutarView({
         out.push({
           id: sh.id,
           sceneTitle: sc.title,
+          sceneId: sc.id,
           title: sh.title,
           framing: sh.framing,
           action: sh.action,
@@ -974,7 +981,7 @@ export function PemutarView({
               type="button"
               disabled={!hasPlayableTimeline}
               onClick={() => {
-                if (playheadSec >= totalDurationSec) setPlayheadSec(0);
+                if (playheadSec >= playbackOut || playheadSec < playbackIn) setPlayheadSec(playbackIn);
                 setAudioNotice(null);
                 audioControllerRef.current?.stopAudition();
                 setAuditioningMediaId(null);
@@ -1011,6 +1018,30 @@ export function PemutarView({
               <SkipForward className="w-4 h-4" />
             </button>
           </div>
+          {hasPlayableTimeline&&<div className="flex flex-wrap items-center justify-center gap-2 text-[11px]">
+            <button type="button" onClick={()=>{setIsPlaying(false);handleSeek((Math.round(playheadSec*30)-1)/30);}}>−1 frame</button>
+            <button type="button" onClick={()=>{setIsPlaying(false);handleSeek((Math.round(playheadSec*30)+1)/30);}}>+1 frame</button>
+            <button type="button" onClick={()=>{
+              const shot=flattenedShots.find(item=>playheadSec>=item.startSec&&playheadSec<item.endSec);
+              if(shot){setPreviewRange({start:shot.startSec,end:shot.endSec});handleSeek(shot.startSec);}
+            }}>Rentang shot</button>
+            <button type="button" onClick={()=>{
+              const shot=flattenedShots.find(item=>playheadSec>=item.startSec&&playheadSec<item.endSec);
+              const items=shot?flattenedShots.filter(item=>item.sceneId===shot.sceneId):[];
+              if(items.length){setPreviewRange({start:items[0].startSec,end:items.at(-1)!.endSec});handleSeek(items[0].startSec);}
+            }}>Rentang adegan</button>
+            <button type="button" onClick={()=>setPreviewRange({start:playheadSec,end:previewRange?.end&&previewRange.end>playheadSec?previewRange.end:totalDurationSec})}>
+              Tetapkan awal
+            </button>
+            <button type="button" onClick={()=>{
+              const start=previewRange?.start??0;
+              if(playheadSec>start)setPreviewRange({start,end:playheadSec});
+            }}>Tetapkan akhir</button>
+            {previewRange&&<>
+              <span>{formatTimecodeMs(playbackIn)}–{formatTimecodeMs(playbackOut)}</span>
+              <button type="button" onClick={()=>setPreviewRange(null)}>Seluruh episode</button>
+            </>}
+          </div>}
           <p className="text-[11px] text-[#8C8B86] text-center">{transportReason}</p>
         </div>
 

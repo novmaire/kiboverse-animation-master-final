@@ -203,6 +203,7 @@ export interface StartMp4ExportParams {
   resolvers: ProductionAssetResolvers;
   encoderPath: Mp4EncoderPath;
   resolutionPreset?: Mp4ResolutionPreset;
+  softwareRasterScale?: 1 | .5;
   bitrateMbps: number;
   overlayOptions: Mp4FrameOverlayOptions;
   confirmSilentExport: boolean;
@@ -1168,6 +1169,7 @@ export async function runDeterministicMp4Export(
     resolvers,
     encoderPath,
     resolutionPreset,
+    softwareRasterScale=1,
     bitrateMbps,
     overlayOptions,
     confirmSilentExport,
@@ -1207,7 +1209,7 @@ export async function runDeterministicMp4Export(
   const watchdogTimer = window.setInterval(() => {
     if (signal.aborted) return;
     const idleMs = performance.now() - lastProgressActivityMs;
-    const limitMs = currentStage === 'finalizing' || confirmHardwareFallback ? 180000 : 60000;
+    const limitMs=currentStage==='finalizing'||currentStage==='verifying'?600000:confirmHardwareFallback?240000:60000;
     if (idleMs > limitMs) {
       watchdogError.msg = `Proses pada tahap "${currentStage}" berhenti merespons selama ${Math.round(
         idleMs / 1000
@@ -1286,10 +1288,12 @@ export async function runDeterministicMp4Export(
     }
 
     throwIfAborted();
+    const rasterScale=confirmHardwareFallback&&resolutionPreset!=='draft'?softwareRasterScale:1;
+    if(rasterScale<1)warnings.push(`Raster 3D fallback ${width*rasterScale} × ${height*rasterScale}; komposit dan encoder tetap ${width} × ${height}.`);
     stageSession = createMp4ExportStageSession(frozenEpisode, resolvers, {
       allowSoftwareFallback: confirmHardwareFallback,
       readbackByCompositor:true,
-      ...(resolutionPreset==='draft'?{stillPreviewSize:{width,height}}:{}),
+      ...(resolutionPreset==='draft'||rasterScale<1?{stillPreviewSize:{width:width*rasterScale,height:height*rasterScale}}:{}),
     });
 
     const preloadSummary = await stageSession.preloadAllAssets(25000, (loaded, total, detail) => {

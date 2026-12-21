@@ -196,6 +196,7 @@ export interface StructuredStoryboardInput {
   premise?: string;
   hook?: string;
   targetDurationSec?: number;
+  mp4Settings?: import('../types/productionLayout').EpisodeMp4Settings;
   scriptText: string;
   cast: StructuredCastInput[];
   scenes: StructuredSceneInput[];

@@ -14,7 +14,7 @@ const context={presets:profiles.slice(0,2) as unknown as CharacterPreset[],modul
   storedAccessories:[],modularBinaries:new Map()};
 type Voices=Record<string,{fileName:string;encoded:string}>;
 
-async function runFinalProduction(raw:string,voices:Voices,exportVideo=true){
+async function runFinalProduction(raw:string,voices:Voices,exportVideo=true,sceneScale:1|.5=1){
   const checked=inspectStoryboardPreflight(raw,{sourceKind:'json',sourceFileName:'storyboard.json'},context,[]);
   if(!checked.ok||!checked.report.canCommit)throw Error(JSON.stringify(checked));
   const staged=await buildEpisodeFromStoryboardStaged(checked.report,{resolutionCtx:context,existingEpisodes:[]});
@@ -78,11 +78,11 @@ async function runFinalProduction(raw:string,voices:Voices,exportVideo=true){
   };
   try{
     const result=await runDeterministicMp4Export({episode,resolvers,encoderPath:'server_ffmpeg',bitrateMbps:10,
-      overlayOptions:{includeWatermark:false,includeStoryTitleOverlay:false},confirmSilentExport:false,confirmHardwareFallback:true,
+      softwareRasterScale:sceneScale,overlayOptions:{includeWatermark:false,includeStoryTitleOverlay:false},confirmSilentExport:false,confirmHardwareFallback:true,
       signal:new AbortController().signal,onProgress:progress=>{
-        if(progress.currentFrame%120===0)console.log('export',progress.stage,progress.currentFrame,progress.totalFrames);
+        if(progress.currentFrame<=4||progress.currentFrame%120===0)console.log('export',progress.stage,progress.currentFrame,progress.totalFrames);
       }});
-    return {result,measured,mediaCounts};
+    return {result,measured,mediaCounts,sceneScale};
   }finally{
     for(const hair of hairs.values())(await hair).dispose();
   }

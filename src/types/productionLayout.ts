@@ -1345,6 +1345,13 @@ export interface EpisodeResetBaselineSnapshot {
   socialCaptions: SocialCaptionsState;
 }
 
+export interface EpisodeMp4Settings {
+  resolutionPreset:'full_hd'|'draft';
+  bitrateMbps:number;
+  includeWatermark:boolean;
+  includeStoryTitleOverlay:boolean;
+}
+
 export interface KiboverseEpisodeRecord {
   schemaVersion: number;
   episodeId: string;
@@ -1356,6 +1363,7 @@ export interface KiboverseEpisodeRecord {
   premise: string;
   hook: string;
   targetDurationSec: number;
+  mp4Settings?: EpisodeMp4Settings;
   resolution: { width: 1080; height: 1920 };
   fps: 30;
   durationSec: number;

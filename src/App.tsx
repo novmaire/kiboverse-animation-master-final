@@ -10858,6 +10858,7 @@ function loadInitialMainTab(): MainStudioTab {
         activeEpisode={activeEpisode}
         resolvers={exportAssetResolvers}
         onOpenSettings={() => setSettingsOpen(true)}
+        onSaveMp4Settings={mp4Settings=>commitActiveEpisodeUpdate(prev=>({...prev,mp4Settings}))}
         onNavigateToFix={(tab) => handleMainTabChange(tab)}
       />
     </div>

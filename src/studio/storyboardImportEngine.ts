@@ -2061,6 +2061,7 @@ export async function buildEpisodeFromStoryboardStaged(
       premise: input.premise || '',
       hook: input.hook || '',
       targetDurationSec: input.targetDurationSec ?? totalShotDur,
+      mp4Settings:input.mp4Settings,
       resolution: { width: 1080, height: 1920 },
       fps: 30,
       durationSec: totalShotDur,

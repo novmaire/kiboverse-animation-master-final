@@ -21,7 +21,7 @@ with sync_playwright() as p:
     page.on("console",lambda msg: print(msg.text,flush=True) if msg.text.startswith("export") else None)
     page.goto(origin+"/api/storage-capabilities")
     page.add_script_tag(path=os.getenv("PRODUCTION_BUNDLE","/workspace/scratch/p253-render.js"))
-    result = page.evaluate("args => runFinalProduction(...args)", [storyboard,voices,mode!="check"])
+    result = page.evaluate("args => runFinalProduction(...args)", [storyboard,voices,mode!="check",float(os.getenv("PRODUCTION_SCENE_SCALE","1"))])
     if mode=="check":
         print(json.dumps(result,ensure_ascii=False,indent=2))
     else:

@@ -881,6 +881,10 @@ export function sanitizeEpisodeRecord(raw: unknown): KiboverseEpisodeRecord | nu
       typeof r.targetDurationSec === 'number' && Number.isFinite(r.targetDurationSec)
         ? Math.max(0, r.targetDurationSec)
         : 0,
+    ...(r.mp4Settings?{mp4Settings:{resolutionPreset:r.mp4Settings.resolutionPreset==='draft'?'draft':'full_hd',
+      bitrateMbps:Number.isFinite(r.mp4Settings.bitrateMbps)?Math.max(4,Math.min(22,r.mp4Settings.bitrateMbps)):10,
+      includeWatermark:r.mp4Settings.includeWatermark!==false,
+      includeStoryTitleOverlay:r.mp4Settings.includeStoryTitleOverlay===true}}:{}),
     resolution: { width: 1080, height: 1920 },
     fps: 30,
     durationSec: timeline.durationSec,

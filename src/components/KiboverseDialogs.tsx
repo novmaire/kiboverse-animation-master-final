@@ -1,3 +1,4 @@
+import type {EpisodeMp4Settings} from '../types/productionLayout';
 import { useEffect, useRef } from 'react';
 import {
   AlertCircle,
@@ -338,6 +339,7 @@ interface ExportMp4DialogProps {
   activeEpisode: KiboverseEpisodeRecord | null;
   resolvers: ProductionAssetResolvers;
   onOpenSettings: () => void;
+  onSaveMp4Settings?: (settings:EpisodeMp4Settings)=>void;
   onNavigateToFix?: (tab: 'pemutar' | 'storyboard' | 'karakter' | 'sampul') => void;
 }
 
@@ -348,6 +350,7 @@ export function ExportMp4Dialog({
   activeEpisode,
   resolvers,
   onOpenSettings,
+  onSaveMp4Settings,
   onNavigateToFix,
 }: ExportMp4DialogProps) {
   void formatTimecodeMs;
@@ -359,6 +362,7 @@ export function ExportMp4Dialog({
       activeEpisode={activeEpisode}
       resolvers={resolvers}
       onOpenSettings={onOpenSettings}
+      onSaveMp4Settings={onSaveMp4Settings}
       onNavigateToFix={onNavigateToFix}
     />
   );
