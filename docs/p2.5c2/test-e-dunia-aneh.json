@@ -1,0 +1,273 @@
+{
+  "schema": "kiboverse-structured-storyboard-v2",
+  "schemaVersion": 2,
+  "episodeId": "p25c2-e",
+  "episodeTitle": "Anomali ruang dan waktu",
+  "genre": "Fantasi",
+  "scriptText": "Anomali ruang dan waktu",
+  "cast": [
+    {
+      "castId": "kibo",
+      "name": "Kibo",
+      "kind": "library",
+      "sourceCharacterId": "char-1797480322252-b4imh"
+    },
+    {
+      "castId": "kucing",
+      "name": "Kucing",
+      "creature": {
+        "assetId": "cat-tabby"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "anomali",
+      "title": "Anomali",
+      "locationId": "anomali",
+      "shots": [
+        {
+          "id": "portal-dan-bayangan",
+          "title": "Portal dan bayangan",
+          "durationSec": 4.8,
+          "castPlacements": [
+            {
+              "castId": "kibo",
+              "positionCm": {
+                "x": -146,
+                "y": 0,
+                "z": 34
+              },
+              "yawDeg": 15,
+              "expression": "kaget",
+              "motionId": "surprised"
+            },
+            {
+              "castId": "kucing",
+              "positionCm": {
+                "x": 64,
+                "y": 0,
+                "z": 60
+              },
+              "creatureMotion": "walk",
+              "pathWaypointsCm": [
+                {
+                  "x": 64,
+                  "y": 0,
+                  "z": 60
+                },
+                {
+                  "x": 79,
+                  "y": 0,
+                  "z": 90
+                },
+                {
+                  "x": 132,
+                  "y": 0,
+                  "z": 110
+                }
+              ]
+            }
+          ],
+          "cameraSpec": {
+            "shotType": "wide",
+            "moveType": "static",
+            "verticalFovDeg": 43,
+            "positionCm": {
+              "x": 58,
+              "y": 283,
+              "z": 1009
+            },
+            "targetCm": {
+              "x": 0,
+              "y": 114,
+              "z": 33
+            },
+            "aspect": 0.5625,
+            "subjectRef": {
+              "kind": "actor",
+              "id": "kucing"
+            },
+            "secondarySubjectRef": {
+              "kind": "actor",
+              "id": "kibo"
+            },
+            "tracking": {
+              "fitSubject": true,
+              "headroom": 0.09
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "motionCues": [],
+  "world": {
+    "schemaVersion": 1,
+    "locations": [
+      {
+        "locationId": "anomali",
+        "name": "Pelataran anomali",
+        "kind": "exterior",
+        "originCm": {
+          "x": -1200,
+          "y": 0,
+          "z": -1200
+        },
+        "sizeCm": {
+          "x": 2400,
+          "y": 340,
+          "z": 2400
+        },
+        "floorLevelCm": 0,
+        "hasCeiling": false,
+        "wallThicknessCm": 14,
+        "floorTextureKind": "concrete",
+        "defaultLightingProfileId": "siang_outdoor"
+      }
+    ],
+    "propDefinitions": [],
+    "propInstances": [
+      {
+        "locationId": "anomali",
+        "instanceId": "crate",
+        "propId": "p25bx_cardboard-carton",
+        "positionCm": {
+          "x": -105,
+          "y": 0,
+          "z": 124
+        }
+      },
+      {
+        "locationId": "anomali",
+        "instanceId": "batu-0",
+        "propId": "p25bx_rock-set",
+        "positionCm": {
+          "x": -460,
+          "y": 0,
+          "z": -421
+        }
+      },
+      {
+        "locationId": "anomali",
+        "instanceId": "batu-1",
+        "propId": "p25bx_rock-set",
+        "positionCm": {
+          "x": 347,
+          "y": 0,
+          "z": -348
+        }
+      },
+      {
+        "locationId": "anomali",
+        "instanceId": "batu-2",
+        "propId": "p25bx_rock-set",
+        "positionCm": {
+          "x": -199,
+          "y": 0,
+          "z": -501
+        }
+      },
+      {
+        "locationId": "anomali",
+        "instanceId": "batu-3",
+        "propId": "p25bx_rock-set",
+        "positionCm": {
+          "x": 545,
+          "y": 0,
+          "z": -442
+        }
+      }
+    ],
+    "propCues": [],
+    "cinematicCues": [
+      {
+        "id": "grow",
+        "kind": "scale",
+        "target": {
+          "kind": "actor",
+          "id": "kucing"
+        },
+        "startSec": 0.35,
+        "endSec": 2.75,
+        "scaleXYZ": {
+          "x": 5.7,
+          "y": 5.7,
+          "z": 5.7
+        }
+      },
+      {
+        "id": "freeze-kibo",
+        "kind": "freeze",
+        "target": {
+          "kind": "actor",
+          "id": "kibo"
+        },
+        "startSec": 1.02,
+        "endSec": 3.38
+      },
+      {
+        "id": "float",
+        "kind": "hover",
+        "target": {
+          "kind": "prop",
+          "id": "crate"
+        },
+        "startSec": 0.13,
+        "endSec": 4.75,
+        "offsetCm": {
+          "x": 8,
+          "y": 157,
+          "z": -6
+        }
+      },
+      {
+        "id": "shadow",
+        "kind": "independent_shadow",
+        "target": {
+          "kind": "actor",
+          "id": "kucing"
+        },
+        "startSec": 0.1,
+        "endSec": 4.76,
+        "offsetCm": {
+          "x": -102,
+          "y": 0,
+          "z": 107
+        }
+      },
+      {
+        "id": "blink-through-portal",
+        "kind": "teleport",
+        "target": {
+          "kind": "prop",
+          "id": "crate"
+        },
+        "startSec": 2.88,
+        "endSec": 3.25,
+        "offsetCm": {
+          "x": 168,
+          "y": 0,
+          "z": -55
+        }
+      }
+    ],
+    "fantasyCues": [
+      {
+        "id": "portal",
+        "presetId": "portal",
+        "locationId": "anomali",
+        "startSec": 0.5,
+        "durationSec": 4,
+        "positionCm": {
+          "x": 81,
+          "y": 106,
+          "z": -120
+        },
+        "sizeCm": 240,
+        "intensity": 1.3,
+        "density": 100
+      }
+    ]
+  }
+}

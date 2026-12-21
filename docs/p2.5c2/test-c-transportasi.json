@@ -1,0 +1,474 @@
+{
+  "schema": "kiboverse-structured-storyboard-v2",
+  "schemaVersion": 2,
+  "episodeId": "p25c2-c",
+  "episodeTitle": "Berkendara, naik lift, dan naik eskalator",
+  "genre": "Fantasi",
+  "scriptText": "Berkendara, naik lift, dan naik eskalator",
+  "cast": [
+    {
+      "castId": "kibo",
+      "name": "Kibo",
+      "kind": "library",
+      "sourceCharacterId": "char-1797480322252-b4imh"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "parkir",
+      "title": "Parkir",
+      "locationId": "halaman",
+      "shots": [
+        {
+          "id": "pikap-bergerak",
+          "title": "Pikap bergerak",
+          "durationSec": 3.2,
+          "castPlacements": [
+            {
+              "castId": "kibo",
+              "positionCm": {
+                "x": -125,
+                "y": 0,
+                "z": 80
+              },
+              "yawDeg": 45
+            }
+          ],
+          "cameraSpec": {
+            "shotType": "wide",
+            "moveType": "static",
+            "verticalFovDeg": 48,
+            "positionCm": {
+              "x": -510,
+              "y": 356,
+              "z": 437
+            },
+            "targetCm": {
+              "x": 0,
+              "y": 86,
+              "z": 185
+            },
+            "aspect": 0.5625,
+            "subjectRef": {
+              "kind": "prop",
+              "id": "pickup"
+            },
+            "fallbackWaypointsCm": [
+              {
+                "x": -525,
+                "y": 338,
+                "z": 454
+              },
+              {
+                "x": 443,
+                "y": 355,
+                "z": 439
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "lift",
+      "title": "Lift",
+      "locationId": "lobi-lift",
+      "shots": [
+        {
+          "id": "lift-bergerak",
+          "title": "Lift bergerak",
+          "durationSec": 2.6,
+          "castPlacements": [
+            {
+              "castId": "kibo",
+              "positionCm": {
+                "x": 0,
+                "y": 0,
+                "z": 160
+              },
+              "yawDeg": 180
+            }
+          ],
+          "cameraSpec": {
+            "shotType": "wide",
+            "moveType": "static",
+            "verticalFovDeg": 40,
+            "positionCm": {
+              "x": -125,
+              "y": 318,
+              "z": 649
+            },
+            "targetCm": {
+              "x": 0,
+              "y": 222,
+              "z": 22
+            },
+            "aspect": 0.5625,
+            "fallbackWaypointsCm": [
+              {
+                "x": 91,
+                "y": 330,
+                "z": 688
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "eskalator",
+      "title": "Eskalator",
+      "locationId": "lobi-escal",
+      "shots": [
+        {
+          "id": "eskalator-bergerak",
+          "title": "Eskalator bergerak",
+          "durationSec": 2.6,
+          "castPlacements": [
+            {
+              "castId": "kibo",
+              "positionCm": {
+                "x": 0,
+                "y": 0,
+                "z": -188
+              },
+              "yawDeg": 0
+            }
+          ],
+          "cameraSpec": {
+            "shotType": "wide",
+            "moveType": "static",
+            "verticalFovDeg": 42,
+            "positionCm": {
+              "x": -264,
+              "y": 321,
+              "z": 444
+            },
+            "targetCm": {
+              "x": 0,
+              "y": 147,
+              "z": 7
+            },
+            "aspect": 0.5625,
+            "subjectRef": {
+              "kind": "actor",
+              "id": "kibo"
+            },
+            "tracking": {
+              "fitSubject": false,
+              "dampingSec": 0.08
+            },
+            "fallbackWaypointsCm": [
+              {
+                "x": -340,
+                "y": 377,
+                "z": 459
+              },
+              {
+                "x": 362,
+                "y": 373,
+                "z": 445
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "motionCues": [],
+  "world": {
+    "schemaVersion": 1,
+    "locations": [
+      {
+        "locationId": "halaman",
+        "name": "Jalur kendaraan",
+        "kind": "exterior",
+        "originCm": {
+          "x": -1050,
+          "y": 0,
+          "z": -1050
+        },
+        "sizeCm": {
+          "x": 2100,
+          "y": 340,
+          "z": 2100
+        },
+        "floorLevelCm": 0,
+        "hasCeiling": false,
+        "wallThicknessCm": 14,
+        "floorTextureKind": "asphalt",
+        "defaultLightingProfileId": "siang_outdoor"
+      },
+      {
+        "locationId": "lobi-lift",
+        "name": "Lobi lift",
+        "kind": "interior",
+        "originCm": {
+          "x": -700,
+          "y": 0,
+          "z": -700
+        },
+        "sizeCm": {
+          "x": 1400,
+          "y": 340,
+          "z": 1400
+        },
+        "floorLevelCm": 0,
+        "hasCeiling": false,
+        "wallThicknessCm": 14,
+        "floorTextureKind": "tile",
+        "defaultLightingProfileId": "interior_siang",
+        "modules": [
+          {
+            "id": "landing",
+            "kind": "box",
+            "role": "floor",
+            "material": "concrete",
+            "colorHex": "#A9A6A0",
+            "solid": true,
+            "centerCm": {
+              "x": 0,
+              "y": 166,
+              "z": 209
+            },
+            "sizeCm": {
+              "x": 292,
+              "y": 16,
+              "z": 206
+            }
+          }
+        ]
+      },
+      {
+        "locationId": "lobi-escal",
+        "name": "Lobi eskalator",
+        "kind": "interior",
+        "originCm": {
+          "x": -700,
+          "y": 0,
+          "z": -700
+        },
+        "sizeCm": {
+          "x": 1400,
+          "y": 340,
+          "z": 1400
+        },
+        "floorLevelCm": 0,
+        "hasCeiling": false,
+        "wallThicknessCm": 14,
+        "floorTextureKind": "tile",
+        "defaultLightingProfileId": "interior_siang"
+      }
+    ],
+    "propDefinitions": [],
+    "propInstances": [
+      {
+        "locationId": "halaman",
+        "instanceId": "pickup",
+        "propId": "p25bx_pickup",
+        "positionCm": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "initialState": {
+          "custom": {
+            "cabinCutaway": true
+          }
+        }
+      },
+      {
+        "locationId": "halaman",
+        "instanceId": "tree",
+        "propId": "p25b_maple",
+        "positionCm": {
+          "x": -470,
+          "y": 0,
+          "z": -40
+        }
+      },
+      {
+        "locationId": "lobi-lift",
+        "instanceId": "lift",
+        "propId": "p25bx_elevator",
+        "positionCm": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      {
+        "locationId": "lobi-escal",
+        "instanceId": "escalator",
+        "propId": "p25bx_escalator",
+        "positionCm": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      }
+    ],
+    "propCues": [
+      {
+        "cueId": "car-door-in",
+        "targetInstanceId": "pickup",
+        "operation": "mechanical",
+        "startSec": 0,
+        "endSec": 0.3,
+        "mechanicalControl": "doorRatio",
+        "to": 1
+      },
+      {
+        "cueId": "car-door-close",
+        "targetInstanceId": "pickup",
+        "operation": "mechanical",
+        "startSec": 0.52,
+        "endSec": 0.76,
+        "mechanicalControl": "doorRatio",
+        "from": 1,
+        "to": 0
+      },
+      {
+        "cueId": "car-door-out",
+        "targetInstanceId": "pickup",
+        "operation": "mechanical",
+        "startSec": 2.59,
+        "endSec": 2.82,
+        "mechanicalControl": "doorRatio",
+        "to": 1
+      },
+      {
+        "cueId": "lift-door-in",
+        "targetInstanceId": "lift",
+        "operation": "mechanical",
+        "startSec": 3.2,
+        "endSec": 3.52,
+        "mechanicalControl": "doorRatio",
+        "to": 1
+      },
+      {
+        "cueId": "lift-door-close",
+        "targetInstanceId": "lift",
+        "operation": "mechanical",
+        "startSec": 3.87,
+        "endSec": 4.14,
+        "mechanicalControl": "doorRatio",
+        "from": 1,
+        "to": 0
+      },
+      {
+        "cueId": "lift-up",
+        "targetInstanceId": "lift",
+        "operation": "mechanical",
+        "startSec": 4.16,
+        "endSec": 5.36,
+        "mechanicalControl": "liftRatio",
+        "from": 0,
+        "to": 1
+      },
+      {
+        "cueId": "lift-door-out",
+        "targetInstanceId": "lift",
+        "operation": "mechanical",
+        "startSec": 5.46,
+        "endSec": 5.79,
+        "mechanicalControl": "doorRatio",
+        "to": 1
+      },
+      {
+        "cueId": "escalator-up",
+        "targetInstanceId": "escalator",
+        "operation": "mechanical",
+        "startSec": 6.15,
+        "endSec": 8.11,
+        "mechanicalControl": "stepRatio",
+        "from": 0,
+        "to": 1,
+        "easing": "linear"
+      }
+    ],
+    "cinematicCues": [
+      {
+        "id": "drive",
+        "kind": "travel",
+        "target": {
+          "kind": "prop",
+          "id": "pickup"
+        },
+        "startSec": 0.75,
+        "endSec": 2.57,
+        "locationId": "halaman",
+        "pointsCm": [
+          {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "z": 265
+          },
+          {
+            "x": 40,
+            "y": 0,
+            "z": 340
+          }
+        ],
+        "mode": "road",
+        "wheelRadiusCm": 38
+      },
+      {
+        "id": "driver",
+        "kind": "ride",
+        "target": {
+          "kind": "actor",
+          "id": "kibo"
+        },
+        "startSec": 0.23,
+        "endSec": 3.19,
+        "locationId": "halaman",
+        "propInstanceId": "pickup",
+        "anchorId": "driver_seat",
+        "exitAnchorId": "exit_1",
+        "enterSec": 0.5,
+        "exitSec": 0.55
+      },
+      {
+        "id": "lift-ride",
+        "kind": "ride",
+        "target": {
+          "kind": "actor",
+          "id": "kibo"
+        },
+        "startSec": 3.32,
+        "endSec": 5.79,
+        "locationId": "lobi-lift",
+        "propInstanceId": "lift",
+        "anchorId": "inside",
+        "enterSec": 0.52,
+        "exitSec": 0.3,
+        "holdEnd": true,
+        "exitAnchorId": "entry"
+      },
+      {
+        "id": "steps-ride",
+        "kind": "ride",
+        "target": {
+          "kind": "actor",
+          "id": "kibo"
+        },
+        "startSec": 5.85,
+        "endSec": 8.4,
+        "locationId": "lobi-escal",
+        "propInstanceId": "escalator",
+        "anchorId": "step_on",
+        "exitAnchorId": "step_off",
+        "enterSec": 0.32,
+        "exitSec": 0.25,
+        "holdEnd": true
+      }
+    ],
+    "fantasyCues": []
+  }
+}

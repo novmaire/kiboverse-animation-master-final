@@ -1194,6 +1194,7 @@ export function sanitizeEpisodeWorldState(raw: unknown): EpisodeWorldState {
         actorId: typeof c.actorId === 'string' ? c.actorId.trim() || null : null,
         hand: c.hand === 'left' || c.hand === 'right' ? c.hand : undefined,
         anchorId: typeof c.anchorId === 'string' ? c.anchorId.trim() || null : null,
+        contactPositionCm:c.contactPositionCm?sanitizeVec3(c.contactPositionCm,{x:0,y:0,z:0}):undefined,
         targetPositionCm: c.targetPositionCm ? sanitizeVec3(c.targetPositionCm, { x: 0, y: 0, z: 0 }) : undefined,
         targetRotationDeg: c.targetRotationDeg ? sanitizeVec3(c.targetRotationDeg, { x: 0, y: 0, z: 0 }) : undefined,
         openAngleDeg: isFiniteNum(c.openAngleDeg) ? clampNum(c.openAngleDeg, -180, 180) : undefined,
@@ -1308,6 +1309,36 @@ export function buildWorldAssetManifestEntries(world: EpisodeWorldState | null |
   return Array.from(byKey.values());
 }
 
+export function validateCinematicReferences(world:EpisodeWorldState,actorIds?:Set<string>,shotIds?:Set<string>):WorldValidationIssue[] {
+  const issues:WorldValidationIssue[]=[];
+  if(!world.cinematicCues?.length)return issues;
+  const locById=new Map(world.locations.map(loc=>[loc.locationId,loc]));
+  const instById=new Map(world.propInstances.map(prop=>[prop.instanceId,prop]));
+  const definitions=new Map(world.propDefinitions.map(def=>[def.propId,def]));
+  const resolveDef=(propId:string)=>definitions.get(propId)??WORLD_PROP_REGISTRY_BY_ID.get(propId);
+  for (const cue of world.cinematicCues ?? []) {
+    const prop=cue.target.kind==='prop'?instById.get(cue.target.id):undefined;
+    const locationId=cue.locationId??prop?.locationId;
+    const routeValid=world.locations.some(loc=>(!locationId||loc.locationId===locationId)
+      &&loc.productionRoutes?.some(route=>route.id===cue.routeId&&route.pointsCm.length>=2));
+    const support=cue.propInstanceId?instById.get(cue.propInstanceId):undefined;
+    const supportedAnchors=support?resolveDef(support.propId)?.interactionAnchors??[]:[];
+    const anchorValid=(id:string|undefined)=>!id||supportedAnchors.some(a=>a.anchorId===id);
+    const validTarget=cue.target.kind==='prop'?Boolean(prop&&(!cue.locationId||prop.locationId===cue.locationId)):
+      !actorIds||actorIds.has(cue.target.id);
+    if (!validTarget || (locationId&&!locById.has(locationId)) ||
+      (cue.shotId&&shotIds&&!shotIds.has(cue.shotId)) ||
+      (cue.kind==='ride'&&(cue.target.kind!=='actor'||!support||!anchorValid(cue.anchorId)||!anchorValid(cue.exitAnchorId))) ||
+      (cue.kind==='travel'&&(cue.target.kind!=='prop'||(!(cue.pointsCm&&cue.pointsCm.length>=2)&&!routeValid))) ||
+      (['fold','modular_shape','animate_object'].includes(cue.kind)&&
+        (cue.target.kind!=='prop'||(!cue.channel&&(cue.kind!=='animate_object'||!cue.offsetCm))))) {
+      issues.push({severity:'error',code:'invalid_ref',cueId:cue.id,locationId,shotId:cue.shotId,
+        message:`Cue cinematic "${cue.id}" memiliki target, jalur, mekanisme atau anchor yang tidak valid.`});
+    }
+  }
+  return issues;
+}
+
 export function validateEpisodeWorld(
   world: EpisodeWorldState | null | undefined,
   context?: {
@@ -1357,26 +1388,7 @@ export function validateEpisodeWorld(
   }
 
   const shotIds=new Set((context?.scenes??[]).flatMap(sc=>sc.shots.map(sh=>sh.id)));
-  for (const cue of world.cinematicCues ?? []) {
-    const prop=cue.target.kind==='prop'?instById.get(cue.target.id):undefined;
-    const locationId=cue.locationId??prop?.locationId;
-    const routeValid=world.locations.some(loc=>(!locationId||loc.locationId===locationId)
-      &&loc.productionRoutes?.some(route=>route.id===cue.routeId&&route.pointsCm.length>=2));
-    const support=cue.propInstanceId?instById.get(cue.propInstanceId):undefined;
-    const supportedAnchors=support?defById.get(support.propId)?.interactionAnchors??[]:[];
-    const anchorValid=(id:string|undefined)=>!id||supportedAnchors.some(a=>a.anchorId===id);
-    const validTarget=cue.target.kind==='prop'?Boolean(prop&&(!cue.locationId||prop.locationId===cue.locationId)):
-      !context?.cast||actorIds.has(cue.target.id);
-    if (!validTarget || (locationId&&!locById.has(locationId)) ||
-      (cue.shotId&&context?.scenes&&!shotIds.has(cue.shotId)) ||
-      (cue.kind==='ride'&&(cue.target.kind!=='actor'||!support||!anchorValid(cue.anchorId)||!anchorValid(cue.exitAnchorId))) ||
-      (cue.kind==='travel'&&(cue.target.kind!=='prop'||(!(cue.pointsCm&&cue.pointsCm.length>=2)&&!routeValid))) ||
-      (['fold','modular_shape','animate_object'].includes(cue.kind)&&
-        (cue.target.kind!=='prop'||(!cue.channel&&(cue.kind!=='animate_object'||!cue.offsetCm))))) {
-      issues.push({severity:'error',code:'invalid_ref',cueId:cue.id,locationId,shotId:cue.shotId,
-        message:`Cue cinematic "${cue.id}" memiliki target, jalur, mekanisme atau anchor yang tidak valid.`});
-    }
-  }
+  issues.push(...validateCinematicReferences(world,context?.cast?actorIds:undefined,context?.scenes?shotIds:undefined));
   for(const cue of world.fantasyCues??[]){
     const invalidLocation=!locById.has(cue.locationId);
     const invalidShot=Boolean(cue.shotId&&context?.scenes&&!shotIds.has(cue.shotId));
@@ -2150,6 +2162,7 @@ export interface ActivePropCueInteraction {
   progress01: number;
   ikWeight: number;
   ikEnabled: boolean;
+  contactPositionCm?:Vec3Cm;
 }
 
 export interface EvaluatedPropInstance {
@@ -2563,6 +2576,7 @@ export function evaluateWorldState(
               progress01: rawU,
               ikWeight: clamp01Num(ikWeight),
               ikEnabled: true,
+              contactPositionCm:cue.contactPositionCm,
             });
           }
         }
@@ -2633,7 +2647,10 @@ export function evaluateWorldState(
         }
         case 'mechanical': {
           const key=cue.mechanicalControl;
-          if(key&&def?.parts?.some(part=>part.motion?.channel===key)){
+          if(key&&def?.parts?.some(part=>part.motion?.channel===key||
+            (key==='doorRatio'&&part.partRole==='cabin_door')||
+            (key==='wheelSpinDeg'&&part.partRole==='wheel')||
+            (key==='steeringDeg'&&part.partRole==='steering'))){
             const from=cue.from??state.custom?.[key];
             const start=typeof from==='number'?from:0;
             const amount=lerpNum(start,cue.to??1,u);
@@ -2801,11 +2818,13 @@ export function evaluateWorldState(
       if (path) {
         worldPos=path.positionCm;
         worldRot.y=path.yawDeg;
-        const mode=travel.mode??'road';
+        const mode=travel.mode??(inst.propId==='p25bx_helicopter'?'rotor':inst.propId==='p25bx_passenger-plane'?'air':
+          inst.propId==='p25bx_train'?'rail':['p25bx_boat','p25bx_passenger-ship'].includes(inst.propId)?'water':'road');
         state.custom={...state.custom,
           wheelSpinDeg:mode==='water'?0:path.distanceCm/((travel.wheelRadiusCm||Math.max(14,dims.y*.17))*Math.PI/180),
           steeringDeg:path.steeringDeg,
-          rotorDeg:mode==='rotor'?Math.min(skyTime-travel.start,travel.end-travel.start)*1440:0};
+          rotorDeg:mode==='rotor'?Math.min(skyTime-travel.start,travel.end-travel.start)*1440:
+            mode==='water'?path.distanceCm*2.5:0};
         if (mode==='water') {
           const wave=Math.sin(skyTime*2.25)*(travel.intensity??1);
           worldPos={...worldPos,y:worldPos.y+wave*4};
@@ -2818,7 +2837,9 @@ export function evaluateWorldState(
       const {offset,tilt,channels,shadow}=effects;
       worldPos={x:worldPos.x+offset.x,y:worldPos.y+offset.y,z:worldPos.z+offset.z};
       worldRot={x:worldRot.x+tilt.x,y:worldRot.y+tilt.y,z:worldRot.z+tilt.z};
-      if (Object.keys(channels).length) state.custom={...state.custom,...channels};
+      for(const [key,value] of Object.entries(channels)) {
+        state.custom={...state.custom,[key]:key.endsWith('Ratio')?clamp01Num(value):value};
+      }
       if (channels.openRatio!==undefined) {
         state.openRatio=clamp01Num(channels.openRatio);
         state.openAngleDeg=state.openRatio*90;

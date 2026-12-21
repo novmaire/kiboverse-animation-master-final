@@ -75,6 +75,8 @@ import {
   isSafeWorldAssetUrl,
   sanitizeEpisodeWorldState,
   validateEpisodeWorld,
+  validateCinematicReferences,
+  validateRawWorldInput,
 } from './worldEngine';
 
 const LUMI_PERMANENT_CHARACTER_ID = STANDARD_MAIN_PRESET_ID;
@@ -1292,6 +1294,21 @@ export function inspectStoryboardPreflight(
       });
     }
   });
+
+  if (rawWorld?.cinematicCues!==undefined) {
+    const world=sanitizeEpisodeWorldState(rawWorld);
+    const actors=new Set(castIdSet);
+    for(const scene of input.scenes)for(const shot of scene.shots)
+      for(const placement of shot.castPlacements??[])if(placement.actorId)actors.add(placement.actorId);
+    const issues=[
+      ...validateRawWorldInput({cinematicCues:rawWorld.cinematicCues}),
+      ...validateCinematicReferences(world,actors,shotIdSet),
+    ];
+    for(const issue of issues)fatalErrors.push({
+      category:'fatal',code:'invalid_cinematic_cue',field:'world.cinematicCues',
+      sourceRef:issue.cueId,shotId:issue.shotId,message:issue.message,
+    });
+  }
 
   // Validate world propCues operations & anchors
   if (rawWorld && Array.isArray(rawWorld.propCues)) {

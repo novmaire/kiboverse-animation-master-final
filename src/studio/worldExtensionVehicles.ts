@@ -46,7 +46,7 @@ const pickupSeats=[[-39,87,91],[39,87,91]] as const;
 const pickupParts:Part[]=[
   box(0,53,0,177,45,479,'#586C79'),box(0,91,174,181,36,129,'#718D9B'),
   box(0,79,-146,171,8,172,charcoal),box(0,111,-233,183,61,9,'#586C79'),
-  box(0,174,68,178,6,169,'#718D9B'),box(0,140,149,163,52,5,glazing,'glass',xyz(-14,0,0)),
+  {...box(0,174,68,178,6,169,'#718D9B'),partRole:'cabin_roof'},box(0,140,149,163,52,5,glazing,'glass',xyz(-14,0,0)),
   box(0,144,-17,167,48,5,glazing,'glass'),box(0,117,125,159,10,24,charcoal),
   ...seats(pickupSeats),steering(-38,129,127),
   ...[-1,1].flatMap(side=>{

@@ -116,6 +116,7 @@ export interface MotionTargetRef {
   actorId?: string | null;
   targetCm?: Vec3Cm | null;
   hand?: 'left' | 'right' | 'both';
+  contactMode?: 'palm' | 'tip';
   anchor?: string;
   /** P2.3: target world prop instance ID for IK/contact */
   propInstanceId?: string | null;
@@ -794,6 +795,7 @@ export interface WorldPropCue {
   actorId?: string | null;
   hand?: 'left' | 'right';
   anchorId?: string | null;
+  contactPositionCm?: Vec3Cm;
   targetPositionCm?: Vec3Cm;
   targetRotationDeg?: Vec3Cm;
   openAngleDeg?: number;

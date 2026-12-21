@@ -1187,12 +1187,16 @@ export function buildParametricPropGroup(prop: EvaluatedPropInstance): THREE.Gro
           THREE.MathUtils.degToRad(part.rotationDeg.z)
         );
       }
-      if(part.motion){
+      const motion=part.motion??(part.partRole==='cabin_door'?{
+        channel:'doorRatio' as const,pivotCm:{...part.positionCm,z:part.positionCm.z+part.sizeCm.z*.43},
+        rotationDeg:{x:0,y:part.positionCm.x<0?68:-68,z:0},
+      }:undefined);
+      if(motion){
         const hinge=new THREE.Group();
-        const origin=part.motion.pivotCm??part.positionCm;
+        const origin=motion.pivotCm??part.positionCm;
         hinge.position.set(cmToRig(origin.x),cmToRig(origin.y),cmToRig(origin.z));
         root.add(hinge);hinge.add(mesh);mesh.position.sub(hinge.position);
-        (root.userData.mechanisms??=[]).push({hinge,origin,motion:part.motion,mesh});
+        (root.userData.mechanisms??=[]).push({hinge,origin,motion,mesh});
       }
       if(part.partRole==='wheel'||part.partRole==='steering'||part.partRole==='cabin_roof'||part.partRole==='cabin_door'){
         const parts=(root.userData.vehicleParts??={});

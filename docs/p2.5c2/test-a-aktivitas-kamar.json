@@ -1,0 +1,269 @@
+{
+  "schema": "kiboverse-structured-storyboard-v2",
+  "schemaVersion": 2,
+  "episodeId": "p25c2-a",
+  "episodeTitle": "Pagi di kamar Kibo",
+  "genre": "Fantasi",
+  "scriptText": "Pagi di kamar Kibo",
+  "cast": [
+    {
+      "castId": "kibo",
+      "name": "Kibo",
+      "kind": "library",
+      "sourceCharacterId": "char-1797480322252-b4imh"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "kamar",
+      "title": "Kamar",
+      "locationId": "kamar",
+      "shots": [
+        {
+          "id": "bangun-dan-alarm",
+          "title": "Bangun dan alarm",
+          "durationSec": 3.2,
+          "castPlacements": [
+            {
+              "castId": "kibo",
+              "positionCm": {
+                "x": -16,
+                "y": 0,
+                "z": 18
+              },
+              "yawDeg": 0,
+              "targetPropInstanceId": "bed",
+              "initialPose": "lie_down"
+            }
+          ],
+          "cameraSpec": {
+            "shotType": "medium_wide",
+            "moveType": "static",
+            "verticalFovDeg": 45,
+            "positionCm": {
+              "x": 363,
+              "y": 220,
+              "z": -106
+            },
+            "targetCm": {
+              "x": 0,
+              "y": 75,
+              "z": 14
+            },
+            "aspect": 0.5625
+          }
+        },
+        {
+          "id": "keluar-kamar",
+          "title": "Keluar kamar",
+          "durationSec": 1.6,
+          "castPlacements": [
+            {
+              "castId": "kibo",
+              "positionCm": {
+                "x": 88,
+                "y": 0,
+                "z": 46
+              },
+              "yawDeg": 60,
+              "motionId": "walk",
+              "pathWaypointsCm": [
+                {
+                  "x": 88,
+                  "y": 0,
+                  "z": 46
+                },
+                {
+                  "x": 179,
+                  "y": 0,
+                  "z": 55
+                },
+                {
+                  "x": 299,
+                  "y": 0,
+                  "z": 55
+                }
+              ]
+            }
+          ],
+          "cameraSpec": {
+            "shotType": "wide",
+            "moveType": "static",
+            "verticalFovDeg": 45,
+            "positionCm": {
+              "x": 233,
+              "y": 164,
+              "z": 531
+            },
+            "targetCm": {
+              "x": 201,
+              "y": 89,
+              "z": 60
+            },
+            "aspect": 0.5625
+          }
+        }
+      ]
+    }
+  ],
+  "motionCues": [
+    {
+      "cueId": "wakeup",
+      "actorId": "kibo",
+      "motionId": "wake_up",
+      "startSec": 0.65,
+      "endSec": 2.02,
+      "blendInSec": 0.1,
+      "blendOutSec": 0.18
+    },
+    {
+      "cueId": "looks-alarm",
+      "actorId": "kibo",
+      "motionId": "look_turn",
+      "startSec": 0.26,
+      "endSec": 1.05,
+      "layer": "head",
+      "targetRef": {
+        "targetCm": {
+          "x": -66,
+          "y": 64,
+          "z": 46
+        }
+      },
+      "blendOutSec": 0.15
+    },
+    {
+      "cueId": "sits",
+      "actorId": "kibo",
+      "motionId": "sit",
+      "startSec": 2.05,
+      "endSec": 2.5,
+      "layer": "base",
+      "targetRef": {
+        "propInstanceId": "bed",
+        "anchorId": "bed_seat"
+      }
+    },
+    {
+      "cueId": "stands",
+      "actorId": "kibo",
+      "motionId": "stand_up",
+      "startSec": 2.5,
+      "endSec": 3.18,
+      "targetRef": {
+        "propInstanceId": "bed",
+        "anchorId": "bed_seat"
+      }
+    }
+  ],
+  "world": {
+    "schemaVersion": 1,
+    "locations": [
+      {
+        "locationId": "kamar",
+        "name": "Kamar tidur",
+        "kind": "interior",
+        "originCm": {
+          "x": -480,
+          "y": 0,
+          "z": -480
+        },
+        "sizeCm": {
+          "x": 960,
+          "y": 340,
+          "z": 960
+        },
+        "floorLevelCm": 0,
+        "hasCeiling": false,
+        "wallThicknessCm": 14,
+        "floorTextureKind": "wood",
+        "defaultLightingProfileId": "interior_siang"
+      }
+    ],
+    "propDefinitions": [],
+    "propInstances": [
+      {
+        "locationId": "kamar",
+        "instanceId": "bed",
+        "propId": "prop_bed_single",
+        "positionCm": {
+          "x": -16,
+          "y": 0,
+          "z": 0
+        }
+      },
+      {
+        "locationId": "kamar",
+        "instanceId": "nightstand",
+        "propId": "prop_nightstand_wood",
+        "positionCm": {
+          "x": -80,
+          "y": 0,
+          "z": 46
+        }
+      },
+      {
+        "locationId": "kamar",
+        "instanceId": "alarm",
+        "propId": "prop_alarm_clock_round",
+        "positionCm": {
+          "x": -66,
+          "y": 50,
+          "z": 46
+        },
+        "initialState": {
+          "ringing": true
+        }
+      },
+      {
+        "locationId": "kamar",
+        "instanceId": "desk",
+        "propId": "prop_desk_wood",
+        "positionCm": {
+          "x": 235,
+          "y": 0,
+          "z": -270
+        }
+      },
+      {
+        "locationId": "kamar",
+        "instanceId": "door",
+        "propId": "prop_door_interior",
+        "positionCm": {
+          "x": 337,
+          "y": 0,
+          "z": 122
+        },
+        "rotationDeg": {
+          "x": 0,
+          "y": 90,
+          "z": 0
+        }
+      }
+    ],
+    "propCues": [
+      {
+        "cueId": "alarm-button",
+        "targetInstanceId": "alarm",
+        "operation": "press",
+        "startSec": 1.14,
+        "endSec": 1.75,
+        "actorId": "kibo",
+        "anchorId": "button",
+        "contactTimeSec": 1.56
+      },
+      {
+        "cueId": "door-open",
+        "targetInstanceId": "door",
+        "operation": "open",
+        "startSec": 3.23,
+        "endSec": 4.32,
+        "from": 0,
+        "to": 1,
+        "ikEnabled": false
+      }
+    ],
+    "cinematicCues": [],
+    "fantasyCues": []
+  }
+}

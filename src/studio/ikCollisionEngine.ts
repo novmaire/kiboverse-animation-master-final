@@ -807,6 +807,7 @@ export interface EvaluatedWorldActorFrame extends EvaluatedActorFrame {
   ikResults: ArmIkSolveResult[];
   seatedPropInstanceId: string | null;
   cinematicTiltDeg?: Vec3Cm;
+  cinematicClockSec?: number;
 }
 
 export interface EvaluatedWorldProductionFrame extends Omit<EvaluatedProductionFrame, 'actors'> {
@@ -855,6 +856,39 @@ function sweepWaypointPath(
  * 1. episode time -> 2. location/prop state -> 3. base motion + expression ->
  * 4. root/path & swept collision -> 5. IK & contact -> 6. world transforms (FK + attached props).
  */
+function alignFootContact(
+  member: EpisodeCastMember,pos:Vec3Cm,yaw:number,input:PoseParams,side:'L'|'R',target:Vec3Cm,strength:number,
+):PoseParams {
+  const hip=side==='L'?'lL':'lR',knee=side==='L'?'kL':'kR',ankle=side==='L'?'fLx':'fRx';
+  let pose={...input};
+  const rad=THREE.MathUtils.degToRad(yaw);
+  const sole=(candidate:PoseParams)=>{
+    const fk=computeActorRigFK(member,pos,yaw,candidate);
+    const f=side==='L'?fk.soleLCm:fk.soleRCm;
+    return {y:f.y,z:f.x*Math.sin(rad)+f.z*Math.cos(rad)};
+  };
+  const reference=sole(pose);
+  const targetZ=target.x*Math.sin(rad)+target.z*Math.cos(rad);
+  const maxStep=.24*strength;
+  for(let i=0;i<3;i++){
+    const current=sole(pose), ey=target.y-current.y, ez=targetZ-current.z;
+    if(Math.hypot(ey,ez)<1.1)break;
+    const h=sole({...pose,[hip]:(pose[hip]??0)+.02}),k=sole({...pose,[knee]:(pose[knee]??0)+.02});
+    const a=(h.y-current.y)/.02,b=(k.y-current.y)/.02,c=(h.z-current.z)/.02,d=(k.z-current.z)/.02;
+    const aa=a*a+c*c+120,bb=b*b+d*d+120,ab=a*b+c*d,det=aa*bb-ab*ab;
+    const r=a*ey+c*ez,q=b*ey+d*ez;
+    const adjustH=clampNum((r*bb-q*ab)/det,-maxStep,maxStep);
+    const adjustK=clampNum((q*aa-r*ab)/det,-maxStep,maxStep);
+    const candidate=clampPoseJointLimits({...pose,[hip]:(pose[hip]??0)+adjustH,[knee]:(pose[knee]??0)+adjustK,
+      [ankle]:(pose[ankle]??0)-adjustH-adjustK});
+    const after=sole(candidate);
+    if(Math.hypot(target.y-after.y,targetZ-after.z)>=Math.hypot(ey,ez))break;
+    pose=candidate;
+  }
+  const after=sole(pose);
+  return Math.hypot(target.y-after.y,targetZ-after.z)<Math.hypot(target.y-reference.y,targetZ-reference.z)?pose:input;
+}
+
 function translateCarrierPoint(prop: EvaluatedWorldState['props'][number], point:Vec3Cm):Vec3Cm {
   const base=prop.def?.dimensionsCm??prop.dimensionsCm;
   const rad=THREE.MathUtils.degToRad;
@@ -1143,7 +1177,7 @@ export function evaluateWorldProductionFrame(
     const rideProp=effects?.ride?.propInstanceId;
     if (rideProp) ignoredColliders.add(rideProp);
     const layoutTarget=pl?.targetPropInstanceId&&world.propsById[pl.targetPropInstanceId];
-    if (layoutTarget&&layoutTarget.category==='bed'&&af.activeMotionIds.some(id=>id==='lie_down'||id==='wake_up')) {
+    if (layoutTarget&&layoutTarget.category==='bed'&&(af.groundingMode==='reclined'||af.activeMotionIds.some(id=>id==='lie_down'||id==='wake_up'))) {
       ignoredColliders.add(layoutTarget.instanceId);
     }
 
@@ -1297,11 +1331,20 @@ export function evaluateWorldProductionFrame(
         if (carrier.propId==='p25bx_elevator') {
           support.y+=160*carrier.dimensionsCm.y/dimensions.y*Number(carrier.state.custom?.liftRatio??0);
         } else if (carrier.propId==='p25bx_escalator'&&exit) {
-          support=blendCm(anchor.positionCm,exit.positionCm,clampNum(Number(carrier.state.custom?.stepRatio??0),0,1));
+          const tread=carrier.def?.parts?.find(part=>part.motion?.channel==='stepRatio'&&part.motion.cyclePhase===0);
+          const travel=tread?.motion?.translationCm;
+          const u=clampNum(Number(carrier.state.custom?.stepRatio??0),0,.998);
+          support=tread&&travel?translateCarrierPoint(carrier,{x:tread.positionCm.x+travel.x*u,
+            y:tread.positionCm.y+tread.sizeCm.y*.5+travel.y*u,z:tread.positionCm.z+travel.z*u})
+            :blendCm(anchor.positionCm,exit.positionCm,u);
         }
         rideSeat=anchor.anchor.type==='seat'?anchor:undefined;
         const elevation=rideSeat?(carrier.def?.interactionAnchors?.find(a=>a.type==='entry')?.localPositionCm.y??0):0;
-        const mount=rideSeat?{...support,y:carrier.positionCm.y+elevation*carrier.dimensionsCm.y/dimensions.y}:support;
+        let mount=rideSeat?{...support,y:carrier.positionCm.y+elevation*carrier.dimensionsCm.y/dimensions.y}:support;
+        if(!rideSeat&&inWeight>.98){
+          const base=computeActorRigFK(wa.base.member,mount,carrier.rotationDeg.y,pose);
+          mount={...mount,y:mount.y+clampNum(mount.y-Math.min(base.soleLCm.y,base.soleRCm.y),-8,8)};
+        }
         let dismount=exit?.positionCm;
         if(dismount&&carrier.propId==='p25bx_elevator') dismount={...dismount,y:support.y};
         wa.posCm=blendCm(wa.posCm,mount,inWeight);
@@ -1316,6 +1359,10 @@ export function evaluateWorldProductionFrame(
           pose.lR=lerpNum(pose.lR??0,-1.34,ridingWeight);
           pose.kL=lerpNum(pose.kL??0,1.42,ridingWeight);
           pose.kR=lerpNum(pose.kR??0,1.42,ridingWeight);
+          if(rideSeat.anchor.anchorId==='driver_seat') for(const [side,token] of [['L','left'],['R','right']] as const){
+            const pedal=Object.values(carrier.anchorsWorld).find(a=>a.anchor.anchorId.includes('pedal')&&a.anchor.anchorId.includes(token));
+            if(pedal)pose=alignFootContact(wa.base.member,wa.posCm,wa.yawDeg,pose,side,pedal.positionCm,ridingWeight);
+          }
         }
       }
     }
@@ -1363,6 +1410,18 @@ export function evaluateWorldProductionFrame(
       }
     }
 
+    const bedRef=wa.placement?.targetPropInstanceId;
+    const bed=bedRef?world.propsById[bedRef]:undefined;
+    if (bed?.category==='bed'&&wa.base.groundingMode==='reclined'&&Math.abs(pose.hipsRx??0)>.12) {
+      const recline=clampNum(Math.abs(pose.hipsRx??0)/1.46,0,1);
+      const support=Object.values(bed.anchorsWorld).find(anchor=>anchor.anchor.type==='seat');
+      const sample=computeActorRigFK(wa.base.member,wa.posCm,wa.yawDeg,pose);
+      const surfaceY=(support?.positionCm.y??bed.worldMaxCm.y);
+      const backY=Math.min(sample.hipsCm.y,sample.shoulderLCm.y,sample.shoulderRCm.y)-wa.metrics.torsoDepthCm*.48;
+      const adjust=clampNum(surfaceY-backY,-wa.metrics.heightCm*.55,wa.metrics.heightCm*.55);
+      pose.y=(pose.y??0)+cmToRig(adjust*recline)/wa.metrics.scaleY;
+    }
+
     // 5b. Two-bone arm IK from active world prop cues
     const actorInteractions: ActivePropCueInteraction[] = world.activeInteractions.filter(
       (ix) => ix.actorId === wa.base.actorId && ix.ikEnabled
@@ -1376,7 +1435,7 @@ export function evaluateWorldProductionFrame(
         (ix.anchorId && prop.anchorsWorld[ix.anchorId]) ||
         Object.values(prop.anchorsWorld)[0] ||
         null;
-      const targetCm: Vec3Cm = anchorEntry
+      const targetCm: Vec3Cm = ix.contactPositionCm ? {...ix.contactPositionCm} : anchorEntry
         ? { ...anchorEntry.positionCm }
         : {
             x: prop.positionCm.x,
@@ -1384,7 +1443,7 @@ export function evaluateWorldProductionFrame(
             z: prop.positionCm.z,
           };
       // If pressing an alarm button, track slight depression at contact
-      if (ix.operation === 'press' && prop.category === 'alarm_clock') {
+      if (!ix.contactPositionCm && ix.operation === 'press' && prop.category === 'alarm_clock') {
         targetCm.y -= (prop.state.pressedRatio ?? 0) * 1.8;
       }
       const hand = ix.hand;
@@ -1410,13 +1469,16 @@ export function evaluateWorldProductionFrame(
     const wheelPart=carrier?.def?.parts?.find(part=>part.partRole==='steering'||part.motion?.channel==='steeringDeg');
     const wheelAnchor=carrier&&(Object.values(carrier.anchorsWorld).find(anchor=>/steer/.test(anchor.anchor.anchorId))??
       (wheelPart?{positionCm:translateCarrierPoint(carrier,wheelPart.motion?.pivotCm??wheelPart.positionCm)}:undefined));
-    if (rideSeat?.anchor.anchorId==='driver_seat'&&wheelAnchor&&ridingWeight>.1) {
+    if (rideSeat?.anchor.anchorId==='driver_seat'&&carrier&&ridingWeight>.1) {
+      if(wheelAnchor)pose.tx=lerpNum(pose.tx??0,.16,ridingWeight);
       const yaw=THREE.MathUtils.degToRad(wa.yawDeg);
-      for(const [hand,side] of [['left',-1],['right',1]] as const){
+      for(const [hand,side] of [['left',1],['right',-1]] as const){
         if(solvedHands.has(hand))continue;
-        const wheel=wheelAnchor.positionCm;
-        const result=solveTwoBoneArmIkOnPose(wa.base.member,wa.posCm,wa.yawDeg,pose,hand,
-          {x:wheel.x+Math.cos(yaw)*13*side,y:wheel.y,z:wheel.z-Math.sin(yaw)*13*side},ridingWeight,'palm',false);
+        const explicit=carrier.anchorsWorld['handlebar_'+hand]?.positionCm;
+        const wheel=wheelAnchor?.positionCm;
+        const target=explicit??(wheel?{x:wheel.x+Math.cos(yaw)*13*side,y:wheel.y,z:wheel.z-Math.sin(yaw)*13*side}:undefined);
+        if(!target)continue;
+        const result=solveTwoBoneArmIkOnPose(wa.base.member,wa.posCm,wa.yawDeg,pose,hand,target,ridingWeight,'palm',false);
         pose=result.pose;ikResults.push(result.result);solvedHands.add(hand);
       }
     }
@@ -1456,7 +1518,7 @@ export function evaluateWorldProductionFrame(
         continue;
       }
       const w = cueEnvelopeWeight(wa.clockSec, cue.startSec, cue.endSec, cue.blendInSec, cue.blendOutSec);
-      const solved = solveTwoBoneArmIkOnPose(wa.base.member, wa.posCm, wa.yawDeg, pose, hand, targetCm, w, 'tip', true);
+      const solved = solveTwoBoneArmIkOnPose(wa.base.member, wa.posCm, wa.yawDeg, pose, hand, targetCm, w, cue.targetRef.contactMode??'tip', true);
       pose = solved.pose;
       ikResults.push(solved.result);
       solvedHands.add(hand);
@@ -1464,12 +1526,23 @@ export function evaluateWorldProductionFrame(
     }
 
     // 5d. Grounding / foot-sole contact guard (skip when airborne or lying down)
-    const isLying = wa.base.activeMotionIds.includes('lie_down') || wa.base.activeMotionIds.includes('wake_up');
+    const isLying = wa.base.groundingMode==='reclined'||wa.base.activeMotionIds.includes('lie_down') || wa.base.activeMotionIds.includes('wake_up');
     if (ridingWeight<.01 && !ride && wa.base.groundingMode !== 'airborne' && !isLying && !world.location?.environment?.hoverCm) {
       const fkCheck = computeActorRigFK(wa.base.member, wa.posCm, wa.yawDeg, pose);
-      const minSoleY = Math.min(fkCheck.soleLCm.y, fkCheck.soleRCm.y);
+      if(floorSupports.length || world.location?.stairs?.length){
+        for(const [side,foot] of [['L',fkCheck.soleLCm],['R',fkCheck.soleRCm]] as const){
+          const targetY=sampleEvaluatedGroundCm(world.location,floorSupports,foot.x,foot.z,foot.y);
+          const gap=targetY-foot.y;
+          if(gap>1&&gap<wa.metrics.heightCm*.16){
+            pose=alignFootContact(wa.base.member,wa.posCm,wa.yawDeg,pose,side,{...foot,y:targetY},.82);
+          }
+        }
+      }
+      const corrected=pose!==wa.pose&&(floorSupports.length||world.location?.stairs?.length)
+        ?computeActorRigFK(wa.base.member,wa.posCm,wa.yawDeg,pose):fkCheck;
+      const minSoleY = Math.min(corrected.soleLCm.y, corrected.soleRCm.y);
       const floorY = hasWorld ? sampleEvaluatedGroundCm(world.location,floorSupports,wa.posCm.x,wa.posCm.z,wa.posCm.y) : wa.posCm.y;
-      const supportLift=hasWorld?Math.max(...[fkCheck.soleLCm,fkCheck.soleRCm].map(foot=>
+      const supportLift=hasWorld?Math.max(...[corrected.soleLCm,corrected.soleRCm].map(foot=>
         sampleEvaluatedGroundCm(world.location,floorSupports,foot.x,foot.z,wa.posCm.y)-foot.y)):0;
       const boundedLift=Math.min(supportLift,wa.metrics.heightCm*.13);
       if (minSoleY < floorY - 0.35 || boundedLift>.35) {
@@ -1495,8 +1568,17 @@ export function evaluateWorldProductionFrame(
     }
     const fk = computeActorRigFK(wa.base.member, wa.posCm, wa.yawDeg, pose);
     const tilt=wa.effects?.tilt;
-    if (tilt&&(tilt.x||tilt.z)) for(const point of Object.values(fk))
-      Object.assign(point,orientCinematicPoint(point,wa.posCm,wa.yawDeg,tilt));
+    if (tilt&&(tilt.x||tilt.z)) {
+      const {minCm,maxCm}=fk;
+      const corners=[minCm.x,maxCm.x].flatMap(x=>[minCm.y,maxCm.y].flatMap(y=>
+        [minCm.z,maxCm.z].map(z=>orientCinematicPoint({x,y,z},wa.posCm,wa.yawDeg,tilt))));
+      for(const point of Object.values(fk)) if('x' in point&&point!==minCm&&point!==maxCm)
+        Object.assign(point,orientCinematicPoint(point,wa.posCm,wa.yawDeg,tilt));
+      for(const axis of ['x','y','z'] as const){
+        minCm[axis]=Math.min(...corners.map(p=>p[axis]));
+        maxCm[axis]=Math.max(...corners.map(p=>p[axis]));
+      }
+    }
     fkByActorId.set(wa.base.actorId, fk);
 
     finalActors.push({
@@ -1516,8 +1598,9 @@ export function evaluateWorldProductionFrame(
       blockedBy: wa.blockedBy,
       reachFailed,
       ikResults,
-      seatedPropInstanceId: wa.seatedPropInstanceId ?? (rideSeat?carrier?.instanceId??null:null),
+      seatedPropInstanceId: wa.seatedPropInstanceId ?? (rideSeat&&ridingWeight>.5?carrier?.instanceId??null:null),
       cinematicTiltDeg: tilt,
+      cinematicClockSec:wa.effects?wa.clockSec:undefined,
     });
   }
 
@@ -1552,7 +1635,8 @@ export function evaluateWorldProductionFrame(
     }else{
       prop.positionCm={x:Number(palm.x.toFixed(2)),y:Number((palm.y-offsetY*.5).toFixed(2)),z:Number(palm.z.toFixed(2))};
     }
-    prop.rotationDeg = { x: 0, y: ownerActor.yawDeg, z: 0 };
+    prop.rotationDeg = { x: ownerActor.cinematicTiltDeg?.x??0, y: ownerActor.yawDeg, z: ownerActor.cinematicTiltDeg?.z??0 };
+    for(const anchor of gripAnchors)anchor.positionCm=translateCarrierPoint(prop,anchor.anchor.localPositionCm);
     const hx = prop.dimensionsCm.x * 0.5;
     const hz = prop.dimensionsCm.z * 0.5;
     prop.worldMinCm = { x: prop.positionCm.x - hx, y: prop.positionCm.y, z: prop.positionCm.z - hz };

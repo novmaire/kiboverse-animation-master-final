@@ -1,0 +1,346 @@
+{
+  "schema": "kiboverse-structured-storyboard-v2",
+  "schemaVersion": 2,
+  "episodeId": "p25c2-d",
+  "episodeTitle": "Pergerakan rig hewan dan monster",
+  "genre": "Fantasi",
+  "scriptText": "Pergerakan rig hewan dan monster",
+  "cast": [
+    {
+      "castId": "kibo",
+      "name": "Kibo",
+      "kind": "library",
+      "sourceCharacterId": "char-1797480322252-b4imh"
+    },
+    {
+      "castId": "kucing",
+      "name": "Kucing",
+      "creature": {
+        "assetId": "cat-tabby"
+      }
+    },
+    {
+      "castId": "burung",
+      "name": "Burung",
+      "creature": {
+        "assetId": "bird-sparrow"
+      }
+    },
+    {
+      "castId": "ikan",
+      "name": "Ikan",
+      "creature": {
+        "assetId": "fish-koi"
+      }
+    },
+    {
+      "castId": "laba",
+      "name": "Laba",
+      "creature": {
+        "assetId": "giant-spider"
+      }
+    },
+    {
+      "castId": "bayangan",
+      "name": "Bayangan",
+      "creature": {
+        "assetId": "shadow-being"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "tepi",
+      "title": "Tepi",
+      "locationId": "tepi",
+      "shots": [
+        {
+          "id": "hewan-di-tepi-kolam",
+          "title": "Hewan di tepi kolam",
+          "durationSec": 2.5,
+          "castPlacements": [
+            {
+              "castId": "kibo",
+              "positionCm": {
+                "x": -190,
+                "y": 0,
+                "z": 45
+              },
+              "yawDeg": 18
+            },
+            {
+              "castId": "kucing",
+              "positionCm": {
+                "x": -110,
+                "y": 0,
+                "z": 10
+              },
+              "creatureMotion": "walk",
+              "pathWaypointsCm": [
+                {
+                  "x": -110,
+                  "y": 0,
+                  "z": 10
+                },
+                {
+                  "x": 14,
+                  "y": 0,
+                  "z": 10
+                }
+              ]
+            },
+            {
+              "castId": "burung",
+              "positionCm": {
+                "x": -115,
+                "y": 188,
+                "z": 16
+              },
+              "creatureMotion": "fly",
+              "pathWaypointsCm": [
+                {
+                  "x": -115,
+                  "y": 188,
+                  "z": 16
+                },
+                {
+                  "x": 112,
+                  "y": 245,
+                  "z": 40
+                }
+              ]
+            },
+            {
+              "castId": "ikan",
+              "positionCm": {
+                "x": -50,
+                "y": 15,
+                "z": 124
+              },
+              "creatureMotion": "swim",
+              "pathWaypointsCm": [
+                {
+                  "x": -50,
+                  "y": 15,
+                  "z": 124
+                },
+                {
+                  "x": 110,
+                  "y": 20,
+                  "z": 121
+                }
+              ]
+            }
+          ],
+          "cameraSpec": {
+            "shotType": "wide",
+            "moveType": "static",
+            "verticalFovDeg": 41,
+            "positionCm": {
+              "x": 0,
+              "y": 256,
+              "z": 640
+            },
+            "targetCm": {
+              "x": -27,
+              "y": 117,
+              "z": 20
+            },
+            "aspect": 0.5625,
+            "subjectRef": {
+              "kind": "point",
+              "positionCm": {
+                "x": 0,
+                "y": 115,
+                "z": 0
+              }
+            }
+          }
+        },
+        {
+          "id": "monster-menelusuri-jalur",
+          "title": "Monster menelusuri jalur",
+          "durationSec": 2.5,
+          "castPlacements": [
+            {
+              "castId": "laba",
+              "positionCm": {
+                "x": -140,
+                "y": 0,
+                "z": 6
+              },
+              "creatureMotion": "prowl",
+              "pathWaypointsCm": [
+                {
+                  "x": -140,
+                  "y": 0,
+                  "z": 6
+                },
+                {
+                  "x": -112,
+                  "y": 0,
+                  "z": 117
+                }
+              ]
+            },
+            {
+              "castId": "bayangan",
+              "positionCm": {
+                "x": 94,
+                "y": 0,
+                "z": -25
+              },
+              "creatureMotion": "walk",
+              "pathWaypointsCm": [
+                {
+                  "x": 94,
+                  "y": 0,
+                  "z": -25
+                },
+                {
+                  "x": 90,
+                  "y": 0,
+                  "z": 135
+                }
+              ],
+              "creatureExpression": "threatening"
+            }
+          ],
+          "cameraSpec": {
+            "shotType": "wide",
+            "moveType": "static",
+            "verticalFovDeg": 41,
+            "positionCm": {
+              "x": -80,
+              "y": 280,
+              "z": 820
+            },
+            "targetCm": {
+              "x": -15,
+              "y": 100,
+              "z": 75
+            },
+            "aspect": 0.5625,
+            "subjectRef": {
+              "kind": "actor",
+              "id": "bayangan"
+            },
+            "secondarySubjectRef": {
+              "kind": "actor",
+              "id": "laba"
+            },
+            "tracking": {
+              "fitSubject": true,
+              "dampingSec": 0.1,
+              "leadSec": 0.18
+            },
+            "fallbackWaypointsCm": [
+              {
+                "x": -80,
+                "y": 301,
+                "z": 875
+              },
+              {
+                "x": 310,
+                "y": 274,
+                "z": 820
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "motionCues": [],
+  "world": {
+    "schemaVersion": 1,
+    "locations": [
+      {
+        "locationId": "tepi",
+        "name": "Lembah",
+        "kind": "exterior",
+        "originCm": {
+          "x": -1050,
+          "y": 0,
+          "z": -1050
+        },
+        "sizeCm": {
+          "x": 2100,
+          "y": 340,
+          "z": 2100
+        },
+        "floorLevelCm": 0,
+        "hasCeiling": false,
+        "wallThicknessCm": 14,
+        "floorTextureKind": "grass",
+        "defaultLightingProfileId": "siang_outdoor",
+        "modules": [
+          {
+            "id": "kolam",
+            "kind": "box",
+            "role": "detail",
+            "material": "water",
+            "colorHex": "#478799",
+            "solid": false,
+            "centerCm": {
+              "x": 36,
+              "y": 8,
+              "z": 166
+            },
+            "sizeCm": {
+              "x": 343,
+              "y": 8,
+              "z": 154
+            }
+          }
+        ]
+      }
+    ],
+    "propDefinitions": [],
+    "propInstances": [
+      {
+        "locationId": "tepi",
+        "instanceId": "pohon-0",
+        "propId": "p25b_maple",
+        "positionCm": {
+          "x": -255,
+          "y": 0,
+          "z": -225
+        }
+      },
+      {
+        "locationId": "tepi",
+        "instanceId": "pohon-1",
+        "propId": "p25b_maple",
+        "positionCm": {
+          "x": 154,
+          "y": 0,
+          "z": -286
+        }
+      },
+      {
+        "locationId": "tepi",
+        "instanceId": "pohon-2",
+        "propId": "p25b_maple",
+        "positionCm": {
+          "x": -26,
+          "y": 0,
+          "z": -345
+        }
+      },
+      {
+        "locationId": "tepi",
+        "instanceId": "pohon-3",
+        "propId": "p25b_maple",
+        "positionCm": {
+          "x": 323,
+          "y": 0,
+          "z": -309
+        }
+      }
+    ],
+    "propCues": [],
+    "cinematicCues": [],
+    "fantasyCues": []
+  }
+}

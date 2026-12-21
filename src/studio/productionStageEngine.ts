@@ -683,6 +683,7 @@ export function applyActorFrameToInstance(
   if (!af.visible) return;
 
   inst.rig.root.position.set(af.rigPosition[0], af.rigPosition[1], af.rigPosition[2]);
+  const motionClock='cinematicClockSec' in af&&typeof af.cinematicClockSec==='number'?af.cinematicClockSec:timeSec;
   const tilt='cinematicTiltDeg' in af?af.cinematicTiltDeg as {x:number;z:number}|undefined:undefined;
   inst.rig.root.rotation.set(THREE.MathUtils.degToRad(tilt?.x??0),af.yawRad,THREE.MathUtils.degToRad(tilt?.z??0));
   const scale=af.member.snapshotConfig.bodyScale;
@@ -725,14 +726,14 @@ export function applyActorFrameToInstance(
       });
     }
   } else if (af.expressionId === 'berbicara') {
-    const syll1 = Math.max(0, Math.sin(timeSec * 12.5));
-    const syll2 = Math.max(0, Math.sin(timeSec * 7.8 + 1.1));
+    const syll1 = Math.max(0, Math.sin(motionClock * 12.5));
+    const syll2 = Math.max(0, Math.sin(motionClock * 7.8 + 1.1));
     const mouthOpen = Number(
       Math.min(0.95, (0.2 + syll1 * 0.58 + syll2 * 0.22) * qIntensity).toFixed(2)
     );
-    const mouthO = Number((Math.max(0, Math.sin(timeSec * 4.4)) * 0.32 * qIntensity).toFixed(2));
+    const mouthO = Number((Math.max(0, Math.sin(motionClock * 4.4)) * 0.32 * qIntensity).toFixed(2));
     const mouthSmile = Number(
-      (0.42 + (Math.sin(timeSec * 3.1) * 0.22 - 0.07) * qIntensity).toFixed(2)
+      (0.42 + (Math.sin(motionClock * 3.1) * 0.22 - 0.07) * qIntensity).toFixed(2)
     );
     const lipKey = `fallback|${mouthOpen}|${mouthO}|${mouthSmile}`;
     if (lipKey !== inst.lastLipKey) {
@@ -752,7 +753,7 @@ export function applyActorFrameToInstance(
     }
     if (isNpcFace(af.member.snapshotConfig.faceStyle) &&
         (af.expressionId === 'berkedip' || af.expressionId === 'tertawa')) {
-      inst.rig.sampleNpcMotion?.(timeSec);
+      inst.rig.sampleNpcMotion?.(motionClock);
       inst.lastBlinkClosed = false;
       return;
     }
@@ -760,7 +761,7 @@ export function applyActorFrameToInstance(
       af.member.snapshotConfig.autoBlink &&
       af.expressionId !== 'wink' &&
       af.expressionId !== 'tertawa' &&
-      isDeterministicBlinkClosed(inst.actorId, timeSec);
+      isDeterministicBlinkClosed(inst.actorId, motionClock);
     if (blinkClosed !== inst.lastBlinkClosed) {
       inst.lastBlinkClosed = blinkClosed;
       if (blinkClosed) {

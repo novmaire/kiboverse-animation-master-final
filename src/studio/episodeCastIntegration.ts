@@ -1268,6 +1268,7 @@ export function normalizeRawMotionCue(
       ...(typeof tr.anchor === 'string' && tr.anchor.trim() ? { anchor: tr.anchor.trim() } : {}),
       ...(typeof tr.propInstanceId === 'string' ? { propInstanceId: tr.propInstanceId.trim() || null } : {}),
       ...(typeof tr.anchorId === 'string' ? { anchorId: tr.anchorId.trim() || null } : {}),
+      ...(tr.contactMode==='palm'||tr.contactMode==='tip'?{contactMode:tr.contactMode}:{}),
       ...(typeof tr.ikEnabled === 'boolean' ? { ikEnabled: tr.ikEnabled } : {}),
     };
   }

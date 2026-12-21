@@ -1,0 +1,208 @@
+{
+  "schema": "kiboverse-structured-storyboard-v2",
+  "schemaVersion": 2,
+  "episodeId": "p25c2-b",
+  "episodeTitle": "Smartphone berpindah tangan",
+  "genre": "Fantasi",
+  "scriptText": "Smartphone berpindah tangan",
+  "cast": [
+    {
+      "castId": "kibo",
+      "name": "Kibo",
+      "kind": "library",
+      "sourceCharacterId": "char-1797480322252-b4imh"
+    },
+    {
+      "castId": "lumi",
+      "name": "Lumi",
+      "kind": "library",
+      "sourceCharacterId": "builtin-lumi-standar-utama"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "ruang",
+      "title": "Ruang",
+      "locationId": "ruang",
+      "shots": [
+        {
+          "id": "ponsel-bertukar",
+          "title": "Ponsel bertukar",
+          "durationSec": 4.8,
+          "castPlacements": [
+            {
+              "castId": "kibo",
+              "positionCm": {
+                "x": -43,
+                "y": 0,
+                "z": 0
+              },
+              "yawDeg": 0,
+              "lookAtActorId": "lumi"
+            },
+            {
+              "castId": "lumi",
+              "positionCm": {
+                "x": 50,
+                "y": 0,
+                "z": 0
+              },
+              "yawDeg": 0,
+              "lookAtActorId": "kibo",
+              "expression": "senyum"
+            }
+          ],
+          "cameraSpec": {
+            "shotType": "two_shot",
+            "moveType": "static",
+            "verticalFovDeg": 41,
+            "positionCm": {
+              "x": 56,
+              "y": 147,
+              "z": 512
+            },
+            "targetCm": {
+              "x": 0,
+              "y": 98,
+              "z": 24
+            },
+            "aspect": 0.5625,
+            "secondarySubjectRef": {
+              "kind": "actor",
+              "id": "lumi"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "motionCues": [
+    {
+      "cueId": "screen",
+      "actorId": "kibo",
+      "motionId": "type_phone",
+      "startSec": 1.05,
+      "endSec": 2.6,
+      "layer": "upper_body",
+      "blendInSec": 0.24,
+      "blendOutSec": 0.28
+    },
+    {
+      "cueId": "extend",
+      "actorId": "kibo",
+      "motionId": "reach",
+      "startSec": 2.45,
+      "endSec": 3.41,
+      "layer": "upper_body",
+      "targetRef": {
+        "targetCm": {
+          "x": 3,
+          "y": 112,
+          "z": 45
+        },
+        "hand": "left",
+        "contactMode": "palm"
+      },
+      "blendInSec": 0.15,
+      "blendOutSec": 0.17
+    },
+    {
+      "cueId": "reply",
+      "actorId": "lumi",
+      "motionId": "hold_phone",
+      "startSec": 3.48,
+      "endSec": 4.8,
+      "layer": "upper_body",
+      "blendInSec": 0.22
+    }
+  ],
+  "world": {
+    "schemaVersion": 1,
+    "locations": [
+      {
+        "locationId": "ruang",
+        "name": "Ruang belajar",
+        "kind": "interior",
+        "originCm": {
+          "x": -625,
+          "y": 0,
+          "z": -625
+        },
+        "sizeCm": {
+          "x": 1250,
+          "y": 340,
+          "z": 1250
+        },
+        "floorLevelCm": 0,
+        "hasCeiling": false,
+        "wallThicknessCm": 14,
+        "floorTextureKind": "wood",
+        "defaultLightingProfileId": "interior_siang"
+      }
+    ],
+    "propDefinitions": [],
+    "propInstances": [
+      {
+        "locationId": "ruang",
+        "instanceId": "desk",
+        "propId": "prop_desk_wood",
+        "positionCm": {
+          "x": -60,
+          "y": 0,
+          "z": 98
+        }
+      },
+      {
+        "locationId": "ruang",
+        "instanceId": "phone",
+        "propId": "p25bx_smartphone",
+        "positionCm": {
+          "x": -23,
+          "y": 75,
+          "z": 71
+        }
+      },
+      {
+        "locationId": "ruang",
+        "instanceId": "back-chair",
+        "propId": "prop_chair_wood",
+        "positionCm": {
+          "x": -145,
+          "y": 0,
+          "z": -120
+        }
+      }
+    ],
+    "propCues": [
+      {
+        "cueId": "pickup",
+        "targetInstanceId": "phone",
+        "operation": "attach",
+        "startSec": 0.25,
+        "endSec": 1.12,
+        "actorId": "kibo",
+        "hand": "left",
+        "anchorId": "grip_left",
+        "contactTimeSec": 0.78
+      },
+      {
+        "cueId": "handoff",
+        "targetInstanceId": "phone",
+        "operation": "attach",
+        "startSec": 2.59,
+        "endSec": 3.5,
+        "actorId": "lumi",
+        "hand": "right",
+        "anchorId": "grip_right",
+        "contactTimeSec": 3.1,
+        "contactPositionCm": {
+          "x": 3,
+          "y": 112,
+          "z": 45
+        }
+      }
+    ],
+    "cinematicCues": [],
+    "fantasyCues": []
+  }
+}
