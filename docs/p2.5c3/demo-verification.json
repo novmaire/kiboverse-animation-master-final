@@ -1,0 +1,41 @@
+{
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "videoCodec": "h264",
+  "audioCodec": "aac",
+  "sampleRate": 48000,
+  "channels": 2,
+  "pixelFormat": "yuv420p",
+  "frames": 510,
+  "unplannedBlackFrames": 0,
+  "videoDurationSec": 17.0,
+  "audioDurationSec": 17.0,
+  "fileSizeBytes": 21055443,
+  "voiceSamples": [
+    {
+      "cueId": "vo-narator",
+      "speakerId": "narrator",
+      "plannedSec": 0.55,
+      "voicePlacementSec": 0.556,
+      "offsetMs": 6.0,
+      "correlation": 0.996
+    },
+    {
+      "cueId": "vo-kibo",
+      "speakerId": "kibo",
+      "plannedSec": 6.07,
+      "voicePlacementSec": 6.076,
+      "offsetMs": 6.0,
+      "correlation": 0.997
+    },
+    {
+      "cueId": "vo-lumi",
+      "speakerId": "lumi",
+      "plannedSec": 11.26,
+      "voicePlacementSec": 11.266,
+      "offsetMs": 6.0,
+      "correlation": 0.984
+    }
+  ]
+}

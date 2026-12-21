@@ -2,6 +2,16 @@
 
 Implementasi berangkat dari `9d522796428796f6fca914bdfaec1f09ce7eb0ab`. Branch `backup/p2.5c3-production` menyimpan commit dasar. Jalur produksi memakai scene, kamera dan evaluator timeline KIBOVERSE bersama Audio Studio, compositor subtitle dan encoder MP4 yang diperluas.
 
+## Demo produksi 17 detik
+
+Tiga shot menampilkan Kibo dan Lumi di ruang belajar. Shot pembuka memperlihatkan Kibo mendekati meja, shot kedua memperlihatkan serah terima ponsel, dan shot penutup memperlihatkan reaksi kedua karakter. Video mencampur VO Bahasa Indonesia, BGM, SFX dan ambience, dengan subtitle per grapheme yang tercetak pada gambar.
+
+- File berisi 510 frame, H.264 High yuv420p 1080 × 1920 pada 30 fps, dan AAC-LC stereo 48 kHz. Durasi video dan audio masing-masing 17,000 detik. Decode menemukan nol frame hitam tak terencana. Peak audio berada di −2,92 dBFS dengan nol sampel clipping.
+- Korelasi dengan WAV sumber mendeteksi masing-masing VO narator, Kibo dan Lumi pada +6 ms dari posisi yang direncanakan. Korelasi masing-masing 0,996, 0,997 dan 0,984.
+- Demo bergerak memakai fallback SwiftShader dengan raster 3D 540 × 960, kemudian dikompositkan dan dienkode pada 1080 × 1920. Contact sheet berasal dari frame file MP4 yang sama. Pada dua shot interaksi, sebagian lengan sesekali menyentuh atau melewati sisi frame vertikal.
+
+[MP4 demo](./demo.mp4) · [Contact sheet](./demo-frames.jpg) · [Hasil pemeriksaan independen](./demo-verification.json) · [Metadata ekspor](./demo-export.json) · [Storyboard contoh](./storyboard-produksi.json)
+
 ## Ekspor 120 detik
 
 Pengujian memakai satu shot indoor dengan kamera tetap. Raster 3D dan keluaran menggunakan 1080 × 1920. File berisi VO bahasa Indonesia di tiga titik, BGM, SFX, ambience dan subtitle burn-in. FFprobe memverifikasi H.264 yuv420p, 30 fps, AAC-LC stereo 48 kHz, serta durasi audio dan video masing-masing 120,000 detik. Decode independen memeriksa semua 3.600 frame dan menemukan nol frame hitam yang tidak direncanakan.

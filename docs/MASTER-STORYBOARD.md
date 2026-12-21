@@ -30,4 +30,4 @@ Koordinat dunia memakai +X ke kanan, +Y ke atas, dan +Z ke depan. `positionCm` a
 4. Di **Pemutar**, periksa audio, blocking, transisi kamera dan subtitle pada beberapa timecode. Koreksi cue, pilih preset subtitle atau impor konfigurasi sendiri. Gunakan **Sampul** untuk membuat cover dari frame 3D.
 5. Ekspor ZIP untuk backup. Untuk publikasi, pilih MP4 **Final 1080 × 1920** 30 fps dan periksa hasil bersuara. Mode draft 540 × 960 tersedia untuk peninjauan.
 
-[Contoh storyboard Kibo dan Lumi](./p2.5c3/storyboard-produksi.json) · [Pemetaan berkas VO contoh](./p2.5c3/storyboard-produksi-vo.json) · [Storyboard verifikasi 120 detik](./p2.5c3/storyboard-120-detik.json)
+[Contoh storyboard Kibo dan Lumi](./p2.5c3/storyboard-produksi.json) · [Pemetaan berkas VO contoh](./p2.5c3/storyboard-produksi-vo.json) · [MP4 demo produksi](./p2.5c3/demo.mp4) · [Storyboard verifikasi 120 detik](./p2.5c3/storyboard-120-detik.json) · [Laporan verifikasi](./p2.5c3/VERIFICATION.md)

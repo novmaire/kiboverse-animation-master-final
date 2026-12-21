@@ -1,0 +1,210 @@
+{
+  "result": {
+    "encoderPath": "server_ffmpeg",
+    "fileName": "pesan-untuk-lumi-1080x1920-30fps.mp4",
+    "fileSizeBytes": 21055443,
+    "mimeType": "video/mp4",
+    "previewUrl": "/api/export-mp4/jobs/mp4_1797837454879_2ec87bf7cfab/file",
+    "downloadUrl": "/api/export-mp4/jobs/mp4_1797837454879_2ec87bf7cfab/file?download=1",
+    "blob": null,
+    "serverJobId": "mp4_1797837454879_2ec87bf7cfab",
+    "containerFormat": "mov,mp4,m4a,3gp,3g2,mj2",
+    "fastStart": true,
+    "videoCodec": "h264 (High)",
+    "audioCodec": "aac (LC)",
+    "width": 1080,
+    "height": 1920,
+    "pixFmt": "yuv420p",
+    "fps": 30,
+    "frameCount": 510,
+    "durationSec": 17,
+    "durationDeltaMs": 0,
+    "videoBitrateKbps": 9706,
+    "audioBitrateKbps": 193,
+    "audioSampleRate": 48000,
+    "audioChannels": 2,
+    "audioPeakDbfs": -2.92,
+    "audioRmsDbfs": -22.67,
+    "audioClippedSamples": 0,
+    "isSilentConfirmed": false,
+    "frameChecks": [
+      {
+        "label": "start",
+        "timeSec": 0.03,
+        "meanLuma": 171.53,
+        "nonBlack": true
+      },
+      {
+        "label": "middle",
+        "timeSec": 8.5,
+        "meanLuma": 173.88,
+        "nonBlack": true
+      },
+      {
+        "label": "end",
+        "timeSec": 16.95,
+        "meanLuma": 173.5,
+        "nonBlack": true
+      }
+    ],
+    "layers": {
+      "vo": {
+        "layer": "vo",
+        "status": "verified_active",
+        "scheduledEventCount": 3,
+        "activeSpanSec": 14.74,
+        "peakDbfs": -3.47,
+        "rmsDbfs": -23.27,
+        "note": "3 segmen aktif · peak -3.47 dBFS · RMS -23.27 dBFS"
+      },
+      "bgm": {
+        "layer": "bgm",
+        "status": "verified_active",
+        "scheduledEventCount": 5,
+        "activeSpanSec": 35.05,
+        "peakDbfs": -25.78,
+        "rmsDbfs": -44.01,
+        "note": "5 segmen aktif · peak -25.78 dBFS · RMS -44.01 dBFS"
+      },
+      "sfx": {
+        "layer": "sfx",
+        "status": "verified_active",
+        "scheduledEventCount": 3,
+        "activeSpanSec": 1.26,
+        "peakDbfs": -22.29,
+        "rmsDbfs": -45.17,
+        "note": "3 segmen aktif · peak -22.29 dBFS · RMS -45.17 dBFS"
+      },
+      "decodedLayerEnergy": {
+        "vo": {
+          "intervalCount": 3,
+          "peakDbfs": -2.92,
+          "rmsDbfs": -22.06
+        },
+        "bgm": {
+          "intervalCount": 5,
+          "peakDbfs": -2.92,
+          "rmsDbfs": -22.68
+        },
+        "sfx": {
+          "intervalCount": 3,
+          "peakDbfs": -7.22,
+          "rmsDbfs": -21.68
+        }
+      }
+    },
+    "warnings": [
+      "Kamera terhalang oleh ruang_wall_north_solid_0",
+      "Raster 3D fallback 540 × 960; komposit dan encoder tetap 1080 × 1920."
+    ]
+  },
+  "measured": [
+    {
+      "start": 0.55,
+      "end": 5.892,
+      "sourceStart": 0,
+      "text": "Pa",
+      "mouth": [
+        [
+          "kibo",
+          {
+            "active": true,
+            "cueId": null,
+            "mouthOpen": 0,
+            "mouthO": 0,
+            "mouthSmile": 0,
+            "envelopeAmp": 0,
+            "sourceTimeSec": 0,
+            "hasRealAudio": false
+          }
+        ],
+        [
+          "lumi",
+          {
+            "active": true,
+            "cueId": null,
+            "mouthOpen": 0,
+            "mouthO": 0,
+            "mouthSmile": 0,
+            "envelopeAmp": 0,
+            "sourceTimeSec": 0,
+            "hasRealAudio": false
+          }
+        ]
+      ]
+    },
+    {
+      "start": 6.07,
+      "end": 10.817,
+      "sourceStart": 0,
+      "text": "Lu",
+      "mouth": [
+        [
+          "kibo",
+          {
+            "active": true,
+            "cueId": "vo-kibo",
+            "mouthOpen": 0,
+            "mouthO": 0,
+            "mouthSmile": 0,
+            "envelopeAmp": 0,
+            "sourceTimeSec": 0.5199999999999996,
+            "hasRealAudio": true
+          }
+        ],
+        [
+          "lumi",
+          {
+            "active": true,
+            "cueId": null,
+            "mouthOpen": 0,
+            "mouthO": 0,
+            "mouthSmile": 0,
+            "envelopeAmp": 0,
+            "sourceTimeSec": 0,
+            "hasRealAudio": false
+          }
+        ]
+      ]
+    },
+    {
+      "start": 11.26,
+      "end": 15.911,
+      "sourceStart": 0,
+      "text": "Ba",
+      "mouth": [
+        [
+          "kibo",
+          {
+            "active": true,
+            "cueId": null,
+            "mouthOpen": 0,
+            "mouthO": 0,
+            "mouthSmile": 0,
+            "envelopeAmp": 0,
+            "sourceTimeSec": 0,
+            "hasRealAudio": false
+          }
+        ],
+        [
+          "lumi",
+          {
+            "active": true,
+            "cueId": "vo-lumi",
+            "mouthOpen": 0,
+            "mouthO": 0,
+            "mouthSmile": 0,
+            "envelopeAmp": 0,
+            "sourceTimeSec": 0.5199999999999996,
+            "hasRealAudio": true
+          }
+        ]
+      ]
+    }
+  ],
+  "mediaCounts": {
+    "zipAssets": 8,
+    "audioFiles": 6
+  },
+  "sceneScale": 0.5
+}
