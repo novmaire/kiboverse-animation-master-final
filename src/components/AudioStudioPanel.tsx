@@ -353,7 +353,7 @@ export function AudioStudioPanel({
       },
       cues: prev.cues.map((c) =>
         c.id === cueId
-          ? { ...c, voAssetId: res.meta.mediaId, voTrimInSec: 0, voTrimOutSec: null }
+          ? { ...c, voAssetId: res.meta.mediaId, voStatus: 'ready', voTrimInSec: 0, voTrimOutSec: null }
           : c
       ),
     }));
@@ -1332,6 +1332,30 @@ export function AudioStudioPanel({
               {episode.cues.length > 0 && (
                 <div className="rounded-lg border border-[#26262E] bg-[#131318] p-2.5 space-y-2">
                   <div className="font-semibold text-[#F8F7F4]">Mapping Audio &amp; Timing per Cue</div>
+                  <label className="inline-flex items-center gap-2 text-[11px] text-[#E5B454] cursor-pointer">
+                    <Upload className="w-3 h-3"/> Impor beberapa VO ke cue kosong (urutan pilihan)
+                    <input type="file" className="sr-only" multiple disabled={busy}
+                      accept=".mp3,.wav,.m4a,.aac,audio/*" onChange={async event=>{
+                        const files=Array.from(event.target.files??[]);event.target.value='';
+                        if(!files.length)return;
+                        const gaps=episode.cues.filter(cue=>!studio.cueVoMap[cue.id]&&!cue.voAssetId)
+                          .sort((a,b)=>a.startSec-b.startSec);
+                        if(files.length>gaps.length){setErrorMsg(`Hanya ${gaps.length} cue yang belum memiliki file VO.`);return;}
+                        setBusy(true);setErrorMsg(null);
+                        try {
+                          for(const [index,file] of files.entries()){
+                            const res=await ingestLocalAudioFile(file,'vo',episode.episodeId);
+                            if(!res.ok)throw Error(res.error);
+                            const cueId=gaps[index].id;
+                            onUpdateEpisode(prev=>({...prev,audioStudio:{...prev.audioStudio,
+                              cueVoMap:{...prev.audioStudio.cueVoMap,[cueId]:res.meta.mediaId},
+                              mediaAssets:{...prev.audioStudio.mediaAssets,[res.meta.mediaId]:res.meta}},
+                              cues:prev.cues.map(cue=>cue.id===cueId?{...cue,voAssetId:res.meta.mediaId,voStatus:'ready'}:cue)}));
+                          }
+                        }catch(error){setErrorMsg(error instanceof Error?error.message:'Impor VO gagal.');}
+                        finally{setBusy(false);}
+                      }}/>
+                  </label>
                   <div className="space-y-1.5 max-h-60 overflow-y-auto">
                     {episode.cues.map((c) => {
                       const mappedId = studio.cueVoMap[c.id] ?? c.voAssetId;

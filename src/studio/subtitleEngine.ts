@@ -56,7 +56,7 @@ export function measureSubtitleTextWidthPx(
     const fontFamily = style.fontFamily || 'Poppins';
     ctx.font = `${fontStyle} ${fontWeight} ${fontSizePx}px "${fontFamily}", sans-serif`;
     const metrics = ctx.measureText(text);
-    const spacing = Math.max(0, text.length - 1) * (style.letterSpacingPx || 0);
+    const spacing=Math.max(0,splitSubtitleGraphemes(text).length-1)*(style.letterSpacingPx||0);
     return metrics.width + spacing;
   }
   return estimateFallbackTextWidthPx(text, fontSizePx, style.letterSpacingPx || 0);
@@ -192,9 +192,10 @@ export function groupSubtitleCharacters(text:string):string[] {
   const groups:string[]=[];
   let pending='', visible=0;
   for(const char of splitSubtitleGraphemes(text)){
-    if(!/^\s+$/u.test(char)&&visible===2){groups.push(pending);pending='';visible=0;}
+    const showsInk=!/^[\s\p{Default_Ignorable_Code_Point}]+$/u.test(char);
+    if(showsInk&&visible===2){groups.push(pending);pending='';visible=0;}
     pending+=char;
-    if(!/^\s+$/u.test(char))visible++;
+    if(showsInk)visible++;
   }
   if(visible===2||!groups.length)groups.push(pending);
   else groups[groups.length-1]+=pending;
@@ -268,6 +269,7 @@ export function wrapSubtitleText(text:string,fontPx:number,style:SubtitleStyleCo
 export interface ActiveSubtitleResolution {
   cue: EpisodeCueItem | null;
   displayText: string;
+  highlightText?: string;
   chunkIndex: number;
   totalChunks: number;
   fittedFontPx: number;
@@ -319,8 +321,10 @@ export function resolveActiveSubtitleCueAndChunk(
     let index=-1;
     for(let i=0;i<plan.length&&plan[i].startSec<=adjustedTime;i++)index=i;
     const page=plan[index]?.page;
-    const displayText=index<0?'':plan.slice(0,index+1).filter(item=>item.page===page).map(item=>item.text).join('');
-    return {cue:activeCue,displayText,chunkIndex:index,totalChunks:plan.length,
+    const rawDisplay=index<0?'':plan.slice(0,index+1).filter(item=>item.page===page).map(item=>item.text).join('');
+    const highlightText=plan[index]?.text.trimEnd();
+    return {cue:activeCue,displayText:style.uppercase?rawDisplay.toLocaleUpperCase():rawDisplay,
+      highlightText:style.uppercase?highlightText?.toLocaleUpperCase():highlightText,chunkIndex:index,totalChunks:plan.length,
       fittedFontPx:computeBaseSubtitleFontPx(style),
       timingPrecision:activeCue.graphemeTimestamps?.length&&activeCue.subtitleText===undefined?'character_timestamp':
         activeCue.wordTimestamps?.length&&activeCue.subtitleText===undefined?'word_timestamp':

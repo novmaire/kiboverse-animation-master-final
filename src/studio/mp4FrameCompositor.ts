@@ -154,7 +154,7 @@ export function drawSubtitleOverlay2D(
   }
   ctx.globalAlpha=style.textOpacity??1;
   ctx.font=`${style.fontStyle} ${style.fontWeight} ${font}px "${style.fontFamily}", sans-serif`;
-  ctx.fillStyle=style.goldAccentEnabled?'#F6C453':style.highlightColor??style.textColor;
+  ctx.fillStyle=style.goldAccentEnabled?'#F6C453':style.textColor;
   ctx.strokeStyle=style.outlineColor;
   ctx.lineWidth=style.outlineWidthPx*2;
   ctx.lineJoin='round';
@@ -165,6 +165,12 @@ export function drawSubtitleOverlay2D(
     ctx.shadowOffsetX=style.shadowOffsetXPx??0;
     ctx.shadowOffsetY=style.shadowOffsetYPx??4;
   }
+  let highlightRemaining=resolved.highlightText?.trim().length??0;
+  const highlightedLines=new Map<number,number>();
+  for(let i=lines.length-1;i>=0&&highlightRemaining>0;i--){
+    highlightedLines.set(i,Math.min(highlightRemaining,lines[i].length));
+    highlightRemaining-=lines[i].length;
+  }
   lines.forEach((line,index)=>{
     const lineWidth=measureSubtitleTextWidthPx(line,font,style);
     const lineX=style.alignment==='left'?x-width/2+12+lineWidth/2:
@@ -172,6 +178,19 @@ export function drawSubtitleOverlay2D(
     const lineY=y+(index-(lines.length-1)/2)*lineHeight;
     if(style.outlineWidthPx>0)drawCenteredTextWithLetterSpacing(ctx,line,lineX,lineY,style.letterSpacingPx,'stroke');
     drawCenteredTextWithLetterSpacing(ctx,line,lineX,lineY,style.letterSpacingPx,'fill');
+    const suffixLength=highlightedLines.get(index)??0;
+    if(style.highlightColor&&suffixLength){
+      const suffix=line.slice(-suffixLength);
+      const highlightWidth=measureSubtitleTextWidthPx(suffix,font,style);
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(lineX+lineWidth/2-highlightWidth-1,lineY-lineHeight*.5,highlightWidth+4,lineHeight);
+      ctx.clip();
+      ctx.shadowColor='transparent';
+      ctx.fillStyle=style.highlightColor;
+      drawCenteredTextWithLetterSpacing(ctx,line,lineX,lineY,style.letterSpacingPx,'fill');
+      ctx.restore();
+    }
   });
   ctx.restore();
 
