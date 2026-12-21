@@ -2,7 +2,7 @@ import type {CharacterPreset} from '../src/components/HairCustomizerPanel';
 import type {KiboverseEpisodeRecord} from '../src/types/productionLayout';
 import profiles from '../src/studio/permanentCharacters.json';
 import {inspectStoryboardPreflight,buildEpisodeFromStoryboardStaged} from '../src/studio/storyboardImportEngine';
-import {ingestLocalAudioFile,buildEpisodeAudioSchedule,evaluateDeterministicLipSyncForActors} from '../src/studio/audioStudioEngine';
+import {EpisodeAudioPlayerController,ingestLocalAudioFile,buildEpisodeAudioSchedule,evaluateDeterministicLipSyncForActors} from '../src/studio/audioStudioEngine';
 import {commitStagedEpisodeZipBundle,exportEpisodeZipPackage,stageAndValidateEpisodeZipImport} from '../src/studio/episodeZipBundle';
 import {runDeterministicMp4Export,probeMp4ExportCapabilities,runMp4ExportPreflight} from '../src/studio/mp4ExportEngine';
 import {loadExternalHairFromBuffer} from '../src/studio/gltfHairLoader';
@@ -12,6 +12,46 @@ import {getEpisodeMediaBinary,recomputeEpisodeTimeline} from '../src/studio/epis
 const context={presets:profiles.slice(0,2) as unknown as CharacterPreset[],modularItems:[],storedHairs:[],bundledHairs:[],
   storedAccessories:[],modularBinaries:new Map()};
 type Voices=Record<string,{fileName:string;encoded:string}>;
+
+async function verifyPreviewAudio(episode:KiboverseEpisodeRecord){
+  const player=new EpisodeAudioPlayerController();
+  const startButton=document.createElement('button');
+  startButton.textContent='Aktifkan audio pengujian';
+  document.body.prepend(startButton);
+  try{
+    const state=await new Promise<AudioContextState|'unavailable'>(resolve=>{
+      startButton.addEventListener('click',()=>{void player.unlockOnUserGesture().then(resolve);},{once:true});
+    });
+    if(state!=='running')throw Error(`Preview AudioContext: ${state}`);
+    const samples=[];
+    for(const start of [.9,6.35,11.7,.9]){
+      player.resetTimelinePlayback();
+      player.syncTimeline(episode,start,true);
+      let peak=0;
+      let activeSources=0;
+      let clock=start;
+      for(let i=0;i<25;i++){
+        await new Promise(resolve=>setTimeout(resolve,70));
+        clock=player.getSynchronizedTimeSec()??start;
+        player.syncTimeline(episode,clock,true);
+        const meter=player.getLiveMeterSnapshot();
+        activeSources=Math.max(activeSources,meter.activeSourceCount);
+        peak=Math.max(peak,meter.peakLeftLinear,meter.peakRightLinear);
+        if(i>=3&&activeSources>=2&&peak>.01&&clock>start+.20)break;
+      }
+      if(clock<=start+.20||activeSources<2||peak<=.01)throw Error(`Sound or clock missing at ${start}`);
+      player.syncTimeline(episode,clock,false);
+      if(player.getSynchronizedTimeSec()!==null||player.getLiveMeterSnapshot().activeSourceCount!==0){
+        throw Error('Audio did not stop when paused');
+      }
+      samples.push({start,elapsed:Math.round((clock-start)*1000)/1000,activeSources,peak});
+    }
+    return {contextState:state,samples,pauseReleasedSources:true,seekAndReplay:true};
+  }finally{
+    startButton.remove();
+    player.stopAndReleaseAll();
+  }
+}
 
 async function runFinalProduction(raw:string,voices:Voices,exportVideo=true,sceneScale:1|.5=1){
   const checked=inspectStoryboardPreflight(raw,{sourceKind:'json',sourceFileName:'storyboard.json'},context,[]);
@@ -72,9 +112,10 @@ async function runFinalProduction(raw:string,voices:Voices,exportVideo=true,scen
       if(!binary?.buffer.byteLength)throw Error('Restored VO binary missing after ZIP commit');
       verifiedRestoredVo++;
     }
+    const previewAudio=await verifyPreviewAudio(restoredEpisode);
     return {measured,mediaCounts,cues:episode.cues.length,restoredMediaCount:committed.restoredMediaCount,
       verifiedRestoredVo,restoredScheduleCount:restoredSchedule.events.length,restoredCueTimes,
-      restoredSubtitleMode:restoredEpisode.subtitleConfig.mode};
+      restoredSubtitleMode:restoredEpisode.subtitleConfig.mode,previewAudio};
   }
   const caps=await probeMp4ExportCapabilities();
   const report=runMp4ExportPreflight(episode,caps,{bitrateMbps:10,confirmHardwareFallback:true});

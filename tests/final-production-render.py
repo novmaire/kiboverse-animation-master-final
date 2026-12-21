@@ -25,10 +25,14 @@ with sync_playwright() as p:
     for href in re.findall(r'<link\b[^>]*rel="stylesheet"[^>]*href="([^"]+)"',html):
         page.add_style_tag(url=origin+href)
     page.add_script_tag(path=os.getenv("PRODUCTION_BUNDLE","/workspace/scratch/p253-render.js"))
-    result = page.evaluate("args => runFinalProduction(...args)", [storyboard,voices,mode!="check",float(os.getenv("PRODUCTION_SCENE_SCALE","1"))])
+    args=[storyboard,voices,mode!="check",float(os.getenv("PRODUCTION_SCENE_SCALE","1"))]
     if mode=="check":
+        page.evaluate("args => { window.productionProof = runFinalProduction(...args); }",args)
+        page.get_by_role("button",name="Aktifkan audio pengujian").press("Enter",timeout=60000)
+        result=page.evaluate("window.productionProof")
         print(json.dumps(result,ensure_ascii=False,indent=2))
     else:
+        result=page.evaluate("args => runFinalProduction(...args)",args)
         response = page.request.get(origin+result["result"]["downloadUrl"],timeout=120000)
         assert response.ok
         (target/(mode+".mp4")).write_bytes(response.body())

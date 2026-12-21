@@ -22,7 +22,7 @@ Chromium Linux dengan viewport 430 × 900 mengimpor storyboard contoh, melewati 
 
 Kamera pembuka semula ditarik otomatis masuk dari luar dinding. Fixture akhir menyimpan posisi aman tersebut secara eksplisit. Perbandingan evaluator pada semua 135 frame shot pembuka memastikan posisi dan target kamera identik dengan keluaran sebelum koreksi fixture. Preflight akhir menemukan 3 kamera siap dan 0 kamera terhalang. Pemeriksaan kontak pada 5,31, 7,56, dan 7,65 detik mencocokkan anchor ponsel dan telapak pemilik dalam batas 1 cm, termasuk perpindahan dari Kibo ke Lumi.
 
-Round-trip ZIP di Chromium memulihkan 6 berkas audio lokal. Ketiga VO dapat dibaca dari penyimpanan proyek hasil impor. Seluruh 11 entri jadwal audio, mode subtitle dan timing cue bertahan setelah penggantian ID proyek.
+Round-trip ZIP di Chromium memulihkan 6 berkas audio lokal. Ketiga VO dapat dibaca dari penyimpanan proyek hasil impor. Seluruh 11 entri jadwal audio, mode subtitle dan timing cue bertahan setelah penggantian ID proyek. AudioContext aktif melalui input pengguna. Pengujian controller preview mengukur tiga sumber suara aktif dan peak stereo di atas nol pada empat posisi, termasuk seek balik. Pause melepas sumber aktif dan mengosongkan clock audio.
 
 [Bukti pengujian browser](./chromium-ui.json) · [Bukti round-trip ZIP](./chromium-zip.json) · [Script pengujian UI](../../tests/final-production-ui.py)
 

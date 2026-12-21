@@ -128,5 +128,36 @@
       "estimated_local"
     ]
   ],
-  "restoredSubtitleMode": "character-by-character"
+  "restoredSubtitleMode": "character-by-character",
+  "previewAudio": {
+    "contextState": "running",
+    "samples": [
+      {
+        "start": 0.9,
+        "elapsed": 0.25,
+        "activeSources": 3,
+        "peak": 0.291
+      },
+      {
+        "start": 6.35,
+        "elapsed": 0.342,
+        "activeSources": 3,
+        "peak": 0.2163
+      },
+      {
+        "start": 11.7,
+        "elapsed": 0.328,
+        "activeSources": 3,
+        "peak": 0.3006
+      },
+      {
+        "start": 0.9,
+        "elapsed": 0.27,
+        "activeSources": 3,
+        "peak": 0.2555
+      }
+    ],
+    "pauseReleasedSources": true,
+    "seekAndReplay": true
+  }
 }
