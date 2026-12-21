@@ -158,6 +158,8 @@ export function ExportMp4Modal({
       runMp4ExportPreflight(activeEpisode, capabilities, {
         bitrateMbps,
         resolutionPreset,
+        encoderPath,
+        softwareRasterScale,
         confirmSilentExport,
         confirmHardwareFallback,
         includeWatermark,
@@ -168,6 +170,8 @@ export function ExportMp4Modal({
       capabilities,
       bitrateMbps,
       resolutionPreset,
+      encoderPath,
+      softwareRasterScale,
       confirmSilentExport,
       confirmHardwareFallback,
       includeWatermark,
@@ -407,6 +411,12 @@ export function ExportMp4Modal({
                   </span>
                 </div>
                 <div className="px-3.5 py-2.5 flex items-center justify-between gap-3">
+                  <span className="text-[#8C8B86]">Estimasi buffer ekspor</span>
+                  <span className="text-[#F4F3EF] text-right">
+                    ~{formatBytesReadable(preflight.estimatedBufferBytes)} · di luar aset scene
+                  </span>
+                </div>
+                <div className="px-3.5 py-2.5 flex items-center justify-between gap-3">
                   <span className="text-[#8C8B86]">Kualitas Visual</span>
                   <span className="text-[#F4F3EF] text-right truncate max-w-[250px]">
                     {preflight.qualityPresetLabel}
@@ -415,7 +425,7 @@ export function ExportMp4Modal({
                 <div className="px-3.5 py-2.5 flex items-center justify-between gap-3">
                   <span className="text-[#8C8B86]">Layer Audio</span>
                   <span className="font-mono tabular-nums text-[11px] text-[#F4F3EF] text-right">
-                    VO: {preflight.activeAudioLayers.vo} · BGM: {preflight.activeAudioLayers.bgm} · SFX: {preflight.activeAudioLayers.sfx}
+                    VO: {preflight.activeAudioLayers.vo} · BGM: {preflight.activeAudioLayers.bgm} · SFX: {preflight.activeAudioLayers.sfx} · Ambience: {preflight.activeAudioLayers.ambience}
                   </span>
                 </div>
                 <div className="px-3.5 py-2.5 flex items-center justify-between gap-3">

@@ -65,6 +65,23 @@ def long_test(path):
     return checks
 
 
+def demo_test(path):
+    folder=Path("docs/p2.5c3")
+    storyboard=json.loads((folder/"storyboard-produksi.json").read_text())
+    voices=json.loads((folder/"storyboard-produksi-vo.json").read_text())
+    mix=mono(path)
+    samples=[]
+    for cue in storyboard["cues"]:
+        planned=cue["startSec"]
+        clip=mono(folder/voices[cue["id"]])
+        onset,corr=best_voice_offset(mix,clip,planned)
+        offset_ms=round((onset-planned)*1000,2)
+        assert corr>.55 and abs(offset_ms)<=100, (cue["id"],corr,offset_ms)
+        samples.append({"cueId":cue["id"],"speakerId":cue["speakerId"],"plannedSec":planned,
+                        "voicePlacementSec":round(onset,5),"offsetMs":offset_ms,"correlation":round(corr,3)})
+    return samples
+
+
 def main():
     target=Path("docs/p2.5c3")
     stem=sys.argv[1]
@@ -91,6 +108,8 @@ def main():
         drift=measured["alignment"][-1]["subtitleMinusVoiceMs"]-measured["alignment"][0]["subtitleMinusVoiceMs"]
         measured["endMinusStartDriftMs"]=round(drift,2)
         assert abs(drift)<=100
+    elif stem=="demo":
+        measured["voiceSamples"]=demo_test(path)
     (target/(stem+"-verification.json")).write_text(json.dumps(measured,indent=2)+"\n")
     print(json.dumps(measured,indent=2))
 

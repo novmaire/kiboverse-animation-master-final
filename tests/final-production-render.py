@@ -3,6 +3,7 @@ import base64
 import json
 import os
 from pathlib import Path
+import re
 import sys
 from playwright.sync_api import sync_playwright
 
@@ -20,6 +21,9 @@ with sync_playwright() as p:
     page = browser.new_page()
     page.on("console",lambda msg: print(msg.text,flush=True) if msg.text.startswith("export") else None)
     page.goto(origin+"/api/storage-capabilities")
+    html=page.request.get(origin).text()
+    for href in re.findall(r'<link\b[^>]*rel="stylesheet"[^>]*href="([^"]+)"',html):
+        page.add_style_tag(url=origin+href)
     page.add_script_tag(path=os.getenv("PRODUCTION_BUNDLE","/workspace/scratch/p253-render.js"))
     result = page.evaluate("args => runFinalProduction(...args)", [storyboard,voices,mode!="check",float(os.getenv("PRODUCTION_SCENE_SCALE","1"))])
     if mode=="check":

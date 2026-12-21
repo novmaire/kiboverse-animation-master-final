@@ -119,6 +119,7 @@ export interface Mp4ExportPreflightReport {
   quantizedDurationSec: number;
   totalFrames: number;
   estimatedSizeBytes: number;
+  estimatedBufferBytes: number;
   qualityPresetLabel: string;
   actualQualityNote: string;
   requiresSilentConfirmation: boolean;
@@ -127,6 +128,7 @@ export interface Mp4ExportPreflightReport {
     vo: string;
     bgm: string;
     sfx: string;
+    ambience: string;
   };
   subtitleSummary: string;
   watermarkActive: boolean;
@@ -675,6 +677,8 @@ export function runMp4ExportPreflight(
   options?: {
     bitrateMbps?: number;
     resolutionPreset?: Mp4ResolutionPreset;
+    softwareRasterScale?: 1 | .5;
+    encoderPath?: Mp4EncoderPath;
     confirmSilentExport?: boolean;
     confirmHardwareFallback?: boolean;
     includeWatermark?: boolean;
@@ -699,6 +703,7 @@ export function runMp4ExportPreflight(
       quantizedDurationSec: 0,
       totalFrames: 0,
       estimatedSizeBytes: 0,
+      estimatedBufferBytes: 0,
       qualityPresetLabel: 'Kiboverse Cinematic Natural HD V1 (Scale 100%)',
       actualQualityNote: 'Episode belum dipilih.',
       requiresSilentConfirmation: false,
@@ -707,6 +712,7 @@ export function runMp4ExportPreflight(
         vo: 'Belum diisi',
         bgm: 'Belum diisi',
         sfx: 'Belum diisi',
+        ambience: 'Belum diisi',
       },
       subtitleSummary: 'Poppins 800 · UPPERCASE · #FFFFFF · Stroke 4px',
       watermarkActive: false,
@@ -725,6 +731,17 @@ export function runMp4ExportPreflight(
   const durationSec = Number((episode.durationSec || 0).toFixed(3));
   const totalFrames = durationSec > 0 ? Math.max(1, Math.ceil(durationSec * EXPORT_TARGET_FPS)) : 0;
   const quantizedDurationSec = Number((totalFrames / EXPORT_TARGET_FPS).toFixed(3));
+  const softwareScale = capabilities?.isSoftwareGl && options?.resolutionPreset !== 'draft'
+    ? options?.softwareRasterScale ?? 1 : 1;
+  const estimatedSizeBytes = estimateMp4SizeBytes(durationSec, bitrateMbps);
+  const encoder = options?.encoderPath ?? capabilities?.recommendedEncoderPath;
+  // Working estimate for canvas surfaces, audio PCM/WAV, and the in-memory browser mux.
+  // Scene geometry, sampled audio assets, driver allocations and encoder overhead vary.
+  const estimatedBufferBytes = Number.isFinite(quantizedDurationSec)
+    ? Math.ceil(width * height * 4 * (1 + 3 * softwareScale ** 2) +
+        quantizedDurationSec * MASTER_SAMPLE_RATE * 2 * (4 * 2 + 2) +
+        (encoder === 'browser_webcodecs' ? estimatedSizeBytes : 10 * 1024 * 1024))
+    : 0;
   const slug = sanitizeEpisodeExportSlug(episode.title, episode.episodeId);
   const outputFileName = `${slug}-${width}x${height}-30fps.mp4`;
   const flatShots = flattenEpisodeShots(episode.scenes);
@@ -884,7 +901,8 @@ export function runMp4ExportPreflight(
   }
 
   const voCount = schedule.events.filter((e) => e.layer === 'vo').length;
-  const bgmCount = schedule.events.filter((e) => e.layer === 'bgm').length;
+  const bgmCount = schedule.events.filter((e) => e.layer === 'bgm' && e.subChannel !== 'ambience').length;
+  const ambienceCount = schedule.events.filter((e) => e.subChannel === 'ambience').length;
   const sfxCount = schedule.events.filter((e) => e.layer === 'sfx').length;
 
   const isMasterMuted = Boolean(mixer.masterMuted) || (mixer.masterVolume ?? 1) <= 0;
@@ -898,7 +916,7 @@ export function runMp4ExportPreflight(
       category: 'audio',
       message: isMasterMuted
         ? 'Master audio dimute/0% — konfirmasikan jika Anda memang ingin mengekspor MP4 hening (track AAC silence).'
-        : 'Belum ada layer VO/BGM/SFX aktif — konfirmasikan ekspor hening atau tambahkan audio di Pemutar.',
+        : 'Belum ada lapisan audio aktif. Konfirmasikan ekspor hening atau tambahkan audio di Pemutar.',
       fixTarget: { tab: 'pemutar', label: 'Atur Audio Studio' },
     });
   }
@@ -987,9 +1005,11 @@ export function runMp4ExportPreflight(
     subCfg.textColor
   } · Stroke ${subCfg.outlineWidthPx}px${subCfg.showNarration || subCfg.showDialogue ? '' : ' (Nonaktif)'}`;
 
+  const rasterWidth = Math.round(width * softwareScale);
+  const rasterHeight = Math.round(height * softwareScale);
   const actualQualityNote = capabilities?.isSoftwareGl
-    ? `Software GL aktif: shadow 1024px, non-MSAA, render scale 100% (1080×1920 @ 30 FPS)`
-    : `MASTER HD V1: ACES Filmic, sRGB, render scale 100%, shadow 2048px, bloom/DOF OFF (${bitrateMbps} Mbps)`;
+    ? `Software GL · Shadow 1024 px · Tanpa MSAA · Raster ${rasterWidth} × ${rasterHeight}`
+    : `ACES Filmic · sRGB · Raster ${width} × ${height} · Shadow 2048 px · ${bitrateMbps} Mbps`;
 
   return {
     canStartExport,
@@ -1007,7 +1027,8 @@ export function runMp4ExportPreflight(
     durationSec,
     quantizedDurationSec,
     totalFrames,
-    estimatedSizeBytes: estimateMp4SizeBytes(durationSec, bitrateMbps),
+    estimatedSizeBytes,
+    estimatedBufferBytes,
     qualityPresetLabel:
       episode.visualSpec?.presetId === 'kiboverse_cinematic_natural_hd_v1' ||
       !episode.visualSpec?.presetId
@@ -1020,6 +1041,7 @@ export function runMp4ExportPreflight(
       vo: voLabel,
       bgm: bgmLabel,
       sfx: sfxLabel,
+      ambience: mixer.ambienceMuted ? 'Dimute' : ambienceCount > 0 ? `${ambienceCount} segmen aktif` : 'Belum diisi',
     },
     subtitleSummary,
     watermarkActive: Boolean(

@@ -63,20 +63,17 @@ export async function ensureLocalExportFontsLoaded(timeoutMs = 8000): Promise<{
 
   await fontsWarmPromise;
 
-  const poppins800Ready =
-    typeof document.fonts.check === 'function'
-      ? document.fonts.check('800 58px "Poppins"', 'AB')
-      : true;
-  const mono600Ready =
-    typeof document.fonts.check === 'function'
-      ? document.fonts.check('600 32px "JetBrains Mono"', '@kiboverse')
-      : true;
-  const frauncesReady =
-    typeof document.fonts.check === 'function'
-      ? document.fonts.check('600 76px "Fraunces"', 'Ab')
-      : true;
+  const faces = Array.from(document.fonts);
+  const fontIsReady = (family: string, weight: string, sample: string) =>
+    faces.some(face => face.family.replace(/^['"]|['"]$/g, '') === family &&
+      face.weight === weight && face.style === 'normal' && face.status === 'loaded') &&
+    document.fonts.check(`${weight} 32px "${family}"`, sample);
 
-  return { poppins800Ready, mono600Ready, frauncesReady };
+  return {
+    poppins800Ready: fontIsReady('Poppins', '800', 'AB'),
+    mono600Ready: fontIsReady('JetBrains Mono', '600', '@kiboverse'),
+    frauncesReady: fontIsReady('Fraunces', '700', 'Ab'),
+  };
 }
 
 function drawCenteredTextWithLetterSpacing(

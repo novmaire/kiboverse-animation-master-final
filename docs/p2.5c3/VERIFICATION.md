@@ -1,0 +1,38 @@
+# P2.5C.3 · Catatan verifikasi produksi
+
+Implementasi berangkat dari `9d522796428796f6fca914bdfaec1f09ce7eb0ab`. Branch `backup/p2.5c3-production` menyimpan commit dasar. Jalur produksi memakai scene, kamera dan evaluator timeline KIBOVERSE bersama Audio Studio, compositor subtitle dan encoder MP4 yang diperluas.
+
+## Ekspor 120 detik
+
+Pengujian memakai satu shot indoor dengan kamera tetap. Raster 3D dan keluaran menggunakan 1080 × 1920. File berisi VO bahasa Indonesia di tiga titik, BGM, SFX, ambience dan subtitle burn-in. FFprobe memverifikasi H.264 yuv420p, 30 fps, AAC-LC stereo 48 kHz, serta durasi audio dan video masing-masing 120,000 detik. Decode independen memeriksa semua 3.600 frame dan menemukan nol frame hitam yang tidak direncanakan.
+
+| Titik | Posisi VO dari korelasi rekaman | Frame pertama subtitle | Subtitle relatif terhadap VO | Korelasi bagian akhir VO |
+|---|---:|---:|---:|---:|
+| Awal | 0,526 s | 0,533 s | +7,33 ms | 0,995 |
+| Tengah | 59,576 s | 59,600 s | +24,00 ms | 0,994 |
+| Akhir | 114,576 s | 114,600 s | +24,00 ms | 0,993 |
+
+Selisih perubahan awal ke akhir 16,67 ms. Pengukuran menggunakan korelasi WAV sumber terhadap AAC yang sudah didekode, lalu mendeteksi piksel subtitle pada frame keluaran. Bagian akhir ketiga klip VO masih cocok dengan WAV sumber. Nilai ini mengukur cue yang diuji pada raster 30 fps.
+
+[MP4 120 detik](./long.mp4) · [Hasil pemeriksaan independen](./long-verification.json) · [Metadata ekspor](./long-export.json) · [Storyboard uji](./storyboard-120-detik.json)
+
+## Impor melalui antarmuka
+
+Chromium Linux dengan viewport 430 × 900 mengimpor storyboard contoh, melewati preflight dan menampilkan Kibo serta Lumi dengan canvas produksi. Tiga WAV masuk melalui kontrol **Audio Studio → VO & Cast**. Pengujian seek pada 1,18, 7,24, 12,20, dan kembali ke 1,18 detik memuat ketiga shot. Kamera dan subtitle cocok ketika kembali ke posisi pertama. Browser mencatat nol `pageerror`.
+
+[Bukti pengujian browser](./chromium-ui.json) · [Script pengujian UI](../../tests/final-production-ui.py)
+
+## Katalog dan regresi
+
+- 80 WAV katalog aktual diperiksa berdasarkan checksum, ID dan keberadaan berkas. Koleksi terdiri dari 13 BGM, 52 SFX dan 15 ambience dengan lisensi CC0 1.0. Tiga WAV pengujian Bahasa Indonesia dibuat secara lokal dengan eSpeak NG dan disimpan bersama contoh storyboard.
+- Suite `final-production` menguji grouping dua grapheme, emoji dan tanda gabung, referensi audio permanen, penjadwalan VO, isolasi mulut pembicara, durasi dan penempatan SFX deterministik.
+- Regresi meliputi `permanent-assets`, `cinematic`, `npc-faces`, `stability-performance`, `clothing-library-v2`, `adult-male-p221`, `smart-npc`, `smart-world`, `world-library`, `world-library-360`, `world-production`, `world-extension`, `creature-fantasy`, `monster-refinement`, `smart-storyboard`, dan `cinematic-system`.
+- Pemeriksaan checksum aset dan bukti P2.5C.1/P2.5C.2 berjalan terhadap file asli. Diff terhadap katalog visual, profil permanen dan daftar motion manusia kosong.
+
+[Manifest WAV](../../public/assets/audio/catalog.json) · [Lisensi](../../public/assets/audio/LICENSE.md) · [Uji regresi P2.5C.3](../../tests/final-production.mjs)
+
+## Batas verifikasi
+
+VO otomatis menggunakan envelope dan durasi media, dengan status estimasi serta koreksi manual. Lip-sync memakai amplitudo per pembicara. Forced alignment fonetik dan viseme aktual belum tersedia. Pengujian browser dan ekspor berjalan pada Chromium Linux dengan SwiftShader dan FFmpeg server. Bukti ekspor dijalankan lewat runner produksi yang memuat compositor yang sama dengan Pemutar. Runner saat perekaman bukti belum memuat stylesheet font aplikasi sehingga teks memakai fallback browser. Safari iPhone fisik, codec/decoder di iOS dan ekspor melebihi 120 detik belum diperiksa. Estimasi buffer preflight mencakup raster, PCM/WAV dan jalur mux; jumlah geometri, tekstur, data aset dan GPU memengaruhi kebutuhan total. Preflight kamera mengevaluasi sampel shot.
+
+[Master Storyboard produksi](../MASTER-STORYBOARD.md) · [Katalog mesin](./production-catalog.json) · [Implementasi kontrak P2.5C.3](./README.md)

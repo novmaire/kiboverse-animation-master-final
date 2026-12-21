@@ -1,0 +1,39 @@
+{
+  "browser": "Chromium",
+  "viewport": [
+    430,
+    900
+  ],
+  "physicalDevice": false,
+  "usesProductionCanvas": true,
+  "importedVoiceFiles": 3,
+  "preflight": true,
+  "repeatedSeekMatches": true,
+  "samples": [
+    {
+      "timeSec": 1.18,
+      "shot": "pengantar",
+      "subtitle": "Pagi itu, ",
+      "camera": "38.3,185.9,584"
+    },
+    {
+      "timeSec": 7.24,
+      "shot": "serah-terima",
+      "subtitle": "Lumi, lihat pe",
+      "camera": "56,147,512"
+    },
+    {
+      "timeSec": 12.2,
+      "shot": "penutup",
+      "subtitle": "Baik, Kibo. ",
+      "camera": "56,147,512"
+    },
+    {
+      "timeSec": 1.18,
+      "shot": "pengantar",
+      "subtitle": "Pagi itu, ",
+      "camera": "38.3,185.9,584"
+    }
+  ],
+  "pageErrors": []
+}
