@@ -1,0 +1,132 @@
+{
+  "measured": [
+    {
+      "start": 0.55,
+      "end": 5.892,
+      "sourceStart": 0,
+      "text": "Pa",
+      "mouth": [
+        [
+          "kibo",
+          {
+            "active": true,
+            "cueId": null,
+            "mouthOpen": 0,
+            "mouthO": 0,
+            "mouthSmile": 0,
+            "envelopeAmp": 0,
+            "sourceTimeSec": 0,
+            "hasRealAudio": false
+          }
+        ],
+        [
+          "lumi",
+          {
+            "active": true,
+            "cueId": null,
+            "mouthOpen": 0,
+            "mouthO": 0,
+            "mouthSmile": 0,
+            "envelopeAmp": 0,
+            "sourceTimeSec": 0,
+            "hasRealAudio": false
+          }
+        ]
+      ]
+    },
+    {
+      "start": 6.07,
+      "end": 10.817,
+      "sourceStart": 0,
+      "text": "Lu",
+      "mouth": [
+        [
+          "kibo",
+          {
+            "active": true,
+            "cueId": "vo-kibo",
+            "mouthOpen": 0,
+            "mouthO": 0,
+            "mouthSmile": 0,
+            "envelopeAmp": 0,
+            "sourceTimeSec": 0.5199999999999996,
+            "hasRealAudio": true
+          }
+        ],
+        [
+          "lumi",
+          {
+            "active": true,
+            "cueId": null,
+            "mouthOpen": 0,
+            "mouthO": 0,
+            "mouthSmile": 0,
+            "envelopeAmp": 0,
+            "sourceTimeSec": 0,
+            "hasRealAudio": false
+          }
+        ]
+      ]
+    },
+    {
+      "start": 11.26,
+      "end": 15.911,
+      "sourceStart": 0,
+      "text": "Ba",
+      "mouth": [
+        [
+          "kibo",
+          {
+            "active": true,
+            "cueId": null,
+            "mouthOpen": 0,
+            "mouthO": 0,
+            "mouthSmile": 0,
+            "envelopeAmp": 0,
+            "sourceTimeSec": 0,
+            "hasRealAudio": false
+          }
+        ],
+        [
+          "lumi",
+          {
+            "active": true,
+            "cueId": "vo-lumi",
+            "mouthOpen": 0,
+            "mouthO": 0,
+            "mouthSmile": 0,
+            "envelopeAmp": 0,
+            "sourceTimeSec": 0.5199999999999996,
+            "hasRealAudio": true
+          }
+        ]
+      ]
+    }
+  ],
+  "mediaCounts": {
+    "zipAssets": 8,
+    "audioFiles": 6
+  },
+  "cues": 3,
+  "restoredMediaCount": 6,
+  "verifiedRestoredVo": 3,
+  "restoredScheduleCount": 11,
+  "restoredCueTimes": [
+    [
+      0.55,
+      5.922,
+      "estimated_local"
+    ],
+    [
+      6.07,
+      10.847,
+      "estimated_local"
+    ],
+    [
+      11.26,
+      15.94,
+      "estimated_local"
+    ]
+  ],
+  "restoredSubtitleMode": "character-by-character"
+}

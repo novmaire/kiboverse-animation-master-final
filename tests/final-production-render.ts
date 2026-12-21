@@ -3,12 +3,11 @@ import type {KiboverseEpisodeRecord} from '../src/types/productionLayout';
 import profiles from '../src/studio/permanentCharacters.json';
 import {inspectStoryboardPreflight,buildEpisodeFromStoryboardStaged} from '../src/studio/storyboardImportEngine';
 import {ingestLocalAudioFile,buildEpisodeAudioSchedule,evaluateDeterministicLipSyncForActors} from '../src/studio/audioStudioEngine';
-import {exportEpisodeZipPackage,stageAndValidateEpisodeZipImport} from '../src/studio/episodeZipBundle';
+import {commitStagedEpisodeZipBundle,exportEpisodeZipPackage,stageAndValidateEpisodeZipImport} from '../src/studio/episodeZipBundle';
 import {runDeterministicMp4Export,probeMp4ExportCapabilities,runMp4ExportPreflight} from '../src/studio/mp4ExportEngine';
-import {captureEpisodeCover3DFrames} from '../src/studio/coverExportEngine';
 import {loadExternalHairFromBuffer} from '../src/studio/gltfHairLoader';
 import {resolveActiveSubtitleCueAndChunk} from '../src/studio/subtitleEngine';
-import {recomputeEpisodeTimeline} from '../src/studio/episodeStorage';
+import {getEpisodeMediaBinary,recomputeEpisodeTimeline} from '../src/studio/episodeStorage';
 
 const context={presets:profiles.slice(0,2) as unknown as CharacterPreset[],modularItems:[],storedHairs:[],bundledHairs:[],
   storedAccessories:[],modularBinaries:new Map()};
@@ -54,7 +53,29 @@ async function runFinalProduction(raw:string,voices:Voices,exportVideo=true,scen
   }));
   if(measured.length!==episode.cues.length)throw Error('VO schedule count did not match cues');
   const mediaCounts={zipAssets:zip.assetCount,audioFiles:Object.keys(episode.audioStudio.mediaAssets).length};
-  if(!exportVideo)return {measured,mediaCounts,cues:episode.cues.length};
+  if(!exportVideo){
+    const committed=await commitStagedEpisodeZipBundle(restored.staged,'create_new');
+    const restoredEpisode=committed.episode;
+    const restoredSchedule=buildEpisodeAudioSchedule(restoredEpisode);
+    const restoredCueTimes=restoredEpisode.cues.map(cue=>[cue.startSec,cue.endSec,cue.timingSource]);
+    const originalCueTimes=episode.cues.map(cue=>[cue.startSec,cue.endSec,cue.timingSource]);
+    if(restoredEpisode.episodeId===episode.episodeId||
+       restoredEpisode.subtitleConfig.mode!==episode.subtitleConfig.mode||
+       JSON.stringify(restoredCueTimes)!==JSON.stringify(originalCueTimes)||
+       restoredSchedule.missingReferences.length||restoredSchedule.events.length!==schedule.events.length){
+      throw Error('Restored project changed the timeline, captions or audio schedule');
+    }
+    let verifiedRestoredVo=0;
+    for(const cue of restoredEpisode.cues){
+      const id=restoredEpisode.audioStudio.cueVoMap[cue.id];
+      const binary=id?await getEpisodeMediaBinary(id):null;
+      if(!binary?.buffer.byteLength)throw Error('Restored VO binary missing after ZIP commit');
+      verifiedRestoredVo++;
+    }
+    return {measured,mediaCounts,cues:episode.cues.length,restoredMediaCount:committed.restoredMediaCount,
+      verifiedRestoredVo,restoredScheduleCount:restoredSchedule.events.length,restoredCueTimes,
+      restoredSubtitleMode:restoredEpisode.subtitleConfig.mode};
+  }
   const caps=await probeMp4ExportCapabilities();
   const report=runMp4ExportPreflight(episode,caps,{bitrateMbps:10,confirmHardwareFallback:true});
   if(!report.canStartExport)throw Error(JSON.stringify(report.issues));

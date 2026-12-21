@@ -20,7 +20,11 @@ Selisih perubahan awal ke akhir 16,67 ms. Pengukuran menggunakan korelasi WAV su
 
 Chromium Linux dengan viewport 430 × 900 mengimpor storyboard contoh, melewati preflight dan menampilkan Kibo serta Lumi dengan canvas produksi. Tiga WAV masuk melalui kontrol **Audio Studio → VO & Cast**. Pengujian seek pada 1,18, 7,24, 12,20, dan kembali ke 1,18 detik memuat ketiga shot. Kamera dan subtitle cocok ketika kembali ke posisi pertama. Browser mencatat nol `pageerror`.
 
-[Bukti pengujian browser](./chromium-ui.json) · [Script pengujian UI](../../tests/final-production-ui.py)
+Kamera pembuka semula ditarik otomatis masuk dari luar dinding. Fixture akhir menyimpan posisi aman tersebut secara eksplisit. Perbandingan evaluator pada semua 135 frame shot pembuka memastikan posisi dan target kamera identik dengan keluaran sebelum koreksi fixture. Preflight akhir menemukan 3 kamera siap dan 0 kamera terhalang. Pemeriksaan kontak pada 5,31, 7,56, dan 7,65 detik mencocokkan anchor ponsel dan telapak pemilik dalam batas 1 cm, termasuk perpindahan dari Kibo ke Lumi.
+
+Round-trip ZIP di Chromium memulihkan 6 berkas audio lokal. Ketiga VO dapat dibaca dari penyimpanan proyek hasil impor. Seluruh 11 entri jadwal audio, mode subtitle dan timing cue bertahan setelah penggantian ID proyek.
+
+[Bukti pengujian browser](./chromium-ui.json) · [Bukti round-trip ZIP](./chromium-zip.json) · [Script pengujian UI](../../tests/final-production-ui.py)
 
 ## Katalog dan regresi
 

@@ -72,9 +72,9 @@
             "shotType": "establishing",
             "moveType": "static",
             "positionCm": {
-              "x": 54,
-              "y": 205,
-              "z": 700
+              "x": 38.25,
+              "y": 185.94,
+              "z": 583.96
             },
             "targetCm": {
               "x": -41,

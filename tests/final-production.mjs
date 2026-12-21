@@ -9,6 +9,9 @@ import {inspectStoryboardPreflight,buildEpisodeFromStoryboardStaged} from '../sr
 import {buildEpisodeAudioSchedule,decodeWavBufferToPcm,extractWaveformAndEnvelopeFromPcm,evaluateDeterministicLipSyncForActors} from '../src/studio/audioStudioEngine.ts';
 import {addStoryboardSoundCues} from '../src/studio/smartAudioPlacement.ts';
 import {EXPORT_MAX_DURATION_SEC} from '../src/studio/videoExportLimits.ts';
+import {evaluateWorldProductionFrame} from '../src/studio/ikCollisionEngine.ts';
+import {validateEpisodeCameras} from '../src/studio/cameraEngine.ts';
+import {flattenEpisodeShots} from '../src/studio/motionEngine.ts';
 
 const words='Aku e\u0301 👨‍👩‍👧‍👦 siap!';
 const grouped=groupSubtitleCharacters(words);
@@ -50,6 +53,19 @@ async function fromStoryboard(fileName){
 }
 const story=await fromStoryboard('storyboard-produksi.json');
 assert.equal(story.subtitleConfig.mode,'character-by-character');
+const cameras=validateEpisodeCameras(story,flattenEpisodeShots(story.scenes));
+assert.equal(cameras.readyCount,3);
+assert.equal(cameras.blockedCount,0);
+assert.deepEqual(cameras.warnings,[]);
+for(const [time,owner,hand] of [[5.31,'kibo','left'],[7.56,'kibo','left'],[7.65,'lumi','right']]){
+  const frame=evaluateWorldProductionFrame(story,time);
+  const prop=frame.world.propsById.phone;
+  assert.equal(prop.state.ownerActorId,owner);
+  const actor=frame.actors.find(item=>item.actorId===owner);
+  const palm=hand==='left'?actor.fk.palmLCm:actor.fk.palmRCm;
+  const grip=prop.anchorsWorld[`grip_${hand}`].positionCm;
+  assert.ok(Math.hypot(palm.x-grip.x,palm.y-grip.y,palm.z-grip.z)<1);
+}
 const schedule=buildEpisodeAudioSchedule(story);
 assert.ok(schedule.events.some(event=>event.subChannel==='ambience'));
 assert.ok(schedule.events.some(event=>event.subChannel==='bgm'));
@@ -69,4 +85,5 @@ assert.equal(evaluateDeterministicLipSyncForActors(story,1).get('kibo').mouthOpe
 const long=await fromStoryboard('storyboard-120-detik.json');
 assert.equal(long.durationSec,120);
 assert.ok(EXPORT_MAX_DURATION_SEC>=120);
-console.log(JSON.stringify({counts,unicode:true,subtitleEditing:true,automaticAudio:true,mouthIsolation:true,longDuration:120}));
+console.log(JSON.stringify({counts,unicode:true,subtitleEditing:true,automaticAudio:true,mouthIsolation:true,
+  longDuration:120,readyCameras:cameras.readyCount,blockedCameras:cameras.blockedCount,verifiedPhoneContacts:3}));
