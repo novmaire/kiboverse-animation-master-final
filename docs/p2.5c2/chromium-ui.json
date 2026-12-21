@@ -1,0 +1,46 @@
+{
+  "browser": "Chromium",
+  "viewport": [
+    430,
+    900
+  ],
+  "physicalDevice": false,
+  "preflight": true,
+  "productionPreview": true,
+  "seekForwardAndBackward": true,
+  "samples": [
+    {
+      "timeSec": 1.66,
+      "shot": "pikap-bergerak",
+      "camera": "-510,356,437",
+      "geometries": 29,
+      "textures": 7,
+      "missing": 0
+    },
+    {
+      "timeSec": 4.9,
+      "shot": "lift-bergerak",
+      "camera": "-125,318,649",
+      "geometries": 29,
+      "textures": 7,
+      "missing": 0
+    },
+    {
+      "timeSec": 7.42,
+      "shot": "eskalator-bergerak",
+      "camera": "-264,403.1,473.5",
+      "geometries": 29,
+      "textures": 7,
+      "missing": 0
+    },
+    {
+      "timeSec": 1.66,
+      "shot": "pikap-bergerak",
+      "camera": "-510,356,437",
+      "geometries": 29,
+      "textures": 7,
+      "missing": 0
+    }
+  ],
+  "pageErrors": []
+}
