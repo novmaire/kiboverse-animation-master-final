@@ -128,12 +128,13 @@ export function SubtitleSettingsPanel({
             onChange={(e) =>
               onChange({
                 ...subtitleConfig,
-                mode: e.target.value === 'line-by-line' ? 'line-by-line' : 'word-by-word',
+                mode: e.target.value as SubtitleStyleConfig['mode'],
               })
             }
             className="w-full min-h-[38px] px-2 rounded border border-[#26262E] bg-[#131318] text-[#F4F3EF]"
           >
-            <option value="word-by-word">Word-by-word (Default)</option>
+            <option value="character-by-character">Per karakter (minimal 2 huruf)</option>
+            <option value="word-by-word">Per kata</option>
             <option value="line-by-line">Line-by-line (Opsional)</option>
           </select>
         </label>

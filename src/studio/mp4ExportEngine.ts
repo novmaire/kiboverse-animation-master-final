@@ -23,9 +23,9 @@ import {
 import { flattenEpisodeShots } from './motionEngine';
 import { resolveMotionId } from './motionLibrary';
 
-export const EXPORT_TARGET_FPS = 30;
-export const EXPORT_MAX_DURATION_SEC = 90;
-export const EXPORT_DEFAULT_BITRATE_MBPS = 16;
+import {EXPORT_TARGET_FPS,EXPORT_MAX_DURATION_SEC,EXPORT_DEFAULT_BITRATE_MBPS} from './videoExportLimits';
+export {EXPORT_TARGET_FPS,EXPORT_MAX_DURATION_SEC,EXPORT_DEFAULT_BITRATE_MBPS} from './videoExportLimits';
+import {resolveActiveSubtitleCueAndChunk} from './subtitleEngine';
 
 export type Mp4EncoderPath = 'server_ffmpeg' | 'browser_webcodecs';
 
@@ -1350,13 +1350,25 @@ export async function runDeterministicMp4Export(
     const lastIdx = totalFrames - 1;
     const lumaCheckIndices = new Set<number>([0, midIdx, lastIdx]);
 
+    // A held empty set with a static camera has no pose, lighting, prop or effect state to resample.
+    // Subtitle burn-in still uses the absolute production clock on every composite.
+    const shots=flattenEpisodeShots(frozenEpisode.scenes);
+    const heldSet=shots.length===1&&frozenEpisode.cast.length===0&&
+      !frozenEpisode.world?.propInstances.length&&!frozenEpisode.world?.propCues.length&&
+      !frozenEpisode.world?.cinematicCues?.length&&!frozenEpisode.world?.fantasyCues?.length&&
+      !frozenEpisode.world?.secondaryCues?.length&&!frozenEpisode.visualSpec?.cues?.length&&
+      shots[0].shot.cameraSpec?.moveType==='static'&&!shots[0].shot.cameraSpec?.keyframes?.length&&
+      !shots[0].shot.cameraSpec?.endPositionCm&&!shots[0].shot.cameraSpec?.endTargetCm&&
+      shots[0].shot.cameraSpec?.endVerticalFovDeg===undefined;
+    let lastSubtitle:string|undefined;
+    let lastPng:Uint8Array|undefined;
     const renderSingleFrameToComposite = async (frameIndex: number): Promise<void> => {
       throwIfAborted();
       if (!stageSession || stageSession.isContextLost()) {
         throw new Error('Konteks WebGL terputus saat proses render berlangsung.');
       }
       const timeSec = frameIndex / EXPORT_TARGET_FPS;
-      await stageSession.renderFrameAtTimecode(timeSec, 15000);
+      if(!heldSet||frameIndex===0)await stageSession.renderFrameAtTimecode(timeSec, 15000);
       compositeExportFrame2D(
         compCtx,
         stageSession.canvas,
@@ -1465,8 +1477,15 @@ export async function runDeterministicMp4Export(
       };
 
       for (let n = 0; n < totalFrames; n += 1) {
-        await renderSingleFrameToComposite(n);
-        const pngBytes = await canvasToPngBytes(compositeCanvas);
+        const subtitle=heldSet&&!overlayOptions.includeStoryTitleOverlay
+          ?resolveActiveSubtitleCueAndChunk(frozenEpisode.cues,n/EXPORT_TARGET_FPS,frozenEpisode.subtitleConfig).displayText
+          :undefined;
+        if(subtitle===undefined||subtitle!==lastSubtitle||!lastPng||lumaCheckIndices.has(n)){
+          await renderSingleFrameToComposite(n);
+          lastPng=await canvasToPngBytes(compositeCanvas);
+          lastSubtitle=subtitle;
+        }else throwIfAborted();
+        const pngBytes=lastPng;
         batch.push({ frameIndex: n, png: pngBytes });
         batchBytes += pngBytes.byteLength + 8;
 

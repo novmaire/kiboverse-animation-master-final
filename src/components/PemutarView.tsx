@@ -1,3 +1,4 @@
+import {drawSubtitleOverlay2D} from '../studio/mp4FrameCompositor';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
@@ -621,13 +622,15 @@ export function PemutarView({
 
   const mixer = activeEpisode?.audioStudio.mixer;
 
-  const renderPreviewCanvas = (isFullscreen: boolean) => {
-    const subX = (subtitleStyle.positionXPercent / 100) * SUBTITLE_CANVAS_WIDTH;
-    const subY = (subtitleStyle.positionYPercent / 100) * SUBTITLE_CANVAS_HEIGHT;
-    const subText = activeSubtitle?.displayText ?? '';
-    const subFontPx = activeSubtitle?.fittedFontPx ?? 58.8;
-    const fillHex = subtitleStyle.goldAccentEnabled ? '#F6C453' : subtitleStyle.textColor;
+  const drawPreviewSubtitle=(canvas:HTMLCanvasElement|null)=>{
+    const ctx=canvas?.getContext('2d');
+    if(!ctx||!activeEpisode)return;
+    ctx.clearRect(0,0,SUBTITLE_CANVAS_WIDTH,SUBTITLE_CANVAS_HEIGHT);
+    drawSubtitleOverlay2D(ctx,activeEpisode,playheadSec,subtitleStyle);
+  };
 
+  const renderPreviewCanvas = (isFullscreen: boolean) => {
+    const subText=activeSubtitle?.displayText??'';
     return (
       <div
         className={
@@ -695,74 +698,8 @@ export function PemutarView({
             </div>
           )}
 
-          {/* Exact 1080 × 1920 Vector Subtitle Layer (Outer Stroke Behind Crisp Fill) */}
-          {subText && (
-            <svg
-              viewBox={`0 0 ${SUBTITLE_CANVAS_WIDTH} ${SUBTITLE_CANVAS_HEIGHT}`}
-              className="absolute inset-0 w-full h-full pointer-events-none"
-              aria-label={`Subtitle aktif: ${subText}`}
-            >
-              {subtitleStyle.shadowEnabled && (
-                <defs>
-                  <filter id="kiboverse-subtitle-shadow" x="-20%" y="-20%" width="140%" height="140%">
-                    <feDropShadow dx="0" dy="4" stdDeviation="4" floodColor="#000000" floodOpacity="0.75" />
-                  </filter>
-                </defs>
-              )}
-
-              {subtitleStyle.backgroundOpacity > 0 && (
-                <rect
-                  x={subX - Math.min(480, Math.max(140, subText.length * subFontPx * 0.42))}
-                  y={subY - subFontPx * 0.72}
-                  width={Math.min(960, Math.max(280, subText.length * subFontPx * 0.84))}
-                  height={subFontPx * 1.44}
-                  rx={16}
-                  fill={subtitleStyle.backgroundColor === 'transparent' ? '#0B0B0D' : subtitleStyle.backgroundColor}
-                  fillOpacity={subtitleStyle.backgroundOpacity}
-                />
-              )}
-
-              {/* Layer 1 (Back): Outer stroke drawn at 2x strokeWidth so outward extension equals outlineWidthPx */}
-              {subtitleStyle.outlineWidthPx > 0 && (
-                <text
-                  x={subX}
-                  y={subY}
-                  textAnchor="middle"
-                  dominantBaseline="central"
-                  fontFamily={`"${subtitleStyle.fontFamily}", sans-serif`}
-                  fontWeight={subtitleStyle.fontWeight}
-                  fontStyle={subtitleStyle.fontStyle}
-                  fontSize={subFontPx}
-                  letterSpacing={subtitleStyle.letterSpacingPx}
-                  fill="none"
-                  stroke={subtitleStyle.outlineColor}
-                  strokeWidth={subtitleStyle.outlineWidthPx * 2}
-                  strokeLinejoin="round"
-                  strokeLinecap="round"
-                  filter={subtitleStyle.shadowEnabled ? 'url(#kiboverse-subtitle-shadow)' : undefined}
-                >
-                  {subText}
-                </text>
-              )}
-
-              {/* Layer 2 (Front): Crisp intact text fill drawn ON TOP of stroke */}
-              <text
-                x={subX}
-                y={subY}
-                textAnchor="middle"
-                dominantBaseline="central"
-                fontFamily={`"${subtitleStyle.fontFamily}", sans-serif`}
-                fontWeight={subtitleStyle.fontWeight}
-                fontStyle={subtitleStyle.fontStyle}
-                fontSize={subFontPx}
-                letterSpacing={subtitleStyle.letterSpacingPx}
-                fill={fillHex}
-                stroke="none"
-              >
-                {subText}
-              </text>
-            </svg>
-          )}
+          {subText && <canvas ref={drawPreviewSubtitle} width={SUBTITLE_CANVAS_WIDTH} height={SUBTITLE_CANVAS_HEIGHT}
+            className="absolute inset-0 w-full h-full pointer-events-none" aria-label={`Subtitle aktif: ${subText}`} />}
         </div>
       </div>
     );

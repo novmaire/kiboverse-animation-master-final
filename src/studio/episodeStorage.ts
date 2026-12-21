@@ -1,3 +1,4 @@
+import {PERMANENT_AUDIO_CATALOG,permanentAudioMeta,permanentAudioUrl} from './audioCatalog';
 import {sanitizeCreatureLook} from './creatureCatalog';
 import {
   buildEmptyDependencyManifest,
@@ -146,6 +147,14 @@ export async function computeArrayBufferSha256(buffer: ArrayBuffer): Promise<str
 
 export function sanitizeSubtitleStyleConfig(raw: unknown): SubtitleStyleConfig {
   const obj = raw && typeof raw === 'object' ? (raw as Partial<SubtitleStyleConfig>) : {};
+  const opt=(key:keyof SubtitleStyleConfig,min:number,max:number)=>{
+    const value=obj[key];
+    return typeof value==='number'&&Number.isFinite(value)?Math.max(min,Math.min(max,value)):undefined;
+  };
+  const color=(key:keyof SubtitleStyleConfig)=>{
+    const value=obj[key];
+    return typeof value==='string'&&/^#[0-9a-f]{6}$/i.test(value)?value:undefined;
+  };
   return {
     fontFamily:
       typeof obj.fontFamily === 'string' && obj.fontFamily.trim()
@@ -214,10 +223,16 @@ export function sanitizeSubtitleStyleConfig(raw: unknown): SubtitleStyleConfig {
       typeof obj.showDialogue === 'boolean'
         ? obj.showDialogue
         : PERMANENT_SUBTITLE_STANDARD.showDialogue,
-    mode: obj.mode === 'line-by-line' ? 'line-by-line' : 'word-by-word',
+    mode: obj.mode==='word-by-word'||obj.mode==='line-by-line'?obj.mode:'character-by-character',
+    revealSpeed:opt('revealSpeed',.25,4),maxWidthPercent:opt('maxWidthPercent',25,96),
+    safeMarginPercent:opt('safeMarginPercent',1,20),lineSpacing:opt('lineSpacing',1,2),
+    alignment:obj.alignment==='left'||obj.alignment==='right'?obj.alignment:'center',
+    textOpacity:opt('textOpacity',0,1),highlightColor:color('highlightColor'),shadowColor:color('shadowColor'),
+    shadowBlurPx:opt('shadowBlurPx',0,36),shadowOpacity:opt('shadowOpacity',0,1),
+    shadowOffsetXPx:opt('shadowOffsetXPx',-30,30),shadowOffsetYPx:opt('shadowOffsetYPx',-30,30),
     maxLines:
       typeof obj.maxLines === 'number' && Number.isFinite(obj.maxLines)
-        ? Math.max(1, Math.min(2, Math.round(obj.maxLines)))
+        ? Math.max(1, Math.min(8, Math.round(obj.maxLines)))
         : PERMANENT_SUBTITLE_STANDARD.maxLines,
     maxShortWordsPerChunk:
       typeof obj.maxShortWordsPerChunk === 'number' && Number.isFinite(obj.maxShortWordsPerChunk)
@@ -383,7 +398,7 @@ export function sanitizeAudioStudioState(raw: unknown): EpisodeAudioStudioState 
   const clampPan = (v: unknown, fallback = 0) =>
     typeof v === 'number' && Number.isFinite(v) ? Math.max(-1, Math.min(1, v)) : fallback;
   const soloLayer =
-    mixerRaw.soloLayer === 'vo' || mixerRaw.soloLayer === 'bgm' || mixerRaw.soloLayer === 'sfx'
+    mixerRaw.soloLayer === 'vo' || mixerRaw.soloLayer === 'bgm' || mixerRaw.soloLayer === 'sfx' || mixerRaw.soloLayer === 'ambience'
       ? mixerRaw.soloLayer
       : 'none';
 
@@ -402,6 +417,8 @@ export function sanitizeAudioStudioState(raw: unknown): EpisodeAudioStudioState 
       characterDialogueMuted: Boolean(mixerRaw.characterDialogueMuted),
       bgmVolume: clampVol(mixerRaw.bgmVolume, DEFAULT_AUDIO_MIXER_STATE.bgmVolume),
       bgmMuted: Boolean(mixerRaw.bgmMuted),
+      ambienceVolume:clampVol(mixerRaw.ambienceVolume,.45),
+      ambienceMuted:Boolean(mixerRaw.ambienceMuted),
       sfxVolume: clampVol(mixerRaw.sfxVolume, DEFAULT_AUDIO_MIXER_STATE.sfxVolume),
       sfxMuted: Boolean(mixerRaw.sfxMuted),
       bgmDuckingEnabled:
@@ -1637,7 +1654,7 @@ export async function getEpisodeMediaBinary(
 ): Promise<StoredEpisodeMediaBinary | null> {
   try {
     const db = await getSharedHairDb();
-    return await new Promise<StoredEpisodeMediaBinary | null>((resolve) => {
+    const local=await new Promise<StoredEpisodeMediaBinary | null>((resolve) => {
       const tx = db.transaction(EPISODE_MEDIA_STORE_NAME, 'readonly');
       const req = tx.objectStore(EPISODE_MEDIA_STORE_NAME).get(mediaId);
       req.onsuccess = () => {
@@ -1646,9 +1663,19 @@ export async function getEpisodeMediaBinary(
       };
       req.onerror = () => resolve(null);
     });
-  } catch {
-    return null;
-  }
+    if(local)return local;
+  }catch { /* permanent catalog remains available when IndexedDB is disabled */ }
+  const id=mediaId.startsWith('audio_catalog_')?mediaId.slice('audio_catalog_'.length):'';
+  const meta=permanentAudioMeta(id);
+  if(!meta||typeof location==='undefined')return null;
+  try {
+    const response=await fetch(permanentAudioUrl(PERMANENT_AUDIO_CATALOG[id]));
+    if(!response.ok)return null;
+    const buffer=await response.arrayBuffer();
+    if(buffer.byteLength!==meta.byteLength)return null;
+    return {...meta,sha256:PERMANENT_AUDIO_CATALOG[id].sha256,buffer,episodeId:'permanent-audio'};
+  }catch {return null;}
+
 }
 
 export async function deleteEpisodeMediaBinary(mediaId: string): Promise<void> {

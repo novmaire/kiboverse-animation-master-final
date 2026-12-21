@@ -1,0 +1,90 @@
+import type {CharacterPreset} from '../src/components/HairCustomizerPanel';
+import type {KiboverseEpisodeRecord} from '../src/types/productionLayout';
+import profiles from '../src/studio/permanentCharacters.json';
+import {inspectStoryboardPreflight,buildEpisodeFromStoryboardStaged} from '../src/studio/storyboardImportEngine';
+import {ingestLocalAudioFile,buildEpisodeAudioSchedule,evaluateDeterministicLipSyncForActors} from '../src/studio/audioStudioEngine';
+import {exportEpisodeZipPackage,stageAndValidateEpisodeZipImport} from '../src/studio/episodeZipBundle';
+import {runDeterministicMp4Export,probeMp4ExportCapabilities,runMp4ExportPreflight} from '../src/studio/mp4ExportEngine';
+import {captureEpisodeCover3DFrames} from '../src/studio/coverExportEngine';
+import {loadExternalHairFromBuffer} from '../src/studio/gltfHairLoader';
+import {resolveActiveSubtitleCueAndChunk} from '../src/studio/subtitleEngine';
+import {recomputeEpisodeTimeline} from '../src/studio/episodeStorage';
+
+const context={presets:profiles.slice(0,2) as unknown as CharacterPreset[],modularItems:[],storedHairs:[],bundledHairs:[],
+  storedAccessories:[],modularBinaries:new Map()};
+type Voices=Record<string,{fileName:string;encoded:string}>;
+
+async function runFinalProduction(raw:string,voices:Voices,exportVideo=true){
+  const checked=inspectStoryboardPreflight(raw,{sourceKind:'json',sourceFileName:'storyboard.json'},context,[]);
+  if(!checked.ok||!checked.report.canCommit)throw Error(JSON.stringify(checked));
+  const staged=await buildEpisodeFromStoryboardStaged(checked.report,{resolutionCtx:context,existingEpisodes:[]});
+  if(!staged.ok)throw Error(staged.error);
+  const episode:KiboverseEpisodeRecord=staged.episode;
+  const bins=new Map<string,ReturnType<typeof ingestLocalAudioFile>>();
+  for (const cue of episode.cues){
+    const voice=voices[cue.id];
+    if(!voice)throw Error('Fixture missing '+cue.id);
+    let pending=bins.get(voice.fileName);
+    if(!pending){
+      const bytes=Uint8Array.from(atob(voice.encoded),char=>char.charCodeAt(0));
+      pending=ingestLocalAudioFile(new File([bytes],voice.fileName,{type:'audio/wav'}),'vo',episode.episodeId);
+      bins.set(voice.fileName,pending);
+    }
+    const imported=await pending;
+    if(!imported.ok)throw Error(imported.error);
+    const meta=imported.meta;
+    if(meta.durationSec<=0||!meta.waveformPeaks?.length||!meta.envelopePeaks?.length)throw Error('No decoded VO analysis');
+    episode.audioStudio.mediaAssets[meta.mediaId]=meta;
+    episode.audioStudio.cueVoMap[cue.id]=meta.mediaId;
+    cue.voStatus='ready';
+    cue.timingSource='estimated_local';
+  }
+  const timeline=recomputeEpisodeTimeline(episode.scenes,episode.cues,episode.audioStudio,episode.motionCues);
+  episode.durationSec=timeline.durationSec;episode.scenes=timeline.scenes;episode.cues=timeline.cues;
+  if(episode.subtitleConfig.mode!=='character-by-character')throw Error('Missing character subtitles');
+  const zip=await exportEpisodeZipPackage(episode,context);
+  const restored=await stageAndValidateEpisodeZipImport(await zip.blob.arrayBuffer(),[]);
+  if(!restored.ok)throw Error(restored.error);
+  if(restored.staged.warnings.some(w=>w.includes('Media audio')))throw Error(restored.staged.warnings.join('\n'));
+  const schedule=buildEpisodeAudioSchedule(episode);
+  const measured=schedule.events.filter(event=>event.layer==='vo').map(event=>({
+    start:event.episodeStartSec,end:event.episodeEndSec,sourceStart:event.sourceStartSec,
+    text:resolveActiveSubtitleCueAndChunk(episode.cues,event.episodeStartSec,episode.subtitleConfig).displayText,
+    mouth:[...evaluateDeterministicLipSyncForActors(episode,event.episodeStartSec+.52)],
+  }));
+  if(measured.length!==episode.cues.length)throw Error('VO schedule count did not match cues');
+  const mediaCounts={zipAssets:zip.assetCount,audioFiles:Object.keys(episode.audioStudio.mediaAssets).length};
+  if(!exportVideo)return {measured,mediaCounts,cues:episode.cues.length};
+  const caps=await probeMp4ExportCapabilities();
+  const report=runMp4ExportPreflight(episode,caps,{bitrateMbps:10,confirmHardwareFallback:true});
+  if(!report.canStartExport)throw Error(JSON.stringify(report.issues));
+  const hairs=new Map<string,ReturnType<typeof loadExternalHairFromBuffer>>();
+  const resolvers={
+    resolveHairAsset:async (member:KiboverseEpisodeRecord['cast'][number])=>{
+      const path=member.assetRefs.hairAssetUrl;
+      if(!path)return {asset:null,record:null};
+      let request=hairs.get(path);
+      if(!request){
+        request=fetch(path).then(async response=>{
+          if(!response.ok)throw Error(path);
+          return loadExternalHairFromBuffer(await response.arrayBuffer(),member.assetRefs.hairFileName??'hair.glb');
+        });
+        hairs.set(path,request);
+      }
+      return {asset:await request,record:null};
+    },
+    resolveClothingAsset:async()=>null,
+    resolveAccessoryAsset:async()=>({asset:null,record:null}),
+  };
+  try{
+    const result=await runDeterministicMp4Export({episode,resolvers,encoderPath:'server_ffmpeg',bitrateMbps:10,
+      overlayOptions:{includeWatermark:false,includeStoryTitleOverlay:false},confirmSilentExport:false,confirmHardwareFallback:true,
+      signal:new AbortController().signal,onProgress:progress=>{
+        if(progress.currentFrame%120===0)console.log('export',progress.stage,progress.currentFrame,progress.totalFrames);
+      }});
+    return {result,measured,mediaCounts};
+  }finally{
+    for(const hair of hairs.values())(await hair).dispose();
+  }
+}
+Object.assign(window,{runFinalProduction});

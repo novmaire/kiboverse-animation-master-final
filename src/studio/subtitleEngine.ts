@@ -182,6 +182,80 @@ export function buildWordByWordSubtitleChunks(
   return chunks;
 }
 
+const segmenter=typeof Intl.Segmenter==='function'?new Intl.Segmenter(undefined,{granularity:'grapheme'}):null;
+export function splitSubtitleGraphemes(text:string):string[] {
+  return segmenter?Array.from(segmenter.segment(text),item=>item.segment):text?[text]:[];
+}
+
+export function groupSubtitleCharacters(text:string):string[] {
+  if(!segmenter)return text?[text]:[];
+  const groups:string[]=[];
+  let pending='', visible=0;
+  for(const char of splitSubtitleGraphemes(text)){
+    if(!/^\s+$/u.test(char)&&visible===2){groups.push(pending);pending='';visible=0;}
+    pending+=char;
+    if(!/^\s+$/u.test(char))visible++;
+  }
+  if(visible===2||!groups.length)groups.push(pending);
+  else groups[groups.length-1]+=pending;
+  return groups.filter(Boolean);
+}
+
+type Reveal = {text:string;startSec:number;page:number};
+const revealCache=new WeakMap<EpisodeCueItem,WeakMap<SubtitleStyleConfig,Reveal[]>>();
+function buildReveal(cue:EpisodeCueItem,style:SubtitleStyleConfig):Reveal[] {
+  const cached=revealCache.get(cue)?.get(style);
+  if(cached)return cached;
+  const groups=groupSubtitleCharacters(cue.text);
+  const wordOffsets:Array<{from:number;length:number;startSec:number;endSec:number}>=[];
+  let search=0;
+  for(const stamp of cue.wordTimestamps??[]){
+    const word=stamp.word.trim();
+    const from=word?cue.text.toLocaleLowerCase().indexOf(word.toLocaleLowerCase(),search):-1;
+    if(from<0||stamp.endSec<=stamp.startSec)continue;
+    search=from+word.length;
+    wordOffsets.push({...stamp,from,length:word.length});
+  }
+  let offset=0,page=0,line='',lines=1,previous=cue.startSec;
+  const base=computeBaseSubtitleFontPx(style), width=SUBTITLE_CANVAS_WIDTH*(style.maxWidthPercent??84)/100;
+  const fallbackSpan=Math.max(.001,cue.endSec-cue.startSec);
+  const speed=style.revealSpeed??1;
+  const reveals=groups.map((text,index)=>{
+    const first=offset+(text.match(/^\s*/u)?.[0].length??0);
+    const stamp=wordOffsets.find(w=>first>=w.from&&first<w.from+w.length);
+    const elapsed=stamp?stamp.startSec-cue.startSec+(stamp.endSec-stamp.startSec)*(first-stamp.from)/stamp.length:
+      fallbackSpan*index/Math.max(1,groups.length);
+    const startSec=Math.min(cue.endSec-.001,Math.max(previous,cue.startSec+elapsed/speed));
+    previous=startSec;
+    offset+=text.length;
+    const candidate=line+text;
+    if(line&&measureSubtitleTextWidthPx(candidate.trim(),base,style)>width){
+      lines++;
+      if(lines>Math.max(1,style.maxLines)){page++;lines=1;line='';}
+      else line=text;
+    }else line=candidate;
+    return {text,startSec,page};
+  });
+  const byStyle=revealCache.get(cue)??new WeakMap();
+  byStyle.set(style,reveals);revealCache.set(cue,byStyle);
+  return reveals;
+}
+
+export function wrapSubtitleText(text:string,fontPx:number,style:SubtitleStyleConfig,maxWidth:number):string[]{
+  const lines:string[]=[];
+  for(const paragraph of text.split(/\r?\n/u)){
+    let line='';
+    for(const token of paragraph.match(/\s+|\S+/gu)??[]){
+      if(line.trim()&&token.trim()&&measureSubtitleTextWidthPx(line+token,fontPx,style)>maxWidth){
+        lines.push(line.trim());line='';
+      }
+      line+=token;
+    }
+    lines.push(line.trim());
+  }
+  return lines;
+}
+
 export interface ActiveSubtitleResolution {
   cue: EpisodeCueItem | null;
   displayText: string;
@@ -218,6 +292,18 @@ export function resolveActiveSubtitleCueAndChunk(
       fittedFontPx: computeBaseSubtitleFontPx(style),
       timingPrecision: 'planned',
     };
+  }
+
+  if (style.mode==='character-by-character') {
+    const plan=buildReveal(activeCue,style);
+    let index=-1;
+    for(let i=0;i<plan.length&&plan[i].startSec<=adjustedTime;i++)index=i;
+    const page=plan[index]?.page;
+    const displayText=index<0?'':plan.slice(0,index+1).filter(item=>item.page===page).map(item=>item.text).join('');
+    return {cue:activeCue,displayText,chunkIndex:index,totalChunks:plan.length,
+      fittedFontPx:computeBaseSubtitleFontPx(style),
+      timingPrecision:activeCue.wordTimestamps?.length?'word_timestamp':
+        activeCue.timingSource==='estimated_local'?'estimated_local':'planned'};
   }
 
   // Prefer imported per-word timestamps when available (respects pauses/silences strictly)

@@ -1,3 +1,21 @@
+import catalog from '../../public/assets/audio/catalog.json';
+import type {EpisodeAudioAssetMeta} from '../types/productionLayout';
+
+type AudioCatalogEntry = {
+  id:string;kind:'bgm'|'sfx'|'ambience';label:string;fileName:string;durationSec:number;
+  sampleRate:number;channels:number;byteLength:number;sha256:string;license:string;source:string;
+};
+export const PERMANENT_AUDIO_CATALOG:Readonly<Record<string,AudioCatalogEntry>>=catalog as Record<string,AudioCatalogEntry>;
+export const AMBIENCE_CATALOG=Object.values(PERMANENT_AUDIO_CATALOG).filter(asset=>asset.kind==='ambience');
+export const permanentAudioUrl=(asset:AudioCatalogEntry)=>'/assets/audio/'+asset.fileName;
+export function permanentAudioMeta(id:string):EpisodeAudioAssetMeta|undefined{
+  const asset=Object.hasOwn(PERMANENT_AUDIO_CATALOG,id)?PERMANENT_AUDIO_CATALOG[id]:undefined;
+  if(!asset)return;
+  return {mediaId:'audio_catalog_'+id,catalogId:id,role:asset.kind==='sfx'?'sfx':'bgm',
+    fileName:asset.fileName,mimeType:'audio/wav',byteLength:asset.byteLength,sha256:asset.sha256,
+    durationSec:asset.durationSec,sampleRate:asset.sampleRate,channels:asset.channels,decodeStatus:'decoded',createdAt:0};
+}
+
 export interface BgmGenreCatalogItem {
   id:
     | 'comedyLight'
@@ -9,7 +27,7 @@ export interface BgmGenreCatalogItem {
     | 'tension'
     | 'suspense'
     | 'surprise'
-    | 'relaxedCheerful';
+    | 'relaxedCheerful' | 'fantasy' | 'adventure' | 'cinematic';
   label: string;
   moodNote: string;
   defaultVolume: number;
@@ -76,6 +94,9 @@ export const BGM_GENRE_CATALOG: BgmGenreCatalogItem[] = [
     moodNote: 'Positif, ringan, dan nyaman untuk penutup episode.',
     defaultVolume: 0.2,
   },
+  {id:'fantasy',label:'Fantasi',moodNote:'Motif lonceng untuk dunia fantasi.',defaultVolume:.20},
+  {id:'adventure',label:'Petualangan',moodNote:'Ritme perjalanan dan penjelajahan.',defaultVolume:.20},
+  {id:'cinematic',label:'Cinematic',moodNote:'Motif lebar untuk pembuka atau penutup.',defaultVolume:.20},
 ];
 
 export type SfxCategoryId =
@@ -83,7 +104,7 @@ export type SfxCategoryId =
   | 'ruang_pintu'
   | 'digital_kerja'
   | 'makan_dapur'
-  | 'luar_hujan';
+  | 'luar_hujan' | 'fantasi_produksi';
 
 export interface SfxCatalogEntry {
   id: string;
@@ -162,6 +183,11 @@ export const SFX_CATEGORY_CATALOG: SfxCategoryGroup[] = [
     ],
   },
 ];
+
+const existingSfx=new Set(SFX_CATEGORY_CATALOG.flatMap(group=>group.items.map(item=>item.id)));
+SFX_CATEGORY_CATALOG.push({id:'fantasi_produksi',label:'Produksi & Fantasi',
+  items:Object.values(PERMANENT_AUDIO_CATALOG).filter(asset=>asset.kind==='sfx'&&!existingSfx.has(asset.id))
+    .map(asset=>({id:asset.id,label:asset.label,categoryId:'fantasi_produksi',categoryLabel:'Produksi & Fantasi'}))});
 
 export const ALL_SFX_CATALOG_ITEMS: SfxCatalogEntry[] = SFX_CATEGORY_CATALOG.flatMap(
   (group) => group.items

@@ -1,3 +1,4 @@
+import {permanentAudioMeta} from './audioCatalog';
 import type {EpisodeWorldState,WorldPropInstance} from '../types/productionLayout';
 import {compileSmartStoryboard,type AssemblyReport} from './smartStoryboard';
 import {
@@ -57,6 +58,7 @@ import {
   sanitizeAudioStudioState,
   sanitizeCoverDraftState,
   sanitizeEpisodeRecord,
+  sanitizeSubtitleStyleConfig,
   sanitizeSocialCaptionsState,
   slugifyEpisodeTitle,
 } from './episodeStorage';
@@ -1440,7 +1442,7 @@ export function inspectStoryboardPreflight(
       const b = bRaw as Record<string, unknown>;
       checkUnsafeStringPath(b.mediaId, `audioStudio.bgmTracks[${idx}].mediaId`, fatalErrors);
       checkUnsafeStringPath(b.url, `audioStudio.bgmTracks[${idx}].url`, fatalErrors);
-      if (!b.mediaId && !b.url) {
+      if (!b.mediaId && !b.url && !permanentAudioMeta(String(b.genreId??''))) {
         missingAudio.push({
           category: 'missing_audio',
           code: 'missing_bgm_audio',
@@ -1457,7 +1459,7 @@ export function inspectStoryboardPreflight(
       const s = sRaw as Record<string, unknown>;
       checkUnsafeStringPath(s.mediaId, `audioStudio.sfxCues[${idx}].mediaId`, fatalErrors);
       checkUnsafeStringPath(s.url, `audioStudio.sfxCues[${idx}].url`, fatalErrors);
-      if (!s.mediaId && !s.url) {
+      if (!s.mediaId && !s.url && !permanentAudioMeta(String(s.catalogId??''))) {
         missingAudio.push({
           category: 'missing_audio',
           code: 'missing_sfx_audio',
@@ -1660,6 +1662,7 @@ function buildAudioStudioFromInput(
   const bgmTracks: BgmTrackItem[] =
     raw && Array.isArray(raw.bgmTracks)
       ? raw.bgmTracks.map((b, idx) => ({
+          ...b,
           id: b.id || `bgm_${idx + 1}`,
           title: b.title || `BGM ${idx + 1}`,
           genreId: b.genreId || 'ambient',
@@ -1680,6 +1683,7 @@ function buildAudioStudioFromInput(
   const sfxCues: SfxCueItem[] =
     raw && Array.isArray(raw.sfxCues)
       ? raw.sfxCues.map((s, idx) => ({
+          ...s,
           id: s.id || `sfx_${idx + 1}`,
           catalogId: s.catalogId ?? null,
           label: s.label || `SFX ${idx + 1}`,
@@ -1717,61 +1721,23 @@ function buildAudioStudioFromInput(
     },
   };
 
+  for(const track of [...merged.bgmTracks,...merged.sfxCues]){
+    const key='genreId' in track?track.genreId:track.catalogId;
+    const meta=key?permanentAudioMeta(key):undefined;
+    if(meta&&(!track.mediaId||track.mediaId===meta.mediaId)){
+      track.mediaId=meta.mediaId;
+      track.missingMedia=false;
+      merged.mediaAssets[meta.mediaId]=meta;
+      if('genreId' in track&&key?.startsWith('amb_'))track.bus='ambience';
+    }
+  }
   return sanitizeAudioStudioState(merged);
 }
 
-function buildSubtitleConfigFromInput(
-  input: StructuredStoryboardInput
-): SubtitleStyleConfig {
-  const raw = (input.subtitleConfig ?? null) as Record<string, unknown> | null;
-  const xRaw =
-    typeof raw?.positionXPercent === 'number'
-      ? raw.positionXPercent
-      : typeof raw?.posXPercent === 'number'
-      ? raw.posXPercent
-      : null;
-  const yRaw =
-    typeof raw?.positionYPercent === 'number'
-      ? raw.positionYPercent
-      : typeof raw?.posYPercent === 'number'
-      ? raw.posYPercent
-      : null;
-  const sizeRaw =
-    typeof raw?.sizePercent === 'number'
-      ? raw.sizePercent
-      : typeof raw?.fontSizePercent === 'number'
-      ? raw.fontSizePercent
-      : null;
-
-  // FINAL standard enforced cleanly (Poppins ExtraBold 800, 70%, X50/Y75, #FFFFFF, 4px #000000, shadow OFF, gold OFF)
-  return {
-    ...PERMANENT_SUBTITLE_STANDARD,
-    ...(xRaw !== null && Number.isFinite(xRaw)
-      ? { positionXPercent: Math.max(10, Math.min(90, xRaw)) }
-      : {}),
-    ...(yRaw !== null && Number.isFinite(yRaw)
-      ? { positionYPercent: Math.max(15, Math.min(92, yRaw)) }
-      : {}),
-    ...(sizeRaw !== null && Number.isFinite(sizeRaw)
-      ? { sizePercent: Math.max(50, Math.min(130, sizeRaw)) }
-      : {}),
-    // Always preserve locked permanent visual rules:
-    fontFamily: PERMANENT_SUBTITLE_STANDARD.fontFamily,
-    fontWeight: PERMANENT_SUBTITLE_STANDARD.fontWeight,
-    fontStyle: PERMANENT_SUBTITLE_STANDARD.fontStyle,
-    uppercase: PERMANENT_SUBTITLE_STANDARD.uppercase,
-    textColor: PERMANENT_SUBTITLE_STANDARD.textColor,
-    outlineColor: PERMANENT_SUBTITLE_STANDARD.outlineColor,
-    outlineWidthPx: PERMANENT_SUBTITLE_STANDARD.outlineWidthPx,
-    outlineOrder: PERMANENT_SUBTITLE_STANDARD.outlineOrder,
-    shadowEnabled: false,
-    goldAccentEnabled: false,
-    backgroundColor: 'transparent',
-    backgroundOpacity: 0,
-    mode: 'word-by-word',
-    maxLines: 1,
-    maxShortWordsPerChunk: 2,
-  };
+function buildSubtitleConfigFromInput(input:StructuredStoryboardInput):SubtitleStyleConfig{
+  const raw=input.subtitleConfig as (Partial<SubtitleStyleConfig>&{posXPercent?:number;posYPercent?:number;fontSizePercent?:number})|undefined;
+  return sanitizeSubtitleStyleConfig({...raw,positionXPercent:raw?.positionXPercent??raw?.posXPercent,
+    positionYPercent:raw?.positionYPercent??raw?.posYPercent,sizePercent:raw?.sizePercent??raw?.fontSizePercent});
 }
 
 function buildCoverFromInput(

@@ -1,0 +1,402 @@
+{
+  "schema": "kiboverse-structured-storyboard-v2",
+  "schemaVersion": 2,
+  "episodeId": "p25c3-ponsel",
+  "episodeTitle": "Pesan untuk Lumi",
+  "genre": "Fantasi",
+  "scriptText": "Pagi itu, Kibo datang ke ruang belajar membawa kabar untuk Lumi.\nLumi, lihat pesan ini. Mereka sudah menunggu kita.\nBaik, Kibo. Sebentar lagi kita berangkat bersama.",
+  "cast": [
+    {
+      "castId": "kibo",
+      "name": "Kibo",
+      "kind": "library",
+      "sourceCharacterId": "char-1797480322252-b4imh"
+    },
+    {
+      "castId": "lumi",
+      "name": "Lumi",
+      "kind": "library",
+      "sourceCharacterId": "builtin-lumi-standar-utama"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "ruang",
+      "title": "Ruang",
+      "locationId": "ruang",
+      "shots": [
+        {
+          "id": "pengantar",
+          "title": "Pagi di ruang belajar",
+          "durationSec": 4.5,
+          "castPlacements": [
+            {
+              "castId": "kibo",
+              "positionCm": {
+                "x": -145,
+                "y": 0,
+                "z": 0
+              },
+              "motionId": "walk",
+              "pathWaypointsCm": [
+                {
+                  "x": -145,
+                  "y": 0,
+                  "z": 0
+                },
+                {
+                  "x": -98,
+                  "y": 0,
+                  "z": 0
+                },
+                {
+                  "x": -48,
+                  "y": 0,
+                  "z": 0
+                }
+              ],
+              "lookAtActorId": "lumi"
+            },
+            {
+              "castId": "lumi",
+              "positionCm": {
+                "x": 50,
+                "y": 0,
+                "z": 0
+              },
+              "motionId": "look_turn",
+              "lookAtActorId": "kibo"
+            }
+          ],
+          "cameraSpec": {
+            "shotType": "establishing",
+            "moveType": "static",
+            "positionCm": {
+              "x": 54,
+              "y": 205,
+              "z": 700
+            },
+            "targetCm": {
+              "x": -41,
+              "y": 90,
+              "z": 24
+            },
+            "verticalFovDeg": 42
+          }
+        },
+        {
+          "id": "serah-terima",
+          "title": "Ponsel untuk Lumi",
+          "durationSec": 6,
+          "castPlacements": [
+            {
+              "castId": "kibo",
+              "positionCm": {
+                "x": -43,
+                "y": 0,
+                "z": 0
+              },
+              "yawDeg": 0,
+              "lookAtActorId": "lumi"
+            },
+            {
+              "castId": "lumi",
+              "positionCm": {
+                "x": 50,
+                "y": 0,
+                "z": 0
+              },
+              "yawDeg": 0,
+              "lookAtActorId": "kibo",
+              "expression": "senyum"
+            }
+          ],
+          "cameraSpec": {
+            "shotType": "two_shot",
+            "moveType": "static",
+            "verticalFovDeg": 41,
+            "positionCm": {
+              "x": 56,
+              "y": 147,
+              "z": 512
+            },
+            "targetCm": {
+              "x": 0,
+              "y": 98,
+              "z": 24
+            },
+            "aspect": 0.5625,
+            "secondarySubjectRef": {
+              "kind": "actor",
+              "id": "lumi"
+            }
+          }
+        },
+        {
+          "id": "penutup",
+          "title": "Lumi membaca pesan",
+          "durationSec": 6.5,
+          "castPlacements": [
+            {
+              "castId": "lumi",
+              "positionCm": {
+                "x": 50,
+                "y": 0,
+                "z": 0
+              },
+              "motionId": "hold_phone",
+              "yawDeg": 0
+            },
+            {
+              "castId": "kibo",
+              "positionCm": {
+                "x": -43,
+                "y": 0,
+                "z": 0
+              },
+              "motionId": "wave",
+              "yawDeg": 0
+            }
+          ],
+          "cameraSpec": {
+            "shotType": "two_shot",
+            "moveType": "static",
+            "positionCm": {
+              "x": 56,
+              "y": 147,
+              "z": 512
+            },
+            "targetCm": {
+              "x": 0,
+              "y": 98,
+              "z": 24
+            },
+            "verticalFovDeg": 42
+          }
+        }
+      ]
+    }
+  ],
+  "motionCues": [
+    {
+      "cueId": "screen",
+      "actorId": "kibo",
+      "motionId": "type_phone",
+      "startSec": 5.55,
+      "endSec": 7.1,
+      "layer": "upper_body",
+      "blendInSec": 0.24,
+      "blendOutSec": 0.28
+    },
+    {
+      "cueId": "extend",
+      "actorId": "kibo",
+      "motionId": "reach",
+      "startSec": 6.95,
+      "endSec": 7.91,
+      "layer": "upper_body",
+      "targetRef": {
+        "targetCm": {
+          "x": 3,
+          "y": 112,
+          "z": 45
+        },
+        "hand": "left",
+        "contactMode": "palm"
+      },
+      "blendInSec": 0.15,
+      "blendOutSec": 0.17
+    },
+    {
+      "cueId": "reply",
+      "actorId": "lumi",
+      "motionId": "hold_phone",
+      "startSec": 7.98,
+      "endSec": 9.3,
+      "layer": "upper_body",
+      "blendInSec": 0.22
+    }
+  ],
+  "world": {
+    "schemaVersion": 1,
+    "locations": [
+      {
+        "locationId": "ruang",
+        "name": "Ruang belajar",
+        "kind": "interior",
+        "originCm": {
+          "x": -625,
+          "y": 0,
+          "z": -625
+        },
+        "sizeCm": {
+          "x": 1250,
+          "y": 340,
+          "z": 1250
+        },
+        "floorLevelCm": 0,
+        "hasCeiling": false,
+        "wallThicknessCm": 14,
+        "floorTextureKind": "wood",
+        "defaultLightingProfileId": "interior_siang"
+      }
+    ],
+    "propDefinitions": [],
+    "propInstances": [
+      {
+        "locationId": "ruang",
+        "instanceId": "desk",
+        "propId": "prop_desk_wood",
+        "positionCm": {
+          "x": -60,
+          "y": 0,
+          "z": 98
+        }
+      },
+      {
+        "locationId": "ruang",
+        "instanceId": "phone",
+        "propId": "p25bx_smartphone",
+        "positionCm": {
+          "x": -23,
+          "y": 75,
+          "z": 71
+        }
+      },
+      {
+        "locationId": "ruang",
+        "instanceId": "back-chair",
+        "propId": "prop_chair_wood",
+        "positionCm": {
+          "x": -145,
+          "y": 0,
+          "z": -120
+        }
+      }
+    ],
+    "propCues": [
+      {
+        "cueId": "pickup",
+        "targetInstanceId": "phone",
+        "operation": "attach",
+        "startSec": 4.75,
+        "endSec": 5.62,
+        "actorId": "kibo",
+        "hand": "left",
+        "anchorId": "grip_left",
+        "contactTimeSec": 5.28
+      },
+      {
+        "cueId": "handoff",
+        "targetInstanceId": "phone",
+        "operation": "attach",
+        "startSec": 7.09,
+        "endSec": 8.0,
+        "actorId": "lumi",
+        "hand": "right",
+        "anchorId": "grip_right",
+        "contactTimeSec": 7.6,
+        "contactPositionCm": {
+          "x": 3,
+          "y": 112,
+          "z": 45
+        }
+      }
+    ],
+    "cinematicCues": [],
+    "fantasyCues": []
+  },
+  "cues": [
+    {
+      "id": "vo-narator",
+      "kind": "narration",
+      "speakerId": "narrator",
+      "speakerName": "Narator",
+      "text": "Pagi itu, Kibo datang ke ruang belajar membawa kabar untuk Lumi.",
+      "startSec": 0.55,
+      "endSec": 5.922,
+      "timingSource": "estimated_local",
+      "voStatus": "waiting_vo"
+    },
+    {
+      "id": "vo-kibo",
+      "kind": "dialogue",
+      "speakerId": "kibo",
+      "speakerName": "Kibo",
+      "text": "Lumi, lihat pesan ini. Mereka sudah menunggu kita.",
+      "startSec": 6.07,
+      "endSec": 10.847,
+      "timingSource": "estimated_local",
+      "voStatus": "waiting_vo"
+    },
+    {
+      "id": "vo-lumi",
+      "kind": "dialogue",
+      "speakerId": "lumi",
+      "speakerName": "Lumi",
+      "text": "Baik, Kibo. Sebentar lagi kita berangkat bersama.",
+      "startSec": 11.26,
+      "endSec": 15.94,
+      "timingSource": "estimated_local",
+      "voStatus": "waiting_vo"
+    }
+  ],
+  "subtitleConfig": {
+    "mode": "character-by-character",
+    "uppercase": false,
+    "positionYPercent": 82,
+    "sizePercent": 54,
+    "maxLines": 3,
+    "maxWidthPercent": 82,
+    "shadowEnabled": true,
+    "outlineWidthPx": 4,
+    "backgroundOpacity": 0.35
+  },
+  "audioStudio": {
+    "voMode": "multi_voice",
+    "bgmTracks": [
+      {
+        "id": "musik",
+        "title": "Kehidupan sehari-hari",
+        "genreId": "sliceOfLife",
+        "volume": 0.4,
+        "loop": true,
+        "durationSec": 17
+      },
+      {
+        "id": "suasana",
+        "title": "Suasana rumah",
+        "genreId": "amb_rumah",
+        "volume": 0.16,
+        "loop": true,
+        "durationSec": 17
+      }
+    ],
+    "sfxCues": [
+      {
+        "id": "aksi-0",
+        "catalogId": "sfx_notifikasi_chat",
+        "label": "Isyarat",
+        "startSec": 5.3,
+        "durationSec": 0.65,
+        "gain": 0.17
+      },
+      {
+        "id": "aksi-1",
+        "catalogId": "sfx_notifikasi_chat",
+        "label": "Isyarat",
+        "startSec": 7.61,
+        "durationSec": 0.65,
+        "gain": 0.17
+      },
+      {
+        "id": "aksi-2",
+        "catalogId": "sfx_notifikasi_chat",
+        "label": "Isyarat",
+        "startSec": 12.07,
+        "durationSec": 0.65,
+        "gain": 0.17
+      }
+    ]
+  }
+}

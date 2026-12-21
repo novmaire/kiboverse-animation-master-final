@@ -46,7 +46,19 @@ export interface SubtitleStyleConfig {
   timingOffsetSec: number;
   showNarration: boolean;
   showDialogue: boolean;
-  mode: 'word-by-word' | 'line-by-line';
+  mode: 'character-by-character' | 'word-by-word' | 'line-by-line';
+  revealSpeed?: number;
+  maxWidthPercent?: number;
+  safeMarginPercent?: number;
+  lineSpacing?: number;
+  alignment?: 'left' | 'center' | 'right';
+  textOpacity?: number;
+  highlightColor?: string;
+  shadowColor?: string;
+  shadowBlurPx?: number;
+  shadowOpacity?: number;
+  shadowOffsetXPx?: number;
+  shadowOffsetYPx?: number;
   maxLines: number;
   maxShortWordsPerChunk: number;
   transition: 'instant-vo-sync';
@@ -72,8 +84,8 @@ export const PERMANENT_SUBTITLE_STANDARD: SubtitleStyleConfig = {
   timingOffsetSec: 0,
   showNarration: true,
   showDialogue: true,
-  mode: 'word-by-word',
-  maxLines: 1,
+  mode: 'character-by-character',
+  maxLines: 3,
   maxShortWordsPerChunk: 2,
   transition: 'instant-vo-sync',
 };
@@ -950,6 +962,8 @@ export interface MultiVoiceSpeakerTrack {
 }
 
 export interface BgmTrackItem {
+  bus?: 'bgm' | 'ambience';
+  pan?: number;
   id: string;
   title: string;
   genreId: string;
@@ -999,6 +1013,8 @@ export interface EpisodeAudioMixerState {
   characterDialogueMuted: boolean;
   bgmVolume: number; // 0..1, default 0.2
   bgmMuted: boolean;
+  ambienceVolume?: number;
+  ambienceMuted?: boolean;
   sfxVolume: number; // 0..1, default 0.7
   sfxMuted: boolean;
   bgmDuckingEnabled?: boolean;
@@ -1006,7 +1022,7 @@ export interface EpisodeAudioMixerState {
   limiterEnabled?: boolean;
   voMono?: boolean;
   voPan?: number; // -1..1
-  soloLayer?: 'none' | 'vo' | 'bgm' | 'sfx';
+  soloLayer?: 'none' | 'vo' | 'bgm' | 'sfx' | 'ambience';
 }
 
 export const DEFAULT_AUDIO_MIXER_STATE: EpisodeAudioMixerState = {
@@ -1020,6 +1036,8 @@ export const DEFAULT_AUDIO_MIXER_STATE: EpisodeAudioMixerState = {
   characterDialogueMuted: false,
   bgmVolume: 0.2,
   bgmMuted: false,
+  ambienceVolume: .45,
+  ambienceMuted: false,
   sfxVolume: 0.7,
   sfxMuted: false,
   bgmDuckingEnabled: true,

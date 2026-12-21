@@ -1,3 +1,4 @@
+import {EXPORT_TARGET_FPS,EXPORT_MAX_DURATION_SEC,EXPORT_DEFAULT_BITRATE_MBPS} from './src/studio/videoExportLimits.ts';
 import express from 'express';
 import crypto from 'node:crypto';
 import { execFile, spawn, type ChildProcess } from 'node:child_process';
@@ -3613,26 +3614,26 @@ async function startServer() {
       const durationSec = Number(body.durationSec);
       const bitrateMbps = Number.isFinite(Number(body.bitrateMbps))
         ? Math.max(4, Math.min(22, Number(body.bitrateMbps)))
-        : 16;
+        : EXPORT_DEFAULT_BITRATE_MBPS;
 
-      if (width !== 1080 || height !== 1920 || fps !== 30) {
+      if (width !== 1080 || height !== 1920 || fps !== EXPORT_TARGET_FPS) {
         res.status(400).json({
           ok: false,
           error: 'Target ekspor permanen harus 1080 × 1920 pada 30 FPS.',
         });
         return;
       }
-      if (!Number.isInteger(totalFrames) || totalFrames < 1 || totalFrames > 2700) {
+      if (!Number.isInteger(totalFrames) || totalFrames < 1 || totalFrames > EXPORT_MAX_DURATION_SEC*EXPORT_TARGET_FPS) {
         res.status(400).json({
           ok: false,
-          error: 'Jumlah frame harus bilangan bulat 1..2700 (maks 90 detik).',
+          error: `Jumlah frame harus bilangan bulat 1..${EXPORT_MAX_DURATION_SEC*EXPORT_TARGET_FPS}.`,
         });
         return;
       }
-      if (!Number.isFinite(durationSec) || durationSec <= 0 || durationSec > 90.1) {
+      if (!Number.isFinite(durationSec) || durationSec <= 0 || durationSec > EXPORT_MAX_DURATION_SEC || Math.abs(durationSec-totalFrames/fps)>1/fps) {
         res.status(400).json({
           ok: false,
-          error: 'Durasi episode harus > 0 dan <= 90 detik.',
+          error: `Durasi harus sesuai jumlah frame serta tidak melebihi ${EXPORT_MAX_DURATION_SEC} detik.`,
         });
         return;
       }

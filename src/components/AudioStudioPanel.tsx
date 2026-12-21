@@ -1,3 +1,4 @@
+import {AMBIENCE_CATALOG,permanentAudioMeta} from '../studio/audioCatalog';
 import { useState } from 'react';
 import {
   Activity,
@@ -1647,6 +1648,9 @@ export function AudioStudioPanel({
                     {g.label} ({g.id})
                   </option>
                 ))}
+                <optgroup label="Ambience lokasi">
+                  {AMBIENCE_CATALOG.map(asset=><option key={asset.id} value={asset.id}>{asset.label}</option>)}
+                </optgroup>
               </select>
               <select
                 value={selectedBgmSceneId}
@@ -1665,7 +1669,7 @@ export function AudioStudioPanel({
             <button
               type="button"
               onClick={() => {
-                const label = getBgmGenreLabel(selectedBgmGenre);
+                const label = AMBIENCE_CATALOG.find(asset=>asset.id===selectedBgmGenre)?.label??getBgmGenreLabel(selectedBgmGenre);
                 const track = buildBgmTrackFromCatalog(
                   selectedBgmGenre,
                   label,
@@ -1677,13 +1681,17 @@ export function AudioStudioPanel({
                   audioStudio: {
                     ...prev.audioStudio,
                     bgmTracks: [...prev.audioStudio.bgmTracks, track],
+                    mediaAssets: {...prev.audioStudio.mediaAssets,...(() => {
+                      const meta=permanentAudioMeta(track.genreId);
+                      return meta?{[meta.mediaId]:meta}:{};
+                    })()},
                   },
                 }));
               }}
               className="w-full min-h-[40px] px-3 rounded-lg bg-[#E5B454] text-[#0B0B0D] font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
-              <span>Tambah Slot Track BGM</span>
+              <span>Tambah audio katalog</span>
             </button>
           </div>
 
@@ -1999,7 +2007,7 @@ export function AudioStudioPanel({
               {activeSfxCategory.items.map((item) => {
                 const linkedAsset = Object.values(studio.mediaAssets).find(
                   (m) => m.role === 'sfx' && m.catalogId === item.id
-                );
+                ) ?? permanentAudioMeta(item.id);
                 return (
                   <div
                     key={item.id}
@@ -2046,6 +2054,7 @@ export function AudioStudioPanel({
                                 const nextAudio = {
                                   ...prev.audioStudio,
                                   sfxCues: [...prev.audioStudio.sfxCues, cue],
+                                  mediaAssets:{...prev.audioStudio.mediaAssets,[linkedAsset.mediaId]:linkedAsset},
                                 };
                                 const tl = recomputeEpisodeTimeline(prev.scenes, prev.cues, nextAudio);
                                 return { ...prev, audioStudio: nextAudio, durationSec: tl.durationSec };

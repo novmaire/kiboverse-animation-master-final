@@ -7,6 +7,9 @@ import {
   SUBTITLE_CANVAS_HEIGHT,
   SUBTITLE_CANVAS_WIDTH,
   resolveActiveSubtitleCueAndChunk,
+  splitSubtitleGraphemes,
+  measureSubtitleTextWidthPx,
+  wrapSubtitleText,
 } from './subtitleEngine';
 import { stripLegacy2dReferences } from './socialCaptionGenerator';
 
@@ -95,7 +98,7 @@ function drawCenteredTextWithLetterSpacing(
     return;
   }
 
-  const chars = Array.from(text);
+  const chars = splitSubtitleGraphemes(text);
   const widths = chars.map((ch) => ctx.measureText(ch).width);
   const totalWidth =
     widths.reduce((acc, w) => acc + w, 0) + spacing * Math.max(0, chars.length - 1);
@@ -127,79 +130,49 @@ export function drawSubtitleOverlay2D(
     return { displayText: '', chunkIndex: resolved.chunkIndex };
   }
 
-  const subX = (style.positionXPercent / 100) * SUBTITLE_CANVAS_WIDTH;
-  const subY = (style.positionYPercent / 100) * SUBTITLE_CANVAS_HEIGHT;
-  const subFontPx = resolved.fittedFontPx;
-  const fillHex = style.goldAccentEnabled ? '#F6C453' : style.textColor || '#FFFFFF';
+  const safeX=SUBTITLE_CANVAS_WIDTH*(style.safeMarginPercent??5)/100;
+  const safeY=SUBTITLE_CANVAS_HEIGHT*(style.safeMarginPercent??5)/100;
+  const areaWidth=Math.min(SUBTITLE_CANVAS_WIDTH-2*safeX,SUBTITLE_CANVAS_WIDTH*(style.maxWidthPercent??84)/100);
+  const fontPx=resolved.fittedFontPx;
+  const lines=style.mode==='character-by-character'?wrapSubtitleText(subText,fontPx,style,areaWidth-24):[subText];
+  const measured=Math.max(...lines.map(line=>measureSubtitleTextWidthPx(line,fontPx,style)),1);
+  const font=Math.min(fontPx,fontPx*(areaWidth-24)/measured);
+  const width=Math.min(areaWidth,measured*font/fontPx+24);
+  const lineHeight=font*(style.lineSpacing??1.2);
+  const height=Math.min(SUBTITLE_CANVAS_HEIGHT-2*safeY,lineHeight*lines.length+16);
+  const fit=(value:number,min:number,max:number)=>Math.max(min,Math.min(max,value));
+  const x=fit(SUBTITLE_CANVAS_WIDTH*style.positionXPercent/100,safeX+width/2,SUBTITLE_CANVAS_WIDTH-safeX-width/2);
+  const y=fit(SUBTITLE_CANVAS_HEIGHT*style.positionYPercent/100,safeY+height/2,SUBTITLE_CANVAS_HEIGHT-safeY-height/2);
 
   ctx.save();
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-
-  // Optional subtle box ONLY when user explicitly increases backgroundOpacity > 0
-  if (style.backgroundOpacity > 0) {
-    const bgW = Math.min(960, Math.max(280, subText.length * subFontPx * 0.84));
-    const bgH = subFontPx * 1.44;
-    const x = subX - bgW * 0.5;
-    const y = subY - bgH * 0.5;
-    const r = 16;
-    ctx.globalAlpha = Math.max(0, Math.min(1, style.backgroundOpacity));
-    ctx.fillStyle = style.backgroundColor === 'transparent' ? '#0B0B0D' : style.backgroundColor;
-    ctx.beginPath();
-    ctx.moveTo(x + r, y);
-    ctx.lineTo(x + bgW - r, y);
-    ctx.quadraticCurveTo(x + bgW, y, x + bgW, y + r);
-    ctx.lineTo(x + bgW, y + bgH - r);
-    ctx.quadraticCurveTo(x + bgW, y + bgH, x + bgW - r, y + bgH);
-    ctx.lineTo(x + r, y + bgH);
-    ctx.quadraticCurveTo(x, y + bgH, x, y + bgH - r);
-    ctx.lineTo(x, y + r);
-    ctx.quadraticCurveTo(x, y, x + r, y);
-    ctx.closePath();
-    ctx.fill();
-    ctx.globalAlpha = 1;
+  ctx.textAlign='center';
+  ctx.textBaseline='middle';
+  if(style.backgroundOpacity>0){
+    ctx.globalAlpha=style.backgroundOpacity;
+    ctx.fillStyle=style.backgroundColor==='transparent'?'#0B0B0D':style.backgroundColor;
+    ctx.fillRect(x-width/2,y-height/2,width,height);
   }
-
-  const fontStyle = style.fontStyle === 'italic' ? 'italic' : 'normal';
-  const fontWeight = style.fontWeight || 800;
-  const fontFamily = style.fontFamily || 'Poppins';
-  ctx.font = `${fontStyle} ${fontWeight} ${subFontPx}px "${fontFamily}", sans-serif`;
-
-  // Layer 1 (Back): Outer stroke drawn FIRST at 2x strokeWidth so outward extension matches outlineWidthPx
-  if (style.outlineWidthPx > 0) {
-    if (style.shadowEnabled) {
-      ctx.shadowColor = 'rgba(0, 0, 0, 0.75)';
-      ctx.shadowBlur = 4;
-      ctx.shadowOffsetX = 0;
-      ctx.shadowOffsetY = 4;
-    }
-    ctx.strokeStyle = style.outlineColor || '#000000';
-    ctx.lineWidth = style.outlineWidthPx * 2;
-    ctx.lineJoin = 'round';
-    ctx.lineCap = 'round';
-    drawCenteredTextWithLetterSpacing(
-      ctx,
-      subText,
-      subX,
-      subY,
-      style.letterSpacingPx || 0,
-      'stroke'
-    );
-    ctx.shadowColor = 'transparent';
-    ctx.shadowBlur = 0;
-    ctx.shadowOffsetY = 0;
+  ctx.globalAlpha=style.textOpacity??1;
+  ctx.font=`${style.fontStyle} ${style.fontWeight} ${font}px "${style.fontFamily}", sans-serif`;
+  ctx.fillStyle=style.goldAccentEnabled?'#F6C453':style.highlightColor??style.textColor;
+  ctx.strokeStyle=style.outlineColor;
+  ctx.lineWidth=style.outlineWidthPx*2;
+  ctx.lineJoin='round';
+  if(style.shadowEnabled){
+    const hex=style.shadowColor??'#000000';
+    ctx.shadowColor=hex+Math.round((style.shadowOpacity??.75)*255).toString(16).padStart(2,'0');
+    ctx.shadowBlur=style.shadowBlurPx??4;
+    ctx.shadowOffsetX=style.shadowOffsetXPx??0;
+    ctx.shadowOffsetY=style.shadowOffsetYPx??4;
   }
-
-  // Layer 2 (Front): Crisp intact text fill drawn ON TOP of stroke
-  ctx.fillStyle = fillHex;
-  drawCenteredTextWithLetterSpacing(
-    ctx,
-    subText,
-    subX,
-    subY,
-    style.letterSpacingPx || 0,
-    'fill'
-  );
+  lines.forEach((line,index)=>{
+    const lineWidth=measureSubtitleTextWidthPx(line,font,style);
+    const lineX=style.alignment==='left'?x-width/2+12+lineWidth/2:
+      style.alignment==='right'?x+width/2-12-lineWidth/2:x;
+    const lineY=y+(index-(lines.length-1)/2)*lineHeight;
+    if(style.outlineWidthPx>0)drawCenteredTextWithLetterSpacing(ctx,line,lineX,lineY,style.letterSpacingPx,'stroke');
+    drawCenteredTextWithLetterSpacing(ctx,line,lineX,lineY,style.letterSpacingPx,'fill');
+  });
   ctx.restore();
 
   return { displayText: subText, chunkIndex: resolved.chunkIndex };

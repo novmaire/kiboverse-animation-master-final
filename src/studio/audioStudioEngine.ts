@@ -1,3 +1,4 @@
+import {permanentAudioMeta} from './audioCatalog';
 import {
   DEFAULT_AUDIO_MIXER_STATE,
   type AudioAssetRole,
@@ -712,7 +713,7 @@ export function ensureDefaultMultiVoiceSpeakers(
 
 export function computeEffectiveMixerGain(
   studio: EpisodeAudioStudioState,
-  channel: 'vo_narrator' | 'vo_dialogue' | 'bgm' | 'sfx'
+  channel: 'vo_narrator' | 'vo_dialogue' | 'bgm' | 'sfx' | 'ambience'
 ): number {
   const m = studio.mixer ?? DEFAULT_AUDIO_MIXER_STATE;
   if (m.masterMuted || m.masterVolume <= 0) return 0;
@@ -724,6 +725,9 @@ export function computeEffectiveMixerGain(
   } else if (channel === 'vo_dialogue') {
     if (m.voMuted || m.characterDialogueMuted) return 0;
     busGain = m.voVolume * m.characterDialogueVolume;
+  } else if (channel === 'ambience') {
+    if(m.ambienceMuted)return 0;
+    busGain=m.ambienceVolume??.45;
   } else if (channel === 'bgm') {
     if (m.bgmMuted) return 0;
     busGain = m.bgmVolume;
@@ -1480,7 +1484,7 @@ export function fitTimelineToVoDuration(episode: KiboverseEpisodeRecord): Kibove
 export interface ScheduledAudioEvent {
   eventKey: string;
   layer: 'vo' | 'bgm' | 'sfx';
-  subChannel: 'vo_narrator' | 'vo_dialogue' | 'bgm' | 'sfx';
+  subChannel: 'vo_narrator' | 'vo_dialogue' | 'bgm' | 'sfx' | 'ambience';
   mediaId: string;
   speakerId?: string;
   cueId?: string;
@@ -1532,7 +1536,7 @@ export function buildEpisodeAudioSchedule(episode: KiboverseEpisodeRecord): Epis
   const soloLayer = mixer.soloLayer && mixer.soloLayer !== 'none' ? mixer.soloLayer : null;
   const hasSolo = Boolean(soloLayer || anyItemSolo);
 
-  const isLayerAllowed = (layer: 'vo' | 'bgm' | 'sfx', itemSolo?: boolean): boolean => {
+  const isLayerAllowed = (layer: 'vo' | 'bgm' | 'sfx' | 'ambience', itemSolo?: boolean): boolean => {
     if (!hasSolo) return true;
     if (anyItemSolo) return Boolean(itemSolo);
     return soloLayer === layer;
@@ -1706,9 +1710,10 @@ export function buildEpisodeAudioSchedule(episode: KiboverseEpisodeRecord): Epis
       });
       continue;
     }
-    if (!isLayerAllowed('bgm', Boolean(track.solo)) || totalDurationSec <= 0) continue;
+    const bus=track.bus==='ambience'?'ambience':'bgm';
+    if (!isLayerAllowed(bus, Boolean(track.solo)) || totalDurationSec <= 0) continue;
 
-    const gain = computeEffectiveMixerGain(studio, 'bgm') * clampGain(track.volume, 1);
+    const gain = computeEffectiveMixerGain(studio, bus) * clampGain(track.volume, 1);
     if (gain <= 0) continue;
 
     const trimIn = Math.max(0, Math.min(meta.durationSec - 0.05, track.trimInSec ?? 0));
@@ -1717,11 +1722,14 @@ export function buildEpisodeAudioSchedule(episode: KiboverseEpisodeRecord): Epis
         ? Math.min(meta.durationSec, track.trimOutSec)
         : meta.durationSec;
     const loopBodyDur = Math.max(0.1, trimOut - trimIn);
-    const trackStart = Math.max(0, track.startSec || 0);
+    const scene=track.sceneId?episode.scenes.find(item=>item.id===track.sceneId):undefined;
+    const sceneStart=scene?.shots[0]?.startSec??0;
+    const sceneEnd=scene?.shots.at(-1)?.endSec??totalDurationSec;
+    const trackStart=Math.max(sceneStart,Math.max(0,track.startSec||0));
     const trackMaxSpan = track.loop
       ? Math.max(0, totalDurationSec - trackStart)
       : Math.max(0.1, track.durationSec || loopBodyDur);
-    const trackEnd = Math.min(totalDurationSec, trackStart + trackMaxSpan);
+    const trackEnd = Math.min(sceneEnd,totalDurationSec,trackStart+trackMaxSpan);
     if (trackEnd - trackStart <= 0.01) continue;
 
     const crossfadeSec = track.loop
@@ -1746,7 +1754,7 @@ export function buildEpisodeAudioSchedule(episode: KiboverseEpisodeRecord): Epis
       events.push({
         eventKey: `bgm_${track.id}_seg${segIdx}`,
         layer: 'bgm',
-        subChannel: 'bgm',
+        subChannel: bus,
         mediaId: track.mediaId,
         episodeStartSec: Number(cursor.toFixed(4)),
         episodeEndSec: Number(segEnd.toFixed(4)),
@@ -1754,7 +1762,7 @@ export function buildEpisodeAudioSchedule(episode: KiboverseEpisodeRecord): Epis
         gain,
         fadeInSec,
         fadeOutSec,
-        pan: 0,
+        pan: clampPan(track.pan),
         mono: false,
         applyDucking: true,
       });
@@ -3404,11 +3412,13 @@ export function buildBgmTrackFromCatalog(
   sceneId?: string | null,
   durationSec = 15
 ): BgmTrackItem {
+  const meta=permanentAudioMeta(genreId);
   return {
     id: generateUniqueEntityId('bgm'),
     title,
     genreId,
-    mediaId: null,
+    mediaId:meta?.mediaId??null,
+    bus:genreId.startsWith('amb_')?'ambience':'bgm',
     sceneId: sceneId ?? null,
     loop: true,
     loopCrossfadeSec: 0.35,
@@ -3422,7 +3432,7 @@ export function buildBgmTrackFromCatalog(
     durationSec: Math.max(1, durationSec),
     fadeInSec: 0.5,
     fadeOutSec: 0.5,
-    missingMedia: true,
+    missingMedia: !meta,
   };
 }
 

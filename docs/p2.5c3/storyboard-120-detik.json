@@ -1,0 +1,164 @@
+{
+  "schema": "kiboverse-structured-storyboard-v2",
+  "schemaVersion": 2,
+  "episodeId": "p25c3-jam",
+  "episodeTitle": "Verifikasi jam produksi 120 detik",
+  "genre": "Fantasi",
+  "scriptText": "Pagi itu, Kibo datang ke ruang belajar membawa kabar untuk Lumi.\nLumi, lihat pesan ini. Mereka sudah menunggu kita.\nBaik, Kibo. Sebentar lagi kita berangkat bersama.",
+  "cast": [],
+  "scenes": [
+    {
+      "id": "ruang",
+      "title": "Ruang",
+      "locationId": "ruang",
+      "shots": [
+        {
+          "id": "set-statis",
+          "title": "Ruang belajar",
+          "durationSec": 120,
+          "castPlacements": [],
+          "cameraSpec": {
+            "shotType": "establishing",
+            "moveType": "static",
+            "positionCm": {
+              "x": 98,
+              "y": 266,
+              "z": 480
+            },
+            "targetCm": {
+              "x": 0,
+              "y": 90,
+              "z": 0
+            },
+            "verticalFovDeg": 44
+          }
+        }
+      ]
+    }
+  ],
+  "motionCues": [],
+  "world": {
+    "schemaVersion": 1,
+    "locations": [
+      {
+        "locationId": "ruang",
+        "name": "Ruang belajar",
+        "kind": "interior",
+        "originCm": {
+          "x": -625,
+          "y": 0,
+          "z": -625
+        },
+        "sizeCm": {
+          "x": 1250,
+          "y": 340,
+          "z": 1250
+        },
+        "floorLevelCm": 0,
+        "hasCeiling": false,
+        "wallThicknessCm": 14,
+        "floorTextureKind": "wood",
+        "defaultLightingProfileId": "interior_siang"
+      }
+    ],
+    "propDefinitions": [],
+    "propInstances": [],
+    "propCues": [],
+    "cinematicCues": [],
+    "fantasyCues": []
+  },
+  "cues": [
+    {
+      "id": "vo-cek-1",
+      "kind": "narration",
+      "speakerId": "narrator",
+      "speakerName": "Narator",
+      "text": "Pagi itu, Kibo datang ke ruang belajar membawa kabar untuk Lumi.",
+      "startSec": 0.52,
+      "endSec": 5.892,
+      "timingSource": "estimated_local",
+      "voStatus": "waiting_vo"
+    },
+    {
+      "id": "vo-cek-2",
+      "kind": "narration",
+      "speakerId": "narrator",
+      "speakerName": "Narator",
+      "text": "Pagi itu, Kibo datang ke ruang belajar membawa kabar untuk Lumi.",
+      "startSec": 59.57,
+      "endSec": 64.942,
+      "timingSource": "estimated_local",
+      "voStatus": "waiting_vo"
+    },
+    {
+      "id": "vo-cek-3",
+      "kind": "narration",
+      "speakerId": "narrator",
+      "speakerName": "Narator",
+      "text": "Pagi itu, Kibo datang ke ruang belajar membawa kabar untuk Lumi.",
+      "startSec": 114.57,
+      "endSec": 119.942,
+      "timingSource": "estimated_local",
+      "voStatus": "waiting_vo"
+    }
+  ],
+  "subtitleConfig": {
+    "mode": "character-by-character",
+    "uppercase": false,
+    "positionYPercent": 82,
+    "sizePercent": 54,
+    "maxLines": 3,
+    "maxWidthPercent": 82,
+    "shadowEnabled": true,
+    "outlineWidthPx": 4,
+    "backgroundOpacity": 0.35
+  },
+  "audioStudio": {
+    "voMode": "multi_voice",
+    "bgmTracks": [
+      {
+        "id": "musik",
+        "title": "Kehidupan sehari-hari",
+        "genreId": "sliceOfLife",
+        "volume": 0.4,
+        "loop": true,
+        "durationSec": 120
+      },
+      {
+        "id": "suasana",
+        "title": "Suasana rumah",
+        "genreId": "amb_rumah",
+        "volume": 0.16,
+        "loop": true,
+        "durationSec": 120
+      }
+    ],
+    "sfxCues": [
+      {
+        "id": "aksi-0",
+        "catalogId": "sfx_notifikasi_chat",
+        "label": "Isyarat",
+        "startSec": 0.52,
+        "durationSec": 0.65,
+        "gain": 0.17
+      },
+      {
+        "id": "aksi-1",
+        "catalogId": "sfx_notifikasi_chat",
+        "label": "Isyarat",
+        "startSec": 59.57,
+        "durationSec": 0.65,
+        "gain": 0.17
+      },
+      {
+        "id": "aksi-2",
+        "catalogId": "sfx_notifikasi_chat",
+        "label": "Isyarat",
+        "startSec": 114.57,
+        "durationSec": 0.65,
+        "gain": 0.17
+      }
+    ]
+  },
+  "expressionCues": []
+}
