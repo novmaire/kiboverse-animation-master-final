@@ -1,3 +1,5 @@
+import {useState} from 'react';
+import {sanitizeSubtitleStyleConfig} from '../studio/episodeStorage';
 import { RotateCcw } from 'lucide-react';
 import {
   PERMANENT_SUBTITLE_STANDARD,
@@ -17,6 +19,7 @@ export function SubtitleSettingsPanel({
   onChange,
   onResetDefault,
 }: SubtitleSettingsPanelProps) {
+  const [presetError,setPresetError]=useState('');
   const isStandardFinal =
     subtitleConfig.fontFamily === PERMANENT_SUBTITLE_STANDARD.fontFamily &&
     subtitleConfig.fontWeight === PERMANENT_SUBTITLE_STANDARD.fontWeight &&
@@ -31,7 +34,7 @@ export function SubtitleSettingsPanel({
     !subtitleConfig.shadowEnabled &&
     !subtitleConfig.goldAccentEnabled &&
     subtitleConfig.backgroundOpacity === 0 &&
-    subtitleConfig.mode === 'word-by-word';
+    subtitleConfig.mode === PERMANENT_SUBTITLE_STANDARD.mode;
 
   return (
     <div className="px-3.5 py-3 border-t border-[#26262E] bg-[#0E0E13] space-y-3 text-xs">
@@ -299,9 +302,50 @@ export function SubtitleSettingsPanel({
         </label>
       </div>
 
-      <p className="text-[11px] text-[#8C8B86] leading-relaxed">
-        Standar default: Poppins ExtraBold 800 tegak · UPPERCASE · 70% · X50% Y75% · Putih #FFFFFF · Outer Stroke Hitam 4px (stroke digambar di belakang fill putih) · Shadow OFF · Emas OFF · 1 baris word-by-word.
-      </p>
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        {([
+          ['revealSpeed','Kecepatan huruf',1,.25,4,.05],['maxLines','Jumlah baris',3,1,8,1],
+          ['lineSpacing','Spasi baris',1.2,1,2,.05],['maxWidthPercent','Lebar area (%)',84,25,96,1],
+          ['safeMarginPercent','Margin aman (%)',5,1,20,1],['textOpacity','Opasitas teks',1,0,1,.05],
+          ['shadowOpacity','Opasitas bayangan',.75,0,1,.05],['shadowBlurPx','Blur bayangan (px)',4,0,36,1],
+          ['shadowOffsetXPx','Bayangan X (px)',0,-30,30,1],['shadowOffsetYPx','Bayangan Y (px)',4,-30,30,1],
+        ] as const).map(([field,label,fallback,min,max,step])=><label key={field} className="grid gap-1 text-[#8C8B86]">
+          {label}
+          <input type="number" min={min} max={max} step={step} value={subtitleConfig[field]??fallback}
+            onChange={event=>onChange({...subtitleConfig,[field]:Math.max(min,Math.min(max,event.target.valueAsNumber||0))})}
+            className="w-full min-h-9 rounded border border-[#26262E] bg-[#131318] px-2 text-[#F4F3EF]"/>
+        </label>)}
+        {(['highlightColor','shadowColor','backgroundColor'] as const).map((field,index)=>
+          <label key={field} className="grid gap-1 text-[#8C8B86]">{['Warna highlight','Warna bayangan','Warna latar'][index]}
+            <input type="color" value={/^#[0-9a-f]{6}$/i.test(subtitleConfig[field]??'')?subtitleConfig[field]:['#FFFFFF','#000000','#0B0B0D'][index]}
+              onChange={event=>onChange({...subtitleConfig,[field]:event.target.value})} className="w-full min-h-9"/>
+          </label>)}
+        <label className="grid gap-1 text-[#8C8B86]">Rata teks
+          <select value={subtitleConfig.alignment??'center'} onChange={event=>onChange({...subtitleConfig,alignment:event.target.value as SubtitleStyleConfig['alignment']})}
+            className="min-h-9 rounded border border-[#26262E] bg-[#131318] px-2 text-[#F4F3EF]">
+            <option value="left">Kiri</option><option value="center">Tengah</option><option value="right">Kanan</option>
+          </select>
+        </label>
+      </div>
+      <div className="flex gap-3 flex-wrap">
+        <button type="button" className="text-[#E5B454]" onClick={()=>{
+          const url=URL.createObjectURL(new Blob([JSON.stringify(subtitleConfig,null,2)],{type:'application/json'}));
+          const link=document.createElement('a');link.href=url;link.download='kiboverse-subtitle-preset.json';link.click();
+          window.setTimeout(()=>URL.revokeObjectURL(url),1000);
+        }}>Unduh preset JSON</button>
+        <label className="cursor-pointer text-[#E5B454]">Impor preset JSON
+          <input type="file" accept=".json,application/json" className="sr-only" onChange={async event=>{
+            const file=event.target.files?.[0];event.target.value='';if(!file)return;
+            try {
+              if(file.size>32_000)throw Error('Preset terlalu besar.');
+              const raw=JSON.parse(await file.text());
+              if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('Format preset tidak valid.');
+              onChange(sanitizeSubtitleStyleConfig(raw));setPresetError('');
+            }catch(error){setPresetError(error instanceof Error?error.message:'Preset tidak dapat dibuka.');}
+          }}/>
+        </label>
+        {presetError&&<span role="alert" className="text-[#F87171]">{presetError}</span>}
+      </div>
     </div>
   );
 }

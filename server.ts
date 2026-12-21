@@ -3234,6 +3234,8 @@ async function startServer() {
     sfxIntervals: TimeIntervalInput[];
     audioUploaded: boolean;
     framesWritten: number;
+    sparseFrames: number[] | null;
+    acceptingFrames: boolean;
     status: 'created' | 'encoding' | 'finalizing' | 'completed' | 'cancelled' | 'failed';
     error: string | null;
     ffmpegProc: ChildProcess | null;
@@ -3616,10 +3618,10 @@ async function startServer() {
         ? Math.max(4, Math.min(22, Number(body.bitrateMbps)))
         : EXPORT_DEFAULT_BITRATE_MBPS;
 
-      if (width !== 1080 || height !== 1920 || fps !== EXPORT_TARGET_FPS) {
+      if (!(width===1080&&height===1920||width===540&&height===960) || fps !== EXPORT_TARGET_FPS) {
         res.status(400).json({
           ok: false,
-          error: 'Target ekspor permanen harus 1080 × 1920 pada 30 FPS.',
+          error: 'Target ekspor: 1080 × 1920 atau 540 × 960 pada 30 FPS.',
         });
         return;
       }
@@ -3646,7 +3648,7 @@ async function startServer() {
       }
       await fs.mkdir(jobDir, { recursive: true });
 
-      const fileName = `${slug}-1080x1920-30fps.mp4`;
+      const fileName = `${slug}-${width}x${height}-30fps.mp4`;
       const job: ServerMp4Job = {
         jobId,
         episodeId,
@@ -3666,6 +3668,8 @@ async function startServer() {
         sfxIntervals: sanitizeIntervals(body.sfxIntervals, durationSec + 0.1),
         audioUploaded: false,
         framesWritten: 0,
+        sparseFrames: body.sparseHeldSet===true?[]:null,
+        acceptingFrames:false,
         status: 'created',
         error: null,
         ffmpegProc: null,
@@ -3691,6 +3695,82 @@ async function startServer() {
       });
     }
   });
+
+  const startMp4Encoder=(job:ServerMp4Job,concatPath?:string)=>{
+    const args = [
+      '-y',
+      ...(concatPath?['-f','concat','-safe','0','-i',concatPath]:
+        ['-f','image2pipe','-vcodec','png','-framerate',String(job.fps),'-i','pipe:0']),
+      '-i',
+      job.audioPath,
+      '-map',
+      '0:v:0',
+      '-map',
+      '1:a:0',
+      '-filter_threads','2',
+      '-vf',
+      (concatPath?'fps=30,':'')+`scale=${job.width}:${job.height}:out_color_matrix=bt709:out_range=tv,format=yuv420p`,
+      '-c:v',
+      'libx264',
+      '-preset',
+      'veryfast',
+      '-threads','2',
+      '-pix_fmt',
+      'yuv420p',
+      '-profile:v',
+      'high',
+      '-level',
+      '4.1',
+      '-b:v',
+      `${job.bitrateMbps}M`,
+      '-maxrate',
+      '20M',
+      '-bufsize',
+      '32M',
+      '-r',
+      String(job.fps),
+      '-vsync',
+      'cfr',
+      '-g',
+      '60',
+      '-color_primaries',
+      'bt709',
+      '-color_trc',
+      'bt709',
+      '-colorspace',
+      'bt709',
+      '-color_range',
+      'tv',
+      '-c:a',
+      'aac',
+      '-b:a',
+      '192k',
+      '-ar',
+      '48000',
+      '-ac',
+      '2',
+      '-movflags',
+      '+faststart',
+      '-t',
+      job.durationSec.toFixed(6),
+      job.outputPath,
+    ];
+
+    const proc = spawn('ffmpeg', args, { stdio: [concatPath?'ignore':'pipe', 'ignore', 'pipe'] });
+    job.ffmpegProc = proc;
+    proc.stderr?.on('data', (chunk: Buffer) => {
+      job.ffmpegStderrTail = (job.ffmpegStderrTail + chunk.toString('utf8')).slice(-3000);
+    });
+    job.ffmpegExitPromise = new Promise<number | null>((resolve) => {
+      proc.on('error', (err) => {
+        job.error = err.message;
+        resolve(-1);
+      });
+      proc.on('close', (code) => {
+        resolve(code);
+      });
+    });
+  };
 
   app.post(
     '/api/export-mp4/jobs/:jobId/audio',
@@ -3724,84 +3804,7 @@ async function startServer() {
         job.status = 'encoding';
         job.lastActivityAt = Date.now();
 
-        const args = [
-          '-y',
-          '-f',
-          'image2pipe',
-          '-vcodec',
-          'png',
-          '-framerate',
-          String(job.fps),
-          '-i',
-          'pipe:0',
-          '-i',
-          job.audioPath,
-          '-map',
-          '0:v:0',
-          '-map',
-          '1:a:0',
-          '-vf',
-          'scale=1080:1920:out_color_matrix=bt709:out_range=tv,format=yuv420p',
-          '-c:v',
-          'libx264',
-          '-preset',
-          'veryfast',
-          '-pix_fmt',
-          'yuv420p',
-          '-profile:v',
-          'high',
-          '-level',
-          '4.1',
-          '-b:v',
-          `${job.bitrateMbps}M`,
-          '-maxrate',
-          '20M',
-          '-bufsize',
-          '32M',
-          '-r',
-          String(job.fps),
-          '-vsync',
-          'cfr',
-          '-g',
-          '60',
-          '-color_primaries',
-          'bt709',
-          '-color_trc',
-          'bt709',
-          '-colorspace',
-          'bt709',
-          '-color_range',
-          'tv',
-          '-c:a',
-          'aac',
-          '-b:a',
-          '192k',
-          '-ar',
-          '48000',
-          '-ac',
-          '2',
-          '-movflags',
-          '+faststart',
-          '-t',
-          job.durationSec.toFixed(6),
-          job.outputPath,
-        ];
-
-        const proc = spawn('ffmpeg', args, { stdio: ['pipe', 'ignore', 'pipe'] });
-        job.ffmpegProc = proc;
-        proc.stderr?.on('data', (chunk: Buffer) => {
-          job.ffmpegStderrTail = (job.ffmpegStderrTail + chunk.toString('utf8')).slice(-3000);
-        });
-        job.ffmpegExitPromise = new Promise<number | null>((resolve) => {
-          proc.on('error', (err) => {
-            job.error = err.message;
-            resolve(-1);
-          });
-          proc.on('close', (code) => {
-            resolve(code);
-          });
-        });
-
+        if(!job.sparseFrames)startMp4Encoder(job);
         res.json({ ok: true, audioBytes: buf.byteLength, ffmpegStarted: true });
       } catch (err) {
         job.status = 'failed';
@@ -3822,19 +3825,46 @@ async function startServer() {
         return;
       }
       const job = mp4Jobs.get(jobId);
-      if (!job || job.status !== 'encoding' || !job.ffmpegProc || !job.ffmpegProc.stdin) {
-        res.status(404).json({ ok: false, error: 'Sesi encoding tidak aktif atau sudah dibatalkan.' });
+      if (!job || job.status!=='encoding' || (!job.sparseFrames&&!job.ffmpegProc?.stdin)) {
+        res.status(404).json({ok:false,error:'Sesi encoding tidak aktif atau sudah dibatalkan.'});
         return;
       }
-
+      if(job.acceptingFrames){res.status(409).json({ok:false,error:'Batch frame sebelumnya masih diproses.'});return;}
+      job.acceptingFrames=true;
       try {
-        const packet = req.body as Buffer;
-        if (!Buffer.isBuffer(packet) || packet.byteLength < 16) {
-          res.status(400).json({ ok: false, error: 'Paket frame PNG tidak valid.' });
+        const packet=req.body as Buffer;
+        if(!Buffer.isBuffer(packet)||packet.byteLength<16){
+          res.status(400).json({ok:false,error:'Paket frame PNG tidak valid.'});
           return;
         }
 
-        const stdin = job.ffmpegProc.stdin;
+        if(job.sparseFrames){
+          const incoming:Array<{index:number;png:Buffer}>=[];
+          let cursor=0,last=job.sparseFrames.at(-1)??-1;
+          while(cursor+8<=packet.length){
+            const index=packet.readUInt32LE(cursor),size=packet.readUInt32LE(cursor+4);
+            cursor+=8;
+            const png=packet.subarray(cursor,cursor+size);
+            if(size<24||png.length!==size||!png.subarray(0,8).equals(PNG_MAGIC)||
+              png.readUInt32BE(16)!==job.width||png.readUInt32BE(20)!==job.height||
+              index>=job.totalFrames||index<=last||(last<0&&index!==0)){
+              res.status(400).json({ok:false,error:'Keyframe set statis tidak valid.'});return;
+            }
+            incoming.push({index,png});last=index;cursor+=size;
+          }
+          if(cursor!==packet.length||!incoming.length){
+            res.status(400).json({ok:false,error:'Paket keyframe tidak lengkap.'});return;
+          }
+          for(const {index,png} of incoming){
+            await fs.writeFile(path.join(job.jobDir,`frame-${index}.png`),png);
+            job.sparseFrames.push(index);
+          }
+          job.framesWritten=last+1;
+          job.lastActivityAt=Date.now();
+          res.json({ok:true,acceptedFrames:incoming.length,framesWritten:job.framesWritten,totalFrames:job.totalFrames});
+          return;
+        }
+        const stdin=job.ffmpegProc!.stdin!;
         let offset = 0;
         let batchCount = 0;
         while (offset + 8 <= packet.byteLength) {
@@ -3911,7 +3941,7 @@ async function startServer() {
         job.error = err instanceof Error ? err.message : 'Gagal menulis frame ke FFmpeg.';
         await cleanupMp4JobFiles(job, false);
         res.status(500).json({ ok: false, error: job.error });
-      }
+      }finally{job.acceptingFrames=false;}
     }
   );
 
@@ -3922,7 +3952,7 @@ async function startServer() {
       return;
     }
     const job = mp4Jobs.get(jobId);
-    if (!job || (job.status !== 'encoding' && job.status !== 'finalizing')) {
+    if (!job || job.status !== 'encoding' || job.acceptingFrames) {
       res.status(404).json({ ok: false, error: 'Sesi finalisasi MP4 tidak ditemukan atau sudah berakhir.' });
       return;
     }
@@ -3935,6 +3965,17 @@ async function startServer() {
         throw new Error(
           `Jumlah frame belum lengkap (${job.framesWritten}/${job.totalFrames}) — ekspor dibatalkan agar file tidak terpotong.`
         );
+      }
+
+      if(job.sparseFrames){
+        const list=job.sparseFrames.map((index,i)=>{
+          const end=job.sparseFrames?.[i+1]??job.totalFrames;
+          return `file frame-${index}.png\noption framerate ${job.fps}\nduration ${((end-index)/job.fps).toFixed(8)}`;
+        });
+        list.push(`file frame-${job.sparseFrames.at(-1)}.png\noption framerate ${job.fps}`);
+        const concatPath=path.join(job.jobDir,'frames.ffconcat');
+        await fs.writeFile(concatPath,'ffconcat version 1.0\n'+list.join('\n')+'\n','utf8');
+        startMp4Encoder(job,concatPath);
       }
 
       if (job.ffmpegProc?.stdin && job.ffmpegProc.stdin.writable) {
@@ -3952,6 +3993,11 @@ async function startServer() {
       // Remove intermediate WAV immediately after mux succeeds
       if (existsSync(job.audioPath)) {
         await fs.rm(job.audioPath, { force: true }).catch(() => {});
+      }
+
+      if(job.sparseFrames){
+        await Promise.all(job.sparseFrames.map(index=>fs.rm(path.join(job.jobDir,`frame-${index}.png`),{force:true})));
+        await fs.rm(path.join(job.jobDir,'frames.ffconcat'),{force:true});
       }
 
       // Verify real container & media streams via ffprobe
@@ -3983,7 +4029,7 @@ async function startServer() {
       if (!vStream || vStream.codec_name !== 'h264') {
         throw new Error(`Track video bukan H.264 valid (${vStream?.codec_name ?? 'tidak ada'}).`);
       }
-      if (vStream.width !== 1080 || vStream.height !== 1920 || vStream.pix_fmt !== 'yuv420p') {
+      if (vStream.width !== job.width || vStream.height !== job.height || vStream.pix_fmt !== 'yuv420p') {
         throw new Error(
           `Dimensi/pixel format video MP4 tidak sesuai target (${vStream.width}×${vStream.height} ${vStream.pix_fmt}).`
         );

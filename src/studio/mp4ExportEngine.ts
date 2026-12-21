@@ -21,12 +21,17 @@ import {
   type Mp4FrameOverlayOptions,
 } from './mp4FrameCompositor';
 import { flattenEpisodeShots } from './motionEngine';
+import {validateEpisodeCameras} from './cameraEngine';
 import { resolveMotionId } from './motionLibrary';
 
 import {EXPORT_TARGET_FPS,EXPORT_MAX_DURATION_SEC,EXPORT_DEFAULT_BITRATE_MBPS} from './videoExportLimits';
 export {EXPORT_TARGET_FPS,EXPORT_MAX_DURATION_SEC,EXPORT_DEFAULT_BITRATE_MBPS} from './videoExportLimits';
 import {resolveActiveSubtitleCueAndChunk} from './subtitleEngine';
 
+export type Mp4ResolutionPreset='full_hd'|'draft';
+function dimensionsFor(preset:Mp4ResolutionPreset|undefined){
+  return preset==='draft'?{width:540,height:960}:{width:MASTER_EXPORT_WIDTH,height:MASTER_EXPORT_HEIGHT};
+}
 export type Mp4EncoderPath = 'server_ffmpeg' | 'browser_webcodecs';
 
 export type Mp4ExportStage =
@@ -197,6 +202,7 @@ export interface StartMp4ExportParams {
   episode: KiboverseEpisodeRecord;
   resolvers: ProductionAssetResolvers;
   encoderPath: Mp4EncoderPath;
+  resolutionPreset?: Mp4ResolutionPreset;
   bitrateMbps: number;
   overlayOptions: Mp4FrameOverlayOptions;
   confirmSilentExport: boolean;
@@ -667,12 +673,14 @@ export function runMp4ExportPreflight(
   capabilities: Mp4ExportCapabilities | null,
   options?: {
     bitrateMbps?: number;
+    resolutionPreset?: Mp4ResolutionPreset;
     confirmSilentExport?: boolean;
     confirmHardwareFallback?: boolean;
     includeWatermark?: boolean;
     includeStoryTitleOverlay?: boolean;
   }
 ): Mp4ExportPreflightReport {
+  const {width,height}=dimensionsFor(options?.resolutionPreset);
   const issues: Mp4PreflightIssue[] = [];
   const bitrateMbps = options?.bitrateMbps ?? EXPORT_DEFAULT_BITRATE_MBPS;
 
@@ -682,9 +690,9 @@ export function runMp4ExportPreflight(
       statusLabel: 'Belum siap',
       episodeTitle: '(Tidak ada episode aktif)',
       slug: 'episode',
-      outputFileName: 'episode-1080x1920-30fps.mp4',
-      width: MASTER_EXPORT_WIDTH,
-      height: MASTER_EXPORT_HEIGHT,
+      outputFileName: `episode-${width}x${height}-30fps.mp4`,
+      width,
+      height,
       fps: EXPORT_TARGET_FPS,
       durationSec: 0,
       quantizedDurationSec: 0,
@@ -717,7 +725,7 @@ export function runMp4ExportPreflight(
   const totalFrames = durationSec > 0 ? Math.max(1, Math.ceil(durationSec * EXPORT_TARGET_FPS)) : 0;
   const quantizedDurationSec = Number((totalFrames / EXPORT_TARGET_FPS).toFixed(3));
   const slug = sanitizeEpisodeExportSlug(episode.title, episode.episodeId);
-  const outputFileName = `${slug}-1080x1920-30fps.mp4`;
+  const outputFileName = `${slug}-${width}x${height}-30fps.mp4`;
   const flatShots = flattenEpisodeShots(episode.scenes);
 
   if (!Number.isFinite(durationSec) || durationSec <= 0) {
@@ -970,6 +978,7 @@ export function runMp4ExportPreflight(
     ? `${sfxCount} cue aktif`
     : 'Belum diisi';
 
+  // Preview preflight is inexpensive. Run sampled camera QC once on the frozen export snapshot.
   const subCfg = episode.subtitleConfig;
   const subtitleSummary = `${subCfg.fontFamily} ${subCfg.fontWeight} ${
     subCfg.uppercase ? 'UPPERCASE' : 'Normal'
@@ -991,8 +1000,8 @@ export function runMp4ExportPreflight(
     episodeTitle: episode.title || 'Episode Kiboverse',
     slug,
     outputFileName,
-    width: MASTER_EXPORT_WIDTH,
-    height: MASTER_EXPORT_HEIGHT,
+    width,
+    height,
     fps: EXPORT_TARGET_FPS,
     durationSec,
     quantizedDurationSec,
@@ -1158,6 +1167,7 @@ export async function runDeterministicMp4Export(
     episode,
     resolvers,
     encoderPath,
+    resolutionPreset,
     bitrateMbps,
     overlayOptions,
     confirmSilentExport,
@@ -1166,6 +1176,8 @@ export async function runDeterministicMp4Export(
     onProgress,
   } = params;
 
+  const {width,height}=dimensionsFor(resolutionPreset);
+  const suffix=`${width}x${height}-30fps.mp4`;
   const startedAtMs = performance.now();
   let lastProgressActivityMs = performance.now();
   let currentStage: Mp4ExportStage = 'preparing';
@@ -1195,7 +1207,7 @@ export async function runDeterministicMp4Export(
   const watchdogTimer = window.setInterval(() => {
     if (signal.aborted) return;
     const idleMs = performance.now() - lastProgressActivityMs;
-    const limitMs = currentStage === 'finalizing' ? 90000 : 45000;
+    const limitMs = currentStage === 'finalizing' || confirmHardwareFallback ? 180000 : 60000;
     if (idleMs > limitMs) {
       watchdogError.msg = `Proses pada tahap "${currentStage}" berhenti merespons selama ${Math.round(
         idleMs / 1000
@@ -1258,6 +1270,8 @@ export async function runDeterministicMp4Export(
 
   try {
     throwIfAborted();
+    const cameraWarnings=validateEpisodeCameras(frozenEpisode,flattenEpisodeShots(frozenEpisode.scenes)).warnings;
+    for(const item of cameraWarnings.filter(item=>item.severity!=='info').slice(0,12))warnings.push(item.message);
     currentStage = 'preparing';
     emitProgress({
       stage: 'preparing',
@@ -1274,6 +1288,8 @@ export async function runDeterministicMp4Export(
     throwIfAborted();
     stageSession = createMp4ExportStageSession(frozenEpisode, resolvers, {
       allowSoftwareFallback: confirmHardwareFallback,
+      readbackByCompositor:true,
+      ...(resolutionPreset==='draft'?{stillPreviewSize:{width,height}}:{}),
     });
 
     const preloadSummary = await stageSession.preloadAllAssets(25000, (loaded, total, detail) => {
@@ -1300,8 +1316,8 @@ export async function runDeterministicMp4Export(
 
     throwIfAborted();
     compositeCanvas = document.createElement('canvas');
-    compositeCanvas.width = MASTER_EXPORT_WIDTH;
-    compositeCanvas.height = MASTER_EXPORT_HEIGHT;
+    compositeCanvas.width = width;
+    compositeCanvas.height = height;
     const compCtx = compositeCanvas.getContext('2d', {
       alpha: false,
       willReadFrequently: true,
@@ -1360,6 +1376,7 @@ export async function runDeterministicMp4Export(
       shots[0].shot.cameraSpec?.moveType==='static'&&!shots[0].shot.cameraSpec?.keyframes?.length&&
       !shots[0].shot.cameraSpec?.endPositionCm&&!shots[0].shot.cameraSpec?.endTargetCm&&
       shots[0].shot.cameraSpec?.endVerticalFovDeg===undefined;
+    const sparseHeldSet=heldSet&&!overlayOptions.includeStoryTitleOverlay;
     let lastSubtitle:string|undefined;
     let lastPng:Uint8Array|undefined;
     const renderSingleFrameToComposite = async (frameIndex: number): Promise<void> => {
@@ -1413,13 +1430,14 @@ export async function runDeterministicMp4Export(
         body: JSON.stringify({
           episodeId: frozenEpisode.episodeId,
           slug,
-          width: MASTER_EXPORT_WIDTH,
-          height: MASTER_EXPORT_HEIGHT,
+          width,
+          height,
           fps: EXPORT_TARGET_FPS,
           totalFrames,
           durationSec,
           bitrateMbps,
           expectedAudioActive: quantizedAudio.expectedAudioActive,
+          sparseHeldSet,
           voIntervals: quantizedAudio.voIntervals,
           bgmIntervals: quantizedAudio.bgmIntervals,
           sfxIntervals: quantizedAudio.sfxIntervals,
@@ -1480,16 +1498,20 @@ export async function runDeterministicMp4Export(
         const subtitle=heldSet&&!overlayOptions.includeStoryTitleOverlay
           ?resolveActiveSubtitleCueAndChunk(frozenEpisode.cues,n/EXPORT_TARGET_FPS,frozenEpisode.subtitleConfig).displayText
           :undefined;
-        if(subtitle===undefined||subtitle!==lastSubtitle||!lastPng||lumaCheckIndices.has(n)){
+        const updated=subtitle===undefined||subtitle!==lastSubtitle||!lastPng||lumaCheckIndices.has(n);
+        if(updated){
           await renderSingleFrameToComposite(n);
           lastPng=await canvasToPngBytes(compositeCanvas);
           lastSubtitle=subtitle;
         }else throwIfAborted();
+        if(!lastPng)throw new Error('Frame tidak tersedia untuk encoder.');
         const pngBytes=lastPng;
-        batch.push({ frameIndex: n, png: pngBytes });
-        batchBytes += pngBytes.byteLength + 8;
-
         const isLast = n === totalFrames - 1;
+        if(updated||!sparseHeldSet||isLast){
+          batch.push({frameIndex:n,png:pngBytes});
+          batchBytes+=pngBytes.byteLength+8;
+        }
+
         if (batch.length >= 4 || batchBytes >= 10 * 1024 * 1024 || isLast) {
           await flushBatch(n);
         } else {
@@ -1497,7 +1519,7 @@ export async function runDeterministicMp4Export(
           emitProgress({
             stage: 'rendering_frames',
             stageLabel: 'Rendering & Encoding Frame',
-            detailText: `Merender frame ${n + 1} / ${totalFrames} (1080×1920 @ 30 FPS)...`,
+            detailText: `Merender frame ${n + 1} / ${totalFrames} (${width}×${height} @ 30 FPS)...`,
             progressPercent: 20 + Math.round(frac * 68),
             currentFrame: n + 1,
           });
@@ -1588,7 +1610,7 @@ export async function runDeterministicMp4Export(
 
       return {
         encoderPath: 'server_ffmpeg',
-        fileName: finData.fileName || `${slug}-1080x1920-30fps.mp4`,
+        fileName: finData.fileName || `${slug}-${suffix}`,
         fileSizeBytes: finData.fileSizeBytes || 0,
         mimeType: 'video/mp4',
         previewUrl: finData.previewUrl,
@@ -1634,8 +1656,8 @@ export async function runDeterministicMp4Export(
       try {
         const sup = await VideoEncoder.isConfigSupported({
           codec: c,
-          width: MASTER_EXPORT_WIDTH,
-          height: MASTER_EXPORT_HEIGHT,
+          width,
+          height,
           bitrate: bitrateMbps * 1_000_000,
           framerate: EXPORT_TARGET_FPS,
           avc: { format: 'avc' },
@@ -1667,8 +1689,8 @@ export async function runDeterministicMp4Export(
       target: muxerTarget,
       video: {
         codec: 'avc',
-        width: MASTER_EXPORT_WIDTH,
-        height: MASTER_EXPORT_HEIGHT,
+        width,
+        height,
         frameRate: EXPORT_TARGET_FPS,
       },
       audio: {
@@ -1698,8 +1720,8 @@ export async function runDeterministicMp4Export(
     });
     videoEncoder.configure({
       codec: chosenH264,
-      width: MASTER_EXPORT_WIDTH,
-      height: MASTER_EXPORT_HEIGHT,
+      width,
+      height,
       bitrate: bitrateMbps * 1_000_000,
       framerate: EXPORT_TARGET_FPS,
       bitrateMode: 'variable',
@@ -1836,14 +1858,14 @@ export async function runDeterministicMp4Export(
     emitProgress({
       stage: 'completed',
       stageLabel: 'Ekspor MP4 Selesai & Terverifikasi',
-      detailText: `${slug}-1080x1920-30fps.mp4 (${formatBytesReadable(mp4Blob.size)}) siap diputar & diunduh.`,
+      detailText: `${slug}-${suffix} (${formatBytesReadable(mp4Blob.size)}) siap diputar & diunduh.`,
       progressPercent: 100,
       currentFrame: totalFrames,
     });
 
     return {
       encoderPath: 'browser_webcodecs',
-      fileName: `${slug}-1080x1920-30fps.mp4`,
+      fileName: `${slug}-${suffix}`,
       fileSizeBytes: mp4Blob.size,
       mimeType: 'video/mp4',
       previewUrl: blobUrl,
@@ -1854,8 +1876,8 @@ export async function runDeterministicMp4Export(
       fastStart: parsed.fastStart,
       videoCodec: `h264 (${chosenH264})`,
       audioCodec: 'aac (mp4a.40.2)',
-      width: parsed.videoTrack?.width || MASTER_EXPORT_WIDTH,
-      height: parsed.videoTrack?.height || MASTER_EXPORT_HEIGHT,
+      width: parsed.videoTrack?.width || width,
+      height: parsed.videoTrack?.height || height,
       pixFmt: 'yuv420p',
       fps: EXPORT_TARGET_FPS,
       frameCount: parsed.videoTrack?.sampleCount || totalFrames,

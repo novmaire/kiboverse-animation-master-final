@@ -1426,6 +1426,22 @@ export function SampulView({
                     <Download className="w-4 h-4" />
                     <span>Unduh PNG</span>
                   </a>
+                  <button type="button" className="min-h-[42px] px-3 rounded-lg border border-[#E5B454]/60 text-[#E5B454]"
+                    onClick={async ()=>{
+                      try {
+                        const image=await createImageBitmap(exportResult.blob);
+                        const canvas=document.createElement('canvas');
+                        canvas.width=image.width;canvas.height=image.height;
+                        const ctx=canvas.getContext('2d');
+                        if(!ctx){image.close();throw Error('Kanvas JPEG tidak tersedia.');}
+                        ctx.drawImage(image,0,0);image.close();
+                        const jpeg=await new Promise<Blob|null>(resolve=>canvas.toBlob(resolve,'image/jpeg',.94));
+                        if(!jpeg||jpeg.type!=='image/jpeg')throw Error('Encoder JPEG tidak tersedia.');
+                        const url=URL.createObjectURL(jpeg);
+                        triggerPngDownload(url,exportResult.fileName.replace(/\.png$/i,'.jpg'));
+                        window.setTimeout(()=>URL.revokeObjectURL(url),1000);
+                      }catch(error){setStatusError(error instanceof Error?error.message:'Gagal membuat sampul JPEG.');}
+                    }}>Unduh JPEG</button>
                   {shareSupported && (
                     <button
                       type="button"

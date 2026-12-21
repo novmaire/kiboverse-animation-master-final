@@ -67,6 +67,7 @@ export function ExportMp4Modal({
   const [probingCaps, setProbingCaps] = useState(false);
 
   const [encoderPath, setEncoderPath] = useState<Mp4EncoderPath>('server_ffmpeg');
+  const [resolutionPreset,setResolutionPreset]=useState<'full_hd'|'draft'>('full_hd');
   const [bitrateMbps, setBitrateMbps] = useState<number>(EXPORT_DEFAULT_BITRATE_MBPS);
   const [includeWatermark, setIncludeWatermark] = useState<boolean>(true);
   const [includeStoryTitleOverlay, setIncludeStoryTitleOverlay] = useState<boolean>(false);
@@ -149,6 +150,7 @@ export function ExportMp4Modal({
     () =>
       runMp4ExportPreflight(activeEpisode, capabilities, {
         bitrateMbps,
+        resolutionPreset,
         confirmSilentExport,
         confirmHardwareFallback,
         includeWatermark,
@@ -158,6 +160,7 @@ export function ExportMp4Modal({
       activeEpisode,
       capabilities,
       bitrateMbps,
+      resolutionPreset,
       confirmSilentExport,
       confirmHardwareFallback,
       includeWatermark,
@@ -218,6 +221,7 @@ export function ExportMp4Modal({
         resolvers,
         encoderPath,
         bitrateMbps,
+        resolutionPreset,
         overlayOptions: {
           includeWatermark,
           includeStoryTitleOverlay,
@@ -485,6 +489,13 @@ export function ExportMp4Modal({
                   </button>
                 </div>
 
+                <label className="flex items-center gap-2 text-xs">Resolusi video
+                  <select value={resolutionPreset} onChange={event=>setResolutionPreset(event.target.value==='draft'?'draft':'full_hd')}
+                    className="rounded-lg border border-[#26262E] bg-[#131318] p-2">
+                    <option value="full_hd">Final · 1080 × 1920</option>
+                    <option value="draft">Draft · 540 × 960</option>
+                  </select>
+                </label>
                 {/* Bitrate & Overlay Toggles */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-1">
                   <div className="flex items-center gap-2">

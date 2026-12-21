@@ -564,6 +564,12 @@ export function recomputeEpisodeTimeline(
       text: typeof cue.text === 'string' ? cue.text : '',
       startSec,
       endSec,
+      ...(Array.isArray(cue.subtitleSegments)?{subtitleSegments:cue.subtitleSegments.slice(0,100).filter(segment=>
+        segment&&typeof segment.id==='string'&&typeof segment.text==='string'&&Number.isFinite(segment.startSec)&&
+        Number.isFinite(segment.endSec)&&segment.startSec>=0&&segment.endSec>segment.startSec)}:{}),
+      ...(Array.isArray(cue.graphemeTimestamps)?{graphemeTimestamps:cue.graphemeTimestamps.slice(0,15000)
+        .filter(item=>item&&Number.isInteger(item.index)&&item.index>=0&&Number.isFinite(item.startSec)&&
+          Number.isFinite(item.endSec)&&item.startSec>=0&&item.endSec>item.startSec)}:{}),
       ...(Array.isArray(cue.wordTimestamps)
         ? {
             wordTimestamps: cue.wordTimestamps
@@ -591,6 +597,14 @@ export function recomputeEpisodeTimeline(
     for (const cue of audioStudio.sfxCues) {
       const end = (cue.startSec || 0) + (cue.durationSec || 0);
       if (end > maxEndSec) maxEndSec = end;
+    }
+    if(audioStudio.voMode==='multi_voice')for(const cue of cues){
+      const mediaId=audioStudio.cueVoMap[cue.id]??cue.voAssetId;
+      const meta=mediaId?audioStudio.mediaAssets[mediaId]:undefined;
+      if(!meta||meta.missingMedia||cue.voMuted)continue;
+      const start=Math.max(0,cue.voTrimInSec??0);
+      const end=cue.voTrimOutSec!=null&&cue.voTrimOutSec>start?Math.min(meta.durationSec,cue.voTrimOutSec):meta.durationSec;
+      maxEndSec=Math.max(maxEndSec,cue.startSec+Math.max(0,end-start));
     }
     for (const track of audioStudio.bgmTracks) {
       if (!track.loop) {

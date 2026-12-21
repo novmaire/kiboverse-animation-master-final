@@ -468,6 +468,7 @@ export interface StoryboardShotSkeleton {
   planning?: ShotPlanningReference;
   continuityOut?: ActorContinuitySnapshot[];
   referencesNeedFix?: boolean;
+  timingLocked?: boolean;
   missingCastIds?: string[];
 }
 
@@ -908,6 +909,10 @@ export interface EpisodeCueItem {
   sfxCueIds?: string[];
   subtitleChunks?: string[];
   wordTimestamps?: CueWordTimestamp[];
+  graphemeTimestamps?: Array<{index:number;startSec:number;endSec:number}>;
+  subtitleText?: string;
+  subtitleSegments?: Array<{id:string;text:string;startSec:number;endSec:number;locked?:boolean}>;
+  timingLocked?: boolean;
   timingSource?: 'planned' | 'estimated_local' | 'imported_timestamp';
   voSourceStartSec?: number;
   voTrimInSec?: number;

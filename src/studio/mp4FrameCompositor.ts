@@ -265,6 +265,8 @@ export function compositeExportFrame2D(
   options: Mp4FrameOverlayOptions
 ): { subtitleText: string; chunkIndex: number } {
   ctx.save();
+  ctx.setTransform(ctx.canvas.width/SUBTITLE_CANVAS_WIDTH,0,0,ctx.canvas.height/SUBTITLE_CANVAS_HEIGHT,0,0);
+  ctx.save();
   ctx.globalAlpha = 1;
   ctx.globalCompositeOperation = 'source-over';
   ctx.fillStyle = '#0B0B0D';
@@ -282,6 +284,7 @@ export function compositeExportFrame2D(
     Boolean(episode.coverConfig?.showWatermark && options.includeWatermark)
   );
 
+  ctx.restore();
   return {
     subtitleText: subRes.displayText,
     chunkIndex: subRes.chunkIndex,

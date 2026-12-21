@@ -1357,7 +1357,7 @@ export function buildLocalAlignedCuesProposal(episode: KiboverseEpisodeRecord): 
         timingSource: 'estimated_local' as const,
       }));
       return {
-        cues: nextCues,
+        cues: nextCues.map(next=>episode.cues.find(cue=>cue.id===next.id&&cue.timingLocked)??next),
         note: `Cocok tepat ${cues.length} segmen ucapan dari energi VO lokal (label: estimasi lokal).`,
         usedEnergyIslands: true,
       };
@@ -1390,7 +1390,7 @@ export function buildLocalAlignedCuesProposal(episode: KiboverseEpisodeRecord): 
     });
 
     return {
-      cues: nextCues,
+      cues: nextCues.map(next=>episode.cues.find(cue=>cue.id===next.id&&cue.timingLocked)??next),
       note: `Cue disebar berdasarkan bobot kata dalam rentang VO aktif ${spanStart.toFixed(2)}s–${spanEnd.toFixed(2)}s (label: estimasi lokal).`,
       usedEnergyIslands: trimmedIslands.length > 0,
     };
@@ -1425,7 +1425,7 @@ export function buildLocalAlignedCuesProposal(episode: KiboverseEpisodeRecord): 
   });
 
   return {
-    cues: nextCues,
+    cues: nextCues.map(next=>episode.cues.find(cue=>cue.id===next.id&&cue.timingLocked)??next),
     note: 'Cue Multi-Voice disusun ulang mengikuti durasi file cue & jeda pembicara (label: estimasi lokal).',
     usedEnergyIslands: false,
   };
@@ -1439,7 +1439,8 @@ export function fitTimelineToVoDuration(episode: KiboverseEpisodeRecord): Kibove
   const report = compareVoDurationWithTimeline(episode);
   if (!report.hasVoAudio || report.voEndSec <= 0) return episode;
 
-  const targetSec = Number(Math.max(report.voEndSec, report.cueSpanEndSec).toFixed(3));
+  const safeTimeline=recomputeEpisodeTimeline(episode.scenes,episode.cues,episode.audioStudio,episode.motionCues);
+  const targetSec = Number(Math.max(report.voEndSec,report.cueSpanEndSec,safeTimeline.durationSec).toFixed(3));
   const lastSceneIdx = episode.scenes.length - 1;
   let nextScenes = episode.scenes;
 
@@ -1458,7 +1459,7 @@ export function fitTimelineToVoDuration(episode: KiboverseEpisodeRecord): Kibove
           return {
             ...sc,
             shots: sc.shots.map((sh, shIdx) =>
-              shIdx === lastShotIdx
+              shIdx === lastShotIdx && !sh.timingLocked
                 ? { ...sh, durationSec: Number((sh.durationSec + diff).toFixed(3)) }
                 : sh
             ),
@@ -1654,7 +1655,7 @@ export function buildEpisodeAudioSchedule(episode: KiboverseEpisodeRecord): Epis
 
       const epStart = Math.max(0, cue.startSec);
       const cueSpan = Math.max(0.05, cue.endSec - cue.startSec);
-      const playableDur = Math.min(cueSpan, availableSourceDur);
+      const playableDur = isPerCueFile ? availableSourceDur : Math.min(cueSpan, availableSourceDur);
       const epEnd = Math.min(totalDurationSec, epStart + playableDur);
       if (epEnd - epStart <= 0.01) continue;
 
@@ -3023,14 +3024,27 @@ export function runEpisodeAudioPreflight(episode: KiboverseEpisodeRecord): Episo
     }
   }
 
+  for(const cue of episode.cues){
+    const id=studio.cueVoMap[cue.id]??cue.voAssetId;
+    const meta=id?studio.mediaAssets[id]:undefined;
+    if(!meta||cue.voMuted||studio.voMode!=='multi_voice'||voStatus==='nonaktif_sengaja')continue;
+    const trimIn=Math.max(0,cue.voTrimInSec??0);
+    const trimOut=cue.voTrimOutSec!=null&&cue.voTrimOutSec>trimIn?Math.min(cue.voTrimOutSec,meta.durationSec):meta.durationSec;
+    const desiredEnd=cue.startSec+Math.max(0,trimOut-trimIn);
+    if(desiredEnd>episode.durationSec+.025)blockers.push(`VO "${cue.speakerName}" melewati akhir episode. Sesuaikan timeline sebelum ekspor.`);
+    else if(desiredEnd>cue.endSec+.07)warnings.push(`VO "${cue.speakerName}" lebih panjang dari cue subtitle. Periksa timing, durasi shot dan overlap dialog.`);
+  }
+
   // 2. BGM Status
   let bgmStatus: EpisodeAudioPreflightReport['bgmStatus'] = 'belum_diisi';
-  if (mixer.bgmMuted || mixer.bgmVolume <= 0 || (activeSoloLayer !== null && activeSoloLayer !== 'bgm')) {
+  const activeMusic=studio.bgmTracks.filter(track=>!track.muted&&computeEffectiveMixerGain(studio,track.bus??'bgm')>0&&
+    (activeSoloLayer===null||activeSoloLayer===(track.bus??'bgm')));
+  if(activeMusic.length===0&&studio.bgmTracks.length>0){
     bgmStatus = 'nonaktif_sengaja';
   } else if (studio.bgmTracks.length === 0) {
     bgmStatus = 'belum_diisi';
   } else {
-    const unmuted = studio.bgmTracks.filter((t) => !t.muted);
+    const unmuted=activeMusic;
     if (unmuted.length === 0) {
       bgmStatus = 'nonaktif_sengaja';
     } else {

@@ -141,6 +141,7 @@ export interface StructuredCastInput {
 }
 
 export interface StructuredShotInput {
+  timingLocked?: boolean;
   cameraAnchorId?: string;
   id?: string;
   title: string;
@@ -204,6 +205,7 @@ export interface StructuredStoryboardInput {
   world?: EpisodeWorldState;
   visualSpec?: VisualProductionConfig;
   audioStudio?: Partial<EpisodeAudioStudioState> & {
+    autoPlaceSfx?: boolean;
     narratorGender?: 'male' | 'female' | 'neutral';
     narratorVoiceLabel?: string;
     voTracks?: unknown[];
@@ -1110,6 +1112,7 @@ export function attachShotReferencesToCast(
         ...shot,
         missingCastIds,
         referencesNeedFix: missingCastIds.length > 0,
+        timingLocked: shot.timingLocked===true,
       };
     }),
   }));

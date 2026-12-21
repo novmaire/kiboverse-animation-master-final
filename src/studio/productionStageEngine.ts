@@ -1239,6 +1239,8 @@ export function createMp4ExportStageSession(
   resolvers: ProductionAssetResolvers,
   options?: {
     allowSoftwareFallback?: boolean;
+    /** Synchronous drawImage by the caller serializes with the WebGL draw. */
+    readbackByCompositor?: boolean;
     /** Smaller canvas for still-image review. Video export uses the master default. */
     stillPreviewSize?: {width:number;height:number};
   }
@@ -1262,7 +1264,7 @@ export function createMp4ExportStageSession(
   try {
     renderer = new THREE.WebGLRenderer({
       canvas,
-      antialias: true,
+      antialias: !isSoftwareGl,
       preserveDrawingBuffer: true,
       alpha: false,
       powerPreference: 'high-performance',
@@ -1288,7 +1290,7 @@ export function createMp4ExportStageSession(
 
   renderer.setPixelRatio(1);
   renderer.setSize(width, height, false);
-  renderer.shadowMap.enabled = !isSoftwareGl || Boolean(options?.allowSoftwareFallback);
+  renderer.shadowMap.enabled = !isSoftwareGl;
   renderer.shadowMap.type = THREE.PCFShadowMap;
   setWorldTextureAnisotropy(Math.min(8, exportGpuInfo.maxAnisotropy));
 
@@ -1316,7 +1318,7 @@ export function createMp4ExportStageSession(
 
   const exportQuality: PreviewQualitySpec = {
     ...MASTER_EXPORT_QUALITY_PRESET,
-    shadowQuality: isSoftwareGl ? '1024' : '2048',
+    shadowQuality: isSoftwareGl ? 'off' : '2048',
     antialias: exportGpuInfo.contextAntialias,
   };
 
@@ -1733,7 +1735,7 @@ export function createMp4ExportStageSession(
 
     renderer.setViewport(0, 0, width, height);
     renderer.render(scene, camera);
-    await waitForWebGlRenderComplete(renderer, timeoutMs);
+    if(!options?.readbackByCompositor)await waitForWebGlRenderComplete(renderer, timeoutMs);
   };
 
   const dispose = () => {

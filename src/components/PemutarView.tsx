@@ -50,6 +50,7 @@ import {
   SUBTITLE_CANVAS_HEIGHT,
   SUBTITLE_CANVAS_WIDTH,
   resolveActiveSubtitleCueAndChunk,
+  exportSubtitleCaptions,
 } from '../studio/subtitleEngine';
 import { AudioStudioPanel } from './AudioStudioPanel';
 import {
@@ -1542,6 +1543,7 @@ export function PemutarView({
               </span>
             </button>
             {openAccordions.subtitle && (
+              <>
               <SubtitleSettingsPanel
                 subtitleConfig={subtitleStyle}
                 episodeTitle={activeEpisode?.title}
@@ -1555,6 +1557,16 @@ export function PemutarView({
                   }))
                 }
               />
+              {activeEpisode&&<div className="px-3 pb-3 flex gap-3">
+                {(['srt','vtt'] as const).map(format=><button key={format} type="button" className="text-xs text-[#E5B454]"
+                  onClick={()=>{
+                    const url=URL.createObjectURL(new Blob([exportSubtitleCaptions(activeEpisode.cues,subtitleStyle,format)],
+                      {type:'text/plain;charset=utf-8'}));
+                    const link=document.createElement('a');link.href=url;link.download=`subtitle.${format}`;link.click();
+                    window.setTimeout(()=>URL.revokeObjectURL(url),1000);
+                  }}>Unduh {format.toUpperCase()}</button>)}
+              </div>}
+              </>
             )}
           </div>
         </div>

@@ -1,3 +1,4 @@
+import {addStoryboardSoundCues} from './smartAudioPlacement';
 import {permanentAudioMeta} from './audioCatalog';
 import type {EpisodeWorldState,WorldPropInstance} from '../types/productionLayout';
 import {compileSmartStoryboard,type AssemblyReport} from './smartStoryboard';
@@ -2033,12 +2034,17 @@ export async function buildEpisodeFromStoryboardStaged(
     );
     const coverConfig = buildCoverFromInput(input, totalShotDur);
     const socialCaptions = sanitizeSocialCaptionsState(input.socialCaptions ?? INITIAL_SOCIAL_CAPTIONS);
-    const audioStudio = buildAudioStudioFromInput(
+    let audioStudio = buildAudioStudioFromInput(
       input,
       ingested.nextDraft.cast,
       normalizedCues,
       conflictTarget && conflictMode === 'keep_local_overrides' ? conflictTarget.audioStudio : undefined
     );
+
+    if(input.audioStudio?.autoPlaceSfx){
+      audioStudio=addStoryboardSoundCues({scenes:ingested.nextDraft.scenes,world:sanitizedWorld,
+        motionCues:ingested.nextDraft.motionCues,expressionCues:ingested.nextDraft.expressionCues,durationSec:totalShotDur},audioStudio);
+    }
 
     const linked = attachShotReferencesToCast(ingested.nextDraft.cast, ingested.nextDraft.scenes);
     const manifest = rebuildDependencyManifest(targetEpisodeId, targetDraftId, linked.cast);

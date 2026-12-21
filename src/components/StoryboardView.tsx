@@ -793,6 +793,7 @@ export function StoryboardView({
                   min={0.5}
                   step={0.5}
                   value={shot.durationSec}
+                  disabled={shot.timingLocked}
                   onChange={(e) => {
                     const dur = Math.max(0.5, Number(e.target.value) || 0.5);
                     onChangeDraft(
@@ -801,6 +802,11 @@ export function StoryboardView({
                   }}
                   className="w-full min-h-[36px] px-2.5 rounded border border-[#26262E] bg-[#0E0E13] font-mono text-[#F4F3EF]"
                 />
+                <label className="mt-1 flex items-center gap-1.5">
+                  <input type="checkbox" checked={shot.timingLocked??false}
+                    onChange={e=>onChangeDraft(updateShotInScene(draft,scene.id,shot.id,{timingLocked:e.target.checked}))}/>
+                  Kunci durasi shot
+                </label>
               </div>
             </div>
 

@@ -1,3 +1,5 @@
+import {splitSubtitleGraphemes} from '../studio/subtitleEngine';
+import {addStoryboardSoundCues} from '../studio/smartAudioPlacement';
 import {AMBIENCE_CATALOG,permanentAudioMeta} from '../studio/audioCatalog';
 import { useState } from 'react';
 import {
@@ -595,12 +597,25 @@ export function AudioStudioPanel({
             </button>
           </div>
 
+          <div className="flex items-center gap-3 flex-wrap text-[11px]">
+            <label className="flex items-center gap-2">Volume ambience
+              <input type="range" min="0" max="1" step=".01" value={mixer.ambienceVolume??.45}
+                onChange={event=>updateMixer({ambienceVolume:event.target.valueAsNumber})} className="accent-[#E5B454]"/>
+            </label>
+            <label className="flex items-center gap-2"><input type="checkbox" checked={mixer.ambienceMuted??false}
+              onChange={event=>updateMixer({ambienceMuted:event.target.checked})}/>Mute ambience</label>
+            <button type="button" className="text-[#E5B454]" onClick={()=>
+              onUpdateEpisode(prev=>({...prev,audioStudio:addStoryboardSoundCues(prev,prev.audioStudio)}))}>
+              Tambahkan SFX dari cue storyboard
+            </button>
+          </div>
+
           {/* Solo Layer Switch + Limiter + Ducking + VO Mono/Pan */}
           <div className="rounded-lg border border-[#26262E] bg-[#131318] p-2.5 space-y-2">
             <div className="flex items-center justify-between gap-2 flex-wrap">
               <span className="text-[11px] text-[#8C8B86]">Solo Layer:</span>
               <div className="flex items-center gap-1">
-                {(['none', 'vo', 'bgm', 'sfx'] as const).map((layerKey) => (
+                {(['none', 'vo', 'bgm', 'sfx', 'ambience'] as const).map((layerKey) => (
                   <button
                     key={layerKey}
                     type="button"
@@ -1388,6 +1403,69 @@ export function AudioStudioPanel({
                               </label>
                             </div>
                           </div>
+                          <div className="grid gap-1 text-[10px]">
+                            <label>Subtitle koreksi
+                              <input type="text" value={c.subtitleText??c.text} disabled={c.timingLocked}
+                                onChange={event=>{
+                                  const subtitleText=event.target.value;
+                                  onUpdateEpisode(prev=>({...prev,cues:prev.cues.map(cue=>cue.id===c.id?{...cue,subtitleText}:cue)}));
+                                }} className="w-full min-h-8 rounded bg-[#131318] border border-[#26262E] px-2"/>
+                            </label>
+                            <label className="flex items-center gap-2">
+                              <input type="checkbox" checked={c.timingLocked??false} onChange={event=>{
+                                const timingLocked=event.target.checked;
+                                onUpdateEpisode(prev=>({...prev,cues:prev.cues.map(cue=>cue.id===c.id?{...cue,timingLocked}:cue)}));
+                              }}/> Kunci timing cue
+                              <button type="button" disabled={c.timingLocked} className="text-[#E5B454]" onClick={()=>
+                                onUpdateEpisode(prev=>({...prev,cues:prev.cues.map(cue=>cue.id===c.id?{...cue,subtitleText:undefined,subtitleSegments:undefined}:cue)}))}>
+                                Pulihkan dari narasi
+                              </button>
+                            </label>
+                            {!c.subtitleSegments?.length
+                              ? <button type="button" disabled={c.timingLocked||c.endSec-c.startSec<.2}
+                                  className="text-left text-[#E5B454]" onClick={()=>{
+                                const parts=splitSubtitleGraphemes(c.subtitleText??c.text);
+                                const center=Math.ceil(parts.length/2);
+                                let cut=parts.findIndex((char,index)=>index>=center&&/\s/u.test(char));
+                                if(cut<2||cut>=parts.length-2)cut=center;
+                                if(cut<2||parts.length-cut<2)return;
+                                const t=Number((c.startSec+(c.endSec-c.startSec)*cut/parts.length).toFixed(3));
+                                onUpdateEpisode(prev=>({...prev,cues:prev.cues.map(cue=>cue.id!==c.id?cue:{...cue,subtitleSegments:[
+                                  {id:c.id+'_sub1',text:parts.slice(0,cut).join(''),startSec:c.startSec,endSec:t},
+                                  {id:c.id+'_sub2',text:parts.slice(cut).join(''),startSec:t,endSec:c.endSec} ]})}));
+                              }}>Pisahkan subtitle cue</button>
+                              : <div className="grid gap-1">
+                                {c.subtitleSegments.map((segment,index)=><div key={segment.id} className="grid grid-cols-[1fr_62px_62px_auto] gap-1">
+                                  <input aria-label={`Teks subtitle ${index+1}`} value={segment.text} disabled={segment.locked||c.timingLocked}
+                                    className="min-w-0 rounded bg-[#131318] px-1.5" onChange={event=>{
+                                      const text=event.target.value;onUpdateEpisode(prev=>({...prev,cues:prev.cues.map(cue=>
+                                        cue.id!==c.id?cue:{...cue,subtitleSegments:cue.subtitleSegments?.map(part=>part.id===segment.id?{...part,text}:part)})}));
+                                    }}/>
+                                  {(['startSec','endSec'] as const).map(field=><input key={field} type="number" min="0" step=".01"
+                                    aria-label={field==='startSec'?'Mulai subtitle':'Akhir subtitle'} value={segment[field]}
+                                    disabled={segment.locked||c.timingLocked} className="min-w-0 rounded bg-[#131318] px-1"
+                                    onChange={event=>{
+                                      const value=event.target.valueAsNumber;
+                                      if(!Number.isFinite(value)||value<0||field==='startSec'&&value>=segment.endSec||
+                                        field==='endSec'&&value<=segment.startSec)return;
+                                      onUpdateEpisode(prev=>({...prev,cues:prev.cues.map(cue=>cue.id!==c.id?cue:{...cue,
+                                        subtitleSegments:cue.subtitleSegments?.map(part=>part.id===segment.id?{...part,[field]:value}:part)})}));
+                                    }}/>)}
+                                  <input type="checkbox" aria-label="Kunci segmen subtitle" checked={segment.locked??false}
+                                    disabled={c.timingLocked} onChange={event=>{
+                                      const locked=event.target.checked;onUpdateEpisode(prev=>({...prev,cues:prev.cues.map(cue=>
+                                        cue.id!==c.id?cue:{...cue,subtitleSegments:cue.subtitleSegments?.map(part=>part.id===segment.id?{...part,locked}:part)})}));
+                                    }}/>
+                                </div>)}
+                                <button type="button" className="text-left text-[#E5B454]"
+                                  disabled={c.timingLocked||c.subtitleSegments.some(segment=>segment.locked)} onClick={()=>{
+                                  const text=c.subtitleSegments?.map(segment=>segment.text.trim()).filter(Boolean).join(' ');
+                                  onUpdateEpisode(prev=>({...prev,cues:prev.cues.map(cue=>cue.id!==c.id?cue:
+                                    {...cue,subtitleSegments:undefined,subtitleText:text})}));
+                                }}>Gabungkan segmen subtitle</button>
+                              </div>}
+                          </div>
+
                           <div className="grid grid-cols-4 gap-1.5 text-[10px] text-[#8C8B86]">
                             <label className="space-y-0.5">
                               <span>Src Start</span>

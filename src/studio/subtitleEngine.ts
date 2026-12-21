@@ -206,10 +206,18 @@ const revealCache=new WeakMap<EpisodeCueItem,WeakMap<SubtitleStyleConfig,Reveal[
 function buildReveal(cue:EpisodeCueItem,style:SubtitleStyleConfig):Reveal[] {
   const cached=revealCache.get(cue)?.get(style);
   if(cached)return cached;
-  const groups=groupSubtitleCharacters(cue.text);
+  const text=cue.subtitleText??cue.text;
+  const groups=groupSubtitleCharacters(text);
+  const graphemes=splitSubtitleGraphemes(text);
+  const sourceOffsets=new Map<number,number>();
+  if(text===cue.text&&cue.graphemeTimestamps?.length){
+    let head=0;
+    for(const [index,char] of graphemes.entries()){sourceOffsets.set(index,head);head+=char.length;}
+  }
+  const graphemeTimes=new Map((cue.graphemeTimestamps??[]).map(item=>[sourceOffsets.get(item.index),item.startSec]));
   const wordOffsets:Array<{from:number;length:number;startSec:number;endSec:number}>=[];
   let search=0;
-  for(const stamp of cue.wordTimestamps??[]){
+  for(const stamp of text===cue.text?cue.wordTimestamps??[]:[]){
     const word=stamp.word.trim();
     const from=word?cue.text.toLocaleLowerCase().indexOf(word.toLocaleLowerCase(),search):-1;
     if(from<0||stamp.endSec<=stamp.startSec)continue;
@@ -223,7 +231,8 @@ function buildReveal(cue:EpisodeCueItem,style:SubtitleStyleConfig):Reveal[] {
   const reveals=groups.map((text,index)=>{
     const first=offset+(text.match(/^\s*/u)?.[0].length??0);
     const stamp=wordOffsets.find(w=>first>=w.from&&first<w.from+w.length);
-    const elapsed=stamp?stamp.startSec-cue.startSec+(stamp.endSec-stamp.startSec)*(first-stamp.from)/stamp.length:
+    const charTime=graphemeTimes.get(first);
+    const elapsed=charTime!==undefined?charTime-cue.startSec:stamp?stamp.startSec-cue.startSec+(stamp.endSec-stamp.startSec)*(first-stamp.from)/stamp.length:
       fallbackSpan*index/Math.max(1,groups.length);
     const startSec=Math.min(cue.endSec-.001,Math.max(previous,cue.startSec+elapsed/speed));
     previous=startSec;
@@ -231,7 +240,7 @@ function buildReveal(cue:EpisodeCueItem,style:SubtitleStyleConfig):Reveal[] {
     const candidate=line+text;
     if(line&&measureSubtitleTextWidthPx(candidate.trim(),base,style)>width){
       lines++;
-      if(lines>Math.max(1,style.maxLines)){page++;lines=1;line='';}
+      if(lines>Math.max(1,style.maxLines)){page++;lines=1;line=text;}
       else line=text;
     }else line=candidate;
     return {text,startSec,page};
@@ -262,7 +271,18 @@ export interface ActiveSubtitleResolution {
   chunkIndex: number;
   totalChunks: number;
   fittedFontPx: number;
-  timingPrecision: 'word_timestamp' | 'estimated_local' | 'planned';
+  timingPrecision: 'character_timestamp' | 'word_timestamp' | 'estimated_local' | 'planned';
+}
+
+const captionCache=new WeakMap<EpisodeCueItem,EpisodeCueItem[]>();
+export function getSubtitleSegments(cue:EpisodeCueItem):EpisodeCueItem[]{
+  if(!cue.subtitleSegments?.length)return [cue];
+  const cached=captionCache.get(cue);if(cached)return cached;
+  const segments=cue.subtitleSegments.map(segment=>({...cue,id:segment.id,subtitleText:segment.text,
+    startSec:segment.startSec,endSec:segment.endSec,subtitleSegments:undefined,wordTimestamps:undefined,
+    graphemeTimestamps:undefined,timingSource:'estimated_local' as const})).sort((a,b)=>a.startSec-b.startSec);
+  captionCache.set(cue,segments);
+  return segments;
 }
 
 export function resolveActiveSubtitleCueAndChunk(
@@ -272,10 +292,10 @@ export function resolveActiveSubtitleCueAndChunk(
 ): ActiveSubtitleResolution {
   const adjustedTime = playheadSec - (Number.isFinite(style.timingOffsetSec) ? style.timingOffsetSec : 0);
 
-  const visibleCues = cues.filter((cue) => {
+  const visibleCues = cues.flatMap(getSubtitleSegments).filter((cue) => {
     if (cue.kind === 'narration' && !style.showNarration) return false;
     if (cue.kind === 'dialogue' && !style.showDialogue) return false;
-    return cue.text.trim().length > 0;
+    return (cue.subtitleText??cue.text).trim().length > 0;
   });
 
   const activeCue =
@@ -302,13 +322,14 @@ export function resolveActiveSubtitleCueAndChunk(
     const displayText=index<0?'':plan.slice(0,index+1).filter(item=>item.page===page).map(item=>item.text).join('');
     return {cue:activeCue,displayText,chunkIndex:index,totalChunks:plan.length,
       fittedFontPx:computeBaseSubtitleFontPx(style),
-      timingPrecision:activeCue.wordTimestamps?.length?'word_timestamp':
+      timingPrecision:activeCue.graphemeTimestamps?.length&&activeCue.subtitleText===undefined?'character_timestamp':
+        activeCue.wordTimestamps?.length&&activeCue.subtitleText===undefined?'word_timestamp':
         activeCue.timingSource==='estimated_local'?'estimated_local':'planned'};
   }
 
   // Prefer imported per-word timestamps when available (respects pauses/silences strictly)
   const wordTs = activeCue.wordTimestamps;
-  if (Array.isArray(wordTs) && wordTs.length > 0 && style.mode === 'word-by-word') {
+  if (activeCue.subtitleText===undefined && Array.isArray(wordTs) && wordTs.length > 0 && style.mode === 'word-by-word') {
     const activeIdx = wordTs.findIndex(
       (wt) => adjustedTime >= wt.startSec && adjustedTime <= wt.endSec
     );
@@ -337,9 +358,9 @@ export function resolveActiveSubtitleCueAndChunk(
   }
 
   const customChunks =
-    Array.isArray(activeCue.subtitleChunks) && activeCue.subtitleChunks.length > 0
+    activeCue.subtitleText===undefined && Array.isArray(activeCue.subtitleChunks) && activeCue.subtitleChunks.length > 0
       ? activeCue.subtitleChunks.map((c) => (style.uppercase ? c.toUpperCase() : c))
-      : buildWordByWordSubtitleChunks(activeCue.text, style);
+      : buildWordByWordSubtitleChunks(activeCue.subtitleText??activeCue.text, style);
 
   if (customChunks.length === 0) {
     return {
@@ -369,4 +390,17 @@ export function resolveActiveSubtitleCueAndChunk(
     fittedFontPx,
     timingPrecision: activeCue.timingSource === 'estimated_local' ? 'estimated_local' : 'planned',
   };
+}
+
+export function exportSubtitleCaptions(cues:EpisodeCueItem[],style:SubtitleStyleConfig,format:'srt'|'vtt'):string{
+  const textTime=(time:number)=>{
+    const ms=Math.round(Math.max(0,time)*1000);
+    return [Math.floor(ms/3600000),Math.floor(ms/60000)%60,Math.floor(ms/1000)%60]
+      .map(part=>String(part).padStart(2,'0')).join(':')+(format==='srt'?',':'.')+String(ms%1000).padStart(3,'0');
+  };
+  const text=cues.flatMap(getSubtitleSegments).filter(cue=>cue.kind==='narration'?style.showNarration:style.showDialogue)
+    .filter(cue=>(cue.subtitleText??cue.text).trim()).sort((a,b)=>a.startSec-b.startSec)
+    .map((cue,index)=>`${index+1}\n${textTime(cue.startSec+style.timingOffsetSec)} --> ${textTime(cue.endSec+style.timingOffsetSec)}\n${cue.subtitleText??cue.text}`)
+    .join('\n\n');
+  return (format==='vtt'?'WEBVTT\n\n':'')+text+'\n';
 }
