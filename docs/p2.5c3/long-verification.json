@@ -20,7 +20,9 @@
       "subtitleMinusVoiceMs": 7.33,
       "voiceCorrelation": 0.986,
       "latePhraseCorrelation": 0.995,
-      "latePhraseOffsetMs": 6.0
+      "latePhraseOffsetMs": 6.0,
+      "subtitleCleared": true,
+      "firstInactiveFrameSec": 5.9
     },
     {
       "plannedSec": 59.57,
@@ -29,7 +31,9 @@
       "subtitleMinusVoiceMs": 24.0,
       "voiceCorrelation": 0.987,
       "latePhraseCorrelation": 0.994,
-      "latePhraseOffsetMs": 6.0
+      "latePhraseOffsetMs": 6.0,
+      "subtitleCleared": true,
+      "firstInactiveFrameSec": 64.96667
     },
     {
       "plannedSec": 114.57,
@@ -38,7 +42,9 @@
       "subtitleMinusVoiceMs": 24.0,
       "voiceCorrelation": 0.987,
       "latePhraseCorrelation": 0.993,
-      "latePhraseOffsetMs": 6.0
+      "latePhraseOffsetMs": 6.0,
+      "subtitleCleared": true,
+      "firstInactiveFrameSec": 119.96667
     }
   ],
   "endMinusStartDriftMs": 16.67

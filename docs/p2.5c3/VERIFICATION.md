@@ -12,7 +12,7 @@ Pengujian memakai satu shot indoor dengan kamera tetap. Raster 3D dan keluaran m
 | Tengah | 59,576 s | 59,600 s | +24,00 ms | 0,994 |
 | Akhir | 114,576 s | 114,600 s | +24,00 ms | 0,993 |
 
-Selisih perubahan awal ke akhir 16,67 ms. Pengukuran menggunakan korelasi WAV sumber terhadap AAC yang sudah didekode, lalu mendeteksi piksel subtitle pada frame keluaran. Bagian akhir ketiga klip VO masih cocok dengan WAV sumber. Nilai ini mengukur cue yang diuji pada raster 30 fps.
+Selisih perubahan awal ke akhir 16,67 ms. Pengukuran menggunakan korelasi WAV sumber terhadap AAC yang sudah didekode, lalu mendeteksi piksel subtitle pada frame keluaran. Bagian akhir ketiga klip VO masih cocok dengan WAV sumber. Ketiga subtitle sudah hilang pada frame pertama sesudah akhir cue, termasuk pada 119,967 detik. Nilai ini mengukur cue yang diuji pada raster 30 fps.
 
 [MP4 120 detik](./long.mp4) · [Hasil pemeriksaan independen](./long-verification.json) · [Metadata ekspor](./long-export.json) · [Storyboard uji](./storyboard-120-detik.json)
 

@@ -44,6 +44,8 @@ def long_test(path):
     data=json.loads(Path("docs/p2.5c3/storyboard-120-detik.json").read_text())
     clip=mono(Path("docs/p2.5c3/vo-narator.wav"))
     mix=mono(path)
+    subtitle_crop="crop=850:460:115:1320,scale=170:92,format=gray"
+    empty=frame_series(path,subtitle_crop,170,92,0,.034)[0].astype(np.int16)
     checks=[]
     for cue in data["cues"]:
         t=cue["startSec"]
@@ -51,17 +53,24 @@ def long_test(path):
         late_t=max(.8,len(clip)/8000-1.12)
         end_match,end_corr=best_voice_offset(mix,clip,t,position=late_t)
         seek=max(0,(int(t*30)-6)/30)
-        frames=frame_series(path,"crop=850:460:115:1320,scale=170:92,format=gray",170,92,seek,.52)
+        frames=frame_series(path,subtitle_crop,170,92,seek,.52)
         reference=frames[0].astype(np.int16)
         deltas=np.abs(frames.astype(np.int16)-reference).mean(axis=(1,2))
         changed=np.flatnonzero(deltas>.10)
         assert len(changed), (t,deltas.tolist())
         visual_time=seek+int(changed[0])/30
         av_ms=round((visual_time-onset)*1000,2)
+        last_active=int(cue["endSec"]*30)-1
+        first_inactive=last_active+2
+        tail=frame_series(path,subtitle_crop,170,92,last_active/30-.001,.11)
+        assert len(tail)>2,(cue["id"],len(tail))
+        tail_ink=np.abs(tail.astype(np.int16)-empty).mean(axis=(1,2))
+        cleared=bool(tail_ink[0]>1.0 and tail_ink[2]<.35)
         checks.append({"plannedSec":t,"voicePlacementSec":round(onset,5),"subtitleFirstVisibleFrameSec":round(visual_time,5),
                        "subtitleMinusVoiceMs":av_ms,"voiceCorrelation":round(corr,3),
-                       "latePhraseCorrelation":round(end_corr,3),"latePhraseOffsetMs":round((end_match-t)*1000,2)})
-        assert corr>.55 and end_corr>.45 and abs(av_ms)<=100,checks[-1]
+                       "latePhraseCorrelation":round(end_corr,3),"latePhraseOffsetMs":round((end_match-t)*1000,2),
+                       "subtitleCleared":cleared,"firstInactiveFrameSec":round(first_inactive/30,5)})
+        assert corr>.55 and end_corr>.45 and abs(av_ms)<=100 and cleared,(checks[-1],tail_ink.tolist())
     return checks
 
 
