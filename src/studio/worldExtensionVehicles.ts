@@ -38,7 +38,9 @@ function bike(motor:boolean){
   const riders=([[0,88,motor?1:-22],...(motor?[[0,88,-45] as const]:[])] as const);
   const anchors=anchorKit(riders,[[-W/2-28,0,-27],[W/2+28,0,-27]],true);
   anchors.push({anchorId:'handlebar_left',type:'handGrip',hand:'left',localPositionCm:xyz(-W*.43,103,z-20)},
-    {anchorId:'handlebar_right',type:'handGrip',hand:'right',localPositionCm:xyz(W*.43,103,z-20)});
+    {anchorId:'handlebar_right',type:'handGrip',hand:'right',localPositionCm:xyz(W*.43,103,z-20)},
+    {anchorId:'pedal_left',type:'foot',localPositionCm:xyz(-W*.31,46,4)},
+    {anchorId:'pedal_right',type:'foot',localPositionCm:xyz(W*.31,46,4)});
   return extensionProp(id,motor?'Sepeda motor':'Sepeda','vehicle','Perjalanan dan pose berkendara R15',xyz(W,H,L),parts,{interactionAnchors:anchors});
 }
 

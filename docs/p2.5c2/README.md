@@ -29,6 +29,7 @@ Gunakan array opsional maksimal 512 cue. Setiap cue wajib memiliki `id` unik, `k
 | `holdEnd` | Boolean. Default aktif untuk `travel`, `teleport`, `scale`, `modular_shape` dan `fold`. Cue tanpa hold berakhir pada batas waktu. Gunakan cue balik eksplisit untuk mekanisme yang harus menutup atau membuka kembali secara halus. |
 | `pointsCm`, `routeId` | `travel` pada properti. Dua hingga 128 titik XYZ, atau ID `location.productionRoutes`. Sepanjang garis rute, posisi mengikuti panjang lintasan dan easing. +X ke kanan, +Y ke atas, +Z ke depan. |
 | `mode`, `wheelRadiusCm`, `gapCm` | `road`, `rail`, `water`, `air` atau `rotor`. Default mengikuti jenis kendaraan katalog. Radius roda opsional 0–300 cm. Nilai 0 menggunakan estimasi model. `gapCm` 0–4000 memberi jarak kendaraan yang memakai rute dan interval yang sama. |
+| `clearanceCm` | 0–300 cm, default 0. Bila positif, rute berhenti sebelum collider solid pada koridor. Gunakan radius yang sesuai lebar kendaraan. |
 | `propInstanceId`, `anchorId`, `exitAnchorId` | `ride` pada pemeran manusia. ID prop pengangkut, anchor duduk atau pijak, dan anchor tujuan opsional. Gunakan `driver_seat`, `passenger_seat_1`, `inside`, `step_on` atau ID nyata yang tercantum pada aset. |
 | `enterSec`, `exitSec` | Durasi blend naik dan turun pada `ride`. Masing-masing 0–30 detik, default 0,35. Sinkronkan dengan `doorRatio`, `liftRatio` atau `stepRatio` dari cue mekanisme. |
 | `offsetCm` | Posisi relatif atau arah perpindahan. Tiga komponen XYZ, masing-masing dibatasi ke ±100.000 cm. Default {x:0,y:100,z:0}. |
@@ -50,6 +51,8 @@ Gunakan array opsional maksimal 512 cue. Setiap cue wajib memiliki `id` unik, `k
 
 Untuk kendaraan, author fase masuk, duduk, jalan, berhenti dan keluar sebagai rangkaian `propCues` serta `travel`/`ride`. Untuk lift, sertakan lantai dan titik turun pada ketinggian tujuan. Untuk eskalator, gunakan `step_on` dan `step_off` serta jalankan `stepRatio` dari 0 ke 1. Gunakan jalur yang sudah bebas geometri, termasuk clearance kendaraan di tikungan. Mode `gapCm` cocok untuk rombongan dengan waktu mulai dan durasi sama.
 
+Gabungkan motion dan mekanisme sesuai fungsi aksi. Mendorong atau menarik memakai `reach` dan `move` dengan easing yang sesuai. Membuka dan menutup pintu memakai `open`/`close` dan anchor gagang. Gunakan `sit` dengan seat anchor untuk posisi kerja, `hold_phone`/`type_phone` untuk smartphone, serta `reach`, `hold_phone` atau `talk` sebagai lapisan tangan dan gesture sesuai storyboard. Posisi laptop, stik game dan meja ditetapkan melalui attachment atau target IK. Motion sementara dapat diganti dengan cue pose lebih spesifik pada shot lain tanpa menambah profil karakter.
+
 ## Pemeran nonmanusia
 
 Gunakan `cast[].creature.assetId` dan pengaturan ukuran P2.5C.1. Gunakan `castPlacements[].creatureMotion`, `creatureExpression`, `pathWaypointsCm`, `lookAtActorId`, `lookAtTargetCm` untuk aksi, serta `followActorId` dan `followDistanceCm` (10–10.000 cm, default 90) untuk mengikuti pemeran. Terbang, berenang dan memanjat menggunakan waypoint XYZ. `creatureMotions` dalam katalog mencakup semua ID lama dan tambahan `sit`, `sleep`, `eat`, `land`, `climb`, `reach`, `vanish`, `emerge`, `disguise`. Gunakan gerakan sesuai anatomi. Misalnya `fly` untuk burung, `swim` untuk ikan, `climb` untuk laba-laba dengan lintasan yang sesuai dan `reach` untuk humanoid monster.
@@ -67,3 +70,9 @@ Pertahankan 15 jenis shot dan 11 mode kamera. `medium_wide` mencakup medium long
 - [C · Pikap, lift dan eskalator](./test-c-transportasi.json)
 - [D · Hewan dan monster](./test-d-hewan-monster.json)
 - [E · Dunia Aneh](./test-e-dunia-aneh.json)
+
+## Bukti produksi
+
+- [Laporan verifikasi, hasil pengujian, dan batas implementasi](./VERIFICATION.md)
+- [Video demonstrasi renderer produksi](./demonstrasi-renderer.mp4)
+- [Contact sheet 20 frame](./contact-sheet.webp)

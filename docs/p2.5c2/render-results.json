@@ -1,0 +1,4663 @@
+{
+  "browser": {
+    "webgl2": true,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+  },
+  "size": [
+    288,
+    512
+  ],
+  "videoFrames": 143,
+  "videoDurationSec": 23.833333333333332,
+  "samples": {
+    "a": {
+      "size": [
+        288,
+        512
+      ],
+      "assets": 1,
+      "frames": [
+        {
+          "id": "key-1",
+          "time": 0.15,
+          "location": "Kamar tidur",
+          "camera": {
+            "x": 363,
+            "y": 220,
+            "z": -106
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 11780
+        },
+        {
+          "id": "key-2",
+          "time": 1.48,
+          "location": "Kamar tidur",
+          "camera": {
+            "x": 363,
+            "y": 220,
+            "z": -106
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 2664
+        },
+        {
+          "id": "key-3",
+          "time": 2.25,
+          "location": "Kamar tidur",
+          "camera": {
+            "x": 363,
+            "y": 220,
+            "z": -106
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 2201
+        },
+        {
+          "id": "key-4",
+          "time": 4.2,
+          "location": "Kamar tidur",
+          "camera": {
+            "x": 227.58,
+            "y": 151.29,
+            "z": 447.16
+          },
+          "cameraAdjusted": true,
+          "warnings": [
+            "camera_blocked"
+          ],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 1931
+        },
+        {
+          "id": "video-000",
+          "time": 0,
+          "location": "Kamar tidur",
+          "camera": {
+            "x": 363,
+            "y": 220,
+            "z": -106
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 1178
+        },
+        {
+          "id": "video-001",
+          "time": 0.16666666666666666,
+          "location": "Kamar tidur",
+          "camera": {
+            "x": 363,
+            "y": 220,
+            "z": -106
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 1293
+        },
+        {
+          "id": "video-002",
+          "time": 0.3333333333333333,
+          "location": "Kamar tidur",
+          "camera": {
+            "x": 61.34,
+            "y": 101.1,
+            "z": -7.6
+          },
+          "cameraAdjusted": true,
+          "warnings": [
+            "camera_blocked"
+          ],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 1282
+        },
+        {
+          "id": "video-003",
+          "time": 0.5,
+          "location": "Kamar tidur",
+          "camera": {
+            "x": 61.34,
+            "y": 101.1,
+            "z": -7.6
+          },
+          "cameraAdjusted": true,
+          "warnings": [
+            "camera_blocked"
+          ],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 1505
+        },
+        {
+          "id": "video-004",
+          "time": 0.6666666666666666,
+          "location": "Kamar tidur",
+          "camera": {
+            "x": 363,
+            "y": 220,
+            "z": -106
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 2277
+        },
+        {
+          "id": "video-005",
+          "time": 0.8333333333333334,
+          "location": "Kamar tidur",
+          "camera": {
+            "x": 363,
+            "y": 220,
+            "z": -106
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 1229
+        },
+        {
+          "id": "video-006",
+          "time": 1,
+          "location": "Kamar tidur",
+          "camera": {
+            "x": 363,
+            "y": 220,
+            "z": -106
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 2201
+        },
+        {
+          "id": "video-007",
+          "time": 1.1666666666666667,
+          "location": "Kamar tidur",
+          "camera": {
+            "x": 363,
+            "y": 220,
+            "z": -106
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 2234
+        },
+        {
+          "id": "video-008",
+          "time": 1.3333333333333333,
+          "location": "Kamar tidur",
+          "camera": {
+            "x": 363,
+            "y": 220,
+            "z": -106
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 2172
+        },
+        {
+          "id": "video-009",
+          "time": 1.5,
+          "location": "Kamar tidur",
+          "camera": {
+            "x": 363,
+            "y": 220,
+            "z": -106
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 2154
+        },
+        {
+          "id": "video-010",
+          "time": 1.6666666666666667,
+          "location": "Kamar tidur",
+          "camera": {
+            "x": 363,
+            "y": 220,
+            "z": -106
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 2196
+        },
+        {
+          "id": "video-011",
+          "time": 1.8333333333333333,
+          "location": "Kamar tidur",
+          "camera": {
+            "x": 363,
+            "y": 220,
+            "z": -106
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 2176
+        },
+        {
+          "id": "video-012",
+          "time": 2,
+          "location": "Kamar tidur",
+          "camera": {
+            "x": 363,
+            "y": 220,
+            "z": -106
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 2340
+        },
+        {
+          "id": "video-013",
+          "time": 2.1666666666666665,
+          "location": "Kamar tidur",
+          "camera": {
+            "x": 363,
+            "y": 220,
+            "z": -106
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 2286
+        },
+        {
+          "id": "video-014",
+          "time": 2.3333333333333335,
+          "location": "Kamar tidur",
+          "camera": {
+            "x": 363,
+            "y": 220,
+            "z": -106
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 2234
+        },
+        {
+          "id": "video-015",
+          "time": 2.5,
+          "location": "Kamar tidur",
+          "camera": {
+            "x": 363,
+            "y": 220,
+            "z": -106
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 2200
+        },
+        {
+          "id": "video-016",
+          "time": 2.6666666666666665,
+          "location": "Kamar tidur",
+          "camera": {
+            "x": 363,
+            "y": 220,
+            "z": -106
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 2191
+        },
+        {
+          "id": "video-017",
+          "time": 2.8333333333333335,
+          "location": "Kamar tidur",
+          "camera": {
+            "x": 363,
+            "y": 220,
+            "z": -106
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 2191
+        },
+        {
+          "id": "video-018",
+          "time": 3,
+          "location": "Kamar tidur",
+          "camera": {
+            "x": 363,
+            "y": 220,
+            "z": -106
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 2264
+        },
+        {
+          "id": "video-019",
+          "time": 3.1666666666666665,
+          "location": "Kamar tidur",
+          "camera": {
+            "x": 363,
+            "y": 220,
+            "z": -106
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 2202
+        },
+        {
+          "id": "video-020",
+          "time": 3.3333333333333335,
+          "location": "Kamar tidur",
+          "camera": {
+            "x": 227.58,
+            "y": 151.29,
+            "z": 447.16
+          },
+          "cameraAdjusted": true,
+          "warnings": [
+            "camera_blocked"
+          ],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 879
+        },
+        {
+          "id": "video-021",
+          "time": 3.5,
+          "location": "Kamar tidur",
+          "camera": {
+            "x": 227.58,
+            "y": 151.29,
+            "z": 447.16
+          },
+          "cameraAdjusted": true,
+          "warnings": [
+            "camera_blocked"
+          ],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 965
+        },
+        {
+          "id": "video-022",
+          "time": 3.6666666666666665,
+          "location": "Kamar tidur",
+          "camera": {
+            "x": 227.58,
+            "y": 151.29,
+            "z": 447.16
+          },
+          "cameraAdjusted": true,
+          "warnings": [
+            "camera_blocked"
+          ],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 1291
+        },
+        {
+          "id": "video-023",
+          "time": 3.8333333333333335,
+          "location": "Kamar tidur",
+          "camera": {
+            "x": 227.58,
+            "y": 151.29,
+            "z": 447.16
+          },
+          "cameraAdjusted": true,
+          "warnings": [
+            "camera_blocked"
+          ],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 1888
+        },
+        {
+          "id": "video-024",
+          "time": 4,
+          "location": "Kamar tidur",
+          "camera": {
+            "x": 227.58,
+            "y": 151.29,
+            "z": 447.16
+          },
+          "cameraAdjusted": true,
+          "warnings": [
+            "camera_blocked"
+          ],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 1946
+        },
+        {
+          "id": "video-025",
+          "time": 4.166666666666667,
+          "location": "Kamar tidur",
+          "camera": {
+            "x": 227.58,
+            "y": 151.29,
+            "z": 447.16
+          },
+          "cameraAdjusted": true,
+          "warnings": [
+            "camera_blocked"
+          ],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 1926
+        },
+        {
+          "id": "video-026",
+          "time": 4.333333333333333,
+          "location": "Kamar tidur",
+          "camera": {
+            "x": 227.58,
+            "y": 151.29,
+            "z": 447.16
+          },
+          "cameraAdjusted": true,
+          "warnings": [
+            "camera_blocked"
+          ],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 1685
+        }
+      ]
+    },
+    "b": {
+      "size": [
+        288,
+        512
+      ],
+      "assets": 2,
+      "frames": [
+        {
+          "id": "key-1",
+          "time": 0.79,
+          "location": "Ruang belajar",
+          "camera": {
+            "x": 56,
+            "y": 147,
+            "z": 512
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh",
+            "builtin-lumi-standar-utama"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 22203
+        },
+        {
+          "id": "key-2",
+          "time": 1.85,
+          "location": "Ruang belajar",
+          "camera": {
+            "x": 56,
+            "y": 147,
+            "z": 512
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh",
+            "builtin-lumi-standar-utama"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 6215
+        },
+        {
+          "id": "key-3",
+          "time": 3.1,
+          "location": "Ruang belajar",
+          "camera": {
+            "x": 56,
+            "y": 147,
+            "z": 512
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh",
+            "builtin-lumi-standar-utama"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 8280
+        },
+        {
+          "id": "key-4",
+          "time": 4.4,
+          "location": "Ruang belajar",
+          "camera": {
+            "x": 56,
+            "y": 147,
+            "z": 512
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh",
+            "builtin-lumi-standar-utama"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 5944
+        },
+        {
+          "id": "video-000",
+          "time": 0,
+          "location": "Ruang belajar",
+          "camera": {
+            "x": 56,
+            "y": 147,
+            "z": 512
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh",
+            "builtin-lumi-standar-utama"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 5545
+        },
+        {
+          "id": "video-001",
+          "time": 0.16666666666666666,
+          "location": "Ruang belajar",
+          "camera": {
+            "x": 56,
+            "y": 147,
+            "z": 512
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh",
+            "builtin-lumi-standar-utama"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 5454
+        },
+        {
+          "id": "video-002",
+          "time": 0.3333333333333333,
+          "location": "Ruang belajar",
+          "camera": {
+            "x": 56,
+            "y": 147,
+            "z": 512
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh",
+            "builtin-lumi-standar-utama"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 5586
+        },
+        {
+          "id": "video-003",
+          "time": 0.5,
+          "location": "Ruang belajar",
+          "camera": {
+            "x": 56,
+            "y": 147,
+            "z": 512
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh",
+            "builtin-lumi-standar-utama"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 5583
+        },
+        {
+          "id": "video-004",
+          "time": 0.6666666666666666,
+          "location": "Ruang belajar",
+          "camera": {
+            "x": 56,
+            "y": 147,
+            "z": 512
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh",
+            "builtin-lumi-standar-utama"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 5633
+        },
+        {
+          "id": "video-005",
+          "time": 0.8333333333333334,
+          "location": "Ruang belajar",
+          "camera": {
+            "x": 56,
+            "y": 147,
+            "z": 512
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh",
+            "builtin-lumi-standar-utama"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 5516
+        },
+        {
+          "id": "video-006",
+          "time": 1,
+          "location": "Ruang belajar",
+          "camera": {
+            "x": 56,
+            "y": 147,
+            "z": 512
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh",
+            "builtin-lumi-standar-utama"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 5731
+        },
+        {
+          "id": "video-007",
+          "time": 1.1666666666666667,
+          "location": "Ruang belajar",
+          "camera": {
+            "x": 56,
+            "y": 147,
+            "z": 512
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh",
+            "builtin-lumi-standar-utama"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 5692
+        },
+        {
+          "id": "video-008",
+          "time": 1.3333333333333333,
+          "location": "Ruang belajar",
+          "camera": {
+            "x": 56,
+            "y": 147,
+            "z": 512
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh",
+            "builtin-lumi-standar-utama"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 5404
+        },
+        {
+          "id": "video-009",
+          "time": 1.5,
+          "location": "Ruang belajar",
+          "camera": {
+            "x": 56,
+            "y": 147,
+            "z": 512
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh",
+            "builtin-lumi-standar-utama"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 5546
+        },
+        {
+          "id": "video-010",
+          "time": 1.6666666666666667,
+          "location": "Ruang belajar",
+          "camera": {
+            "x": 56,
+            "y": 147,
+            "z": 512
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh",
+            "builtin-lumi-standar-utama"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 5405
+        },
+        {
+          "id": "video-011",
+          "time": 1.8333333333333333,
+          "location": "Ruang belajar",
+          "camera": {
+            "x": 56,
+            "y": 147,
+            "z": 512
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh",
+            "builtin-lumi-standar-utama"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 5490
+        },
+        {
+          "id": "video-012",
+          "time": 2,
+          "location": "Ruang belajar",
+          "camera": {
+            "x": 56,
+            "y": 147,
+            "z": 512
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh",
+            "builtin-lumi-standar-utama"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 5378
+        },
+        {
+          "id": "video-013",
+          "time": 2.1666666666666665,
+          "location": "Ruang belajar",
+          "camera": {
+            "x": 56,
+            "y": 147,
+            "z": 512
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh",
+            "builtin-lumi-standar-utama"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 5442
+        },
+        {
+          "id": "video-014",
+          "time": 2.3333333333333335,
+          "location": "Ruang belajar",
+          "camera": {
+            "x": 56,
+            "y": 147,
+            "z": 512
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh",
+            "builtin-lumi-standar-utama"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 5630
+        },
+        {
+          "id": "video-015",
+          "time": 2.5,
+          "location": "Ruang belajar",
+          "camera": {
+            "x": 56,
+            "y": 147,
+            "z": 512
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh",
+            "builtin-lumi-standar-utama"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 5685
+        },
+        {
+          "id": "video-016",
+          "time": 2.6666666666666665,
+          "location": "Ruang belajar",
+          "camera": {
+            "x": 56,
+            "y": 147,
+            "z": 512
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh",
+            "builtin-lumi-standar-utama"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 5715
+        },
+        {
+          "id": "video-017",
+          "time": 2.8333333333333335,
+          "location": "Ruang belajar",
+          "camera": {
+            "x": 56,
+            "y": 147,
+            "z": 512
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh",
+            "builtin-lumi-standar-utama"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 5687
+        },
+        {
+          "id": "video-018",
+          "time": 3,
+          "location": "Ruang belajar",
+          "camera": {
+            "x": 56,
+            "y": 147,
+            "z": 512
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh",
+            "builtin-lumi-standar-utama"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 5390
+        },
+        {
+          "id": "video-019",
+          "time": 3.1666666666666665,
+          "location": "Ruang belajar",
+          "camera": {
+            "x": 56,
+            "y": 147,
+            "z": 512
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh",
+            "builtin-lumi-standar-utama"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 5937
+        },
+        {
+          "id": "video-020",
+          "time": 3.3333333333333335,
+          "location": "Ruang belajar",
+          "camera": {
+            "x": 56,
+            "y": 147,
+            "z": 512
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh",
+            "builtin-lumi-standar-utama"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 5869
+        },
+        {
+          "id": "video-021",
+          "time": 3.5,
+          "location": "Ruang belajar",
+          "camera": {
+            "x": 56,
+            "y": 147,
+            "z": 512
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh",
+            "builtin-lumi-standar-utama"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 5484
+        },
+        {
+          "id": "video-022",
+          "time": 3.6666666666666665,
+          "location": "Ruang belajar",
+          "camera": {
+            "x": 56,
+            "y": 147,
+            "z": 512
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh",
+            "builtin-lumi-standar-utama"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 5395
+        },
+        {
+          "id": "video-023",
+          "time": 3.8333333333333335,
+          "location": "Ruang belajar",
+          "camera": {
+            "x": 56,
+            "y": 147,
+            "z": 512
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh",
+            "builtin-lumi-standar-utama"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 5419
+        },
+        {
+          "id": "video-024",
+          "time": 4,
+          "location": "Ruang belajar",
+          "camera": {
+            "x": 56,
+            "y": 147,
+            "z": 512
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh",
+            "builtin-lumi-standar-utama"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 5409
+        },
+        {
+          "id": "video-025",
+          "time": 4.166666666666667,
+          "location": "Ruang belajar",
+          "camera": {
+            "x": 56,
+            "y": 147,
+            "z": 512
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh",
+            "builtin-lumi-standar-utama"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 5500
+        },
+        {
+          "id": "video-026",
+          "time": 4.333333333333333,
+          "location": "Ruang belajar",
+          "camera": {
+            "x": 56,
+            "y": 147,
+            "z": 512
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh",
+            "builtin-lumi-standar-utama"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 5399
+        }
+      ]
+    },
+    "c": {
+      "size": [
+        288,
+        512
+      ],
+      "assets": 1,
+      "frames": [
+        {
+          "id": "key-1",
+          "time": 0.35,
+          "location": "Jalur kendaraan",
+          "camera": {
+            "x": -510,
+            "y": 356,
+            "z": 437
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 10087
+        },
+        {
+          "id": "key-2",
+          "time": 1.66,
+          "location": "Jalur kendaraan",
+          "camera": {
+            "x": -510,
+            "y": 356,
+            "z": 437
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 1760
+        },
+        {
+          "id": "key-3",
+          "time": 4.9,
+          "location": "Lobi lift",
+          "camera": {
+            "x": -125,
+            "y": 318,
+            "z": 649
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": 1,
+          "milliseconds": 3810
+        },
+        {
+          "id": "key-4",
+          "time": 7.42,
+          "location": "Lobi eskalator",
+          "camera": {
+            "x": -264,
+            "y": 404.83,
+            "z": 482.91
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 2324
+        },
+        {
+          "id": "video-000",
+          "time": 0.15,
+          "location": "Jalur kendaraan",
+          "camera": {
+            "x": -510,
+            "y": 356,
+            "z": 437
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 1312
+        },
+        {
+          "id": "video-001",
+          "time": 0.31666666666666665,
+          "location": "Jalur kendaraan",
+          "camera": {
+            "x": -510,
+            "y": 356,
+            "z": 437
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 847
+        },
+        {
+          "id": "video-002",
+          "time": 0.4833333333333333,
+          "location": "Jalur kendaraan",
+          "camera": {
+            "x": -510,
+            "y": 356,
+            "z": 437
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 1377
+        },
+        {
+          "id": "video-003",
+          "time": 0.65,
+          "location": "Jalur kendaraan",
+          "camera": {
+            "x": -510,
+            "y": 356,
+            "z": 437
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 1416
+        },
+        {
+          "id": "video-004",
+          "time": 0.8166666666666667,
+          "location": "Jalur kendaraan",
+          "camera": {
+            "x": -510,
+            "y": 356,
+            "z": 437
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 1308
+        },
+        {
+          "id": "video-005",
+          "time": 0.9833333333333334,
+          "location": "Jalur kendaraan",
+          "camera": {
+            "x": -510,
+            "y": 356,
+            "z": 437
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 1458
+        },
+        {
+          "id": "video-006",
+          "time": 1.15,
+          "location": "Jalur kendaraan",
+          "camera": {
+            "x": -510,
+            "y": 356,
+            "z": 437
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 1453
+        },
+        {
+          "id": "video-007",
+          "time": 1.3166666666666667,
+          "location": "Jalur kendaraan",
+          "camera": {
+            "x": -510,
+            "y": 356,
+            "z": 437
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 1434
+        },
+        {
+          "id": "video-008",
+          "time": 1.4833333333333332,
+          "location": "Jalur kendaraan",
+          "camera": {
+            "x": -510,
+            "y": 356,
+            "z": 437
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 1392
+        },
+        {
+          "id": "video-009",
+          "time": 1.65,
+          "location": "Jalur kendaraan",
+          "camera": {
+            "x": -510,
+            "y": 356,
+            "z": 437
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 1511
+        },
+        {
+          "id": "video-010",
+          "time": 1.8166666666666667,
+          "location": "Jalur kendaraan",
+          "camera": {
+            "x": -510,
+            "y": 356,
+            "z": 437
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 1335
+        },
+        {
+          "id": "video-011",
+          "time": 1.9833333333333332,
+          "location": "Jalur kendaraan",
+          "camera": {
+            "x": -510,
+            "y": 356,
+            "z": 437
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 596
+        },
+        {
+          "id": "video-012",
+          "time": 2.15,
+          "location": "Jalur kendaraan",
+          "camera": {
+            "x": -510,
+            "y": 356,
+            "z": 437
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 551
+        },
+        {
+          "id": "video-013",
+          "time": 2.3166666666666664,
+          "location": "Jalur kendaraan",
+          "camera": {
+            "x": -510,
+            "y": 356,
+            "z": 437
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 514
+        },
+        {
+          "id": "video-014",
+          "time": 2.4833333333333334,
+          "location": "Jalur kendaraan",
+          "camera": {
+            "x": -510,
+            "y": 356,
+            "z": 437
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 517
+        },
+        {
+          "id": "video-015",
+          "time": 2.65,
+          "location": "Jalur kendaraan",
+          "camera": {
+            "x": -510,
+            "y": 356,
+            "z": 437
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 503
+        },
+        {
+          "id": "video-016",
+          "time": 4.15,
+          "location": "Lobi lift",
+          "camera": {
+            "x": -125,
+            "y": 318,
+            "z": 649
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": 1,
+          "milliseconds": 2531
+        },
+        {
+          "id": "video-017",
+          "time": 4.316666666666667,
+          "location": "Lobi lift",
+          "camera": {
+            "x": -125,
+            "y": 318,
+            "z": 649
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": 1,
+          "milliseconds": 2498
+        },
+        {
+          "id": "video-018",
+          "time": 4.483333333333333,
+          "location": "Lobi lift",
+          "camera": {
+            "x": -125,
+            "y": 318,
+            "z": 649
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": 1,
+          "milliseconds": 1372
+        },
+        {
+          "id": "video-019",
+          "time": 4.65,
+          "location": "Lobi lift",
+          "camera": {
+            "x": -125,
+            "y": 318,
+            "z": 649
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": 1,
+          "milliseconds": 1326
+        },
+        {
+          "id": "video-020",
+          "time": 4.816666666666667,
+          "location": "Lobi lift",
+          "camera": {
+            "x": -125,
+            "y": 318,
+            "z": 649
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": 1,
+          "milliseconds": 1365
+        },
+        {
+          "id": "video-021",
+          "time": 4.983333333333333,
+          "location": "Lobi lift",
+          "camera": {
+            "x": -125,
+            "y": 318,
+            "z": 649
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": 1,
+          "milliseconds": 1382
+        },
+        {
+          "id": "video-022",
+          "time": 5.15,
+          "location": "Lobi lift",
+          "camera": {
+            "x": -125,
+            "y": 318,
+            "z": 649
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": 1,
+          "milliseconds": 1464
+        },
+        {
+          "id": "video-023",
+          "time": 5.316666666666667,
+          "location": "Lobi lift",
+          "camera": {
+            "x": -125,
+            "y": 318,
+            "z": 649
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": 1,
+          "milliseconds": 1342
+        },
+        {
+          "id": "video-024",
+          "time": 6.32,
+          "location": "Lobi eskalator",
+          "camera": {
+            "x": -264,
+            "y": 312.23,
+            "z": 326.33
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 1908
+        },
+        {
+          "id": "video-025",
+          "time": 6.486666666666667,
+          "location": "Lobi eskalator",
+          "camera": {
+            "x": -264,
+            "y": 326.26,
+            "z": 350.06
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 1492
+        },
+        {
+          "id": "video-026",
+          "time": 6.653333333333333,
+          "location": "Lobi eskalator",
+          "camera": {
+            "x": -264,
+            "y": 340.29,
+            "z": 373.78
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 1761
+        },
+        {
+          "id": "video-027",
+          "time": 6.82,
+          "location": "Lobi eskalator",
+          "camera": {
+            "x": -264,
+            "y": 354.32,
+            "z": 397.51
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 1700
+        },
+        {
+          "id": "video-028",
+          "time": 6.986666666666667,
+          "location": "Lobi eskalator",
+          "camera": {
+            "x": -264,
+            "y": 368.35,
+            "z": 421.23
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 2494
+        },
+        {
+          "id": "video-029",
+          "time": 7.153333333333333,
+          "location": "Lobi eskalator",
+          "camera": {
+            "x": -264,
+            "y": 382.38,
+            "z": 444.96
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 3268
+        },
+        {
+          "id": "video-030",
+          "time": 7.32,
+          "location": "Lobi eskalator",
+          "camera": {
+            "x": -264,
+            "y": 396.41,
+            "z": 468.68
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 3119
+        },
+        {
+          "id": "video-031",
+          "time": 7.486666666666667,
+          "location": "Lobi eskalator",
+          "camera": {
+            "x": -264,
+            "y": 410.44,
+            "z": 492.4
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 3085
+        },
+        {
+          "id": "video-032",
+          "time": 7.653333333333333,
+          "location": "Lobi eskalator",
+          "camera": {
+            "x": -264,
+            "y": 424.48,
+            "z": 516.13
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 2636
+        }
+      ]
+    },
+    "d": {
+      "size": [
+        288,
+        512
+      ],
+      "assets": 1,
+      "frames": [
+        {
+          "id": "key-1",
+          "time": 0.85,
+          "location": "Lembah",
+          "camera": {
+            "x": 0,
+            "y": 256,
+            "z": 640
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [
+            {
+              "id": "kucing",
+              "assetId": "cat-tabby",
+              "motion": "walk",
+              "positionCm": {
+                "x": -90.51,
+                "y": 0,
+                "z": 10
+              }
+            },
+            {
+              "id": "burung",
+              "assetId": "bird-sparrow",
+              "motion": "fly",
+              "positionCm": {
+                "x": -79.31,
+                "y": 196.961312,
+                "z": 19.77
+              }
+            },
+            {
+              "id": "ikan",
+              "assetId": "fish-koi",
+              "motion": "swim",
+              "positionCm": {
+                "x": -24.85,
+                "y": 15.78608,
+                "z": 123.53
+              }
+            }
+          ],
+          "effects": [],
+          "modules": 1,
+          "milliseconds": 8198
+        },
+        {
+          "id": "key-2",
+          "time": 1.77,
+          "location": "Lembah",
+          "camera": {
+            "x": 0,
+            "y": 256,
+            "z": 640
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [
+            {
+              "id": "kucing",
+              "assetId": "cat-tabby",
+              "motion": "walk",
+              "positionCm": {
+                "x": 1.65,
+                "y": 0,
+                "z": 10
+              }
+            },
+            {
+              "id": "burung",
+              "assetId": "bird-sparrow",
+              "motion": "fly",
+              "positionCm": {
+                "x": 89.39,
+                "y": 239.323463936,
+                "z": 37.61
+              }
+            },
+            {
+              "id": "ikan",
+              "assetId": "fish-koi",
+              "motion": "swim",
+              "positionCm": {
+                "x": 94.07,
+                "y": 19.50205824,
+                "z": 121.3
+              }
+            }
+          ],
+          "effects": [],
+          "modules": 1,
+          "milliseconds": 1601
+        },
+        {
+          "id": "key-3",
+          "time": 3.25,
+          "location": "Lembah",
+          "camera": {
+            "x": -129.18,
+            "y": 388.37,
+            "z": 1234.98
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [],
+          "creatures": [
+            {
+              "id": "laba",
+              "assetId": "giant-spider",
+              "motion": "prowl",
+              "positionCm": {
+                "x": -136.98,
+                "y": 0,
+                "z": 17.99
+              }
+            },
+            {
+              "id": "bayangan",
+              "assetId": "shadow-being",
+              "motion": "walk",
+              "positionCm": {
+                "x": 93.57,
+                "y": 0,
+                "z": -7.72
+              }
+            }
+          ],
+          "effects": [],
+          "modules": 1,
+          "milliseconds": 1767
+        },
+        {
+          "id": "key-4",
+          "time": 4.55,
+          "location": "Lembah",
+          "camera": {
+            "x": -121.04,
+            "y": 386.57,
+            "z": 1339.7
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [],
+          "creatures": [
+            {
+              "id": "laba",
+              "assetId": "giant-spider",
+              "motion": "prowl",
+              "positionCm": {
+                "x": -112.65,
+                "y": 0,
+                "z": 114.41
+              }
+            },
+            {
+              "id": "bayangan",
+              "assetId": "shadow-being",
+              "motion": "walk",
+              "positionCm": {
+                "x": 90.09,
+                "y": 0,
+                "z": 131.27
+              }
+            }
+          ],
+          "effects": [],
+          "modules": 1,
+          "milliseconds": 888
+        },
+        {
+          "id": "video-000",
+          "time": 0,
+          "location": "Lembah",
+          "camera": {
+            "x": 0,
+            "y": 256,
+            "z": 640
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [
+            {
+              "id": "kucing",
+              "assetId": "cat-tabby",
+              "motion": "walk",
+              "positionCm": {
+                "x": -110,
+                "y": 0,
+                "z": 10
+              }
+            },
+            {
+              "id": "burung",
+              "assetId": "bird-sparrow",
+              "motion": "fly",
+              "positionCm": {
+                "x": -115,
+                "y": 188,
+                "z": 16
+              }
+            },
+            {
+              "id": "ikan",
+              "assetId": "fish-koi",
+              "motion": "swim",
+              "positionCm": {
+                "x": -50,
+                "y": 15,
+                "z": 124
+              }
+            }
+          ],
+          "effects": [],
+          "modules": 1,
+          "milliseconds": 1103
+        },
+        {
+          "id": "video-001",
+          "time": 0.16666666666666666,
+          "location": "Lembah",
+          "camera": {
+            "x": 0,
+            "y": 256,
+            "z": 640
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [
+            {
+              "id": "kucing",
+              "assetId": "cat-tabby",
+              "motion": "walk",
+              "positionCm": {
+                "x": -109.85,
+                "y": 0,
+                "z": 10
+              }
+            },
+            {
+              "id": "burung",
+              "assetId": "bird-sparrow",
+              "motion": "fly",
+              "positionCm": {
+                "x": -114.73,
+                "y": 188.06755555555554,
+                "z": 16.03
+              }
+            },
+            {
+              "id": "ikan",
+              "assetId": "fish-koi",
+              "motion": "swim",
+              "positionCm": {
+                "x": -49.81,
+                "y": 15.005925925925926,
+                "z": 124
+              }
+            }
+          ],
+          "effects": [],
+          "modules": 1,
+          "milliseconds": 1113
+        },
+        {
+          "id": "video-002",
+          "time": 0.3333333333333333,
+          "location": "Lembah",
+          "camera": {
+            "x": 0,
+            "y": 256,
+            "z": 640
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [
+            {
+              "id": "kucing",
+              "assetId": "cat-tabby",
+              "motion": "walk",
+              "positionCm": {
+                "x": -108.82,
+                "y": 0,
+                "z": 10
+              }
+            },
+            {
+              "id": "burung",
+              "assetId": "bird-sparrow",
+              "motion": "fly",
+              "positionCm": {
+                "x": -112.85,
+                "y": 188.54044444444443,
+                "z": 16.23
+              }
+            },
+            {
+              "id": "ikan",
+              "assetId": "fish-koi",
+              "motion": "swim",
+              "positionCm": {
+                "x": -48.48,
+                "y": 15.047407407407407,
+                "z": 123.97
+              }
+            }
+          ],
+          "effects": [],
+          "modules": 1,
+          "milliseconds": 1126
+        },
+        {
+          "id": "video-003",
+          "time": 0.5,
+          "location": "Lembah",
+          "camera": {
+            "x": 0,
+            "y": 256,
+            "z": 640
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [
+            {
+              "id": "kucing",
+              "assetId": "cat-tabby",
+              "motion": "walk",
+              "positionCm": {
+                "x": -106.03,
+                "y": 0,
+                "z": 10
+              }
+            },
+            {
+              "id": "burung",
+              "assetId": "bird-sparrow",
+              "motion": "fly",
+              "positionCm": {
+                "x": -107.74,
+                "y": 189.824,
+                "z": 16.77
+              }
+            },
+            {
+              "id": "ikan",
+              "assetId": "fish-koi",
+              "motion": "swim",
+              "positionCm": {
+                "x": -44.88,
+                "y": 15.16,
+                "z": 123.9
+              }
+            }
+          ],
+          "effects": [],
+          "modules": 1,
+          "milliseconds": 1149
+        },
+        {
+          "id": "video-004",
+          "time": 0.6666666666666666,
+          "location": "Lembah",
+          "camera": {
+            "x": 0,
+            "y": 256,
+            "z": 640
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [
+            {
+              "id": "kucing",
+              "assetId": "cat-tabby",
+              "motion": "walk",
+              "positionCm": {
+                "x": -100.59,
+                "y": 0,
+                "z": 10
+              }
+            },
+            {
+              "id": "burung",
+              "assetId": "bird-sparrow",
+              "motion": "fly",
+              "positionCm": {
+                "x": -97.78,
+                "y": 192.32355555555554,
+                "z": 17.82
+              }
+            },
+            {
+              "id": "ikan",
+              "assetId": "fish-koi",
+              "motion": "swim",
+              "positionCm": {
+                "x": -37.86,
+                "y": 15.379259259259259,
+                "z": 123.77
+              }
+            }
+          ],
+          "effects": [],
+          "modules": 1,
+          "milliseconds": 1091
+        },
+        {
+          "id": "video-005",
+          "time": 0.8333333333333334,
+          "location": "Lembah",
+          "camera": {
+            "x": 0,
+            "y": 256,
+            "z": 640
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [
+            {
+              "id": "kucing",
+              "assetId": "cat-tabby",
+              "motion": "walk",
+              "positionCm": {
+                "x": -91.63,
+                "y": 0,
+                "z": 10
+              }
+            },
+            {
+              "id": "burung",
+              "assetId": "bird-sparrow",
+              "motion": "fly",
+              "positionCm": {
+                "x": -81.37,
+                "y": 196.44444444444446,
+                "z": 19.56
+              }
+            },
+            {
+              "id": "ikan",
+              "assetId": "fish-koi",
+              "motion": "swim",
+              "positionCm": {
+                "x": -26.3,
+                "y": 15.74074074074074,
+                "z": 123.56
+              }
+            }
+          ],
+          "effects": [],
+          "modules": 1,
+          "milliseconds": 1207
+        },
+        {
+          "id": "video-006",
+          "time": 1,
+          "location": "Lembah",
+          "camera": {
+            "x": 0,
+            "y": 256,
+            "z": 640
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [
+            {
+              "id": "kucing",
+              "assetId": "cat-tabby",
+              "motion": "walk",
+              "positionCm": {
+                "x": -78.26,
+                "y": 0,
+                "z": 10
+              }
+            },
+            {
+              "id": "burung",
+              "assetId": "bird-sparrow",
+              "motion": "fly",
+              "positionCm": {
+                "x": -56.89,
+                "y": 202.592,
+                "z": 22.14
+              }
+            },
+            {
+              "id": "ikan",
+              "assetId": "fish-koi",
+              "motion": "swim",
+              "positionCm": {
+                "x": -9.04,
+                "y": 16.28,
+                "z": 123.23
+              }
+            }
+          ],
+          "effects": [],
+          "modules": 1,
+          "milliseconds": 1069
+        },
+        {
+          "id": "video-007",
+          "time": 1.1666666666666667,
+          "location": "Lembah",
+          "camera": {
+            "x": 0,
+            "y": 256,
+            "z": 640
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [
+            {
+              "id": "kucing",
+              "assetId": "cat-tabby",
+              "motion": "walk",
+              "positionCm": {
+                "x": -59.59,
+                "y": 0,
+                "z": 10
+              }
+            },
+            {
+              "id": "burung",
+              "assetId": "bird-sparrow",
+              "motion": "fly",
+              "positionCm": {
+                "x": -22.72,
+                "y": 211.17155555555556,
+                "z": 25.76
+              }
+            },
+            {
+              "id": "ikan",
+              "assetId": "fish-koi",
+              "motion": "swim",
+              "positionCm": {
+                "x": 15.04,
+                "y": 17.032592592592593,
+                "z": 122.78
+              }
+            }
+          ],
+          "effects": [],
+          "modules": 1,
+          "milliseconds": 1160
+        },
+        {
+          "id": "video-008",
+          "time": 1.3333333333333333,
+          "location": "Lembah",
+          "camera": {
+            "x": 0,
+            "y": 256,
+            "z": 640
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [
+            {
+              "id": "kucing",
+              "assetId": "cat-tabby",
+              "motion": "walk",
+              "positionCm": {
+                "x": -36.41,
+                "y": 0,
+                "z": 10
+              }
+            },
+            {
+              "id": "burung",
+              "assetId": "bird-sparrow",
+              "motion": "fly",
+              "positionCm": {
+                "x": 19.72,
+                "y": 221.82844444444444,
+                "z": 30.24
+              }
+            },
+            {
+              "id": "ikan",
+              "assetId": "fish-koi",
+              "motion": "swim",
+              "positionCm": {
+                "x": 44.96,
+                "y": 17.967407407407407,
+                "z": 122.22
+              }
+            }
+          ],
+          "effects": [],
+          "modules": 1,
+          "milliseconds": 1072
+        },
+        {
+          "id": "video-009",
+          "time": 1.5,
+          "location": "Lembah",
+          "camera": {
+            "x": 0,
+            "y": 256,
+            "z": 640
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [
+            {
+              "id": "kucing",
+              "assetId": "cat-tabby",
+              "motion": "walk",
+              "positionCm": {
+                "x": -17.74,
+                "y": 0,
+                "z": 10
+              }
+            },
+            {
+              "id": "burung",
+              "assetId": "bird-sparrow",
+              "motion": "fly",
+              "positionCm": {
+                "x": 53.89,
+                "y": 230.40800000000002,
+                "z": 33.86
+              }
+            },
+            {
+              "id": "ikan",
+              "assetId": "fish-koi",
+              "motion": "swim",
+              "positionCm": {
+                "x": 69.04,
+                "y": 18.72,
+                "z": 121.77
+              }
+            }
+          ],
+          "effects": [],
+          "modules": 1,
+          "milliseconds": 1119
+        },
+        {
+          "id": "video-010",
+          "time": 1.6666666666666667,
+          "location": "Lembah",
+          "camera": {
+            "x": 0,
+            "y": 256,
+            "z": 640
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [
+            {
+              "id": "kucing",
+              "assetId": "cat-tabby",
+              "motion": "walk",
+              "positionCm": {
+                "x": -4.37,
+                "y": 0,
+                "z": 10
+              }
+            },
+            {
+              "id": "burung",
+              "assetId": "bird-sparrow",
+              "motion": "fly",
+              "positionCm": {
+                "x": 78.37,
+                "y": 236.55555555555557,
+                "z": 36.44
+              }
+            },
+            {
+              "id": "ikan",
+              "assetId": "fish-koi",
+              "motion": "swim",
+              "positionCm": {
+                "x": 86.3,
+                "y": 19.25925925925926,
+                "z": 121.44
+              }
+            }
+          ],
+          "effects": [],
+          "modules": 1,
+          "milliseconds": 1062
+        },
+        {
+          "id": "video-011",
+          "time": 1.8333333333333333,
+          "location": "Lembah",
+          "camera": {
+            "x": 0,
+            "y": 256,
+            "z": 640
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [
+            {
+              "id": "kucing",
+              "assetId": "cat-tabby",
+              "motion": "walk",
+              "positionCm": {
+                "x": 4.59,
+                "y": 0,
+                "z": 10
+              }
+            },
+            {
+              "id": "burung",
+              "assetId": "bird-sparrow",
+              "motion": "fly",
+              "positionCm": {
+                "x": 94.78,
+                "y": 240.67644444444443,
+                "z": 38.18
+              }
+            },
+            {
+              "id": "ikan",
+              "assetId": "fish-koi",
+              "motion": "swim",
+              "positionCm": {
+                "x": 97.86,
+                "y": 19.62074074074074,
+                "z": 121.23
+              }
+            }
+          ],
+          "effects": [],
+          "modules": 1,
+          "milliseconds": 1062
+        },
+        {
+          "id": "video-012",
+          "time": 2,
+          "location": "Lembah",
+          "camera": {
+            "x": 0,
+            "y": 256,
+            "z": 640
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [
+            {
+              "id": "kucing",
+              "assetId": "cat-tabby",
+              "motion": "walk",
+              "positionCm": {
+                "x": 10.03,
+                "y": 0,
+                "z": 10
+              }
+            },
+            {
+              "id": "burung",
+              "assetId": "bird-sparrow",
+              "motion": "fly",
+              "positionCm": {
+                "x": 104.74,
+                "y": 243.176,
+                "z": 39.23
+              }
+            },
+            {
+              "id": "ikan",
+              "assetId": "fish-koi",
+              "motion": "swim",
+              "positionCm": {
+                "x": 104.88,
+                "y": 19.84,
+                "z": 121.1
+              }
+            }
+          ],
+          "effects": [],
+          "modules": 1,
+          "milliseconds": 1013
+        },
+        {
+          "id": "video-013",
+          "time": 2.1666666666666665,
+          "location": "Lembah",
+          "camera": {
+            "x": 0,
+            "y": 256,
+            "z": 640
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [
+            {
+              "id": "kucing",
+              "assetId": "cat-tabby",
+              "motion": "walk",
+              "positionCm": {
+                "x": 12.82,
+                "y": 0,
+                "z": 10
+              }
+            },
+            {
+              "id": "burung",
+              "assetId": "bird-sparrow",
+              "motion": "fly",
+              "positionCm": {
+                "x": 109.85,
+                "y": 244.45955555555554,
+                "z": 39.77
+              }
+            },
+            {
+              "id": "ikan",
+              "assetId": "fish-koi",
+              "motion": "swim",
+              "positionCm": {
+                "x": 108.48,
+                "y": 19.95259259259259,
+                "z": 121.03
+              }
+            }
+          ],
+          "effects": [],
+          "modules": 1,
+          "milliseconds": 1104
+        },
+        {
+          "id": "video-014",
+          "time": 2.3333333333333335,
+          "location": "Lembah",
+          "camera": {
+            "x": 0,
+            "y": 256,
+            "z": 640
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [
+            {
+              "id": "kucing",
+              "assetId": "cat-tabby",
+              "motion": "walk",
+              "positionCm": {
+                "x": 13.85,
+                "y": 0,
+                "z": 10
+              }
+            },
+            {
+              "id": "burung",
+              "assetId": "bird-sparrow",
+              "motion": "fly",
+              "positionCm": {
+                "x": 111.73,
+                "y": 244.93244444444446,
+                "z": 39.97
+              }
+            },
+            {
+              "id": "ikan",
+              "assetId": "fish-koi",
+              "motion": "swim",
+              "positionCm": {
+                "x": 109.81,
+                "y": 19.994074074074074,
+                "z": 121
+              }
+            }
+          ],
+          "effects": [],
+          "modules": 1,
+          "milliseconds": 976
+        },
+        {
+          "id": "video-015",
+          "time": 2.5,
+          "location": "Lembah",
+          "camera": {
+            "x": -131.63,
+            "y": 391.02,
+            "z": 1232.02
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [],
+          "creatures": [
+            {
+              "id": "laba",
+              "assetId": "giant-spider",
+              "motion": "prowl",
+              "positionCm": {
+                "x": -140,
+                "y": 0,
+                "z": 6
+              }
+            },
+            {
+              "id": "bayangan",
+              "assetId": "shadow-being",
+              "motion": "walk",
+              "positionCm": {
+                "x": 94,
+                "y": 0,
+                "z": -25
+              }
+            }
+          ],
+          "effects": [],
+          "modules": 1,
+          "milliseconds": 1493
+        },
+        {
+          "id": "video-016",
+          "time": 2.6666666666666665,
+          "location": "Lembah",
+          "camera": {
+            "x": -134.55,
+            "y": 399.72,
+            "z": 1265.41
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [],
+          "creatures": [
+            {
+              "id": "laba",
+              "assetId": "giant-spider",
+              "motion": "prowl",
+              "positionCm": {
+                "x": -139.97,
+                "y": 0,
+                "z": 6.13
+              }
+            },
+            {
+              "id": "bayangan",
+              "assetId": "shadow-being",
+              "motion": "walk",
+              "positionCm": {
+                "x": 94,
+                "y": 0,
+                "z": -24.81
+              }
+            }
+          ],
+          "effects": [],
+          "modules": 1,
+          "milliseconds": 835
+        },
+        {
+          "id": "video-017",
+          "time": 2.8333333333333335,
+          "location": "Lembah",
+          "camera": {
+            "x": -130.97,
+            "y": 396.76,
+            "z": 1258.25
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [],
+          "creatures": [
+            {
+              "id": "laba",
+              "assetId": "giant-spider",
+              "motion": "prowl",
+              "positionCm": {
+                "x": -139.73,
+                "y": 0,
+                "z": 7.05
+              }
+            },
+            {
+              "id": "bayangan",
+              "assetId": "shadow-being",
+              "motion": "walk",
+              "positionCm": {
+                "x": 93.96,
+                "y": 0,
+                "z": -23.48
+              }
+            }
+          ],
+          "effects": [],
+          "modules": 1,
+          "milliseconds": 841
+        },
+        {
+          "id": "video-018",
+          "time": 3,
+          "location": "Lembah",
+          "camera": {
+            "x": -137.33,
+            "y": 400.23,
+            "z": 1274.75
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [],
+          "creatures": [
+            {
+              "id": "laba",
+              "assetId": "giant-spider",
+              "motion": "prowl",
+              "positionCm": {
+                "x": -139.1,
+                "y": 0,
+                "z": 9.55
+              }
+            },
+            {
+              "id": "bayangan",
+              "assetId": "shadow-being",
+              "motion": "walk",
+              "positionCm": {
+                "x": 93.87,
+                "y": 0,
+                "z": -19.88
+              }
+            }
+          ],
+          "effects": [],
+          "modules": 1,
+          "milliseconds": 835
+        },
+        {
+          "id": "video-019",
+          "time": 3.1666666666666665,
+          "location": "Lembah",
+          "camera": {
+            "x": -135.04,
+            "y": 398.37,
+            "z": 1266.07
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [],
+          "creatures": [
+            {
+              "id": "laba",
+              "assetId": "giant-spider",
+              "motion": "prowl",
+              "positionCm": {
+                "x": -137.88,
+                "y": 0,
+                "z": 14.42
+              }
+            },
+            {
+              "id": "bayangan",
+              "assetId": "shadow-being",
+              "motion": "walk",
+              "positionCm": {
+                "x": 93.7,
+                "y": 0,
+                "z": -12.86
+              }
+            }
+          ],
+          "effects": [],
+          "modules": 1,
+          "milliseconds": 867
+        },
+        {
+          "id": "video-020",
+          "time": 3.3333333333333335,
+          "location": "Lembah",
+          "camera": {
+            "x": -133.19,
+            "y": 394.3,
+            "z": 1268.17
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [],
+          "creatures": [
+            {
+              "id": "laba",
+              "assetId": "giant-spider",
+              "motion": "prowl",
+              "positionCm": {
+                "x": -135.85,
+                "y": 0,
+                "z": 22.44
+              }
+            },
+            {
+              "id": "bayangan",
+              "assetId": "shadow-being",
+              "motion": "walk",
+              "positionCm": {
+                "x": 93.41,
+                "y": 0,
+                "z": -1.3
+              }
+            }
+          ],
+          "effects": [],
+          "modules": 1,
+          "milliseconds": 851
+        },
+        {
+          "id": "video-021",
+          "time": 3.5,
+          "location": "Lembah",
+          "camera": {
+            "x": -128.24,
+            "y": 394.67,
+            "z": 1282.18
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [],
+          "creatures": [
+            {
+              "id": "laba",
+              "assetId": "giant-spider",
+              "motion": "prowl",
+              "positionCm": {
+                "x": -132.83,
+                "y": 0,
+                "z": 34.42
+              }
+            },
+            {
+              "id": "bayangan",
+              "assetId": "shadow-being",
+              "motion": "walk",
+              "positionCm": {
+                "x": 92.98,
+                "y": 0,
+                "z": 15.96
+              }
+            }
+          ],
+          "effects": [],
+          "modules": 1,
+          "milliseconds": 871
+        },
+        {
+          "id": "video-022",
+          "time": 3.6666666666666665,
+          "location": "Lembah",
+          "camera": {
+            "x": -121.87,
+            "y": 383.53,
+            "z": 1255.28
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [],
+          "creatures": [
+            {
+              "id": "laba",
+              "assetId": "giant-spider",
+              "motion": "prowl",
+              "positionCm": {
+                "x": -128.62,
+                "y": 0,
+                "z": 51.12
+              }
+            },
+            {
+              "id": "bayangan",
+              "assetId": "shadow-being",
+              "motion": "walk",
+              "positionCm": {
+                "x": 92.37,
+                "y": 0,
+                "z": 40.04
+              }
+            }
+          ],
+          "effects": [],
+          "modules": 1,
+          "milliseconds": 856
+        },
+        {
+          "id": "video-023",
+          "time": 3.8333333333333335,
+          "location": "Lembah",
+          "camera": {
+            "x": -127.72,
+            "y": 392.98,
+            "z": 1312.49
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [],
+          "creatures": [
+            {
+              "id": "laba",
+              "assetId": "giant-spider",
+              "motion": "prowl",
+              "positionCm": {
+                "x": -123.38,
+                "y": 0,
+                "z": 71.88
+              }
+            },
+            {
+              "id": "bayangan",
+              "assetId": "shadow-being",
+              "motion": "walk",
+              "positionCm": {
+                "x": 91.63,
+                "y": 0,
+                "z": 69.96
+              }
+            }
+          ],
+          "effects": [],
+          "modules": 1,
+          "milliseconds": 895
+        },
+        {
+          "id": "video-024",
+          "time": 4,
+          "location": "Lembah",
+          "camera": {
+            "x": -116.87,
+            "y": 375.47,
+            "z": 1269.83
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [],
+          "creatures": [
+            {
+              "id": "laba",
+              "assetId": "giant-spider",
+              "motion": "prowl",
+              "positionCm": {
+                "x": -119.17,
+                "y": 0,
+                "z": 88.58
+              }
+            },
+            {
+              "id": "bayangan",
+              "assetId": "shadow-being",
+              "motion": "walk",
+              "positionCm": {
+                "x": 91.02,
+                "y": 0,
+                "z": 94.04
+              }
+            }
+          ],
+          "effects": [],
+          "modules": 1,
+          "milliseconds": 845
+        },
+        {
+          "id": "video-025",
+          "time": 4.166666666666667,
+          "location": "Lembah",
+          "camera": {
+            "x": -117.86,
+            "y": 383.74,
+            "z": 1313.95
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [],
+          "creatures": [
+            {
+              "id": "laba",
+              "assetId": "giant-spider",
+              "motion": "prowl",
+              "positionCm": {
+                "x": -116.15,
+                "y": 0,
+                "z": 100.56
+              }
+            },
+            {
+              "id": "bayangan",
+              "assetId": "shadow-being",
+              "motion": "walk",
+              "positionCm": {
+                "x": 90.59,
+                "y": 0,
+                "z": 111.3
+              }
+            }
+          ],
+          "effects": [],
+          "modules": 1,
+          "milliseconds": 828
+        },
+        {
+          "id": "video-026",
+          "time": 4.333333333333333,
+          "location": "Lembah",
+          "camera": {
+            "x": -112.05,
+            "y": 376.53,
+            "z": 1294.67
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [],
+          "creatures": [
+            {
+              "id": "laba",
+              "assetId": "giant-spider",
+              "motion": "prowl",
+              "positionCm": {
+                "x": -114.12,
+                "y": 0,
+                "z": 108.58
+              }
+            },
+            {
+              "id": "bayangan",
+              "assetId": "shadow-being",
+              "motion": "walk",
+              "positionCm": {
+                "x": 90.3,
+                "y": 0,
+                "z": 122.86
+              }
+            }
+          ],
+          "effects": [],
+          "modules": 1,
+          "milliseconds": 861
+        },
+        {
+          "id": "video-027",
+          "time": 4.5,
+          "location": "Lembah",
+          "camera": {
+            "x": -120.05,
+            "y": 383.85,
+            "z": 1330.21
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [],
+          "creatures": [
+            {
+              "id": "laba",
+              "assetId": "giant-spider",
+              "motion": "prowl",
+              "positionCm": {
+                "x": -112.9,
+                "y": 0,
+                "z": 113.45
+              }
+            },
+            {
+              "id": "bayangan",
+              "assetId": "shadow-being",
+              "motion": "walk",
+              "positionCm": {
+                "x": 90.13,
+                "y": 0,
+                "z": 129.88
+              }
+            }
+          ],
+          "effects": [],
+          "modules": 1,
+          "milliseconds": 820
+        },
+        {
+          "id": "video-028",
+          "time": 4.666666666666667,
+          "location": "Lembah",
+          "camera": {
+            "x": -116.82,
+            "y": 380.2,
+            "z": 1315.68
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [],
+          "creatures": [
+            {
+              "id": "laba",
+              "assetId": "giant-spider",
+              "motion": "prowl",
+              "positionCm": {
+                "x": -112.27,
+                "y": 0,
+                "z": 115.95
+              }
+            },
+            {
+              "id": "bayangan",
+              "assetId": "shadow-being",
+              "motion": "walk",
+              "positionCm": {
+                "x": 90.04,
+                "y": 0,
+                "z": 133.48
+              }
+            }
+          ],
+          "effects": [],
+          "modules": 1,
+          "milliseconds": 849
+        }
+      ]
+    },
+    "e": {
+      "size": [
+        288,
+        512
+      ],
+      "assets": 1,
+      "frames": [
+        {
+          "id": "key-1",
+          "time": 0.16,
+          "location": "Pelataran anomali",
+          "camera": {
+            "x": 17.07,
+            "y": 267.79,
+            "z": 1024.37
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [
+            {
+              "id": "kucing",
+              "assetId": "cat-tabby",
+              "motion": "walk",
+              "positionCm": {
+                "x": 64.01,
+                "y": 0,
+                "z": 60.01
+              }
+            }
+          ],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 7943
+        },
+        {
+          "id": "key-2",
+          "time": 1.41,
+          "location": "Pelataran anomali",
+          "camera": {
+            "x": 24.16,
+            "y": 267.9,
+            "z": 1034.76
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [
+            {
+              "id": "kucing",
+              "assetId": "cat-tabby",
+              "motion": "walk",
+              "positionCm": {
+                "x": 68.09,
+                "y": 0,
+                "z": 68.18
+              }
+            }
+          ],
+          "effects": [
+            {
+              "id": "portal",
+              "ageSec": 0.9099999999999999,
+              "positionCm": {
+                "x": 81,
+                "y": 106,
+                "z": -120
+              }
+            }
+          ],
+          "modules": null,
+          "milliseconds": 1829
+        },
+        {
+          "id": "key-3",
+          "time": 2.75,
+          "location": "Pelataran anomali",
+          "camera": {
+            "x": 57.39,
+            "y": 368.67,
+            "z": 1413.47
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [
+            {
+              "id": "kucing",
+              "assetId": "cat-tabby",
+              "motion": "walk",
+              "positionCm": {
+                "x": 109.29,
+                "y": 0,
+                "z": 90.58
+              }
+            }
+          ],
+          "effects": [
+            {
+              "id": "portal",
+              "ageSec": 2.25,
+              "positionCm": {
+                "x": 81,
+                "y": 106,
+                "z": -120
+              }
+            }
+          ],
+          "modules": null,
+          "milliseconds": 1426
+        },
+        {
+          "id": "key-4",
+          "time": 3.6,
+          "location": "Pelataran anomali",
+          "camera": {
+            "x": 18.52,
+            "y": 348.95,
+            "z": 1345.72
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [
+            {
+              "id": "kucing",
+              "assetId": "cat-tabby",
+              "motion": "walk",
+              "positionCm": {
+                "x": 43.85,
+                "y": 0,
+                "z": 183.14
+              }
+            }
+          ],
+          "effects": [
+            {
+              "id": "portal",
+              "ageSec": 3.1,
+              "positionCm": {
+                "x": 81,
+                "y": 106,
+                "z": -120
+              }
+            }
+          ],
+          "modules": null,
+          "milliseconds": 1375
+        },
+        {
+          "id": "video-000",
+          "time": 0,
+          "location": "Pelataran anomali",
+          "camera": {
+            "x": 17.9,
+            "y": 268.12,
+            "z": 1022.5
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [
+            {
+              "id": "kucing",
+              "assetId": "cat-tabby",
+              "motion": "walk",
+              "positionCm": {
+                "x": 64,
+                "y": 0,
+                "z": 60
+              }
+            }
+          ],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 1515
+        },
+        {
+          "id": "video-001",
+          "time": 0.16666666666666666,
+          "location": "Pelataran anomali",
+          "camera": {
+            "x": 17.07,
+            "y": 267.78,
+            "z": 1024.39
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [
+            {
+              "id": "kucing",
+              "assetId": "cat-tabby",
+              "motion": "walk",
+              "positionCm": {
+                "x": 64.01,
+                "y": 0,
+                "z": 60.01
+              }
+            }
+          ],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 1717
+        },
+        {
+          "id": "video-002",
+          "time": 0.3333333333333333,
+          "location": "Pelataran anomali",
+          "camera": {
+            "x": 22.47,
+            "y": 268.25,
+            "z": 1030.54
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [
+            {
+              "id": "kucing",
+              "assetId": "cat-tabby",
+              "motion": "walk",
+              "positionCm": {
+                "x": 64.05,
+                "y": 0,
+                "z": 60.11
+              }
+            }
+          ],
+          "effects": [],
+          "modules": null,
+          "milliseconds": 2101
+        },
+        {
+          "id": "video-003",
+          "time": 0.5,
+          "location": "Pelataran anomali",
+          "camera": {
+            "x": 22.68,
+            "y": 266.63,
+            "z": 1027.84
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [
+            {
+              "id": "kucing",
+              "assetId": "cat-tabby",
+              "motion": "walk",
+              "positionCm": {
+                "x": 64.18,
+                "y": 0,
+                "z": 60.36
+              }
+            }
+          ],
+          "effects": [
+            {
+              "id": "portal",
+              "ageSec": 0,
+              "positionCm": {
+                "x": 81,
+                "y": 106,
+                "z": -120
+              }
+            }
+          ],
+          "modules": null,
+          "milliseconds": 2386
+        },
+        {
+          "id": "video-004",
+          "time": 0.6666666666666666,
+          "location": "Pelataran anomali",
+          "camera": {
+            "x": 20.82,
+            "y": 265.75,
+            "z": 1022.13
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [
+            {
+              "id": "kucing",
+              "assetId": "cat-tabby",
+              "motion": "walk",
+              "positionCm": {
+                "x": 64.43,
+                "y": 0,
+                "z": 60.86
+              }
+            }
+          ],
+          "effects": [
+            {
+              "id": "portal",
+              "ageSec": 0.16666666666666663,
+              "positionCm": {
+                "x": 81,
+                "y": 106,
+                "z": -120
+              }
+            }
+          ],
+          "modules": null,
+          "milliseconds": 1832
+        },
+        {
+          "id": "video-005",
+          "time": 0.8333333333333334,
+          "location": "Pelataran anomali",
+          "camera": {
+            "x": 19.16,
+            "y": 265.45,
+            "z": 1021.48
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [
+            {
+              "id": "kucing",
+              "assetId": "cat-tabby",
+              "motion": "walk",
+              "positionCm": {
+                "x": 64.84,
+                "y": 0,
+                "z": 61.69
+              }
+            }
+          ],
+          "effects": [
+            {
+              "id": "portal",
+              "ageSec": 0.33333333333333337,
+              "positionCm": {
+                "x": 81,
+                "y": 106,
+                "z": -120
+              }
+            }
+          ],
+          "modules": null,
+          "milliseconds": 1770
+        },
+        {
+          "id": "video-006",
+          "time": 1,
+          "location": "Pelataran anomali",
+          "camera": {
+            "x": 19.41,
+            "y": 265.52,
+            "z": 1022.39
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [
+            {
+              "id": "kucing",
+              "assetId": "cat-tabby",
+              "motion": "walk",
+              "positionCm": {
+                "x": 65.46,
+                "y": 0,
+                "z": 62.92
+              }
+            }
+          ],
+          "effects": [
+            {
+              "id": "portal",
+              "ageSec": 0.5,
+              "positionCm": {
+                "x": 81,
+                "y": 106,
+                "z": -120
+              }
+            }
+          ],
+          "modules": null,
+          "milliseconds": 1850
+        },
+        {
+          "id": "video-007",
+          "time": 1.1666666666666667,
+          "location": "Pelataran anomali",
+          "camera": {
+            "x": 21.79,
+            "y": 265.53,
+            "z": 1020.95
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [
+            {
+              "id": "kucing",
+              "assetId": "cat-tabby",
+              "motion": "walk",
+              "positionCm": {
+                "x": 66.32,
+                "y": 0,
+                "z": 64.63
+              }
+            }
+          ],
+          "effects": [
+            {
+              "id": "portal",
+              "ageSec": 0.6666666666666667,
+              "positionCm": {
+                "x": 81,
+                "y": 106,
+                "z": -120
+              }
+            }
+          ],
+          "modules": null,
+          "milliseconds": 1563
+        },
+        {
+          "id": "video-008",
+          "time": 1.3333333333333333,
+          "location": "Pelataran anomali",
+          "camera": {
+            "x": 22.86,
+            "y": 265.53,
+            "z": 1020.8
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [
+            {
+              "id": "kucing",
+              "assetId": "cat-tabby",
+              "motion": "walk",
+              "positionCm": {
+                "x": 67.46,
+                "y": 0,
+                "z": 66.92
+              }
+            }
+          ],
+          "effects": [
+            {
+              "id": "portal",
+              "ageSec": 0.8333333333333333,
+              "positionCm": {
+                "x": 81,
+                "y": 106,
+                "z": -120
+              }
+            }
+          ],
+          "modules": null,
+          "milliseconds": 1522
+        },
+        {
+          "id": "video-009",
+          "time": 1.5,
+          "location": "Pelataran anomali",
+          "camera": {
+            "x": 26.15,
+            "y": 271.93,
+            "z": 1059.45
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [
+            {
+              "id": "kucing",
+              "assetId": "cat-tabby",
+              "motion": "walk",
+              "positionCm": {
+                "x": 68.92,
+                "y": 0,
+                "z": 69.85
+              }
+            }
+          ],
+          "effects": [
+            {
+              "id": "portal",
+              "ageSec": 1,
+              "positionCm": {
+                "x": 81,
+                "y": 106,
+                "z": -120
+              }
+            }
+          ],
+          "modules": null,
+          "milliseconds": 1528
+        },
+        {
+          "id": "video-010",
+          "time": 1.6666666666666667,
+          "location": "Pelataran anomali",
+          "camera": {
+            "x": 25.43,
+            "y": 278.82,
+            "z": 1103.62
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [
+            {
+              "id": "kucing",
+              "assetId": "cat-tabby",
+              "motion": "walk",
+              "positionCm": {
+                "x": 70.75,
+                "y": 0,
+                "z": 73.51
+              }
+            }
+          ],
+          "effects": [
+            {
+              "id": "portal",
+              "ageSec": 1.1666666666666667,
+              "positionCm": {
+                "x": 81,
+                "y": 106,
+                "z": -120
+              }
+            }
+          ],
+          "modules": null,
+          "milliseconds": 1444
+        },
+        {
+          "id": "video-011",
+          "time": 1.8333333333333333,
+          "location": "Pelataran anomali",
+          "camera": {
+            "x": 32.97,
+            "y": 290.79,
+            "z": 1156.32
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [
+            {
+              "id": "kucing",
+              "assetId": "cat-tabby",
+              "motion": "walk",
+              "positionCm": {
+                "x": 72.99,
+                "y": 0,
+                "z": 77.98
+              }
+            }
+          ],
+          "effects": [
+            {
+              "id": "portal",
+              "ageSec": 1.3333333333333333,
+              "positionCm": {
+                "x": 81,
+                "y": 106,
+                "z": -120
+              }
+            }
+          ],
+          "modules": null,
+          "milliseconds": 1452
+        },
+        {
+          "id": "video-012",
+          "time": 2,
+          "location": "Pelataran anomali",
+          "camera": {
+            "x": 40.17,
+            "y": 314.57,
+            "z": 1233.22
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [
+            {
+              "id": "kucing",
+              "assetId": "cat-tabby",
+              "motion": "walk",
+              "positionCm": {
+                "x": 75.67,
+                "y": 0,
+                "z": 83.34
+              }
+            }
+          ],
+          "effects": [
+            {
+              "id": "portal",
+              "ageSec": 1.5,
+              "positionCm": {
+                "x": 81,
+                "y": 106,
+                "z": -120
+              }
+            }
+          ],
+          "modules": null,
+          "milliseconds": 1397
+        },
+        {
+          "id": "video-013",
+          "time": 2.1666666666666665,
+          "location": "Pelataran anomali",
+          "camera": {
+            "x": 36.04,
+            "y": 332.04,
+            "z": 1290.29
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [
+            {
+              "id": "kucing",
+              "assetId": "cat-tabby",
+              "motion": "walk",
+              "positionCm": {
+                "x": 78.84,
+                "y": 0,
+                "z": 89.68
+              }
+            }
+          ],
+          "effects": [
+            {
+              "id": "portal",
+              "ageSec": 1.6666666666666665,
+              "positionCm": {
+                "x": 81,
+                "y": 106,
+                "z": -120
+              }
+            }
+          ],
+          "modules": null,
+          "milliseconds": 1415
+        },
+        {
+          "id": "video-014",
+          "time": 2.3333333333333335,
+          "location": "Pelataran anomali",
+          "camera": {
+            "x": 39.77,
+            "y": 346.32,
+            "z": 1336.39
+          },
+          "cameraAdjusted": false,
+          "warnings": [
+            "cropped"
+          ],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [
+            {
+              "id": "kucing",
+              "assetId": "cat-tabby",
+              "motion": "walk",
+              "positionCm": {
+                "x": 88.89,
+                "y": 0,
+                "z": 86.16
+              }
+            }
+          ],
+          "effects": [
+            {
+              "id": "portal",
+              "ageSec": 1.8333333333333335,
+              "positionCm": {
+                "x": 81,
+                "y": 106,
+                "z": -120
+              }
+            }
+          ],
+          "modules": null,
+          "milliseconds": 1333
+        },
+        {
+          "id": "video-015",
+          "time": 2.5,
+          "location": "Pelataran anomali",
+          "camera": {
+            "x": 45.66,
+            "y": 360.01,
+            "z": 1377.4
+          },
+          "cameraAdjusted": false,
+          "warnings": [
+            "cropped"
+          ],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [
+            {
+              "id": "kucing",
+              "assetId": "cat-tabby",
+              "motion": "walk",
+              "positionCm": {
+                "x": 98.22,
+                "y": 0,
+                "z": 87.11
+              }
+            }
+          ],
+          "effects": [
+            {
+              "id": "portal",
+              "ageSec": 2,
+              "positionCm": {
+                "x": 81,
+                "y": 106,
+                "z": -120
+              }
+            }
+          ],
+          "modules": null,
+          "milliseconds": 1433
+        },
+        {
+          "id": "video-016",
+          "time": 2.6666666666666665,
+          "location": "Pelataran anomali",
+          "camera": {
+            "x": 52.56,
+            "y": 367.43,
+            "z": 1404.71
+          },
+          "cameraAdjusted": false,
+          "warnings": [
+            "cropped"
+          ],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [
+            {
+              "id": "kucing",
+              "assetId": "cat-tabby",
+              "motion": "walk",
+              "positionCm": {
+                "x": 106.01,
+                "y": 0,
+                "z": 89.17
+              }
+            }
+          ],
+          "effects": [
+            {
+              "id": "portal",
+              "ageSec": 2.1666666666666665,
+              "positionCm": {
+                "x": 81,
+                "y": 106,
+                "z": -120
+              }
+            }
+          ],
+          "modules": null,
+          "milliseconds": 1379
+        },
+        {
+          "id": "video-017",
+          "time": 2.8333333333333335,
+          "location": "Pelataran anomali",
+          "camera": {
+            "x": 60.12,
+            "y": 371.53,
+            "z": 1422.24
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [
+            {
+              "id": "kucing",
+              "assetId": "cat-tabby",
+              "motion": "walk",
+              "positionCm": {
+                "x": 112.25,
+                "y": 0,
+                "z": 92.05
+              }
+            }
+          ],
+          "effects": [
+            {
+              "id": "portal",
+              "ageSec": 2.3333333333333335,
+              "positionCm": {
+                "x": 81,
+                "y": 106,
+                "z": -120
+              }
+            }
+          ],
+          "modules": null,
+          "milliseconds": 1338
+        },
+        {
+          "id": "video-018",
+          "time": 3,
+          "location": "Pelataran anomali",
+          "camera": {
+            "x": 58.63,
+            "y": 373.1,
+            "z": 1436.94
+          },
+          "cameraAdjusted": false,
+          "warnings": [
+            "cropped"
+          ],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [
+            {
+              "id": "kucing",
+              "assetId": "cat-tabby",
+              "motion": "walk",
+              "positionCm": {
+                "x": 117.11,
+                "y": 0,
+                "z": 95.99
+              }
+            }
+          ],
+          "effects": [
+            {
+              "id": "portal",
+              "ageSec": 2.5,
+              "positionCm": {
+                "x": 81,
+                "y": 106,
+                "z": -120
+              }
+            }
+          ],
+          "modules": null,
+          "milliseconds": 1334
+        },
+        {
+          "id": "video-019",
+          "time": 3.1666666666666665,
+          "location": "Pelataran anomali",
+          "camera": {
+            "x": 12.66,
+            "y": 348.69,
+            "z": 1345.21
+          },
+          "cameraAdjusted": false,
+          "warnings": [
+            "cropped"
+          ],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [
+            {
+              "id": "kucing",
+              "assetId": "cat-tabby",
+              "motion": "walk",
+              "positionCm": {
+                "x": 44.43,
+                "y": 0,
+                "z": 181.6
+              }
+            }
+          ],
+          "effects": [
+            {
+              "id": "portal",
+              "ageSec": 2.6666666666666665,
+              "positionCm": {
+                "x": 81,
+                "y": 106,
+                "z": -120
+              }
+            }
+          ],
+          "modules": null,
+          "milliseconds": 1354
+        },
+        {
+          "id": "video-020",
+          "time": 3.3333333333333335,
+          "location": "Pelataran anomali",
+          "camera": {
+            "x": 12.61,
+            "y": 349.97,
+            "z": 1345.11
+          },
+          "cameraAdjusted": false,
+          "warnings": [
+            "cropped"
+          ],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [
+            {
+              "id": "kucing",
+              "assetId": "cat-tabby",
+              "motion": "walk",
+              "positionCm": {
+                "x": 44.29,
+                "y": 0,
+                "z": 181.99
+              }
+            }
+          ],
+          "effects": [
+            {
+              "id": "portal",
+              "ageSec": 2.8333333333333335,
+              "positionCm": {
+                "x": 81,
+                "y": 106,
+                "z": -120
+              }
+            }
+          ],
+          "modules": null,
+          "milliseconds": 1420
+        },
+        {
+          "id": "video-021",
+          "time": 3.5,
+          "location": "Pelataran anomali",
+          "camera": {
+            "x": 17.45,
+            "y": 350.24,
+            "z": 1344.92
+          },
+          "cameraAdjusted": false,
+          "warnings": [
+            "cropped"
+          ],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [
+            {
+              "id": "kucing",
+              "assetId": "cat-tabby",
+              "motion": "walk",
+              "positionCm": {
+                "x": 44.05,
+                "y": 0,
+                "z": 182.63
+              }
+            }
+          ],
+          "effects": [
+            {
+              "id": "portal",
+              "ageSec": 3,
+              "positionCm": {
+                "x": 81,
+                "y": 106,
+                "z": -120
+              }
+            }
+          ],
+          "modules": null,
+          "milliseconds": 1412
+        },
+        {
+          "id": "video-022",
+          "time": 3.6666666666666665,
+          "location": "Pelataran anomali",
+          "camera": {
+            "x": 63.67,
+            "y": 373.52,
+            "z": 1383.06
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [
+            {
+              "id": "kucing",
+              "assetId": "cat-tabby",
+              "motion": "walk",
+              "positionCm": {
+                "x": 120.57,
+                "y": 0,
+                "z": -20.15
+              }
+            }
+          ],
+          "effects": [
+            {
+              "id": "portal",
+              "ageSec": 3.1666666666666665,
+              "positionCm": {
+                "x": 81,
+                "y": 106,
+                "z": -120
+              }
+            }
+          ],
+          "modules": null,
+          "milliseconds": 1376
+        },
+        {
+          "id": "video-023",
+          "time": 3.8333333333333335,
+          "location": "Pelataran anomali",
+          "camera": {
+            "x": 59.77,
+            "y": 372.25,
+            "z": 1380.92
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [
+            {
+              "id": "kucing",
+              "assetId": "cat-tabby",
+              "motion": "walk",
+              "positionCm": {
+                "x": 120.19,
+                "y": 0,
+                "z": -19.14
+              }
+            }
+          ],
+          "effects": [
+            {
+              "id": "portal",
+              "ageSec": 3.3333333333333335,
+              "positionCm": {
+                "x": 81,
+                "y": 106,
+                "z": -120
+              }
+            }
+          ],
+          "modules": null,
+          "milliseconds": 1551
+        },
+        {
+          "id": "video-024",
+          "time": 4,
+          "location": "Pelataran anomali",
+          "camera": {
+            "x": 59.72,
+            "y": 372.77,
+            "z": 1385.55
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [
+            {
+              "id": "kucing",
+              "assetId": "cat-tabby",
+              "motion": "walk",
+              "positionCm": {
+                "x": 119.83,
+                "y": 0,
+                "z": -18.19
+              }
+            }
+          ],
+          "effects": [
+            {
+              "id": "portal",
+              "ageSec": 3.5,
+              "positionCm": {
+                "x": 81,
+                "y": 106,
+                "z": -120
+              }
+            }
+          ],
+          "modules": null,
+          "milliseconds": 1347
+        },
+        {
+          "id": "video-025",
+          "time": 4.166666666666667,
+          "location": "Pelataran anomali",
+          "camera": {
+            "x": 61.85,
+            "y": 375.08,
+            "z": 1388.75
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [
+            {
+              "id": "kucing",
+              "assetId": "cat-tabby",
+              "motion": "walk",
+              "positionCm": {
+                "x": 119.54,
+                "y": 0,
+                "z": -17.44
+              }
+            }
+          ],
+          "effects": [
+            {
+              "id": "portal",
+              "ageSec": 3.666666666666667,
+              "positionCm": {
+                "x": 81,
+                "y": 106,
+                "z": -120
+              }
+            }
+          ],
+          "modules": null,
+          "milliseconds": 1383
+        },
+        {
+          "id": "video-026",
+          "time": 4.333333333333333,
+          "location": "Pelataran anomali",
+          "camera": {
+            "x": 66.78,
+            "y": 377.46,
+            "z": 1398.58
+          },
+          "cameraAdjusted": false,
+          "warnings": [],
+          "actors": [
+            "char-1797480322252-b4imh"
+          ],
+          "creatures": [
+            {
+              "id": "kucing",
+              "assetId": "cat-tabby",
+              "motion": "walk",
+              "positionCm": {
+                "x": 119.35,
+                "y": 0,
+                "z": -16.92
+              }
+            }
+          ],
+          "effects": [
+            {
+              "id": "portal",
+              "ageSec": 3.833333333333333,
+              "positionCm": {
+                "x": 81,
+                "y": 106,
+                "z": -120
+              }
+            }
+          ],
+          "modules": null,
+          "milliseconds": 1376
+        }
+      ]
+    }
+  }
+}

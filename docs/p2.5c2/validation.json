@@ -1,0 +1,169 @@
+{
+  "scenarios": [
+    "a-aktivitas-kamar",
+    "b-serah-terima",
+    "c-transportasi",
+    "d-hewan-monster",
+    "e-dunia-aneh"
+  ],
+  "motions": 40,
+  "library": 267,
+  "vehicles": 18,
+  "phenomena": 12,
+  "familySamples": [
+    {
+      "id": "cat-tabby",
+      "motion": "walk"
+    },
+    {
+      "id": "cat-siamese",
+      "motion": "walk"
+    },
+    {
+      "id": "cat-persian",
+      "motion": "walk"
+    },
+    {
+      "id": "dog-shiba",
+      "motion": "run"
+    },
+    {
+      "id": "dog-corgi",
+      "motion": "run"
+    },
+    {
+      "id": "dog-retriever",
+      "motion": "run"
+    },
+    {
+      "id": "bird-sparrow",
+      "motion": "fly"
+    },
+    {
+      "id": "bird-kingfisher",
+      "motion": "fly"
+    },
+    {
+      "id": "bird-parrot",
+      "motion": "fly"
+    },
+    {
+      "id": "chicken",
+      "motion": "walk"
+    },
+    {
+      "id": "duck",
+      "motion": "walk"
+    },
+    {
+      "id": "rabbit",
+      "motion": "hop"
+    },
+    {
+      "id": "mouse",
+      "motion": "run"
+    },
+    {
+      "id": "cow",
+      "motion": "walk"
+    },
+    {
+      "id": "goat",
+      "motion": "walk"
+    },
+    {
+      "id": "horse",
+      "motion": "run"
+    },
+    {
+      "id": "butterfly",
+      "motion": "fly"
+    },
+    {
+      "id": "frog",
+      "motion": "hop"
+    },
+    {
+      "id": "fish-koi",
+      "motion": "swim"
+    },
+    {
+      "id": "fish-angelfish",
+      "motion": "swim"
+    },
+    {
+      "id": "slime",
+      "motion": "hop"
+    },
+    {
+      "id": "shadow-being",
+      "motion": "hover"
+    },
+    {
+      "id": "cyclops",
+      "motion": "walk"
+    },
+    {
+      "id": "floating-ghost",
+      "motion": "hover"
+    },
+    {
+      "id": "mimic",
+      "motion": "react"
+    },
+    {
+      "id": "alien",
+      "motion": "walk"
+    },
+    {
+      "id": "golem",
+      "motion": "walk"
+    },
+    {
+      "id": "giant-spider",
+      "motion": "prowl"
+    },
+    {
+      "id": "living-plant",
+      "motion": "bloom"
+    },
+    {
+      "id": "floating-eye",
+      "motion": "hover"
+    }
+  ],
+  "alarmResidualCm": [
+    0.69
+  ],
+  "handoffResidualCm": [
+    [
+      1.38
+    ],
+    [
+      5.9
+    ]
+  ],
+  "vehicleDriverHandsCm": [
+    1.38,
+    1.38
+  ],
+  "deterministicSamples": 30,
+  "jsonZipAndEmbeddedPdf": true,
+  "evaluatorMeanMsByScenario": [
+    11.246,
+    3.925,
+    4.064,
+    45.879,
+    15.668
+  ],
+  "denseMetrics": {
+    "iterations": 25,
+    "actors": 28,
+    "props": 226,
+    "modules": 1352,
+    "medianMs": 74.05,
+    "p95Ms": 104.41,
+    "heapBeforeMiB": 103.41,
+    "heapAfterMiB": 87.14
+  }
+}

@@ -556,6 +556,14 @@ const VALID_CUE_OPS = new Set([
   'move',
 ]);
 const MECHANICAL_CONTROLS=new Set(['openRatio','slideRatio','doorRatio','liftRatio','stepRatio','wheelSpinDeg','steeringDeg','rotorDeg']);
+function supportsMechanicalControl(def:WorldPropDef|undefined,key:NonNullable<WorldPropCue['mechanicalControl']>):boolean {
+  if(key==='openRatio'&&def?.category==='door')return true;
+  if(key==='slideRatio'&&def?.category==='nightstand')return true;
+  return Boolean(def?.parts?.some(part=>part.motion?.channel===key||
+    (key==='doorRatio'&&part.partRole==='cabin_door')||
+    (key==='wheelSpinDeg'&&part.partRole==='wheel')||
+    (key==='steeringDeg'&&part.partRole==='steering')));
+}
 const VALID_EASINGS = new Set<CameraEasing>(['linear', 'ease_in', 'ease_out', 'ease_in_out', 'step']);
 
 /** Inspects raw (pre-sanitized) world JSON so invalid dimensions/scales/paths/timings are never silently hidden. */
@@ -1323,15 +1331,19 @@ export function validateCinematicReferences(world:EpisodeWorldState,actorIds?:Se
       &&loc.productionRoutes?.some(route=>route.id===cue.routeId&&route.pointsCm.length>=2));
     const support=cue.propInstanceId?instById.get(cue.propInstanceId):undefined;
     const supportedAnchors=support?resolveDef(support.propId)?.interactionAnchors??[]:[];
+    const propDef=prop?resolveDef(prop.propId):undefined;
+    const hasRoute=cue.pointsCm?.some((point,i,points)=>i>0&&
+      Math.hypot(point.x-points[i-1].x,point.y-points[i-1].y,point.z-points[i-1].z)>.01);
     const anchorValid=(id:string|undefined)=>!id||supportedAnchors.some(a=>a.anchorId===id);
     const validTarget=cue.target.kind==='prop'?Boolean(prop&&(!cue.locationId||prop.locationId===cue.locationId)):
       !actorIds||actorIds.has(cue.target.id);
     if (!validTarget || (locationId&&!locById.has(locationId)) ||
       (cue.shotId&&shotIds&&!shotIds.has(cue.shotId)) ||
-      (cue.kind==='ride'&&(cue.target.kind!=='actor'||!support||!anchorValid(cue.anchorId)||!anchorValid(cue.exitAnchorId))) ||
-      (cue.kind==='travel'&&(cue.target.kind!=='prop'||(!(cue.pointsCm&&cue.pointsCm.length>=2)&&!routeValid))) ||
+      (cue.kind==='ride'&&(cue.target.kind!=='actor'||!support||(locationId&&support.locationId!==locationId)||!anchorValid(cue.anchorId)||!anchorValid(cue.exitAnchorId))) ||
+      (cue.kind==='travel'&&(cue.target.kind!=='prop'||(!hasRoute&&!routeValid))) ||
       (['fold','modular_shape','animate_object'].includes(cue.kind)&&
-        (cue.target.kind!=='prop'||(!cue.channel&&(cue.kind!=='animate_object'||!cue.offsetCm))))) {
+        (cue.target.kind!=='prop'||(cue.channel?!supportsMechanicalControl(propDef,cue.channel):
+          cue.kind!=='animate_object'||!cue.offsetCm)))) {
       issues.push({severity:'error',code:'invalid_ref',cueId:cue.id,locationId,shotId:cue.shotId,
         message:`Cue cinematic "${cue.id}" memiliki target, jalur, mekanisme atau anchor yang tidak valid.`});
     }
@@ -2647,14 +2659,16 @@ export function evaluateWorldState(
         }
         case 'mechanical': {
           const key=cue.mechanicalControl;
-          if(key&&def?.parts?.some(part=>part.motion?.channel===key||
-            (key==='doorRatio'&&part.partRole==='cabin_door')||
-            (key==='wheelSpinDeg'&&part.partRole==='wheel')||
-            (key==='steeringDeg'&&part.partRole==='steering'))){
+          if(key&&supportsMechanicalControl(def??undefined,key)){
             const from=cue.from??state.custom?.[key];
             const start=typeof from==='number'?from:0;
             const amount=lerpNum(start,cue.to??1,u);
             state.custom={...state.custom,[key]:key.endsWith('Ratio')?clamp01Num(amount):amount};
+            if(key==='openRatio'&&category==='door'){
+              state.openRatio=clamp01Num(amount);
+              state.openAngleDeg=state.openRatio*90;
+            }
+            if(key==='slideRatio'&&category==='nightstand')state.slideRatio=clamp01Num(amount);
           }
           break;
         }
@@ -2813,8 +2827,28 @@ export function evaluateWorldState(
 
     const travel=effects?.travel;
     if (travel) {
-      const points=travel.pointsCm??(travel.routeId?routes.get(travel.routeId):undefined);
-      const path=points&&sampleCinematicPath(points,cueFraction(travel,skyTime),travel.gapCm);
+      const points=travel.pointsCm&&travel.pointsCm.length>=2?travel.pointsCm:travel.routeId?routes.get(travel.routeId):undefined;
+      let path=points&&sampleCinematicPath(points,cueFraction(travel,skyTime),travel.gapCm);
+      if(path&&points&&travel.clearanceCm){
+        const clearance=travel.clearanceCm;
+        let distance=0,limit=path.distanceCm;
+        const blockers=colliders.filter(c=>c.solid&&c.sourceKind!=='floor'&&!c.walkableSupport&&c.layer!=='pickup');
+        for(let i=1;i<points.length&&distance<limit;i++){
+          const a={...points[i-1],y:points[i-1].y+dims.y*scale.y*.45};
+          const b={...points[i],y:points[i].y+dims.y*scale.y*.45};
+          const length=Math.hypot(b.x-a.x,b.y-a.y,b.z-a.z);
+          if(length<.001)continue;
+          for(const box of blockers){
+            const hit=intersectSegmentObb3D(a,b,box,clearance);
+            if(hit)limit=Math.min(limit,Math.max(0,distance+length*hit.t-5));
+          }
+          distance+=length;
+        }
+        if(limit<path.distanceCm-.01){
+          path=sampleCinematicPath(points,cueFraction(travel,skyTime),(travel.gapCm??0)+path.distanceCm-limit);
+          state.custom={...state.custom,travelBlocked:true};
+        }
+      }
       if (path) {
         worldPos=path.positionCm;
         worldRot.y=path.yawDeg;

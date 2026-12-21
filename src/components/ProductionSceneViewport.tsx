@@ -554,9 +554,15 @@ export function ProductionSceneViewport({
       const reachFailedActors: string[] = [];
       const contactOpacity = visual.contactShadow ? visual.contactShadowOpacity : 0;
 
+      const canCullBackground=isPlayingRef.current&&lastShotKey===`${epId}:${frame.activeShot?.shot.id}`;
+      const cameraDirection=canCullBackground?camera.getWorldDirection(new THREE.Vector3()):null;
+      const cameraX=rigToCm(camera.position.x),cameraZ=rigToCm(camera.position.z);
       for (const [aid, inst] of actorMap.entries()) {
         const af = activeActorById.get(aid);
-        if (!af) {
+        const dx=(af?.positionCm.x??cameraX)-cameraX,dz=(af?.positionCm.z??cameraZ)-cameraZ;
+        const backgroundOffscreen=af&&aid.includes('__background_')&&cameraDirection&&
+          Math.hypot(dx,dz)>6000&&dx*cameraDirection.x+dz*cameraDirection.z< -600;
+        if (!af || backgroundOffscreen) {
           inst.rig.root.visible = false;
           inst.contactDisc.visible = false;
           continue;

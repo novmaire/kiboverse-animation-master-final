@@ -187,6 +187,10 @@ const vehicle=(id:string,label:string,kind:string,W:number,H:number,D:number,col
     anchorId:i===0?'driver_seat':`passenger_seat_${i}`,type:'seat',localPositionCm:v(x,seatY+H*.05,z),
     approachPositionCm:v((x<0?-1:1)*(half+38),0,driverZ+12),approachYawDeg:x<0?90:-90,
   }));
+  for(const side of [-1,1])interactionAnchors.push({
+    anchorId:side>0?'pedal_left':'pedal_right',type:'foot',
+    localPositionCm:v(-W*.22+side*12,bottom+(H*.031),driverZ+45),
+  });
   for(const side of [-1,1])for(const type of ['entry','exit'] as const){
     interactionAnchors.push({anchorId:(side<0?'driver_':'passenger_')+type,type,localPositionCm:v(side*(half+38),0,driverZ+12)});
   }

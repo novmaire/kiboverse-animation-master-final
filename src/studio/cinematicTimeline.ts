@@ -24,6 +24,7 @@ export interface CinematicCue {
   mode?: typeof VEHICLE_MODES[number];
   wheelRadiusCm?: number;
   gapCm?: number;
+  clearanceCm?: number;
   propInstanceId?: string;
   anchorId?: string;
   exitAnchorId?: string;
@@ -72,6 +73,7 @@ export function sanitizeCinematicCue(raw: unknown): CinematicCue | undefined {
     pointsCm:Array.isArray(c.pointsCm) ? c.pointsCm.slice(0,128).flatMap(p=>vector(p,-100000,100000) ?? []) : undefined,
     mode:c.mode && VEHICLE_MODES.includes(c.mode) ? c.mode : undefined,
     wheelRadiusCm:number(c.wheelRadiusCm,0,0,300), gapCm:number(c.gapCm,0,0,4000),
+    clearanceCm:number(c.clearanceCm,0,0,300),
     propInstanceId:id(c.propInstanceId),anchorId:id(c.anchorId),exitAnchorId:id(c.exitAnchorId),
     enterSec:number(c.enterSec,.35,0,30),exitSec:number(c.exitSec,.35,0,30),
     offsetCm:vector(c.offsetCm,-100000,100000),scaleXYZ:vector(c.scaleXYZ,.02,25),

@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {performance} from 'node:perf_hooks';
+import {PDFDocument} from 'pdf-lib';
 import profiles from '../src/studio/permanentCharacters.json' with {type:'json'};
-import {inspectStoryboardPreflight,buildEpisodeFromStoryboardStaged} from '../src/studio/storyboardImportEngine.ts';
+import {inspectStoryboardPreflight,buildEpisodeFromStoryboardStaged,extractStoryboardFromFile} from '../src/studio/storyboardImportEngine.ts';
 import {exportEpisodeJsonDocument,parseImportedEpisodeJsonText,remapEpisodeIdentifiers} from '../src/studio/episodeStorage.ts';
 import {exportEpisodeZipPackage,stageAndValidateEpisodeZipImport} from '../src/studio/episodeZipBundle.ts';
 import {evaluateWorldProductionFrame} from '../src/studio/ikCollisionEngine.ts';
@@ -38,7 +39,7 @@ assert.equal(MOTION_LIBRARY.length,40);
 const at=(episode,t)=>evaluateWorldProductionFrame(episode,t);
 const inA=at(A,1.67);
 assert.ok(at(A,.08).actors[0].pose.hipsRx<-1);
-assert.ok(inA.actors[0].ikResults.length);
+assert.ok(inA.actors[0].ikResults.length&&inA.actors[0].ikResults[0].residualCm<3);
 assert.ok(inA.world.propsById.alarm.state.pressedRatio>.75);
 assert.equal(inA.world.propsById.alarm.state.ringing,false);
 assert.ok(at(A,4.45).actors[0].positionCm.x-at(A,3.28).actors[0].positionCm.x>100);
@@ -55,13 +56,20 @@ assert.equal(afterHandoff.world.propsById.phone.state.ownerActorId,'lumi');
 const grip=afterHandoff.world.propsById.phone.anchorsWorld.grip_right;
 assert.ok(grip);
 near(diff(grip.positionCm,afterHandoff.actors.find(a=>a.actorId==='lumi').fk.palmRCm),0,1.2);
-assert.ok(diff(beforeHandoff.world.propsById.phone.positionCm,afterHandoff.world.propsById.phone.positionCm)<34);
+assert.ok(diff(beforeHandoff.world.propsById.phone.positionCm,afterHandoff.world.propsById.phone.positionCm)<15);
+assert.ok(afterHandoff.actors.every(actor=>actor.ikResults.some(ik=>ik.residualCm<8)));
 
 const drive=at(C,1.66),pickup=drive.world.propsById.pickup,driver=drive.actors[0];
 near(driver.positionCm.x,pickup.anchorsWorld.driver_seat.positionCm.x);
 near(driver.positionCm.z,pickup.anchorsWorld.driver_seat.positionCm.z);
 near(driver.fk.hipsCm.y,pickup.anchorsWorld.driver_seat.positionCm.y+4,2.6);
 assert.ok(pickup.state.custom.wheelSpinDeg>90);
+assert.ok(driver.ikResults.length===2&&driver.ikResults.every(ik=>ik.residualCm<5));
+for(const time of [.35,1.66,4.90,7.42]){
+  const frame=at(C,time);
+  const camera=evaluateProductionCamera(frame,{sampleFrame:t=>at(C,t)});
+  assert.ok(!camera.framingWarnings.some(w=>w.code==='camera_blocked'),time);
+}
 assert.ok(at(C,3.18).actors[0].seatedPropInstanceId===null);
 const lift=at(C,4.90);
 near(lift.actors[0].positionCm.y,14+160*lift.world.propsById.lift.state.custom.liftRatio,3);
@@ -82,6 +90,14 @@ for(const vehicle of vehicles){
   near(parked.positionCm.z,550,.5);
   assert.ok(Number.isFinite(moving.rotationDeg.y));
 }
+const barrier={id:'barrier',kind:'box',role:'wall',material:'concrete',colorHex:'#999999',solid:true,
+  centerCm:v(0,95,180),sizeCm:v(290,190,18)};
+const blockedLocation={...C.world.locations[0],modules:[barrier]};
+const protectedRoute={...C.world,locations:[blockedLocation],
+  cinematicCues:C.world.cinematicCues.filter(c=>c.kind==='travel').map(c=>({...c,clearanceCm:40}))};
+const stopped=evaluateWorldState(protectedRoute,blockedLocation.locationId,2.55).propsById.pickup;
+assert.equal(stopped.state.custom.travelBlocked,true);
+assert.ok(stopped.positionCm.z<155);
 const familySamples=[];
 for(const creature of CREATURES){
   const motion=creature.naturalMotion;
@@ -137,6 +153,14 @@ const pkg=await exportEpisodeZipPackage(C,ctx);
 const opened=await stageAndValidateEpisodeZipImport(await pkg.blob.arrayBuffer(),[]);
 assert.ok(opened.ok,opened.error);
 assert.deepEqual(opened.staged.episode.world.cinematicCues,C.world.cinematicCues);
+const pdf=await PDFDocument.create();
+pdf.addPage();
+await pdf.attach(new TextEncoder().encode(JSON.stringify(fixture('e-dunia-aneh'))),'kiboverse-storyboard.json',
+  {mimeType:'application/json'});
+const embedded=await extractStoryboardFromFile(new File([await pdf.save()],'cinematic.pdf',{type:'application/pdf'}));
+assert.ok(embedded.ok&&embedded.sourceKind==='pdf_embedded_json');
+const fromPdf=await load(JSON.parse(embedded.rawText));
+assert.deepEqual(fromPdf.world.cinematicCues,E.world.cinematicCues);
 
 function signature(episode,t){
   const frame=at(episode,t);
@@ -153,7 +177,26 @@ for(const episode of scenarios){
   cpu.push(Number(((performance.now()-start)/times.length).toFixed(3)));
   for(let i=times.length-1;i>=0;i--)assert.equal(signature(episode,times[i]),forwards[i]);
 }
+const expanded=await load(JSON.parse(readFileSync('docs/p2.5c1/test-a-perumahan-kota.json','utf8')));
+const dense=structuredClone(expanded);
+const location=dense.world.locations[0], denseShot=dense.scenes[0].shots[0];
+const extra=Array.from({length:24},(_,index)=>({castId:dense.cast[0].castId,actorId:'stress__background_'+index,
+  positionCm:v(-900+(index%6)*225,0,-450+Math.floor(index/6)*230),motionId:index%2?'walk_slow':'hold_phone'}));
+denseShot.castPlacements.push(...extra);
+const heapBefore=process.memoryUsage().heapUsed;
+const denseTiming=[];
+let denseFrame;
+for(let i=0;i<25;i++){
+  const start=performance.now();
+  denseFrame=at(dense,.03+(i%10)*.14);
+  denseTiming.push(performance.now()-start);
+}
+const denseMetrics={iterations:denseTiming.length,actors:denseFrame.actors.length,props:denseFrame.world.props.length,
+  modules:location.modules.length,medianMs:Number(denseTiming.sort((a,b)=>a-b)[12].toFixed(2)),
+  p95Ms:Number(denseTiming[23].toFixed(2)),heapBeforeMiB:Number((heapBefore/2**20).toFixed(2)),
+  heapAfterMiB:Number((process.memoryUsage().heapUsed/2**20).toFixed(2))};
+assert.ok(denseMetrics.actors>=24&&denseMetrics.props>15&&denseMetrics.modules>20);
 console.log(JSON.stringify({scenarios:files,motions:MOTION_LIBRARY.length,library:WORLD_LIBRARY.length,
   vehicles:vehicles.length,phenomena:CINEMATIC_KINDS.length-2,familySamples,alarmResidualCm:armsError(inA.actors[0]),
   handoffResidualCm:afterHandoff.actors.map(armsError),vehicleDriverHandsCm:armsError(driver),
-  deterministicSamples:30,jsonZip:true,evaluatorMeanMsByScenario:cpu},null,2));
+  deterministicSamples:30,jsonZipAndEmbeddedPdf:true,evaluatorMeanMsByScenario:cpu,denseMetrics},null,2));

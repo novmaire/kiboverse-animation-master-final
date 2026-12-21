@@ -92,9 +92,9 @@ def report(mode, only):
                 "-c:v","libx264","-crf","17","-pix_fmt","yuv420p","-threads","2",str(clip)],check=True)
             command = (f"[0:v]split[a][b];[a]trim=end_frame={prefix},setpts=PTS-STARTPTS[p];"
                        f"[b]trim=start_frame={suffix},setpts=PTS-STARTPTS[s];"
-                       "[1:v]setpts=PTS-STARTPTS[r];[p][r][s]concat=n=3:v=1:a=0[v]")
+                       "[1:v]setpts=PTS-STARTPTS[r];[p][r][s]concat=n=3:v=1:a=0,setpts=N/(6*TB)[v]")
             subprocess.run(["ffmpeg","-v","error","-y","-i",str(output),"-i",str(clip),"-filter_complex",command,
-                "-map","[v]","-c:v","libx264","-crf","17","-pix_fmt","yuv420p","-threads","2","-movflags","+faststart",
+                "-map","[v]","-r","6","-c:v","libx264","-crf","17","-pix_fmt","yuv420p","-threads","2","-movflags","+faststart",
                 str(merged)],check=True)
             review = Image.open(target/"contact-sheet.webp").convert("RGB")
             review.paste(sheet,(0,(height+label)*2))
